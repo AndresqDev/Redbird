@@ -191,12 +191,9 @@ class DeathbanEventsTest {
     @Test
     void preLoginBlocksExpiredEntryDuringEotw() {
         UUID expired = this.player.getUniqueId();
-        Deathban deathban = new Deathban();
-        deathban.setBannedUntil(500_000L);
-        deathban.setReason("old");
-        deathban.setLocation("loc");
-        this.repository.loaded.put(expired, deathban);
+        this.repository.loaded.put(expired, this.ban(1_120_000L, "old"));
         this.start();
+        this.clock.setMillis(1_200_000L);
         this.server.eotwActive = true;
         AsyncPlayerPreLoginEvent event = this.loginEvent(expired);
 
