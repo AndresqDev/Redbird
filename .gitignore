@@ -5,3 +5,5 @@ target/
 .DS_Store
 test-servers/
 build-support/local-repo/
+verification/out/
+__pycache__/
