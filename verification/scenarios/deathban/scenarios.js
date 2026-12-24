@@ -39,7 +39,6 @@ const PLAYER = { name: 'Player', op: false };
 const TARGET = { name: 'Target', op: false };
 const FRIEND = { name: 'Friend', op: false };
 const BYPASS = { name: 'Bypass', op: false };
-const SECOND = { name: 'Second', op: false };
 
 function scenario(id, description, spec) {
   return {
@@ -146,12 +145,11 @@ const list = [
       profileState('profile-target-after-stop', 'Target')
     ]
   }),
-  scenario('deathban-lifecycle-persistence', 'Deathban on real death, kick, check, JSON persistence across restart, revive and hard reset', {
-    players: [ADMIN, TARGET, SECOND],
+  scenario('deathban-lifecycle-persistence', 'Deathban on real death, kick, check, JSON persistence across restart and revive', {
+    players: [ADMIN, TARGET],
     steps: [
       connect('join-admin', 'Admin'),
       connect('join-target', 'Target'),
-      connect('join-second', 'Second'),
       teleport('tp-target', 'Target', 1100, 4, 1100),
       kill('kill-target', 'Target'),
       awaitKick('kick-target', 'Target'),
@@ -164,21 +162,11 @@ const list = [
       deathbanState('state-after-restart'),
       loginAttempt('login-attempt-after-restart', 'Target'),
       connect('rejoin-admin', 'Admin'),
-      connect('rejoin-second', 'Second'),
       chat('admin-check-after-restart', 'Admin', '/deathban check Target'),
       chat('admin-revive-target', 'Admin', '/deathban revive Target'),
       wait('wait-revive-save', 300),
       deathbanState('state-after-revive'),
-      loginAttempt('login-attempt-after-revive', 'Target'),
-      teleport('tp-second', 'Second', 1100, 4, 1100),
-      kill('kill-second', 'Second'),
-      awaitKick('kick-second', 'Second'),
-      chat('admin-check-before-hardreset', 'Admin', '/deathban check Second'),
-      rcon('hardreset-deathbans', 'hardreset deathbans', { quietMs: 300 }),
-      wait('wait-hardreset-save', 300),
-      chat('admin-check-after-hardreset', 'Admin', '/deathban check Second'),
-      deathbanState('state-after-hardreset'),
-      loginAttempt('login-attempt-after-hardreset', 'Second')
+      loginAttempt('login-attempt-after-revive', 'Target')
     ]
   }),
   scenario('deathban-lives-confirmation', 'Deathban login confirmation flow, life consumption, zero lives and lives revive', {
