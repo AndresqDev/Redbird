@@ -1,0 +1,382 @@
+{
+  "scenario": "schedule-create-daily-all",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-daily",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create Conquest daily 6",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l1§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 1."
+          },
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l2§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 2."
+          },
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l3§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 3."
+          },
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l4§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 4."
+          },
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l5§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 5."
+          },
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l6§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 6."
+          },
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l7§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 7."
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-after-daily",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lSchedule List",
+            "plain": " Schedule List"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7Current time is: <current-time>",
+            "plain": " Current time is: <current-time>"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lMonday",
+            "plain": " Monday"
+          },
+          {
+            "formatted": "  §7- §r§61. §r§7Event: §r§b§lConquest §r§7Time: §r§b6:00",
+            "plain": "  - 1. Event: Conquest Time: 6:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lTuesday",
+            "plain": " Tuesday"
+          },
+          {
+            "formatted": "  §7- §r§62. §r§7Event: §r§b§lConquest §r§7Time: §r§b6:00",
+            "plain": "  - 2. Event: Conquest Time: 6:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lWednesday",
+            "plain": " Wednesday"
+          },
+          {
+            "formatted": "  §7- §r§63. §r§7Event: §r§b§lConquest §r§7Time: §r§b6:00",
+            "plain": "  - 3. Event: Conquest Time: 6:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lThursday",
+            "plain": " Thursday"
+          },
+          {
+            "formatted": "  §7- §r§64. §r§7Event: §r§b§lConquest §r§7Time: §r§b6:00",
+            "plain": "  - 4. Event: Conquest Time: 6:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lFriday",
+            "plain": " Friday"
+          },
+          {
+            "formatted": "  §7- §r§65. §r§7Event: §r§b§lConquest §r§7Time: §r§b6:00",
+            "plain": "  - 5. Event: Conquest Time: 6:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lSaturday",
+            "plain": " Saturday"
+          },
+          {
+            "formatted": "  §7- §r§66. §r§7Event: §r§b§lConquest §r§7Time: §r§b6:00",
+            "plain": "  - 6. Event: Conquest Time: 6:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lSunday",
+            "plain": " Sunday"
+          },
+          {
+            "formatted": "  §7- §r§67. §r§7Event: §r§b§lConquest §r§7Time: §r§b6:00",
+            "plain": "  - 7. Event: Conquest Time: 6:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "clear-daily",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule clear",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bEvent §r§6schedules §r§bhave been cleared by §r§cAdmin§r§b!",
+            "plain": "[Schedule] Event schedules have been cleared by Admin!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-all",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create DTC ALL 18",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l1§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 1."
+          },
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l2§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 2."
+          },
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l3§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 3."
+          },
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l4§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 4."
+          },
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l5§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 5."
+          },
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l6§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 6."
+          },
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l7§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 7."
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-after-all",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lSchedule List",
+            "plain": " Schedule List"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7Current time is: <current-time>",
+            "plain": " Current time is: <current-time>"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lMonday",
+            "plain": " Monday"
+          },
+          {
+            "formatted": "  §7- §r§61. §r§7Event: §r§b§lDTC §r§7Time: §r§b18:00",
+            "plain": "  - 1. Event: DTC Time: 18:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lTuesday",
+            "plain": " Tuesday"
+          },
+          {
+            "formatted": "  §7- §r§62. §r§7Event: §r§b§lDTC §r§7Time: §r§b18:00",
+            "plain": "  - 2. Event: DTC Time: 18:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lWednesday",
+            "plain": " Wednesday"
+          },
+          {
+            "formatted": "  §7- §r§63. §r§7Event: §r§b§lDTC §r§7Time: §r§b18:00",
+            "plain": "  - 3. Event: DTC Time: 18:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lThursday",
+            "plain": " Thursday"
+          },
+          {
+            "formatted": "  §7- §r§64. §r§7Event: §r§b§lDTC §r§7Time: §r§b18:00",
+            "plain": "  - 4. Event: DTC Time: 18:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lFriday",
+            "plain": " Friday"
+          },
+          {
+            "formatted": "  §7- §r§65. §r§7Event: §r§b§lDTC §r§7Time: §r§b18:00",
+            "plain": "  - 5. Event: DTC Time: 18:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lSaturday",
+            "plain": " Saturday"
+          },
+          {
+            "formatted": "  §7- §r§66. §r§7Event: §r§b§lDTC §r§7Time: §r§b18:00",
+            "plain": "  - 6. Event: DTC Time: 18:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lSunday",
+            "plain": " Sunday"
+          },
+          {
+            "formatted": "  §7- §r§67. §r§7Event: §r§b§lDTC §r§7Time: §r§b18:00",
+            "plain": "  - 7. Event: DTC Time: 18:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    }
+  ]
+}

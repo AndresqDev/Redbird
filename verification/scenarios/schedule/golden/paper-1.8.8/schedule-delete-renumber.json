@@ -1,0 +1,458 @@
+{
+  "scenario": "schedule-delete-renumber",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-conquest-wednesday",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create Conquest Wednesday 20:00",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l1§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-dtc-monday",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create DTC Monday 08:00",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l2§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-enderdragon-friday",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create EnderDragon Friday 12:00",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l3§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 3."
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-initial",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lSchedule List",
+            "plain": " Schedule List"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7Current time is: <current-time>",
+            "plain": " Current time is: <current-time>"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lMonday",
+            "plain": " Monday"
+          },
+          {
+            "formatted": "  §7- §r§62. §r§7Event: §r§b§lDTC §r§7Time: §r§b08:00",
+            "plain": "  - 2. Event: DTC Time: 08:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lWednesday",
+            "plain": " Wednesday"
+          },
+          {
+            "formatted": "  §7- §r§61. §r§7Event: §r§b§lConquest §r§7Time: §r§b20:00",
+            "plain": "  - 1. Event: Conquest Time: 20:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lFriday",
+            "plain": " Friday"
+          },
+          {
+            "formatted": "  §7- §r§63. §r§7Event: §r§b§lEnderDragon §r§7Time: §r§b12:00",
+            "plain": "  - 3. Event: EnderDragon Time: 12:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "delete-no-args",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule delete",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§7Usage: §r§e/§r§7schedule delete §r§e<§r§7id§r§e>",
+            "plain": "[Schedule] Usage: /schedule delete <id>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "delete-invalid-number",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule delete abc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "null§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "nullPlease use a valid integer value."
+          }
+        ]
+      }
+    },
+    {
+      "id": "delete-missing-id",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule delete 99",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSchedule with id §r§6§l99 §r§bdoes not exist!",
+            "plain": "[Schedule] Schedule with id 99 does not exist!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "delete-zero-id",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule delete 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSchedule with id §r§6§l0 §r§bdoes not exist!",
+            "plain": "[Schedule] Schedule with id 0 does not exist!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "delete-negative-id",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule delete -1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSchedule with id §r§6§l-1 §r§bdoes not exist!",
+            "plain": "[Schedule] Schedule with id -1 does not exist!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "delete-id-one-extra",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule delete 1 ignored",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully removed schedule with id §r§6§l1§r§b.",
+            "plain": "[Schedule] Successfully removed schedule with id 1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-after-delete-one",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lSchedule List",
+            "plain": " Schedule List"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7Current time is: <current-time>",
+            "plain": " Current time is: <current-time>"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lMonday",
+            "plain": " Monday"
+          },
+          {
+            "formatted": "  §7- §r§61. §r§7Event: §r§b§lDTC §r§7Time: §r§b08:00",
+            "plain": "  - 1. Event: DTC Time: 08:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lFriday",
+            "plain": " Friday"
+          },
+          {
+            "formatted": "  §7- §r§62. §r§7Event: §r§b§lEnderDragon §r§7Time: §r§b12:00",
+            "plain": "  - 2. Event: EnderDragon Time: 12:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "remove-alias-id-two",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule remove 2",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully removed schedule with id §r§6§l2§r§b.",
+            "plain": "[Schedule] Successfully removed schedule with id 2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-after-remove-two",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lSchedule List",
+            "plain": " Schedule List"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7Current time is: <current-time>",
+            "plain": " Current time is: <current-time>"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lMonday",
+            "plain": " Monday"
+          },
+          {
+            "formatted": "  §7- §r§61. §r§7Event: §r§b§lDTC §r§7Time: §r§b08:00",
+            "plain": "  - 1. Event: DTC Time: 08:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "remove-alias-id-one",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule remove 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully removed schedule with id §r§6§l1§r§b.",
+            "plain": "[Schedule] Successfully removed schedule with id 1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-after-remove-one",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bThere are no §r§6schedules §r§byet!",
+            "plain": "[Schedule] There are no schedules yet!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-after-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create Conquest Monday 09:00",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l1§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-after-recreate",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lSchedule List",
+            "plain": " Schedule List"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7Current time is: <current-time>",
+            "plain": " Current time is: <current-time>"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lMonday",
+            "plain": " Monday"
+          },
+          {
+            "formatted": "  §7- §r§61. §r§7Event: §r§b§lConquest §r§7Time: §r§b09:00",
+            "plain": "  - 1. Event: Conquest Time: 09:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    }
+  ]
+}

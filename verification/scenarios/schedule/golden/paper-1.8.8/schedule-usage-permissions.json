@@ -1,0 +1,379 @@
+{
+  "scenario": "schedule-usage-permissions",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-schedule-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §a§lSchedule Help",
+            "plain": " Schedule Help"
+          },
+          {
+            "formatted": "  §b/schedule create <event> <day> <time> §r§f- §r§7Create schedule",
+            "plain": "  /schedule create <event> <day> <time> - Create schedule"
+          },
+          {
+            "formatted": "  §b/schedule remove <id> §r§f- §r§7Remove schedule",
+            "plain": "  /schedule remove <id> - Remove schedule"
+          },
+          {
+            "formatted": "  §b/schedule clear §r§f- §r§7Clear all schedules",
+            "plain": "  /schedule clear - Clear all schedules"
+          },
+          {
+            "formatted": "  §b/schedule list §r§f- §r§7List all schedules",
+            "plain": "  /schedule list - List all schedules"
+          },
+          {
+            "formatted": "  §b/schedule next §r§f- §r§7List next schedules",
+            "plain": "  /schedule next - List next schedules"
+          },
+          {
+            "formatted": " ",
+            "plain": " "
+          },
+          {
+            "formatted": "  §7* Day Example §r§6- §r§7Daily, Monday, Tuesday etc.",
+            "plain": "  * Day Example - Daily, Monday, Tuesday etc."
+          },
+          {
+            "formatted": "  §7* Time Example §r§6- §r§711:47 or 11",
+            "plain": "  * Time Example - 11:47 or 11"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-list-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bThere are no §r§6schedules §r§byet!",
+            "plain": "[Schedule] There are no schedules yet!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-schedule-no-args-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/schedule",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bThere are no §r§6schedules §r§byet!",
+            "plain": "[Schedule] There are no schedules yet!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-list-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/schedule list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bThere are no §r§6schedules §r§byet!",
+            "plain": "[Schedule] There are no schedules yet!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-next-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/schedule next",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bThere are no §r§6schedules §r§byet!",
+            "plain": "[Schedule] There are no schedules yet!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-create-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/schedule create Conquest Monday 12:00",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Schedule] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-new-alias-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/schedule new Conquest Monday 12:00",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Schedule] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-delete-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/schedule delete 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Schedule] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-remove-alias-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/schedule remove 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Schedule] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-clear-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/schedule clear",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Schedule] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-unknown-subcommand",
+      "action": "chat",
+      "player": "Player",
+      "command": "/schedule bogus",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§eCommand §r§cbogus §r§ecould not be found!",
+            "plain": "[Schedule] Command bogus could not be found!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-admin-permission",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.schedule.admin",
+      "output": "grant lazarus.schedule.admin for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-schedule-usage-after-grant",
+      "action": "chat",
+      "player": "Player",
+      "command": "/schedule",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §a§lSchedule Help",
+            "plain": " Schedule Help"
+          },
+          {
+            "formatted": "  §b/schedule create <event> <day> <time> §r§f- §r§7Create schedule",
+            "plain": "  /schedule create <event> <day> <time> - Create schedule"
+          },
+          {
+            "formatted": "  §b/schedule remove <id> §r§f- §r§7Remove schedule",
+            "plain": "  /schedule remove <id> - Remove schedule"
+          },
+          {
+            "formatted": "  §b/schedule clear §r§f- §r§7Clear all schedules",
+            "plain": "  /schedule clear - Clear all schedules"
+          },
+          {
+            "formatted": "  §b/schedule list §r§f- §r§7List all schedules",
+            "plain": "  /schedule list - List all schedules"
+          },
+          {
+            "formatted": "  §b/schedule next §r§f- §r§7List next schedules",
+            "plain": "  /schedule next - List next schedules"
+          },
+          {
+            "formatted": " ",
+            "plain": " "
+          },
+          {
+            "formatted": "  §7* Day Example §r§6- §r§7Daily, Monday, Tuesday etc.",
+            "plain": "  * Day Example - Daily, Monday, Tuesday etc."
+          },
+          {
+            "formatted": "  §7* Time Example §r§6- §r§711:47 or 11",
+            "plain": "  * Time Example - 11:47 or 11"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-create-denied-after-admin-grant",
+      "action": "chat",
+      "player": "Player",
+      "command": "/schedule create Conquest Monday 12:00",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Schedule] You have no permission for this command!"
+          }
+        ]
+      }
+    }
+  ]
+}

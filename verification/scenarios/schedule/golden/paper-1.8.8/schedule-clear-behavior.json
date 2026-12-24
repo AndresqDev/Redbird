@@ -1,0 +1,273 @@
+{
+  "scenario": "schedule-clear-behavior",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-staff",
+      "action": "connect",
+      "player": "Staff",
+      "messages": {
+        "Admin": [],
+        "Staff": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Staff to §r§6HCF §r§emap 1",
+            "plain": " Welcome Staff to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-staff-permission",
+      "action": "rcon",
+      "command": "rbh perm Staff grant lazarus.staff",
+      "output": "grant lazarus.staff for Staff",
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-clear-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule clear",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bEvent §r§6schedule §r§bis empty at the moment!",
+            "plain": "[Schedule] Event schedule is empty at the moment!"
+          }
+        ],
+        "Staff": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "staff-clear-denied",
+      "action": "chat",
+      "player": "Staff",
+      "command": "/schedule clear",
+      "messages": {
+        "Admin": [],
+        "Staff": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Schedule] You have no permission for this command!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "create-conquest",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create Conquest Wednesday 20:00",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l1§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 1."
+          }
+        ],
+        "Staff": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "create-dtc",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create DTC Monday 08:00",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l2§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 2."
+          }
+        ],
+        "Staff": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "schedule-file-after-create-running",
+      "action": "state",
+      "path": "plugins/Lazarus/games/schedule.json",
+      "kind": "schedule",
+      "exists": true,
+      "empty": true,
+      "schedules": [],
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-clear-populated",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule clear",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bEvent §r§6schedules §r§bhave been cleared by §r§cAdmin§r§b!",
+            "plain": "[Schedule] Event schedules have been cleared by Admin!"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bEvent §r§6schedules §r§bhave been cleared by §r§cAdmin§r§b!",
+            "plain": "[Schedule] Event schedules have been cleared by Admin!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "schedule-file-after-clear",
+      "action": "state",
+      "path": "plugins/Lazarus/games/schedule.json",
+      "kind": "schedule",
+      "exists": true,
+      "empty": false,
+      "schedules": [],
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-list-after-clear",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bThere are no §r§6schedules §r§byet!",
+            "plain": "[Schedule] There are no schedules yet!"
+          }
+        ],
+        "Staff": [],
+        "Player": []
+      }
+    }
+  ]
+}

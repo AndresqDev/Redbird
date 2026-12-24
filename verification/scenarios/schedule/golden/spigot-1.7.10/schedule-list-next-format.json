@@ -1,0 +1,302 @@
+{
+  "scenario": "schedule-list-next-format",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-single",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create Conquest Sunday 20:00",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l1§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 1."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-list",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lSchedule List",
+            "plain": " Schedule List"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7Current time is: <current-time>",
+            "plain": " Current time is: <current-time>"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lSunday",
+            "plain": " Sunday"
+          },
+          {
+            "formatted": "  §7- §r§61. §r§7Event: §r§b§lConquest §r§7Time: §r§b20:00",
+            "plain": "  - 1. Event: Conquest Time: 20:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-list",
+      "action": "chat",
+      "player": "Player",
+      "command": "/schedule list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lSchedule List",
+            "plain": " Schedule List"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7Current time is: <current-time>",
+            "plain": " Current time is: <current-time>"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lSunday",
+            "plain": " Sunday"
+          },
+          {
+            "formatted": "  §7- Event: §r§b§lConquest §r§7Time: §r§b20:00",
+            "plain": "  - Event: Conquest Time: 20:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-next",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule next",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §6- §r§71. §r§bConquest §r§estarts in: §r§c<duration>",
+            "plain": " - 1. Conquest starts in: <duration>"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-next",
+      "action": "chat",
+      "player": "Player",
+      "command": "/schedule next",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §6- §r§71. §r§bConquest §r§estarts in: §r§c<duration>",
+            "plain": " - 1. Conquest starts in: <duration>"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-no-args-next",
+      "action": "chat",
+      "player": "Player",
+      "command": "/schedule",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §6- §r§71. §r§bConquest §r§estarts in: §r§c<duration>",
+            "plain": " - 1. Conquest starts in: <duration>"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-schedule-usage",
+      "action": "rcon",
+      "command": "schedule",
+      "output": "§7§m                                                                                \n §a§lSchedule Help\n  §b/schedule create <event> <day> <time> §f- §7Create schedule\n  §b/schedule remove <id> §f- §7Remove schedule\n  §b/schedule clear §f- §7Clear all schedules\n  §b/schedule list §f- §7List all schedules\n  §b/schedule next §f- §7List next schedules\n \n  §7* Day Example §6- §7Daily, Monday, Tuesday etc.\n  §7* Time Example §6- §711:47 or 11\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-schedule-list",
+      "action": "rcon",
+      "command": "schedule list",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-schedule-next",
+      "action": "rcon",
+      "command": "schedule next",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    }
+  ]
+}

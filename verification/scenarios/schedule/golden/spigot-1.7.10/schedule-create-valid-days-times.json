@@ -1,0 +1,359 @@
+{
+  "scenario": "schedule-create-valid-days-times",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-conquest-monday",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create Conquest Monday 12:00",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l1§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 1."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "create-dtc-wednesday-hour-only",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create DTC Wednesday 7",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l2§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 2."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "create-enderdragon-friday-extra",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create enderdragon friday 08:05 ignored",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l3§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 3."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "create-conquest-sunday-case",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create CONQUEST sunDAY 23",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l4§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 4."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "create-enderdragon-tuesday-single-minute",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create EnderDragon tuesday 7:5",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l5§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 5."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-list",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lSchedule List",
+            "plain": " Schedule List"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7Current time is: <current-time>",
+            "plain": " Current time is: <current-time>"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lMonday",
+            "plain": " Monday"
+          },
+          {
+            "formatted": "  §7- §r§61. §r§7Event: §r§b§lConquest §r§7Time: §r§b12:00",
+            "plain": "  - 1. Event: Conquest Time: 12:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lTuesday",
+            "plain": " Tuesday"
+          },
+          {
+            "formatted": "  §7- §r§65. §r§7Event: §r§b§lEnderDragon §r§7Time: §r§b7:5",
+            "plain": "  - 5. Event: EnderDragon Time: 7:5"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lWednesday",
+            "plain": " Wednesday"
+          },
+          {
+            "formatted": "  §7- §r§62. §r§7Event: §r§b§lDTC §r§7Time: §r§b7:00",
+            "plain": "  - 2. Event: DTC Time: 7:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lFriday",
+            "plain": " Friday"
+          },
+          {
+            "formatted": "  §7- §r§63. §r§7Event: §r§b§lenderdragon §r§7Time: §r§b08:05",
+            "plain": "  - 3. Event: enderdragon Time: 08:05"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lSunday",
+            "plain": " Sunday"
+          },
+          {
+            "formatted": "  §7- §r§64. §r§7Event: §r§b§lCONQUEST §r§7Time: §r§b23:00",
+            "plain": "  - 4. Event: CONQUEST Time: 23:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-list",
+      "action": "chat",
+      "player": "Player",
+      "command": "/schedule list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lSchedule List",
+            "plain": " Schedule List"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7Current time is: <current-time>",
+            "plain": " Current time is: <current-time>"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lMonday",
+            "plain": " Monday"
+          },
+          {
+            "formatted": "  §7- Event: §r§b§lConquest §r§7Time: §r§b12:00",
+            "plain": "  - Event: Conquest Time: 12:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lTuesday",
+            "plain": " Tuesday"
+          },
+          {
+            "formatted": "  §7- Event: §r§b§lEnderDragon §r§7Time: §r§b7:5",
+            "plain": "  - Event: EnderDragon Time: 7:5"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lWednesday",
+            "plain": " Wednesday"
+          },
+          {
+            "formatted": "  §7- Event: §r§b§lDTC §r§7Time: §r§b7:00",
+            "plain": "  - Event: DTC Time: 7:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lFriday",
+            "plain": " Friday"
+          },
+          {
+            "formatted": "  §7- Event: §r§b§lenderdragon §r§7Time: §r§b08:05",
+            "plain": "  - Event: enderdragon Time: 08:05"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lSunday",
+            "plain": " Sunday"
+          },
+          {
+            "formatted": "  §7- Event: §r§b§lCONQUEST §r§7Time: §r§b23:00",
+            "plain": "  - Event: CONQUEST Time: 23:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    }
+  ]
+}

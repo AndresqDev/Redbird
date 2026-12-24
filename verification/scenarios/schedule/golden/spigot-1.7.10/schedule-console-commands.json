@@ -1,0 +1,201 @@
+{
+  "scenario": "schedule-console-commands",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-staff",
+      "action": "connect",
+      "player": "Staff",
+      "messages": {
+        "Staff": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Staff to §r§6HCF §r§emap 1",
+            "plain": " Welcome Staff to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-staff-permission",
+      "action": "rcon",
+      "command": "rbh perm Staff grant lazarus.staff",
+      "output": "grant lazarus.staff for Staff",
+      "messages": {
+        "Staff": []
+      }
+    },
+    {
+      "id": "console-schedule-usage",
+      "action": "rcon",
+      "command": "schedule",
+      "output": "§7§m                                                                                \n §a§lSchedule Help\n  §b/schedule create <event> <day> <time> §f- §7Create schedule\n  §b/schedule remove <id> §f- §7Remove schedule\n  §b/schedule clear §f- §7Clear all schedules\n  §b/schedule list §f- §7List all schedules\n  §b/schedule next §f- §7List next schedules\n \n  §7* Day Example §6- §7Daily, Monday, Tuesday etc.\n  §7* Time Example §6- §711:47 or 11\n§7§m                                                                                ",
+      "messages": {
+        "Staff": []
+      }
+    },
+    {
+      "id": "console-schedule-unknown",
+      "action": "rcon",
+      "command": "schedule bogus",
+      "output": "§8[§6§lSchedule§8] §eCommand §cbogus §ecould not be found!",
+      "messages": {
+        "Staff": []
+      }
+    },
+    {
+      "id": "console-schedule-create-usage",
+      "action": "rcon",
+      "command": "schedule create",
+      "output": "§8[§6§lSchedule§8] §7Usage: §e/§7schedule create §e<§7name§e> <§7day§e> <§7time§e>",
+      "messages": {
+        "Staff": []
+      }
+    },
+    {
+      "id": "console-schedule-create-unknown",
+      "action": "rcon",
+      "command": "schedule create UnknownEvent Monday 10:00",
+      "output": "§8[§6§lSchedule§8] §bEvent with name §6UnknownEvent §bdoes not exist!",
+      "messages": {
+        "Staff": []
+      }
+    },
+    {
+      "id": "console-schedule-create-valid",
+      "action": "rcon",
+      "command": "schedule create Conquest Monday 10:00",
+      "output": "§8[§6§lSchedule§8] §bSuccessfully created schedule with id §6§l1§b.",
+      "messages": {
+        "Staff": []
+      }
+    },
+    {
+      "id": "console-schedule-list-async",
+      "action": "rcon",
+      "command": "schedule list",
+      "output": "",
+      "messages": {
+        "Staff": []
+      }
+    },
+    {
+      "id": "console-schedule-next-async",
+      "action": "rcon",
+      "command": "schedule next",
+      "output": "",
+      "messages": {
+        "Staff": []
+      }
+    },
+    {
+      "id": "console-schedule-create-second",
+      "action": "rcon",
+      "command": "schedule create DTC Wednesday 11",
+      "output": "§8[§6§lSchedule§8] §bSuccessfully created schedule with id §6§l2§b.",
+      "messages": {
+        "Staff": []
+      }
+    },
+    {
+      "id": "console-schedule-delete-valid",
+      "action": "rcon",
+      "command": "schedule delete 1",
+      "output": "§8[§6§lSchedule§8] §bSuccessfully removed schedule with id §6§l1§b.",
+      "messages": {
+        "Staff": []
+      }
+    },
+    {
+      "id": "console-schedule-delete-missing",
+      "action": "rcon",
+      "command": "schedule delete 99",
+      "output": "§8[§6§lSchedule§8] §bSchedule with id §6§l99 §bdoes not exist!",
+      "messages": {
+        "Staff": []
+      }
+    },
+    {
+      "id": "console-schedule-delete-invalid",
+      "action": "rcon",
+      "command": "schedule delete abc",
+      "output": "null§ePlease use a valid §cinteger §evalue.",
+      "messages": {
+        "Staff": []
+      }
+    },
+    {
+      "id": "console-schedule-remove-alias",
+      "action": "rcon",
+      "command": "schedule remove 1",
+      "output": "§8[§6§lSchedule§8] §bSuccessfully removed schedule with id §6§l1§b.",
+      "messages": {
+        "Staff": []
+      }
+    },
+    {
+      "id": "console-schedule-new-alias",
+      "action": "rcon",
+      "command": "schedule new EnderDragon Friday 09:00",
+      "output": "§8[§6§lSchedule§8] §bSuccessfully created schedule with id §6§l1§b.",
+      "messages": {
+        "Staff": []
+      }
+    },
+    {
+      "id": "console-schedule-clear",
+      "action": "rcon",
+      "command": "schedule clear",
+      "output": "",
+      "messages": {
+        "Staff": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bEvent §r§6schedules §r§bhave been cleared by §r§cRcon§r§b!",
+            "plain": "[Schedule] Event schedules have been cleared by Rcon!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-schedule-clear-empty",
+      "action": "rcon",
+      "command": "schedule clear",
+      "output": "§8[§6§lSchedule§8] §bEvent §6schedule §bis empty at the moment!",
+      "messages": {
+        "Staff": []
+      }
+    }
+  ]
+}

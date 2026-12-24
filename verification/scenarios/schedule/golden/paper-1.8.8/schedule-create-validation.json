@@ -1,0 +1,310 @@
+{
+  "scenario": "schedule-create-validation",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-missing-all",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§7Usage: §r§e/§r§7schedule create §r§e<§r§7name§r§e> <§r§7day§r§e> <§r§7time§r§e>",
+            "plain": "[Schedule] Usage: /schedule create <name> <day> <time>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-missing-day",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create Conquest",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§7Usage: §r§e/§r§7schedule create §r§e<§r§7name§r§e> <§r§7day§r§e> <§r§7time§r§e>",
+            "plain": "[Schedule] Usage: /schedule create <name> <day> <time>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-missing-time",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create Conquest Monday",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§7Usage: §r§e/§r§7schedule create §r§e<§r§7name§r§e> <§r§7day§r§e> <§r§7time§r§e>",
+            "plain": "[Schedule] Usage: /schedule create <name> <day> <time>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-unknown-event",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create UnknownEvent Monday 12:00",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bEvent with name §r§6UnknownEvent §r§bdoes not exist!",
+            "plain": "[Schedule] Event with name UnknownEvent does not exist!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-invalid-day",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create Conquest Funday 12:00",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bDay format incorrect. Correct format: §r§7Monday, Tuesday etc.",
+            "plain": "[Schedule] Day format incorrect. Correct format: Monday, Tuesday etc."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-hour-24",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create Conquest Monday 24:00",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bTime format incorrect. Correct format: §r§711:30 or 11",
+            "plain": "[Schedule] Time format incorrect. Correct format: 11:30 or 11"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-hour-only-24",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create Conquest Monday 24",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bTime format incorrect. Correct format: §r§711:30 or 11",
+            "plain": "[Schedule] Time format incorrect. Correct format: 11:30 or 11"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-minute-60",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create Conquest Monday 12:60",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bTime format incorrect. Correct format: §r§711:30 or 11",
+            "plain": "[Schedule] Time format incorrect. Correct format: 11:30 or 11"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-negative-hour",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create Conquest Monday -1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bTime format incorrect. Correct format: §r§711:30 or 11",
+            "plain": "[Schedule] Time format incorrect. Correct format: 11:30 or 11"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-invalid-hour-text",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create Conquest Monday abc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bTime format incorrect. Correct format: §r§711:30 or 11",
+            "plain": "[Schedule] Time format incorrect. Correct format: 11:30 or 11"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-invalid-minute-text",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create Conquest Monday 12:abc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bTime format incorrect. Correct format: §r§711:30 or 11",
+            "plain": "[Schedule] Time format incorrect. Correct format: 11:30 or 11"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-leading-colon",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create Conquest Monday :30",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bTime format incorrect. Correct format: §r§711:30 or 11",
+            "plain": "[Schedule] Time format incorrect. Correct format: 11:30 or 11"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-extra-colon-part",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create Conquest Monday 12:30:45",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l1§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-valid-hour-only",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule create DTC Tuesday 09",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lSchedule§r§8] §r§bSuccessfully created schedule with id §r§6§l2§r§b.",
+            "plain": "[Schedule] Successfully created schedule with id 2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-admin",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/schedule list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lSchedule List",
+            "plain": " Schedule List"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7Current time is: <current-time>",
+            "plain": " Current time is: <current-time>"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lMonday",
+            "plain": " Monday"
+          },
+          {
+            "formatted": "  §7- §r§61. §r§7Event: §r§b§lConquest §r§7Time: §r§b12:30:45",
+            "plain": "  - 1. Event: Conquest Time: 12:30:45"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6§lTuesday",
+            "plain": " Tuesday"
+          },
+          {
+            "formatted": "  §7- §r§62. §r§7Event: §r§b§lDTC §r§7Time: §r§b09:00",
+            "plain": "  - 2. Event: DTC Time: 09:00"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    }
+  ]
+}
