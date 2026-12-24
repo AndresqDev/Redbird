@@ -43,7 +43,7 @@ node verification/scenarios/runner.js \
   --server all --scenario all --startup-timeout-ms 20000
 ```
 
-La ejecución completa tarda alrededor de 8–9 minutos. El resultado debe ser `56/56 PASS` (28 escenarios en Paper 1.8.8 y 28 en PaperSpigot 1.7.10). El timeout de 20 s acota el costo de la carrera de arranque RCON de Paper 1.8.8, que el runner reintenta hasta tres veces.
+La ejecución completa tarda alrededor de 8–9 minutos. El resultado debe ser `56/56 PASS` (28 escenarios en Paper 1.8.8 y 28 en PaperSpigot 1.7.10). El timeout de 20 s acota el costo de la carrera de arranque RCON de Paper 1.8.8, que el runner reintenta hasta seis veces.
 
 Resultado verificado el 2026-12-24 con el JAR de Redbird (`sha256 8a596dab...`): Paper 1.8.8 28/28, Spigot 1.7.10 28/28, total 56/56 en 512,0 s.
 
@@ -86,6 +86,26 @@ node verification/scenarios/runner.js --suite schedule \
 ```
 
 Dorados del legado: 20/20 GOLDEN (Paper 150,4 s, Spigot 105,6 s, total 256,0 s); control del legado 20/20 PASS (232,6 s). Con el JAR de Redbird del corte Schedule (`sha256 8d9c3a32eef7dfc9822100dbdd07f61d31542f4b3cc89edaeb7300451088d295`): 20/20 PASS en 206,2 s. `mvn test` en la VPS: 277/277.
+
+## Suite `loot`
+
+```bash
+node verification/scenarios/runner.js --suite loot \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+Dorados del legado: 16/16 GOLDEN (Paper 123,3 s, Spigot 127,5 s, total 250,8 s) tras añadir `chatDelayMs: 350` en los escenarios largos para evitar `disconnect.spam`; control del legado 16/16 PASS (275,0 s). Con el JAR de Redbird del corte Loot (`sha256 0990f50c9a6023d701cecbbee7f0d3571169f7ea6848a37570608081815e2468`): 16/16 PASS (Paper 97,2 s, Spigot 103,0 s, total 200,2 s). `mvn test` en la VPS: 318/318. Regresiones post-Loot con ese JAR: SignShops 22/22 PASS (250,6 s), Economy 18/18 PASS (267,1 s), Profiles 12/12 PASS (173,5 s), Kits 56/56 PASS (510,2 s) y Schedule 20/20 PASS (345,6 s).
+
+## Suite `hologram`
+
+```bash
+node verification/scenarios/runner.js --suite hologram \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+Dorados del legado: 14/14 GOLDEN (Paper 7 escenarios; Spigot 7 escenarios; trazas idénticas entre servidores) tras subir `holo-usage-permissions` a `chatDelayMs: 800` para evitar `disconnect.spam`; control del legado 14/14 PASS (Paper 108,2 s, Spigot 114,5 s, total 222,6 s). Con el JAR de Redbird del corte Hologram (`sha256 21fdd629a127996e773875644a9812f24254e3f29a3e376199a45965316499ec`): 14/14 PASS (Paper 111,7 s, Spigot 112,1 s, total 223,8 s). `mvn test` en la VPS: 401/401. Regresiones post-Loot (JAR `0990f50c...`): SignShops 22/22, Economy 18/18, Profiles 12/12, Kits 56/56 y Schedule 20/20.
 
 ## Limpieza
 

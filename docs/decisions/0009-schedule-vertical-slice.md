@@ -1,6 +1,6 @@
 # ADR 0009: corte de Schedule
 
-- Estado: aceptada, verificación de regresión en curso
+- Estado: aceptada, verificada en servidor real
 - Fecha: 2026-12-24
 
 ## Contexto
@@ -34,7 +34,11 @@ El planificador de eventos combinaba manager, tarea asíncrona, comandos, persis
   - Dorados del legado en la VPS: 20/20 GOLDEN (Paper 150,4 s; Spigot 105,6 s; total 256,0 s).
   - Control del legado contra dorados: 20/20 PASS (Spigot 106,5 s; total 232,6 s).
   - Redbird contra dorados: 20/20 PASS (Paper 100,4 s; Spigot 105,9 s; total 206,2 s).
-- Regresiones de SignShops, Economy, Profiles y Kits: en ejecución.
+- Regresiones con el JAR de Redbird:
+  - Economy: 18/18 PASS en 243,0 s.
+  - Profiles: 12/12 PASS en 199,4 s.
+  - Kits: 56/56 PASS en 459,9 s.
+  - SignShops: 21/22 en la primera pasada; el único fallo fue `rcon did not become ready` de Paper 1.8.8 (carrera de arranque, no diferencia de traza). El escenario `signshop-create-invalid` pasó aislado en 8,7 s y se amplió el reintento de arranque RCON de 3 a 6 intentos. La repetición completa limpia posterior dio 22/22 PASS en 250,6 s, confirmando que era una carrera de arranque.
 
 ## Límites conocidos
 
