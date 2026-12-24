@@ -6,9 +6,13 @@ import org.bukkit.event.Event;
 import org.bukkit.plugin.PluginManager;
 
 import java.lang.reflect.Field;
-import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.List;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 public final class TestBukkitServer implements AutoCloseable {
 
@@ -28,43 +32,16 @@ public final class TestBukkitServer implements AutoCloseable {
             field.setAccessible(true);
             Server previous = (Server) field.get(null);
             List<Event> events = new ArrayList<>();
-            PluginManager pluginManager = (PluginManager) Proxy.newProxyInstance(
-                PluginManager.class.getClassLoader(),
-                new Class<?>[] {PluginManager.class},
-                (proxy, method, args) -> {
-                    switch (method.getName()) {
-                        case "callEvent":
-                            events.add((Event) args[0]);
-                            return null;
-                        case "equals":
-                            return proxy == args[0];
-                        case "hashCode":
-                            return System.identityHashCode(proxy);
-                        case "toString":
-                            return "test-plugin-manager";
-                        default:
-                            return EconomyTestSupport.defaultValue(method.getReturnType());
-                    }
-                });
-            Server server = (Server) Proxy.newProxyInstance(
-                Server.class.getClassLoader(),
-                new Class<?>[] {Server.class},
-                (proxy, method, args) -> {
-                    switch (method.getName()) {
-                        case "getPluginManager":
-                            return pluginManager;
-                        case "getName":
-                            return "Test";
-                        case "equals":
-                            return proxy == args[0];
-                        case "hashCode":
-                            return System.identityHashCode(proxy);
-                        case "toString":
-                            return "test-server";
-                        default:
-                            return EconomyTestSupport.defaultValue(method.getReturnType());
-                    }
-                });
+            PluginManager pluginManager = mock(PluginManager.class);
+            Server server = mock(Server.class);
+
+            when(server.getPluginManager()).thenReturn(pluginManager);
+            when(server.getName()).thenReturn("Test");
+            doAnswer(invocation -> {
+                events.add(invocation.getArgument(0));
+                return null;
+            }).when(pluginManager).callEvent(any(Event.class));
+
             field.set(null, server);
             return new TestBukkitServer(field, previous, events);
         } catch (ReflectiveOperationException error) {
