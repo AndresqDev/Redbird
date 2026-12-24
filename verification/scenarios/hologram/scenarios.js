@@ -66,7 +66,7 @@ const holoState = (id) => ({ id, action: 'state', path: HOLOGRAM_FILE, kind: 'ho
 
 const list = [
   scenario('holo-usage-permissions', 'Hologram usage, aliases, permissions, console rules, invalid numbers and tab completion', {
-    chatDelayMs: 350,
+    chatDelayMs: 800,
     players: [ADMIN, PLAYER],
     steps: [
       connect('join-admin', 'Admin'),
