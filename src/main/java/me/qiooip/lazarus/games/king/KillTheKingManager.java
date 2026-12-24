@@ -5,7 +5,6 @@ import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.config.Language;
 import me.qiooip.lazarus.games.king.event.KingKilledEvent;
-import me.qiooip.lazarus.kits.kit.KitData;
 import me.qiooip.lazarus.utils.ManagerEnabler;
 import me.qiooip.lazarus.utils.Messages;
 import me.qiooip.lazarus.utils.StringUtils;
@@ -40,8 +39,7 @@ public class KillTheKingManager implements Listener, ManagerEnabler {
         this.startTime = System.currentTimeMillis();
         this.kingPlayer = kingPlayer;
 
-        KitData kingKit = Lazarus.getInstance().getKitsManager().getKit("King");
-        kingKit.applyKit(kingPlayer);
+        Lazarus.getInstance().getKitsApi().applyKit(kingPlayer, "King");
 
         Messages.sendMessage(Language.KING_PREFIX + Language.KING_START_STARTED.replace("<location>",
         StringUtils.getLocationNameWithWorld(kingPlayer.getLocation())));

@@ -8,9 +8,15 @@ import me.qiooip.lazarus.abilities.AbilitiesManager;
 import me.qiooip.lazarus.classes.manager.PvpClassManager;
 import me.qiooip.lazarus.commands.manager.CommandManager;
 import me.qiooip.lazarus.commands.manager.SubCommandExecutor;
+import me.qiooip.lazarus.compat.lazarus.LegacyKitMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyKitSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyPlayerKitDelays;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffModeQuery;
+import me.qiooip.lazarus.compat.lazarus.LegacyTerritoryQuery;
 import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.config.ConfigFile;
 import me.qiooip.lazarus.config.Language;
+import me.qiooip.lazarus.core.Core;
 import me.qiooip.lazarus.database.MongoManager;
 import me.qiooip.lazarus.database.impl.MongoClaimManager;
 import me.qiooip.lazarus.database.impl.MongoFactionsManager;
@@ -74,9 +80,13 @@ import me.qiooip.lazarus.handlers.timer.SotwHandler;
 import me.qiooip.lazarus.hologram.HologramManager;
 import me.qiooip.lazarus.hologram.command.HologramCommandExecutor;
 import me.qiooip.lazarus.integration.vault.Economy_Lazarus;
-import me.qiooip.lazarus.kits.KitsManager;
-import me.qiooip.lazarus.kits.commands.KitCommandExecutor;
 import me.qiooip.lazarus.lunarclient.LunarClientManager;
+import me.qiooip.lazarus.modules.kits.KitsModule;
+import me.qiooip.lazarus.modules.kits.api.KitsApi;
+import me.qiooip.lazarus.modules.kits.storage.Base64KitItemCodec;
+import me.qiooip.lazarus.modules.kits.storage.YamlKitRepository;
+import me.qiooip.lazarus.platform.bukkit.commands.BukkitCommandRegistrar;
+import me.qiooip.lazarus.platform.bukkit.events.BukkitListenerRegistrar;
 import me.qiooip.lazarus.scoreboard.ScoreboardManager;
 import me.qiooip.lazarus.selection.SelectionManager;
 import me.qiooip.lazarus.staffmode.StaffModeManager;
@@ -105,6 +115,7 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.io.File;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
@@ -133,7 +144,9 @@ public class Lazarus extends JavaPlugin {
     private EconomyManager economyManager;
     private GlassManager glassManager;
     private InventoryRestoreManager inventoryRestoreManager;
-    private KitsManager kitsManager;
+    private KitsModule kitsModule;
+    private Core core;
+    private KitsApi kitsApi;
     private LunarClientManager lunarClientManager;
     private PvpClassManager pvpClassManager;
     private SelectionManager selectionManager;
@@ -161,7 +174,6 @@ public class Lazarus extends JavaPlugin {
     private EnderDragonCommandExecutor enderDragonCommandExecutor;
     private DtcCommandExecutor dtcCommandExecutor;
     private FactionsCommandExecutor factionsCommandExecutor;
-    private KitCommandExecutor kitCommandExecutor;
     private KillTheKingCommandExecutor killTheKingCommandExecutor;
     private KothCommandExecutor kothCommandExecutor;
     private MountainCommandExecutor mountainCommandExecutor;
@@ -248,6 +260,9 @@ public class Lazarus extends JavaPlugin {
 
             this.log("");
             this.log("&4===&c=============================================&4===");
+            if(this.core != null) {
+                this.core.stop();
+            }
             Bukkit.getPluginManager().disablePlugin(this);
         }
     }
@@ -287,7 +302,7 @@ public class Lazarus extends JavaPlugin {
         this.handlerManager.disable();
         this.glassManager.disable();
         this.inventoryRestoreManager.disable();
-        this.kitsManager.disable();
+        this.core.stop();
         this.pvpClassManager.disable();
         this.selectionManager.disable();
         this.signShopManager.disable();
@@ -319,7 +334,6 @@ public class Lazarus extends JavaPlugin {
         this.enderDragonCommandExecutor.disable();
         this.dtcCommandExecutor.disable();
         this.factionsCommandExecutor.disable();
-        this.kitCommandExecutor.disable();
         this.killTheKingCommandExecutor.disable();
         this.kothCommandExecutor.disable();
         this.mountainCommandExecutor.disable();
@@ -378,6 +392,10 @@ public class Lazarus extends JavaPlugin {
 
     private void setupManagers() throws Exception {
         for(Field field : this.getClass().getDeclaredFields()) {
+            if(field.getType() == KitsModule.class) {
+                this.startKitsModule();
+                continue;
+            }
             if(!ManagerEnabler.class.isAssignableFrom(field.getType()) && field.getType().getSuperclass() != SubCommandExecutor.class) continue;
 
             field.setAccessible(true);
@@ -393,6 +411,25 @@ public class Lazarus extends JavaPlugin {
         if(Config.LUNAR_CLIENT_API_ENABLED && Bukkit.getPluginManager().isPluginEnabled("LunarClient-API")) {
             this.lunarClientManager = new LunarClientManager();
         }
+    }
+
+    private void startKitsModule() {
+        this.kitsModule = new KitsModule(
+            this,
+            new YamlKitRepository(new File(this.getDataFolder(), "kits.yml"), () -> this.getResource("kits.yml")),
+            new Base64KitItemCodec(),
+            new LegacyKitMessages(),
+            new LegacyKitSettings(),
+            new LegacyPlayerKitDelays(this.userdataManager),
+            new LegacyTerritoryQuery(ClaimManager.getInstance()),
+            new LegacyStaffModeQuery(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core = new Core(this.getLogger());
+        this.core.register(this.kitsModule);
+        this.core.start();
+        this.kitsApi = this.kitsModule;
     }
 
     private void setupHandlers() throws Exception {
