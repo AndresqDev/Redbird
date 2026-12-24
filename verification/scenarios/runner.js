@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { ScenarioEngine } = require('./lib/engine');
 const { ensureWorldTemplate } = require('./lib/fixture');
+const { findFreePort } = require('./lib/ports');
 const scenarios = require('./kits/scenarios');
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
@@ -237,10 +238,15 @@ async function main() {
     const serverStartedAt = Date.now();
     const serverStats = { passed: 0, failed: 0 };
     const templateLog = path.join(options.outRoot, 'logs', serverName, 'world-template.log');
+    const templatePort = await findFreePort(sharedConfig.host);
+    let templateRconPort = await findFreePort(sharedConfig.host);
+    while (templateRconPort === templatePort) {
+      templateRconPort = await findFreePort(sharedConfig.host);
+    }
     const worldTemplateDir = await ensureWorldTemplate({
       serverName,
       serverEntry,
-      config: sharedConfig,
+      config: { ...sharedConfig, port: templatePort, rconPort: templateRconPort },
       templatesRoot,
       logPath: templateLog,
       timeoutMs: options.startupTimeoutMs,
@@ -253,11 +259,17 @@ async function main() {
       const logsDir = path.join(options.outRoot, 'logs', serverName);
       const goldenPath = path.join(options.goldenRoot, serverName, `${scenario.id}.json`);
       const actualDir = path.join(options.outRoot, 'actual', serverName);
+      const port = await findFreePort(sharedConfig.host);
+      let rconPort = await findFreePort(sharedConfig.host);
+      while (rconPort === port) {
+        rconPort = await findFreePort(sharedConfig.host);
+      }
+      const scenarioConfig = { ...sharedConfig, port, rconPort };
       const engine = new ScenarioEngine({
         scenario,
         serverName,
         serverEntry,
-        config: sharedConfig,
+        config: scenarioConfig,
         pluginJar: options.pluginJar,
         harnessJar: options.harnessJar,
         runtimeDir,

@@ -20,6 +20,23 @@ function assertPortFree(port, host) {
   });
 }
 
+function findFreePort(host) {
+  return new Promise((resolve, reject) => {
+    const probe = net.createServer();
+    probe.once('error', reject);
+    probe.listen(0, host, () => {
+      const port = probe.address().port;
+      probe.close((error) => {
+        if (error) {
+          reject(error);
+        } else {
+          resolve(port);
+        }
+      });
+    });
+  });
+}
+
 async function waitForPortsFree(host, ports, attempts = 25) {
   let lastError = null;
   for (let attempt = 0; attempt < attempts; attempt += 1) {
@@ -36,4 +53,4 @@ async function waitForPortsFree(host, ports, attempts = 25) {
   throw lastError || new Error(`ports unavailable on ${host}`);
 }
 
-module.exports = { assertPortFree, waitForPortsFree };
+module.exports = { assertPortFree, findFreePort, waitForPortsFree };
