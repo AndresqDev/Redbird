@@ -1,0 +1,442 @@
+{
+  "scenario": "profile-settings-toggles",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "cobble-without-permission",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglecobble",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-cobble",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.cobble",
+      "output": "grant lazarus.cobble for Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "toggle-cobble-off",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglecobble",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have §r§cdisabled cobblestone §r§epickup.",
+            "plain": "You have disabled cobblestone pickup."
+          }
+        ]
+      }
+    },
+    {
+      "id": "toggle-chat-off",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglechat",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§coff §r§eyour §r§cpublic chat§r§e.",
+            "plain": "You have toggled off your public chat."
+          }
+        ]
+      }
+    },
+    {
+      "id": "toggle-found-ore-off",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglefoundore",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§coff found ore §r§emessages.",
+            "plain": "You have toggled off found ore messages."
+          }
+        ]
+      }
+    },
+    {
+      "id": "toggle-lightning-off",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglelightning",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§coff §r§edeath §r§clightning effect§r§e.",
+            "plain": "You have toggled off death lightning effect."
+          }
+        ]
+      }
+    },
+    {
+      "id": "toggle-messages-off",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglemsg",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§coff §r§eyour §r§cmessages§r§e.",
+            "plain": "You have toggled off your messages."
+          }
+        ]
+      }
+    },
+    {
+      "id": "toggle-sounds-off",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglesounds",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§coff §r§eyour §r§cmessage sounds§r§e.",
+            "plain": "You have toggled off your message sounds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "toggle-death-messages-off",
+      "action": "chat",
+      "player": "Player",
+      "command": "/toggledeathmessages",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§coff death messages§r§e.",
+            "plain": "You have toggled off death messages."
+          }
+        ]
+      }
+    },
+    {
+      "id": "toggle-scoreboard-off",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglescoreboard",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§coff §r§eyour §r§cscoreboard§r§e.",
+            "plain": "You have toggled off your scoreboard."
+          }
+        ]
+      }
+    },
+    {
+      "id": "quit",
+      "action": "disconnect",
+      "player": "Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "profile-after-quit",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/a01e3843-e521-3998-958a-f459800e4d11.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "a01e3843-e521-3998-958a-f459800e4d11",
+        "name": "Player",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "00000000",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {}
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [],
+      "exitCode": 0
+    },
+    {
+      "id": "profile-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/a01e3843-e521-3998-958a-f459800e4d11.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "a01e3843-e521-3998-958a-f459800e4d11",
+        "name": "Player",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "00000000",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {}
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "profile-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/a01e3843-e521-3998-958a-f459800e4d11.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "a01e3843-e521-3998-958a-f459800e4d11",
+        "name": "Player",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "00000000",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {}
+    },
+    {
+      "id": "reconnect",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-cobble-reconnect",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.cobble",
+      "output": "grant lazarus.cobble for Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "toggle-cobble-on",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglecobble",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have §r§aenabled §r§ccobblestone §r§epickup.",
+            "plain": "You have enabled cobblestone pickup."
+          }
+        ]
+      }
+    },
+    {
+      "id": "toggle-chat-on",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglechat",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§aon §r§eyour §r§cpublic chat§r§e.",
+            "plain": "You have toggled on your public chat."
+          }
+        ]
+      }
+    },
+    {
+      "id": "toggle-found-ore-on",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglefoundore",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§aon §r§cfound ore §r§emessages.",
+            "plain": "You have toggled on found ore messages."
+          }
+        ]
+      }
+    },
+    {
+      "id": "toggle-lightning-on",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglelightning",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§aon §r§edeath §r§clightning effect§r§e.",
+            "plain": "You have toggled on death lightning effect."
+          }
+        ]
+      }
+    },
+    {
+      "id": "toggle-messages-on",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglemsg",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§aon §r§eyour §r§cmessages§r§e.",
+            "plain": "You have toggled on your messages."
+          }
+        ]
+      }
+    },
+    {
+      "id": "toggle-sounds-on",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglesounds",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§aon §r§eyour §r§cmessage sounds§r§e.",
+            "plain": "You have toggled on your message sounds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "toggle-death-messages-on",
+      "action": "chat",
+      "player": "Player",
+      "command": "/toggledeathmessages",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§aon §r§cdeath messages§r§e.",
+            "plain": "You have toggled on death messages."
+          }
+        ]
+      }
+    },
+    {
+      "id": "toggle-scoreboard-on",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglescoreboard",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§aon §r§eyour §r§cscoreboard§r§e.",
+            "plain": "You have toggled on your scoreboard."
+          }
+        ]
+      }
+    }
+  ]
+}

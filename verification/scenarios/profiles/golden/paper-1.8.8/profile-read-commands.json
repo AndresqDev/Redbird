@@ -1,0 +1,301 @@
+{
+  "scenario": "profile-read-commands",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "balance-self",
+      "action": "chat",
+      "player": "Player",
+      "command": "/balance",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§a$§r§c200§r§e.",
+            "plain": "You have $200."
+          }
+        ]
+      }
+    },
+    {
+      "id": "balance-other-online",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/balance Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer §r§ehas §r§a$§r§c200§r§e.",
+            "plain": "Player has $200."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "balance-never-played",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/balance Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§ehas never played before!",
+            "plain": "Player Ghost has never played before!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "lastkills-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lastkills Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lastdeaths-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lastdeaths Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-lastkills",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.lastkills",
+      "output": "grant lazarus.lastkills for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-lastdeaths",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.lastdeaths",
+      "output": "grant lazarus.lastdeaths for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "lastkills-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lastkills Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cPlayer §r§ehas no kills yet!",
+            "plain": "Player Player has no kills yet!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lastdeaths-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lastdeaths Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cPlayer §r§ehas not died yet!",
+            "plain": "Player Player has not died yet!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lastkills-unknown-target",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lastkills Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "spawncredits-self",
+      "action": "chat",
+      "player": "Player",
+      "command": "/spawncredits check",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§b0 §r§espawn credits.",
+            "plain": "You have 0 spawn credits."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lives-self",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives check",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§c0 §r§elives.",
+            "plain": "You have 0 lives."
+          }
+        ]
+      }
+    },
+    {
+      "id": "quit-player",
+      "action": "disconnect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "balance-other-offline",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/balance Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer §r§ehas §r§a$§r§c200§r§e.",
+            "plain": "Player has $200."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lastkills-offline-target",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lastkills Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cPlayer §r§eis not online!",
+            "plain": "Player Player is not online!"
+          }
+        ]
+      }
+    }
+  ]
+}

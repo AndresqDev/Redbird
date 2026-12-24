@@ -1,0 +1,398 @@
+{
+  "scenario": "profile-kit-delays-persistence",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-delay-kit",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create DelayKit NORMAL 3600",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cDelayKit §r§ehas been created.",
+            "plain": "Kit DelayKit has been created."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "create-expire-kit",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create ExpireKit NORMAL 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cExpireKit §r§ehas been created.",
+            "plain": "Kit ExpireKit has been created."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-starter",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kit.Starter",
+      "output": "grant lazarus.kit.Starter for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-delay-kit",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kit.DelayKit",
+      "output": "grant lazarus.kit.DelayKit for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-expire-kit",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kit.ExpireKit",
+      "output": "grant lazarus.kit.ExpireKit for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "use-starter",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit Starter",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have received items from kit §r§cStarter§r§e.",
+            "plain": "You have received items from kit Starter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "use-delay-kit",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit DelayKit",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have received items from kit §r§cDelayKit§r§e.",
+            "plain": "You have received items from kit DelayKit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "use-expire-kit",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit ExpireKit",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have received items from kit §r§cExpireKit§r§e.",
+            "plain": "You have received items from kit ExpireKit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-for-expire-delay",
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "id": "quit-player",
+      "action": "disconnect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "profile-after-quit",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/a01e3843-e521-3998-958a-f459800e4d11.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "a01e3843-e521-3998-958a-f459800e4d11",
+        "name": "Player",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {
+          "DelayKit": "future",
+          "Starter": "permanent"
+        }
+      },
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "profile-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/a01e3843-e521-3998-958a-f459800e4d11.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "a01e3843-e521-3998-958a-f459800e4d11",
+        "name": "Player",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {
+          "DelayKit": "future",
+          "Starter": "permanent"
+        }
+      },
+      "messages": {}
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "profile-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/a01e3843-e521-3998-958a-f459800e4d11.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "a01e3843-e521-3998-958a-f459800e4d11",
+        "name": "Player",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {
+          "DelayKit": "future",
+          "Starter": "permanent"
+        }
+      },
+      "messages": {}
+    },
+    {
+      "id": "rejoin-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-starter-after-restart",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kit.Starter",
+      "output": "grant lazarus.kit.Starter for Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-delay-kit-after-restart",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kit.DelayKit",
+      "output": "grant lazarus.kit.DelayKit for Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "delay-kit-still-on-cooldown",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit DelayKit",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou cannot use kit §r§cDelayKit §r§efor: §r§c<duration>",
+            "plain": "You cannot use kit DelayKit for: <duration>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "starter-still-used",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit Starter",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have already used kit §r§cStarter§r§e.",
+            "plain": "You have already used kit Starter."
+          }
+        ]
+      }
+    }
+  ]
+}
