@@ -1,0 +1,214 @@
+{
+  "scenario": "kit-remove-cases",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-temp",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create TempKit NORMAL 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cTempKit §r§ehas been created.",
+            "plain": "Kit TempKit has been created."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-remove-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit remove TempKit",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "remove-missing-args",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit remove",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /kit remove <kit>",
+            "plain": "Usage: /kit remove <kit>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "remove-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit remove NoSuchKit",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit with name §r§cNoSuchKit §r§edoes not exists!",
+            "plain": "Kit with name NoSuchKit does not exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "remove-special-denied",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit remove King",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou cannot remove §r§cspecial event §r§ekits!",
+            "plain": "You cannot remove special event kits!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "remove-temp",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit remove TempKit",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cTempKit §r§ehas been removed.",
+            "plain": "Kit TempKit has been removed."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "remove-temp-again",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit remove TempKit",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit with name §r§cTempKit §r§edoes not exists!",
+            "plain": "Kit with name TempKit does not exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "list-after-remove",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKits you can use: §r§aArcher§r§7, §r§aBard§r§7, §r§aBomber§r§7, §r§aBuilder§r§7, §r§aDiamond§r§7, §r§aKing§r§7, §r§aMage§r§7, §r§aRogue§r§7, §r§aStarter",
+            "plain": "Kits you can use: Archer, Bard, Bomber, Builder, Diamond, King, Mage, Rogue, Starter"
+          }
+        ],
+        "Player": []
+      }
+    }
+  ]
+}

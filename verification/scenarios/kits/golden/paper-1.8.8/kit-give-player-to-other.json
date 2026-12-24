@@ -1,0 +1,229 @@
+{
+  "scenario": "kit-give-player-to-other",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-receiver",
+      "action": "connect",
+      "player": "Receiver",
+      "messages": {
+        "Admin": [],
+        "Receiver": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Receiver to §r§6HCF §r§emap 1",
+            "plain": " Welcome Receiver to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "give-starter",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit give Receiver Starter",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have applied kit §r§cStarter §r§eto §r§cReceiver§r§e.",
+            "plain": "You have applied kit Starter to Receiver."
+          }
+        ],
+        "Receiver": [
+          {
+            "formatted": "§eYou have received items from kit §r§cStarter§r§e.",
+            "plain": "You have received items from kit Starter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-give",
+      "action": "rcon",
+      "command": "rbh inventory Receiver",
+      "output": "inventory Receiver count=2\nslot=0;type=FISHING_ROD;data=0;amount=1;name=-;enchants=-\nslot=1;type=COOKED_BEEF;data=0;amount=32;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "give-unknown-player",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit give Ghost Starter",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "give-unknown-kit",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit give Receiver NoSuchKit",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit with name §r§cNoSuchKit §r§edoes not exists!",
+            "plain": "Kit with name NoSuchKit does not exists!"
+          }
+        ],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "give-missing-kit",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit give Receiver",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /kit give <player> <kit>",
+            "plain": "Usage: /kit give <player> <kit>"
+          }
+        ],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "give-missing-all",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit give",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /kit give <player> <kit>",
+            "plain": "Usage: /kit give <player> <kit>"
+          }
+        ],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "receiver-give-denied",
+      "action": "chat",
+      "player": "Receiver",
+      "command": "/kit give Admin Starter",
+      "messages": {
+        "Admin": [],
+        "Receiver": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "give-starter-again",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit give Receiver Starter",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have applied kit §r§cStarter §r§eto §r§cReceiver§r§e.",
+            "plain": "You have applied kit Starter to Receiver."
+          }
+        ],
+        "Receiver": [
+          {
+            "formatted": "§eYou have received items from kit §r§cStarter§r§e.",
+            "plain": "You have received items from kit Starter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-second-give",
+      "action": "rcon",
+      "command": "rbh inventory Receiver",
+      "output": "inventory Receiver count=3\nslot=0;type=FISHING_ROD;data=0;amount=1;name=-;enchants=-\nslot=1;type=COOKED_BEEF;data=0;amount=64;name=-;enchants=-\nslot=2;type=FISHING_ROD;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Receiver": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "scenario": "kit-first-join-player",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": true
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-first",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§eYou do not have permission for kit §r§cStarter§r§e!",
+            "plain": "You do not have permission for kit Starter!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-first-join",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=0",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "use-starter-after-auto",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit Starter",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou do not have permission for kit §r§cStarter§r§e!",
+            "plain": "You do not have permission for kit Starter!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-lazarus-kits-list",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kits.list",
+      "output": "grant lazarus.kits.list for Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "list-after-auto",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit list",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§ckits §r§eto use right now!",
+            "plain": "You have no kits to use right now!"
+          }
+        ]
+      }
+    }
+  ]
+}

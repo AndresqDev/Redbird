@@ -1,0 +1,310 @@
+# Runner de escenarios diferenciales de Kits
+
+- Fecha: 2026-12-24
+- Alcance: `verification/scenarios/**`, `verification/real_server/**`, `verification/harness-plugin/**` (arnés) y `verification/out/**` (ignorado por Git).
+- Estado: 28 escenarios ejecutados contra `Lazarus-1.4.6-baseline.jar` en Paper 1.8.8 y Spigot 1.7.10; trazas doradas generadas por servidor y comparaciones completas verificadas.
+
+## Objetivo
+
+Ejecutar escenarios declarativos de Kits contra servidores Spigot/Paper reales usando el jugador simulado y el control RCON de `verification/real_server/`, capturar una traza JSON normalizada y compararla contra una traza dorada obtenida del JAR legado. El mismo escenario debe poder ejecutarse contra el JAR legado y contra el JAR refactorizado con `--plugin-jar`, manteniendo los mismos identificadores de escenario y el mismo formato de traza (ADR 0001).
+
+El runner es diferencial: no declara aserciones sueltas, sino que fija el comportamiento observable completo de cada paso (mensajes de chat con formato y texto plano, respuestas RCON, tab completion y archivos de estado seleccionados). Cualquier diferencia no normalizada falla la comparación.
+
+## Arquitectura
+
+| Archivo | Responsabilidad |
+|---|---|
+| `verification/scenarios/runner.js` | CLI, selección de servidores/escenarios, manejo de señales, generación de plantilla de mundo, escritura de dorados, comparación con `diffValues`, resumen por servidor y código de salida. |
+| `verification/scenarios/lib/engine.js` | `ScenarioEngine`: prepara el fixture, arranca/detiene el servidor, ejecuta pasos `connect`, `disconnect`, `chat`, `rcon`, `tab`, `state`, `stop` y `restart`, y construye la traza. |
+| `verification/scenarios/lib/fixture.js` | Aislamiento por escenario: directorio de ejecución limpio, copia de JARs, `server.properties`, `ops.json`, recursos YAML del plugin, overrides de configuración, archivos del escenario y plantilla de mundo compartida. |
+| `verification/scenarios/lib/yaml.js` | Reemplazo de escalares YAML por ruta punteada y resumen de `kits.yml` (`nombre`, `type`, `delay`). |
+| `verification/scenarios/lib/ports.js` | Comprobación de puertos libres mediante bind TCP y espera con reintentos antes de arrancar. |
+| `verification/scenarios/lib/normalize.js` | Único normalizador explícito de trazas: duración restante en el mensaje de cooldown. |
+| `verification/scenarios/kits/scenarios.js` | Definición de los 28 escenarios de Kits. |
+| `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
+| `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
+| `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `clear`, `has`, `run`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
+
+Flujo de `runner.js`:
+
+1. Parsea argumentos y valida el JAR del plugin y el JAR del arnés.
+2. Por cada servidor seleccionado, obtiene o genera la plantilla de mundo en `verification/out/scenarios/templates/<servidor>/` (marcador `.ready`).
+3. Por cada escenario, crea un `runtimeDir` limpio en `verification/out/scenarios/runtime/<servidor>/<escenario>/`, arranca el servidor, espera RCON y `rbh online`, ejecuta los pasos y guarda la traza.
+4. En modo `--write-golden` escribe `verification/scenarios/kits/golden/<servidor>/<escenario>.json`. En modo comparación lee el dorado, aplica `diffValues` y, si falla, guarda la traza actual en `verification/out/scenarios/actual/<servidor>/<escenario>.json` e imprime hasta 20 diferencias.
+5. En `finally` fuerza la limpieza del servidor y borra el `runtimeDir` salvo `--keep-runtime`. Las señales `SIGINT`/`SIGTERM` detienen el motor o el servidor generador de plantilla activo.
+
+## Aislamiento y reproducibilidad del fixture
+
+- **Directorio limpio por escenario**: `prepareFixture` borra y recrea `verification/out/scenarios/runtime/<servidor>/<escenario>/`. Nada se reutiliza entre escenarios salvo la plantilla de mundo y los JARs de servidor/arnés.
+- **Sin dependencia de datos persistentes del servidor de pruebas**: de `/home/andresq/IdeaProjects/redbird-test-servers/<servidor>/` solo se leen `server.jar` y, en Paper 1.8.8, `shims.jar`; no se usan sus plugins, mundos, logs, `server.properties`, `ops.json`, `usercache.json` ni `plugins/Lazarus`. Los JARs se enlazan duro si es posible y si no se copian.
+- **Plantilla de mundo**: se genera una sola vez por servidor con el servidor "vanilla" (sin plugins) y se guarda en `verification/out/scenarios/templates/<servidor>/` con marca `.ready`. Usa `level-type=FLAT`, `level-seed=1337`, `allow-nether=false`, `generate-structures=false`, `view-distance=4`, `max-players=20`, `online-mode=false`, `pvp=true`, `spawn-protection=0`, `enable-rcon=true`, puertos y contraseña tomados de `servers.json`. Solo se copian los directorios de mundo (`world`, `world_nether`, `world_the_end`) al runtime del escenario. El generador espera puertos libres y se mata si falla el arranque o la parada.
+- **Plugin y arnés**: el JAR bajo prueba se copia como `plugins/Lazarus.jar` y el arnés como `plugins/RedbirdHarness.jar`. Los recursos `.yml` de la raíz del JAR del plugin (`config.yml`, `language.yml`, `kits.yml`, etc.) se extraen a `plugins/Lazarus/` antes de aplicar overrides.
+- **Overrides de configuración**: `prepareFixture` recibe el `config` del escenario, lo ordena y reemplaza escalares por ruta punteada en `config.yml`. Siempre fuerza `COMMANDS_COOLDOWN: 0` para desactivar el cooldown global de comandos de 2 s del `DynamicEventHandler` y evitar mensajes de "command cooldown" que enmascaren las respuestas de Kits. Los escenarios usan por defecto `KITS.FIRST_JOIN_KIT_ENABLED: false`; se activa en los tres escenarios `kit-first-join-*` y `KITMAP_MODE.ENABLED: true` en `kit-kitmap-mode-on-outside` y `kit-kitmap-mode-on-inside`. La lista de overrides aplicados se incluye en `trace.config`.
+- **Ops y permisos**: `ops.json` se genera a partir de los jugadores del escenario con `op: true` usando el UUID offline (`OfflinePlayer:<nombre>` MD5). Los jugadores no operadores reciben permisos mediante attachments temporales con `rbh perm <jugador> grant|revoke|reset <nodo>`; el arnés elimina los attachments en `PlayerQuitEvent`, por lo que al reconectar se parte de cero.
+- **Fixture de zona segura**: solo `kit-kitmap-mode-on-inside` aporta `scenario.files`: `plugins/Lazarus/factions/factions.json` con `SpawnFaction` (`id 00000000-0000-0000-0000-000000000001`, `safezone: true`) y `plugins/Lazarus/factions/claims.json` con un claim `0..63` en el mundo `world` para ese dueño. Se escribe después de extraer recursos y copiar el mundo. El resto de escenarios no asume claims persistidos.
+- **Reinicios**: los pasos `stop` y `restart` reutilizan intencionalmente el mismo `runtimeDir` para verificar persistencia en `kits.yml` y userdata. El siguiente escenario vuelve a partir de un directorio limpio.
+- **Puertos**: el host y puertos se leen de `verification/real_server/servers.json` (`127.0.0.1:25570` juego, `25575` RCON). Antes de generar la plantilla y antes de cada arranque se ejecuta `waitForPortsFree`, que prueba el bind TCP de ambos puertos hasta 25 veces con espera de 200 ms (5 s). `server.properties` usa exactamente esos mismos puertos y contraseña. Los escenarios se ejecutan en secuencia estricta y nunca en paralelo sobre los mismos puertos.
+
+## Formato de traza normalizada
+
+Cada dorado es un JSON con esta forma:
+
+```json
+{
+  "scenario": "kit-first-join-op",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": true
+  },
+  "steps": [
+    { "id": "server-start", "action": "server-start", "rcon": "Online: " },
+    { "id": "join-first", "action": "connect", "player": "Admin", "messages": { "Admin": [ { "formatted": "...", "plain": "..." } ] } }
+  ]
+}
+```
+
+- **Sin timestamps ni metadatos volátiles**: no se guardan fechas, `timestamp`, `sender`, `position`, `raw`, IDs de entidad, tiempos de arranque del plugin, rutas absolutas ni hashes de JAR. `trace.server` es el identificador lógico del servidor y `trace.config` son solo los overrides aplicados.
+- **Mensajes de chat**: cada mensaje capturado por el bot se reduce a `{ formatted, plain }`.
+  - `formatted` conserva colores y estilos como códigos `§` canónicos. El bot parsea componentes JSON (1.8.8/1.7.10 entregan componentes JSON de chat), fusiona runs adyacentes con el mismo estilo y emite `§r` al volver a estilo por defecto. Si un servidor enviara texto legacy sin JSON, se conserva tal cual.
+  - `plain` elimina los códigos `§[0-9a-fk-or]`.
+  - Los mensajes se recolectan por jugador desde un cursor tomado antes de cada paso: un jugador nuevo parte de 0 y los ya conectados reciben solo lo ocurrido durante el paso (incluidos broadcasts de join/quit o mensajes a otros jugadores).
+- **RCON**: las respuestas de todos los paquetes de una misma petición se concatenan en orden de petición. `normalizeRcon` convierte `\r\n` y `\r` en `\n` y elimina saltos finales, conservando saltos internos y códigos `§` si el emisor los incluye. El cliente soporta respuestas multipaquete (los servidores 1.7/1.8 dividen respuestas de más de 4096 caracteres en tramas con el mismo `requestId`) con una espera de drenaje de 100 ms.
+- **Inventarios por RCON**: `rbh inventory <jugador>` imprime una cabecera `inventory <jugador> count=N` y luego las líneas de slots en orden fijo: slots 0..35 del inventario y después armadura 36..39 desde `getArmorContents()`. Los encantamientos se ordenan con `TreeMap` por nombre y se separan por comas. Este orden es determinista y no depende del orden interno de Bukkit.
+- **Estado de archivos**: `kind: kits-yaml` resume `kits.yml` en un array ordenado según el archivo con `{name, type, delay}` por kit; ignora Base64 de `contents`/`armor`, comentarios y formato YAML. `kind: exists` devuelve solo `exists`.
+- **Tab completion**: `matches` es el array de sugerencias devuelto por el paquete `tab_complete`, sin reordenar ni filtrar en Node.
+- **Pasos**:
+  - `connect`: `player`, `messages` de todos los jugadores del escenario.
+  - `disconnect`: `player`, `messages` (incluye la instantánea del jugador que se va antes de borrarlo del mapa).
+  - `chat`: `player`, `command`, `messages`.
+  - `rcon`: `command`, `output`, `messages`.
+  - `tab`: `player`, `text`, `matches`.
+  - `state`: `path`, `kind`, `exists`, `kits` si aplica, `messages`.
+  - `stop`: `disconnected` (orden de conexión) y `exitCode`.
+  - `restart`: `rcon` con el `rbh online` inicial.
+
+## Normalizadores
+
+Existe un único normalizador explícito en `verification/scenarios/lib/normalize.js`, aplicado a `formatted` y `plain` de cada mensaje antes de escribir o comparar la traza:
+
+```text
+^(.*You cannot use kit .*?for: (?:§[0-9a-fk-or])*)(.+)$
+  -> $1<duration>
+```
+
+- **Qué normaliza**: solo el sufijo de duración restante en el mensaje `KITS.EXCEPTION.COOLDOWN` (`You cannot use kit <kit> for: <time>`), conservando el prefijo, el nombre del kit y los códigos de color. Ejemplo: `§eYou cannot use kit §r§cSlowKit §r§efor: §r§c59 minutes 59 seconds` pasa a `§eYou cannot use kit §r§cSlowKit §r§efor: §r§c<duration>` y `You cannot use kit SlowKit for: <duration>`.
+- **Por qué es necesario**: el legado calcula `<time>` con `DurationFormatUtils.formatDurationWords(availableAt - System.currentTimeMillis(), true, true)`. Aunque el kit `SlowKit` tenga demora fija de 3600 s, el tiempo restante real varía con milisegundos/segundos transcurridos entre el uso y el mensaje y puede cruzar de `59 minutes 59 seconds` a `59 minutes 58 seconds` o `1 hour` según la carga del host. Sin este normalizador la traza sería flaky.
+- **Qué no se normaliza**: los mensajes de `/kit delay` imprimen duraciones derivadas de un valor de entrada fijo (`0 seconds`, `1 second`, `59 minutes 59 seconds`, `1 hour`, `30 minutes`, `1 day`, `1 hour 30 minutes`, `-1 seconds`, etc.) y se comparan literalmente. Tampoco se normalizan nombres de kits, colores, orden de listas, contenidos de inventarios, respuestas RCON ni diferencias entre servidores. Cualquier diferencia semántica restante debe fallar.
+
+Medidas de determinismo que no son normalizadores:
+
+- Los escenarios de primer ingreso esperan el mensaje del kit programado 5 ticks después del join con `waitForChat` (timeout 5 s) en lugar de dormir un tiempo fijo.
+- Tras cada `disconnect`, el motor espera a que `rbh online` ya no liste al jugador y añade 500 ms para que termine el guardado async de userdata en `PlayerQuitEvent` antes de permitir un rejoin o un `stop`.
+- Cada paso `chat`/`rcon` espera a la respuesta y luego a una ventana de silencio (`waitForQuiet`, 120 ms por defecto) para capturar mensajes adicionales sin depender de sleeps largos.
+- Las listas de kits se ordenan en el plugin; el arnés imprime inventarios y encantamientos en orden fijo; el resumen de `kits.yml` preserva el orden de inserción estable del archivo.
+- `COMMANDS_COOLDOWN=0` evita el cooldown global de comandos; `server.properties` y plantilla de mundo usan semilla y configuración fijas; los puertos se comprueban antes de cada arranque.
+
+Diferencias entre servidores no normalizadas: cada servidor tiene su propio dorado. Se observó una diferencia real y determinista: en Spigot 1.7.10 la aplicación del kit `Archer` dispara mensajes de warmup de clase PvP (`Archer class warming up.` y, al dar otro kit, `Archer class warmup cancelled!`) en `kit-kitmap-mode-on-inside` y `kit-give-console-bypass`; Paper 1.8.8 no los emite. El resto de mensajes, tab completion, respuestas RCON e inventarios (count=40 en Archer) coinciden entre ambos servidores en los 28 escenarios.
+
+## Comandos
+
+Requisitos: Node con dependencias instaladas en `verification/real_server/` (`node_modules` está ignorado), JDK 8 en `/home/andresq/.local/toolchains/jdk8`, servidores en `/home/andresq/IdeaProjects/redbird-test-servers/paper-1.8.8` y `spigot-1.7.10`, y `verification/harness-plugin/target/RedbirdHarness.jar`. Si se modifica el plugin del arnés, hay que recompilarlo (`mvn -f verification/harness-plugin/pom.xml package`).
+
+Instalar dependencias Node (solo si hace falta):
+
+```bash
+cd /home/andresq/IdeaProjects/Redbird/verification/real_server
+npm install --no-audit --no-fund
+```
+
+Listar escenarios:
+
+```bash
+cd /home/andresq/IdeaProjects/Redbird
+node verification/scenarios/runner.js --list
+```
+
+Generar los dorados finales con el JAR legado en ambos servidores:
+
+```bash
+cd /home/andresq/IdeaProjects/Redbird
+node verification/scenarios/runner.js \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --write-golden
+```
+
+Comparar contra los dorados en ambos servidores (sin `--write-golden`):
+
+```bash
+cd /home/andresq/IdeaProjects/Redbird
+node verification/scenarios/runner.js \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all
+```
+
+Comparar contra el JAR refactorizado de Redbird:
+
+```bash
+node verification/scenarios/runner.js \
+  --plugin-jar /ruta/al/lazarus-refactorizado.jar \
+  --server all --scenario all
+```
+
+Opciones útiles: `--server paper-1.8.8|spigot-1.7.10|all|lista,con,comas`, `--scenario id|id1,id2|all`, `--harness-jar <ruta>`, `--golden-dir <ruta>`, `--out-dir <ruta>`, `--keep-runtime`, `--verbose`, `--startup-timeout-ms 90000`, `--list`.
+
+El código de salida es `0` solo si todos los escenarios comparados pasan (o todos los dorados se escriben sin error). El modo comparación sale con `1` si falta un dorado, hay diferencias o un paso falla. Las salidas de ejecución (logs, runtime, plantilla, trazas actuales de fallos) quedan en `verification/out/scenarios/`, ignorado por Git.
+
+Antes de ejecutar escenarios conviene mantener la puerta rápida del arnés (`cd verification/real_server && npm run smoke -- --server all`). Los escenarios y el smoke usan los mismos puertos y no deben ejecutarse a la vez.
+
+## Matriz de escenarios (28)
+
+Todos los escenarios usan `COMMANDS_COOLDOWN=0`, `KITS.FIRST_JOIN_KIT_ENABLED=false` salvo indicación, mundo plantilla limpio y arnés `RedbirdHarness`.
+
+| ID | Propósito | Jugadores / configuración | Cobertura principal |
+|---|---|---|---|
+| `kit-usage-op` | Uso de `/kit`, alias y ayuda de edición para op | Admin (op) | `/kit` y `/kits` muestran ayuda admin; `/kit edit` sin args y con kit inexistente. |
+| `kit-usage-player` | Uso de `/kit`, alias y kit inexistente para no op | Player | Ayuda de jugador; `/kits`; `/kit NoSuchKit`. |
+| `kit-list-noperm` | `list` exige `lazarus.kits.list` antes de informar vacío | Player | `/kit list` sin permiso; grant de `lazarus.kits.list`; lista vacía. |
+| `kit-list-permission-colors` | Permiso específico, colores de cooldown y kit Starter de un solo uso | Player | Lista vacía, grant de `lazarus.kit.Starter`, lista verde, uso, inventario (2 ítems), lista roja, segundo uso rechazado y mismo inventario. |
+| `kit-list-wildcard-reconnect` | Wildcard de kits, permiso de lista no implícito, orden y reset al salir | Admin (op), Wild | `lazarus.kit.*` sin `lazarus.kits.list` da error de permiso; con ambos, lista ordenada `Alpha, Beta, Starter`; tras reconectar se pierden permisos y la lista vuelve a vacío al regrantar solo `list`. |
+| `kit-list-op-special-bypass` | Op ve todos los kits ordenados y omite el color de cooldown | Admin (op) | Lista inicial de 9 kits; uso de `King` (`-1`); la lista sigue verde por bypass implícito de op. |
+| `kit-list-sorting` | Orden ASCII sensible a mayúsculas | Admin (op) | Crea `_Under`, `Zeta`, `Alpha`, `alpha`, `Beta`, `beta` y lista todo en orden ASCII. |
+| `kit-create-valid-invalid` | `create` válido, inválido, minúsculas, faltantes y extra | Admin (op) | 11 variantes de `/kit create` (args faltantes, `NORMAL`, `KITMAP`, tipos en minúsculas, tipos inválidos/`SPECIAL`, demora inválida, argumento extra) y lista resultante. |
+| `kit-create-duplicate-quirk` | Rareza de duplicados y tipo en `create` | Admin (op) | `/kit create Starter NORMAL 9` no detecta duplicado porque busca `args[1]` (`NORMAL`); crea kit `NORMAL`; luego bloquea `Fresh NORMAL` pero permite `Fresh KITMAP`; lista con `Starter` duplicado. |
+| `kit-delay-values` | Valores, unidades, errores y persistencia de `delay` al apagar | Admin (op) | Crea `DelayKit` y ejecuta 16 casos (`0`, `1`, `3599`, `1h`, `30m`, `1d`, `1h30m`, `0s`, `-1`, `-5`, `abc`, `5q`, faltantes, kit desconocido, argumento extra); `stop` y resumen de `kits.yml`. |
+| `kit-remove-cases` | `remove` correcto, desconocido, especial, uso y permiso | Admin (op), Player | No op denegado; uso; kit inexistente; `King` especial protegido; elimina `TempKit`; segundo intento; lista final. |
+| `kit-args-and-case` | Mayúsculas de subcomando, búsqueda de kit, eco de demora y extras | Admin (op) | `/kit LIST`; crea `MixedCase`; `/kit delay mixedcase 1 extra` imprime el nombre crudo; uso con mayúsculas y extra; `edit` faltante/desconocido; `remove MIXEDCASE extra` usa nombre canónico; lista. |
+| `kit-use-delay-zero` | Demora 0 nunca entra en cooldown | Admin (op), Player | Crea `ZeroKit` 0; lista; dos usos consecutivos con lista verde entre ambos. |
+| `kit-use-cooldown-bypass` | Cooldown activo, color rojo, bypass y bypass implícito de op | Admin (op), Player | Op usa `SlowKit` (3600 s) dos veces; Player usa, ve rojo, recibe mensaje de cooldown normalizado; grant `lazarus.kits.delay.bypass` vuelve verde y permite usar. |
+| `kit-names-tricky` | Nombres mixtos, largo y búsqueda sin distinguir mayúsculas | Admin (op), Player | Crea `MiXeD_Case` y nombre largo; Admin usa el largo en minúsculas; Player con permiso exacto usa `mixed_case`; lista. |
+| `kit-give-player-to-other` | `give` de jugador a otro, destinos/kits inválidos, uso y permiso | Admin (op), Receiver | Da `Starter` a Receiver (inventario 2); jugador/kit inexistentes; argumentos faltantes; Receiver sin permiso; segundo give duplica ítems; inventarios RCON. |
+| `kit-give-console-bypass` | `give` de consola omite acceso, demora y zona segura | Receiver | Consola da `Starter`, `Archer` fuera de zona segura y `King`; inventarios (2 y 40 ítems); destino/kit faltantes. En 1.7.10 incluye mensajes de warmup de clase PvP. |
+| `kit-console-commands` | Ejecución de consola frente a subcomandos solo-jugador | — | `kit` (ayuda admin de consola), `list/edit/create` solo jugador, kit conocido solo jugador, kit desconocido, `delay Starter 1h`, `remove` desconocido/`King`, `give` a jugador ausente. |
+| `kit-kitmap-mode-off` | Kits KITMAP denegados con modo desactivado sin importar permisos | Player | Lista vacía; `Archer` denegado sin permiso, con permiso específico y con wildcard; wildcard solo lista `Starter` normal; `King` denegado. |
+| `kit-kitmap-mode-on-outside` | Modo kitmap activo fuera de zona segura | Player; `KITMAP_MODE.ENABLED=true` | TP a `2000 4 2000`; lista los 7 kits KITMAP; `Archer` rechazado por no estar en safezone; inventario vacío. |
+| `kit-kitmap-mode-on-inside` | Modo kitmap activo dentro de claim segura | Player; `KITMAP_MODE.ENABLED=true`; fixture de facción/claim | TP a `16 4 16` (mensajes de salida/entrada de Warzone/Spawn); lista KITMAP; `Archer` entregado; inventario de 40 ítems; `Archer` rojo en lista; warmup PvP en 1.7.10. |
+| `kit-first-join-op` | Bypass implícito de op en primer ingreso y reconexión | Admin (op); `FIRST_JOIN_KIT_ENABLED=true` | Autoentrega de `Starter` 5 ticks tras join; inventario 2; uso manual vuelve a entregar por bypass implícito; lista; reconexión no autoentrega; uso posterior funciona; inventario persistido. |
+| `kit-first-join-player` | Primer ingreso de no op falla por permiso | Player; `FIRST_JOIN_KIT_ENABLED=true` | Autoentrega intenta `Starter` y muestra mensaje de permiso; inventario vacío; uso manual denegado; grant de `list` y lista vacía. |
+| `kit-first-join-disabled` | Primer ingreso desactivado no entrega `Starter` | Admin (op); `FIRST_JOIN_KIT_ENABLED=false` | Join sin autoentrega; inventario vacío; uso manual entrega `Starter` y llena inventario. |
+| `kit-persistence-restart` | Kits creados se guardan al deshabilitar; remove guarda inmediato | Admin (op) | Crea `PersistKit`/`RemovedKit`, cambia demora de `Starter` a 7, remueve `RemovedKit` y `Rogue`; `kits.yml` en ejecución ya no tiene `Rogue` pero no tiene `PersistKit` y conserva `Starter=-1`; tras `stop` aparecen `PersistKit` y `Starter=7`; tras `restart` persiste; lista final. |
+| `kit-persistence-userdata-restart` | Permisos se limpian al salir y kit de un solo uso persiste tras reinicio | Player | Grant `list`+`Starter`, uso e inventario 2; quit, `stop` y `restart`; rejoin sin permisos (lista denegada); regrant `list`+`Starter`; `Starter` rojo; segundo uso da mensaje de un solo uso. |
+| `kit-tab-complete` | Tab completion de subcomandos filtrado por permisos | Admin (op), Player | Admin: `/kit ` (6 subcomandos), `cr`, `l`, `St` (vacío por no completar nombres); grant de `list` a Player; Player: `/kit ` (`list`) y `/kit c` (vacío). |
+| `kit-admin-permissions-non-op` | No op carece de permisos de administración | Player | `create`, `delay`, `remove`, `edit` y `give` devuelven permiso denegado; grant de `list` y lista vacía. |
+
+## Evidencia y resultados
+
+Entorno: 2026-12-24, JDK 8 Temurin `1.8.0_512` en `/home/andresq/.local/toolchains/jdk8`, `Lazarus-1.4.6-baseline.jar` con SHA-256 `bd6e48c9722989191051fb248b6278748e9f72658a04e474da7fce782a090039`, Paper 1.8.8 y Spigot 1.7.10 en `/home/andresq/IdeaProjects/redbird-test-servers/`.
+
+### Generación de dorados
+
+Comando:
+
+```bash
+node verification/scenarios/runner.js \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --write-golden
+```
+
+Resultado (`exit 0`):
+
+```text
+[paper-1.8.8] summary passed=28 failed=0 total=28 elapsed=248.9s
+[spigot-1.7.10] summary passed=28 failed=0 total=28 elapsed=256.5s
+summary passed=56 failed=0 total=56 elapsed=505.4s
+```
+
+Se generaron 56 dorados (28 por servidor) en `verification/scenarios/kits/golden/paper-1.8.8/` y `verification/scenarios/kits/golden/spigot-1.7.10/`.
+
+### Comparaciones completas contra el JAR legado
+
+Comando (sin `--write-golden`):
+
+```bash
+node verification/scenarios/runner.js \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all
+```
+
+Comparación 1 (`exit 0`, 56/56 PASS):
+
+```text
+[paper-1.8.8] summary passed=28 failed=0 total=28 elapsed=250.7s
+[spigot-1.7.10] summary passed=28 failed=0 total=28 elapsed=266.3s
+summary passed=56 failed=0 total=56 elapsed=517.0s
+```
+
+Comparación 2 consecutiva (`exit 0`, 56/56 PASS):
+
+```text
+[paper-1.8.8] summary passed=28 failed=0 total=28 elapsed=256.2s
+[spigot-1.7.10] summary passed=28 failed=0 total=28 elapsed=268.9s
+summary passed=56 failed=0 total=56 elapsed=525.1s
+```
+
+Las dos pasadas consecutivas dieron 56/56 PASS sin diferencias ni flakes; el tiempo total de una pasada completa en ambos servidores quedó entre 517.0 s y 525.1 s.
+
+### Regresiones del arnés
+
+El smoke y `player_cli` se ejecutaron después de las comparaciones para confirmar que los cambios en `bot.js`, `rcon.js` y `server.js` no rompieron el arnés base.
+
+`cd verification/real_server && npm run smoke -- --server all` (`exit 0`):
+
+```text
+[paper-1.8.8] PASS minecraft=1.8.8 protocol=1.8.8 pluginEnabled=true exit=0
+[paper-1.8.8] command=/lazarus responded=true response="------------------------------------------\n Lazarus core made by: qIooIp\n Plugin version: 1.4.6\n------------------------------------------"
+[spigot-1.7.10] PASS minecraft=1.7.10 protocol=1.7 pluginEnabled=true exit=0
+[spigot-1.7.10] command=/lazarus responded=true response="------------------------------------------\n Lazarus core made by: qIooIp\n Plugin version: 1.4.6\n------------------------------------------"
+```
+
+`player_cli` contra Paper 1.8.8 arrancado con `server.js` y JAR legado (`exit 0`, parada del servidor `exitCode=0`):
+
+```bash
+cd verification/real_server
+node player_cli.js --version 1.8.8 --username CliProbe \
+  --command /lazarus --rcon-command list --stop-server \
+  --trace /home/andresq/IdeaProjects/Redbird/verification/out/real_server/player-cli-paper.json
+```
+
+Resultado: `/lazarus` respondió con el bloque de versión `1.4.6` (4 mensajes), RCON `list` devolvió `1/20` con `CliProbe` conectado, RCON `stop` devolvió `Stopping the server`, el servidor terminó con código 0 y la traza quedó en `verification/out/real_server/player-cli-paper.json`. Al finalizar no quedaron servidores Java de los escenarios ni del smoke en ejecución.
+
+## Cómo agregar escenarios
+
+1. Definir el escenario en `verification/scenarios/kits/scenarios.js` con `scenario(id, description, { config, players, files, steps })`. Los helpers disponibles son `connect`, `disconnect`, `chat`, `rcon`, `tab`, `state`, `stop`, `restart` y `grant`.
+2. Declarar jugadores (`{ name, op }`). Los no op parten sin permisos; otorgar nodos explícitamente con `grant` (`rbh perm`) y recordar que se limpian al desconectar. Mantener nombres estables porque aparecen en las trazas.
+3. Preferir configuración por overrides (`config`) y archivos de fixture (`files`) antes que depender de datos del servidor de pruebas. `COMMANDS_COOLDOWN=0` ya se aplica siempre.
+4. Diseñar pasos cuyo resultado sea determinista: comandos y valores fijos, esperar eventos con `waitForChat` o `waitForQuiet` en lugar de sleeps arbitrarios, usar `rbh inventory` para inventarios y `state` para archivos. Evitar timestamps, coordenadas, tiempos restantes variables o salidas dependientes de concurrencia.
+5. Probar primero en un directorio temporal y ambos servidores, por ejemplo:
+   ```bash
+   node verification/scenarios/runner.js --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+     --server paper-1.8.8,spigot-1.7.10 --scenario nuevo,existente --write-golden \
+     --golden-dir /tmp/golden-nuevo --out-dir /tmp/out-nuevo
+   ```
+   Ejecutar al menos dos veces en modo comparación (`--golden-dir /tmp/golden-nuevo`, sin `--write-golden`) para detectar flakiness.
+6. Regenerar los dorados versionados solo con el JAR legado y de forma intencional; si un escenario cambia, regenerar su dorado en ambos servidores y revisar la nueva traza.
+7. Solo si aparece una diferencia realmente volátil y no accionable, agregar un normalizador mínimo y específico en `lib/normalize.js` y documentar aquí el motivo y el alcance exacto. No normalizar mensajes completos ni diferencias semánticas. Si hay que tocar el plugin del arnés, recompilar `RedbirdHarness.jar`.
+
+## Rarezas de Kits observadas
+
+Las siguientes rarezas del JAR legado quedan fijadas por escenarios y no se corrigen durante la refactorización:
+
+1. **Bypass de op por permisos por defecto de Bukkit**: `plugin.yml` no declara nodos de permiso, y Bukkit aplica `Permission.DEFAULT_PERMISSION` (OP) a permisos no registrados. Por eso un op tiene implícitamente `lazarus.kits.admin`, los permisos de subcomandos (`lazarus.kits.list`, `create`, `delay`, `remove`, `edit`, `give`), `lazarus.kit.*` y `lazarus.kits.delay.bypass`. Además `KitsManager.hasKitPermission` devuelve `true` directamente para `player.isOp()`. Consecuencias fijadas: un op ve todos los kits (incluidos `KITMAP`/`SPECIAL` aunque kitmap esté desactivado), puede usar `King` y `Starter` repetidamente pese a tener demora `-1`, y la lista no cambia a rojo para él. Evidencia: `kit-list-op-special-bypass`, `kit-use-cooldown-bypass`, `kit-first-join-op`, `kit-usage-op`.
+2. **Typo en el uso de `delay`**: el mensaje `KITS.SET_DELAY_COMMAND.USAGE` dice `/kit setdelay <kit> <delay>`, pero el subcomando real es `/kit delay`. Evidencia: `kit-delay-values` pasos `delay-13` y `delay-14`.
+3. **Nombre crudo escrito por el jugador en el mensaje de `delay`**: `KitDelayCommand` busca el kit sin distinguir mayúsculas (`getKit(args[0])`), pero reemplaza `<kit>` con `args[0]` sin normalizar y `<delay>` con `DurationFormatUtils.formatDurationWords(delay * 1000, true, true)`. `/kit delay mixedcase 1 extra` responde `mixedcase's delay has been set to 1 second.` y además ignora argumentos extra. Evidencia: `kit-args-and-case` (`delay-lowercase-echo`), `kit-delay-values` (`delay-16`).
+4. **`lazarus.kits.list` no se implica desde `lazarus.kit.*`**: el wildcard de kits solo se consulta dentro de `hasKitPermission` para acceder a kits `NORMAL`; `/kit list` sigue sujeto al permiso del subcomando `lazarus.kits.list`. Un jugador con solo `lazarus.kit.*` recibe `You have no permission for this command!` al listar. Evidencia: `kit-list-wildcard-reconnect` (`wild-list-without-list-permission`); al reconectar y regrantar solo `list`, sin el wildcard, la lista vuelve a `You have no kits to use right now!`.
+5. **Orden ASCII sensible a mayúsculas**: `listKits` ordena con `Comparator.comparing(KitData::getName)` (comparación natural de `String`, ASCII) mientras `getKit` busca con `equalsIgnoreCase`. Los nombres mixtos se ordenan con mayúsculas antes que minúsculas y `_` entre `Z` y `a` (por ejemplo `Alpha`, `Beta`, `Starter`, `Zeta`, `_Under`, `alpha`, `beta`). Evidencia: `kit-list-sorting`.
+6. **Kits creados solo se guardan al deshabilitar; `remove` guarda de inmediato**: `createKit`, `setDelay` y la edición mutan solo memoria y `kits.yml` se guarda completo en `disable()`. `removeKit` quita el kit de memoria, hace `kitsFile.set(nombre, null)` y llama a `save()` en ese momento. Evidencia: `kit-persistence-restart`: mientras el servidor corre, `Rogue` ya desapareció de `kits.yml` por el remove inmediato, pero `PersistKit` no está y `Starter` sigue con `delay: -1`; tras `stop` aparecen `PersistKit` y `Starter: 7`; tras `restart` persisten.
+7. **Temporización del kit de primer ingreso**: `PlayerJoinEvent` programa `giveKit` con `Tasks.syncLater(..., 5L)` (5 ticks, ~250 ms) solo si `KITS.FIRST_JOIN_KIT_ENABLED` está activo y `!player.hasPlayedBefore()`; la tarea llama al `giveKit` normal, con chequeo de permiso y cooldown. Un no op recibe el mensaje de falta de permiso y ningún ítem; un op sí recibe `Starter` y, por el bypass implícito, puede volver a usarlo manualmente. Al reconectar `hasPlayedBefore()` es `true`, por lo que no se autoentrega; el inventario y `kitDelays` del jugador persisten. Evidencia: `kit-first-join-op`, `kit-first-join-player`, `kit-first-join-disabled`.
+8. **Otras rarezas fijadas**: `create` comprueba duplicados con `getKit(args[1])` (el argumento de tipo) en lugar del nombre nuevo, acepta tipos en minúsculas porque los pasa a mayúsculas, rechaza `SPECIAL` y usa el nombre crudo de `args[0]` para crear; `duration` interpreta negativos con `Math.abs` salvo el centinela `-1`; `remove` usa el nombre canónico del kit en el mensaje; `King` (`SPECIAL`) no se puede remover; la consola puede ejecutar `delay`, `remove` y `give`, pero `create`, `edit`, `list` y `/kit <nombre>` son solo para jugadores; en modo kitmap desactivado los `KITMAP` se deniegan aunque se tenga permiso específico o wildcard; en modo kitmap activo la lista muestra los `KITMAP` y el uso exige safezone, mientras `kit give` de consola omite esa comprobación. Evidencia: `kit-create-duplicate-quirk`, `kit-delay-values`, `kit-remove-cases`, `kit-console-commands`, `kit-kitmap-mode-off`, `kit-kitmap-mode-on-outside`, `kit-kitmap-mode-on-inside`, `kit-give-console-bypass`.
+
+## Limitaciones
+
+- **Costo**: cada escenario arranca y detiene un servidor Java completo (7–18 s por escenario); una pasada completa de 28 escenarios en ambos servidores tarda ~8,5 minutos. Los puertos fijos impiden paralelizar servidores en el mismo host.
+- **Dependencias locales**: requiere los JARs de servidor en `/home/andresq/IdeaProjects/redbird-test-servers`, JDK 8, `unzip` en `PATH`, Node con `minecraft-protocol` instalado y el JAR del arnés compilado. Las rutas están fijadas en `verification/real_server/servers.json` y `servers.json` es la fuente de host/puertos/JDK/JAR legado.
+- **Plantilla cacheada**: la plantilla de mundo usa semilla y configuración fijas, pero se guarda bajo `verification/out/` (ignorado). Si se borra, se regenera; el spawn de la plantilla actual queda fuera del claim seguro `0..63`, lo que produce los mensajes de salida/entrada de Warzone/Spawn en `kit-kitmap-mode-on-inside`. Un cambio de JAR de servidor o de generación podría cambiar coordenadas de spawn, aunque la traza no las registra.
+- **Jugador simulado**: `minecraft-protocol` no renderiza mundos, GUIs, títulos, scoreboard, partículas ni clics de inventario. Los 28 escenarios cubren comandos, permisos, cooldowns, listas, kitmap, primer ingreso, persistencia, tab completion e inventarios por RCON; no cubren edición de inventario GUI, carteles, eventos de bloque/entidad ni paquetes visuales.
+- **Respuestas RCON grandes**: el cliente soporta respuestas fragmentadas en tramas de 4096 caracteres, pero los inventarios actuales (máximo ~2,6 KB en `Archer`) caben en una trama; no hay un escenario que fuerce multipaquete real. El drenaje usa 100 ms de espera tras la última trama.
+- **Normalizador de cooldown**: el valor numérico de la duración restante no se compara (se sustituye por `<duration>`); sí se comparan el kit, el texto y los colores. Los mensajes de `/kit delay` con valores fijos sí comparan la duración textual completa.
+- **Ventana de cooldown de kits KITMAP**: `Archer` tiene demora de 5 s y se espera que la lista siguiente ocurra dentro de esa ventana; en condiciones de extrema lentitud del host podría expirar antes del paso `list-after-archer` y fallar la comparación. Lo mismo aplica a `SlowKit` con 3600 s si el proceso superara una hora entre pasos (no esperado).
+- **Concurrencia de userdata**: el legado guarda userdata en `PlayerQuitEvent` de forma asíncrona; el motor añade 500 ms tras confirmar la salida por `rbh online` para reducir la carrera de rejoin/stop, pero no elimina matemáticamente una pausa prolongada del pool async.
+- **Solo servidores legacy offline**: soporta protocolo 1.7 y 1.8.8 en modo offline; no cubre versiones modernas con chat firmado ni autenticación online.
+- **Dorados acoplados al legado**: los dorados se generan únicamente con `Lazarus-1.4.6-baseline.jar`; ejecutar `--write-golden` con otro JAR sobrescribiría la referencia. Cualquier cambio intencional de configuración del fixture o de pasos exige regenerar dorados en ambos servidores y revisar que las diferencias cross-version sigan siendo las esperadas.

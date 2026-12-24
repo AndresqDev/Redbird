@@ -1,0 +1,126 @@
+{
+  "scenario": "kit-create-duplicate-quirk",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "duplicate-starter",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create Starter NORMAL 9",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cStarter §r§ehas been created.",
+            "plain": "Kit Starter has been created."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-kit-named-normal",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create NORMAL NORMAL 5",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cNORMAL §r§ehas been created.",
+            "plain": "Kit NORMAL has been created."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-fresh-normal-blocked",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create Fresh NORMAL 5",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cNORMAL §r§ealready exists!",
+            "plain": "Kit NORMAL already exists!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-fresh-kitmap-allowed",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create Fresh KITMAP 5",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cFresh §r§ehas been created.",
+            "plain": "Kit Fresh has been created."
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-quirk",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKits you can use: §r§aArcher§r§7, §r§aBard§r§7, §r§aBomber§r§7, §r§aBuilder§r§7, §r§aDiamond§r§7, §r§aFresh§r§7, §r§aKing§r§7, §r§aMage§r§7, §r§aNORMAL§r§7, §r§aRogue§r§7, §r§aStarter§r§7, §r§aStarter",
+            "plain": "Kits you can use: Archer, Bard, Bomber, Builder, Diamond, Fresh, King, Mage, NORMAL, Rogue, Starter, Starter"
+          }
+        ]
+      }
+    }
+  ]
+}

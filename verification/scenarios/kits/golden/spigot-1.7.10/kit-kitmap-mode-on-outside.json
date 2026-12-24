@@ -1,0 +1,117 @@
+{
+  "scenario": "kit-kitmap-mode-on-outside",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITMAP_MODE.ENABLED": true,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-lazarus-kits-list",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kits.list",
+      "output": "grant lazarus.kits.list for Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "teleport-wilderness",
+      "action": "rcon",
+      "command": "rbh tp Player 2000 4 2000",
+      "output": "teleport Player 2000 4 2000",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-kitmap-kits",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit list",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eKits you can use: §r§aArcher§r§7, §r§aBard§r§7, §r§aBomber§r§7, §r§aBuilder§r§7, §r§aDiamond§r§7, §r§aMage§r§7, §r§aRogue",
+            "plain": "Kits you can use: Archer, Bard, Bomber, Builder, Diamond, Mage, Rogue"
+          }
+        ]
+      }
+    },
+    {
+      "id": "use-kitmap-outside",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit Archer",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eThis kit is only obtainable in §r§6Safezones§r§e.",
+            "plain": "This kit is only obtainable in Safezones."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-empty",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=0",
+      "messages": {
+        "Player": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "scenario": "kit-list-sorting",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-underscore",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create _Under NORMAL 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§c_Under §r§ehas been created.",
+            "plain": "Kit _Under has been created."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-upper-z",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create Zeta NORMAL 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cZeta §r§ehas been created.",
+            "plain": "Kit Zeta has been created."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-upper-a",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create Alpha NORMAL 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cAlpha §r§ehas been created.",
+            "plain": "Kit Alpha has been created."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-lower-a",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create alpha NORMAL 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§calpha §r§ehas been created.",
+            "plain": "Kit alpha has been created."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-upper-b",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create Beta NORMAL 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cBeta §r§ehas been created.",
+            "plain": "Kit Beta has been created."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-lower-b",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create beta NORMAL 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cbeta §r§ehas been created.",
+            "plain": "Kit beta has been created."
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-sorted",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKits you can use: §r§aAlpha§r§7, §r§aArcher§r§7, §r§aBard§r§7, §r§aBeta§r§7, §r§aBomber§r§7, §r§aBuilder§r§7, §r§aDiamond§r§7, §r§aKing§r§7, §r§aMage§r§7, §r§aRogue§r§7, §r§aStarter§r§7, §r§aZeta§r§7, §r§a_Under§r§7, §r§aalpha§r§7, §r§abeta",
+            "plain": "Kits you can use: Alpha, Archer, Bard, Beta, Bomber, Builder, Diamond, King, Mage, Rogue, Starter, Zeta, _Under, alpha, beta"
+          }
+        ]
+      }
+    }
+  ]
+}

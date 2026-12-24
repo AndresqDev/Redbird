@@ -1,0 +1,224 @@
+{
+  "scenario": "kit-create-valid-invalid",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-1",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /kit create <name> <type> <delay>",
+            "plain": "Usage: /kit create <name> <type> <delay>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-2",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create MissingDelay NORMAL",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /kit create <name> <type> <delay>",
+            "plain": "Usage: /kit create <name> <type> <delay>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-3",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create NormalOne NORMAL 10",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cNormalOne §r§ehas been created.",
+            "plain": "Kit NormalOne has been created."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-4",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create MapOne KITMAP 20",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cMapOne §r§ehas been created.",
+            "plain": "Kit MapOne has been created."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-5",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create LowerOne normal 5",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cLowerOne §r§ehas been created.",
+            "plain": "Kit LowerOne has been created."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-6",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create LowerMap kitmap 15",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cLowerMap §r§ehas been created.",
+            "plain": "Kit LowerMap has been created."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-7",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create BadType FOO 5",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit type '§r§cFOO§r§e' is not valid.",
+            "plain": "Kit type 'FOO' is not valid."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-8",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create BadSpecial SPECIAL 5",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit type '§r§cSPECIAL§r§e' is not valid.",
+            "plain": "Kit type 'SPECIAL' is not valid."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-9",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create BadDelay NORMAL abc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlease use a valid §r§ctime duration§r§e.",
+            "plain": "Please use a valid time duration."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-10",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create BadUnit NORMAL 5q",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlease use a valid §r§ctime duration§r§e.",
+            "plain": "Please use a valid time duration."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-11",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create ExtraKit NORMAL 0 ignored",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cExtraKit §r§ehas been created.",
+            "plain": "Kit ExtraKit has been created."
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-created",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKits you can use: §r§aArcher§r§7, §r§aBard§r§7, §r§aBomber§r§7, §r§aBuilder§r§7, §r§aDiamond§r§7, §r§aExtraKit§r§7, §r§aKing§r§7, §r§aLowerMap§r§7, §r§aLowerOne§r§7, §r§aMage§r§7, §r§aMapOne§r§7, §r§aNormalOne§r§7, §r§aRogue§r§7, §r§aStarter",
+            "plain": "Kits you can use: Archer, Bard, Bomber, Builder, Diamond, ExtraKit, King, LowerMap, LowerOne, Mage, MapOne, NormalOne, Rogue, Starter"
+          }
+        ]
+      }
+    }
+  ]
+}

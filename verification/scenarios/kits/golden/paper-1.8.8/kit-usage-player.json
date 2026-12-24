@@ -1,0 +1,118 @@
+{
+  "scenario": "kit-usage-player",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "kit-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §c/kit list §r§f- §r§7List kits you can redeem",
+            "plain": " /kit list - List kits you can redeem"
+          },
+          {
+            "formatted": " §c/kit <name> §r§f- §r§7Apply kit with specific name",
+            "plain": " /kit <name> - Apply kit with specific name"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "kits-alias",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kits",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §c/kit list §r§f- §r§7List kits you can redeem",
+            "plain": " /kit list - List kits you can redeem"
+          },
+          {
+            "formatted": " §c/kit <name> §r§f- §r§7Apply kit with specific name",
+            "plain": " /kit <name> - Apply kit with specific name"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown-kit",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit NoSuchKit",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eKit with name §r§cNoSuchKit §r§edoes not exists!",
+            "plain": "Kit with name NoSuchKit does not exists!"
+          }
+        ]
+      }
+    }
+  ]
+}

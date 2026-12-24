@@ -1,0 +1,163 @@
+{
+  "scenario": "kit-kitmap-mode-off",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-lazarus-kits-list",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kits.list",
+      "output": "grant lazarus.kits.list for Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "list-no-kits",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit list",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§ckits §r§eto use right now!",
+            "plain": "You have no kits to use right now!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "use-kitmap-no-permission",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit Archer",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou do not have permission for kit §r§cArcher§r§e!",
+            "plain": "You do not have permission for kit Archer!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-lazarus-kit-archer",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kit.Archer",
+      "output": "grant lazarus.kit.Archer for Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "use-kitmap-specific-permission",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit Archer",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou do not have permission for kit §r§cArcher§r§e!",
+            "plain": "You do not have permission for kit Archer!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-lazarus-kit-",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kit.*",
+      "output": "grant lazarus.kit.* for Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "list-wildcard-only-normal",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit list",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eKits you can use: §r§aStarter",
+            "plain": "Kits you can use: Starter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "use-kitmap-wildcard",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit Archer",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou do not have permission for kit §r§cArcher§r§e!",
+            "plain": "You do not have permission for kit Archer!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "use-special-wildcard",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit King",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou do not have permission for kit §r§cKing§r§e!",
+            "plain": "You do not have permission for kit King!"
+          }
+        ]
+      }
+    }
+  ]
+}

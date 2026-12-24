@@ -1,0 +1,168 @@
+{
+  "scenario": "kit-args-and-case",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "uppercase-list",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit LIST",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKits you can use: §r§aArcher§r§7, §r§aBard§r§7, §r§aBomber§r§7, §r§aBuilder§r§7, §r§aDiamond§r§7, §r§aKing§r§7, §r§aMage§r§7, §r§aRogue§r§7, §r§aStarter",
+            "plain": "Kits you can use: Archer, Bard, Bomber, Builder, Diamond, King, Mage, Rogue, Starter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-mixed-case",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create MixedCase normal 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cMixedCase §r§ehas been created.",
+            "plain": "Kit MixedCase has been created."
+          }
+        ]
+      }
+    },
+    {
+      "id": "delay-lowercase-echo",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit delay mixedcase 1 extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cmixedcase's §r§edelay has been set to §r§c1 second§r§e.",
+            "plain": "mixedcase's delay has been set to 1 second."
+          }
+        ]
+      }
+    },
+    {
+      "id": "use-parent-case-extra",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit MixedCase extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have received items from kit §r§cMixedCase§r§e.",
+            "plain": "You have received items from kit MixedCase."
+          }
+        ]
+      }
+    },
+    {
+      "id": "edit-missing-args",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit edit",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /kit edit <kit>",
+            "plain": "Usage: /kit edit <kit>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "edit-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit edit NoSuchKit",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit with name §r§cNoSuchKit §r§edoes not exists!",
+            "plain": "Kit with name NoSuchKit does not exists!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "remove-uppercase-extra",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit remove MIXEDCASE extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cMixedCase §r§ehas been removed.",
+            "plain": "Kit MixedCase has been removed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-after-case",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKits you can use: §r§aArcher§r§7, §r§aBard§r§7, §r§aBomber§r§7, §r§aBuilder§r§7, §r§aDiamond§r§7, §r§aKing§r§7, §r§aMage§r§7, §r§aRogue§r§7, §r§aStarter",
+            "plain": "Kits you can use: Archer, Bard, Bomber, Builder, Diamond, King, Mage, Rogue, Starter"
+          }
+        ]
+      }
+    }
+  ]
+}

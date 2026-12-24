@@ -1,0 +1,88 @@
+{
+  "scenario": "kit-first-join-disabled",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-on-join",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "use-starter",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit Starter",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have received items from kit §r§cStarter§r§e.",
+            "plain": "You have received items from kit Starter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-starter",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=2\nslot=0;type=FISHING_ROD;data=0;amount=1;name=-;enchants=-\nslot=1;type=COOKED_BEEF;data=0;amount=32;name=-;enchants=-",
+      "messages": {
+        "Admin": []
+      }
+    }
+  ]
+}

@@ -3,6 +3,33 @@
 const EventEmitter = require('events');
 const minecraftProtocol = require('minecraft-protocol');
 
+const COLOR_CODES = {
+  black: '0',
+  dark_blue: '1',
+  dark_green: '2',
+  dark_aqua: '3',
+  dark_red: '4',
+  dark_purple: '5',
+  gold: '6',
+  gray: '7',
+  dark_gray: '8',
+  blue: '9',
+  green: 'a',
+  aqua: 'b',
+  red: 'c',
+  light_purple: 'd',
+  yellow: 'e',
+  white: 'f'
+};
+
+const STYLE_FLAGS = [
+  ['bold', 'l'],
+  ['italic', 'o'],
+  ['underlined', 'n'],
+  ['strikethrough', 'm'],
+  ['obfuscated', 'k']
+];
+
 function normalizeVersion(version) {
   if (version === '1.7.10' || version === '1.7') {
     return '1.7';
@@ -14,35 +41,214 @@ function stripFormatting(text) {
   return text.replace(/\u00a7[0-9a-fk-or]/gi, '');
 }
 
-function extractText(message) {
-  if (message == null) {
-    return '';
+function defaultStyle() {
+  return {
+    color: null,
+    bold: false,
+    italic: false,
+    underlined: false,
+    strikethrough: false,
+    obfuscated: false
+  };
+}
+
+function cloneStyle(style) {
+  return {
+    color: style.color,
+    bold: style.bold,
+    italic: style.italic,
+    underlined: style.underlined,
+    strikethrough: style.strikethrough,
+    obfuscated: style.obfuscated
+  };
+}
+
+function styleEquals(left, right) {
+  if (left.color !== right.color) {
+    return false;
   }
+  for (const [flag] of STYLE_FLAGS) {
+    if (Boolean(left[flag]) !== Boolean(right[flag])) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function styleIsDefault(style) {
+  return styleEquals(style, defaultStyle());
+}
+
+function parseBoolean(value) {
+  if (typeof value === 'boolean') {
+    return value;
+  }
+  if (typeof value === 'string') {
+    return value.toLowerCase() === 'true';
+  }
+  return null;
+}
+
+function parseComponent(message) {
   if (typeof message === 'string') {
     const trimmed = message.trim();
     if (trimmed.startsWith('{') || trimmed.startsWith('[') || trimmed.startsWith('"')) {
       try {
-        return extractText(JSON.parse(trimmed));
+        return { parsed: true, value: JSON.parse(trimmed) };
       } catch (error) {
-        return stripFormatting(message);
+        return { parsed: false, value: message };
       }
     }
-    return stripFormatting(message);
+    return { parsed: false, value: message };
+  }
+  return { parsed: true, value: message };
+}
+
+function collectRuns(message, parentStyle, runs) {
+  if (message == null) {
+    return;
+  }
+  if (typeof message === 'string') {
+    if (message.length > 0) {
+      runs.push({ text: message, style: cloneStyle(parentStyle) });
+    }
+    return;
+  }
+  if (typeof message === 'number' || typeof message === 'boolean') {
+    const text = String(message);
+    if (text.length > 0) {
+      runs.push({ text, style: cloneStyle(parentStyle) });
+    }
+    return;
   }
   if (Array.isArray(message)) {
-    return message.map(extractText).join('');
-  }
-  if (typeof message === 'object') {
-    let output = typeof message.text === 'string' ? message.text : '';
-    if (typeof message.translate === 'string') {
-      output = message.translate + output;
+    for (const child of message) {
+      collectRuns(child, parentStyle, runs);
     }
-    if (Array.isArray(message.extra)) {
-      output += message.extra.map(extractText).join('');
-    }
-    return stripFormatting(output);
+    return;
   }
-  return stripFormatting(String(message));
+  if (typeof message !== 'object') {
+    return;
+  }
+  const style = cloneStyle(parentStyle);
+  if (typeof message.color === 'string') {
+    if (message.color.toLowerCase() === 'reset') {
+      Object.assign(style, defaultStyle());
+    } else if (COLOR_CODES[message.color] !== undefined) {
+      style.color = COLOR_CODES[message.color];
+    }
+  }
+  for (const [flag] of STYLE_FLAGS) {
+    if (Object.prototype.hasOwnProperty.call(message, flag)) {
+      const parsed = parseBoolean(message[flag]);
+      if (parsed !== null) {
+        style[flag] = parsed;
+      }
+    }
+  }
+  let base = '';
+  if (typeof message.text === 'string') {
+    base = message.text;
+  } else if (typeof message.translate === 'string') {
+    base = message.translate;
+    if (Array.isArray(message.with)) {
+      base += message.with.map((entry) => {
+        const nested = [];
+        collectRuns(entry, defaultStyle(), nested);
+        return nested.map((run) => run.text).join('');
+      }).join('');
+    }
+  }
+  if (base.length > 0) {
+    runs.push({ text: base, style: cloneStyle(style) });
+  }
+  if (Array.isArray(message.extra)) {
+    for (const child of message.extra) {
+      collectRuns(child, style, runs);
+    }
+  } else if (message.extra != null) {
+    collectRuns(message.extra, style, runs);
+  }
+}
+
+function mergeRuns(runs) {
+  const merged = [];
+  for (const run of runs) {
+    if (run.text.length === 0) {
+      continue;
+    }
+    const last = merged[merged.length - 1];
+    if (last && styleEquals(last.style, run.style)) {
+      last.text += run.text;
+    } else {
+      merged.push({ text: run.text, style: cloneStyle(run.style) });
+    }
+  }
+  return merged;
+}
+
+function codesForStyle(style) {
+  let output = '';
+  if (style.color) {
+    output += `\u00a7${style.color}`;
+  }
+  for (const [flag, code] of STYLE_FLAGS) {
+    if (style[flag]) {
+      output += `\u00a7${code}`;
+    }
+  }
+  return output;
+}
+
+function renderFormatted(runs) {
+  const merged = mergeRuns(runs);
+  if (merged.length === 0) {
+    return '';
+  }
+  if (merged.length === 1 && styleIsDefault(merged[0].style)) {
+    return merged[0].text;
+  }
+  let output = '';
+  let state = defaultStyle();
+  for (const run of merged) {
+    if (styleEquals(state, run.style)) {
+      output += run.text;
+      continue;
+    }
+    if (!styleIsDefault(state)) {
+      output += '\u00a7r';
+      state = defaultStyle();
+    }
+    if (!styleIsDefault(run.style)) {
+      output += codesForStyle(run.style);
+      state = cloneStyle(run.style);
+    }
+    output += run.text;
+  }
+  return output;
+}
+
+function formatMessage(message) {
+  const parsed = parseComponent(message);
+  const runs = [];
+  if (!parsed.parsed) {
+    const text = parsed.value == null ? '' : String(parsed.value);
+    return {
+      formatted: text,
+      plain: stripFormatting(text)
+    };
+  }
+  collectRuns(parsed.value, defaultStyle(), runs);
+  const merged = mergeRuns(runs);
+  const plain = stripFormatting(merged.map((run) => run.text).join(''));
+  return {
+    formatted: renderFormatted(merged),
+    plain
+  };
+}
+
+function extractText(message) {
+  return formatMessage(message).plain;
 }
 
 class PlayerBot extends EventEmitter {
@@ -58,6 +264,7 @@ class PlayerBot extends EventEmitter {
     this.sent = [];
     this.login = null;
     this.client = null;
+    this.tabWaiters = [];
   }
 
   connect() {
@@ -75,6 +282,11 @@ class PlayerBot extends EventEmitter {
       const timer = setTimeout(() => {
         if (!settled) {
           settled = true;
+          try {
+            client.end('login timeout');
+          } catch (cleanupError) {
+            void cleanupError;
+          }
           reject(new Error(`login timeout after ${this.timeoutMs} ms`));
         }
       }, this.timeoutMs);
@@ -85,6 +297,13 @@ class PlayerBot extends EventEmitter {
         settled = true;
         clearTimeout(timer);
         if (error) {
+          try {
+            if (!client.ended) {
+              client.end('connect failed');
+            }
+          } catch (cleanupError) {
+            void cleanupError;
+          }
           reject(error);
         } else {
           resolve(this);
@@ -100,38 +319,80 @@ class PlayerBot extends EventEmitter {
           return;
         }
         if (meta.name === 'chat') {
-          const text = extractText(data.message);
+          const formatted = formatMessage(data.message);
           const entry = {
             timestamp: new Date().toISOString(),
             raw: data.message,
-            text,
+            formatted: formatted.formatted,
+            plain: formatted.plain,
+            text: formatted.plain,
             position: data.position,
             sender: data.sender
           };
           this.messages.push(entry);
           this.emit('chat', entry);
         }
+        if (meta.name === 'tab_complete') {
+          const matches = Array.isArray(data.matches) ? data.matches.slice() : [];
+          const waiter = this.tabWaiters.shift();
+          if (waiter) {
+            clearTimeout(waiter.timer);
+            waiter.resolve(matches);
+          }
+          this.emit('tabComplete', matches);
+        }
         if (meta.name === 'kick_disconnect') {
-          const reason = extractText(data.reason);
-          this.emit('kick', reason);
-          this.emit('disconnectReason', reason);
+          const reason = formatMessage(data.reason);
+          this.emit('kick', reason.plain);
+          this.emit('disconnectReason', reason.plain);
         }
       });
       client.on('error', (error) => {
-        this.emit('error', error);
+        if (this.listenerCount('error') > 0) {
+          this.emit('error', error);
+        }
         finish(error);
       });
       client.on('end', (reason) => {
+        this.rejectTabWaiters(new Error(`connection ended: ${reason}`));
         this.emit('end', reason);
         finish(new Error(`connection ended before login: ${reason}`));
       });
     });
   }
 
+  rejectTabWaiters(error) {
+    while (this.tabWaiters.length > 0) {
+      const waiter = this.tabWaiters.shift();
+      clearTimeout(waiter.timer);
+      waiter.reject(error);
+    }
+  }
+
   sendChat(message) {
     this.sent.push({ timestamp: new Date().toISOString(), message });
     this.client.write('chat', { message });
     return message;
+  }
+
+  tabComplete(text, timeoutMs) {
+    const limit = timeoutMs || this.timeoutMs;
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        const index = this.tabWaiters.indexOf(waiter);
+        if (index >= 0) {
+          this.tabWaiters.splice(index, 1);
+        }
+        reject(new Error(`tab complete timeout after ${limit} ms`));
+      }, limit);
+      const waiter = { resolve, reject, timer };
+      this.tabWaiters.push(waiter);
+      if (this.version === '1.7') {
+        this.client.write('tab_complete', { text });
+      } else {
+        this.client.write('tab_complete', { text, block: null });
+      }
+    });
   }
 
   waitForChat(predicate, timeoutMs, startIndex = 0) {
@@ -164,6 +425,7 @@ class PlayerBot extends EventEmitter {
     if (!this.client) {
       return Promise.resolve();
     }
+    this.rejectTabWaiters(new Error('disconnect'));
     return new Promise((resolve) => {
       const client = this.client;
       if (client.ended) {
@@ -182,4 +444,10 @@ class PlayerBot extends EventEmitter {
   }
 }
 
-module.exports = { PlayerBot, extractText, normalizeVersion, stripFormatting };
+module.exports = {
+  PlayerBot,
+  extractText,
+  formatMessage,
+  normalizeVersion,
+  stripFormatting
+};

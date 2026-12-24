@@ -1,0 +1,204 @@
+{
+  "scenario": "kit-use-delay-zero",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-zero-kit",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create ZeroKit NORMAL 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cZeroKit §r§ehas been created.",
+            "plain": "Kit ZeroKit has been created."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-lazarus-kits-list",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kits.list",
+      "output": "grant lazarus.kits.list for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-lazarus-kit-zerokit",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kit.ZeroKit",
+      "output": "grant lazarus.kit.ZeroKit for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "list-zero-kit",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eKits you can use: §r§aZeroKit",
+            "plain": "Kits you can use: ZeroKit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "use-zero-first",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit ZeroKit",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have received items from kit §r§cZeroKit§r§e.",
+            "plain": "You have received items from kit ZeroKit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-after-first",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eKits you can use: §r§aZeroKit",
+            "plain": "Kits you can use: ZeroKit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "use-zero-second",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit ZeroKit",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have received items from kit §r§cZeroKit§r§e.",
+            "plain": "You have received items from kit ZeroKit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-after-second",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eKits you can use: §r§aZeroKit",
+            "plain": "Kits you can use: ZeroKit"
+          }
+        ]
+      }
+    }
+  ]
+}

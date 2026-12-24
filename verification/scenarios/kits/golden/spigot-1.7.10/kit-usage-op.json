@@ -1,0 +1,200 @@
+{
+  "scenario": "kit-usage-op",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "kit-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §6§lKit management",
+            "plain": " Kit management"
+          },
+          {
+            "formatted": "  §e/kit create <name> <type> <delay>",
+            "plain": "  /kit create <name> <type> <delay>"
+          },
+          {
+            "formatted": "  §e/kit delay <name> <delay>",
+            "plain": "  /kit delay <name> <delay>"
+          },
+          {
+            "formatted": "  §e/kit remove <name>",
+            "plain": "  /kit remove <name>"
+          },
+          {
+            "formatted": "  §e/kit give <player> <kit>",
+            "plain": "  /kit give <player> <kit>"
+          },
+          {
+            "formatted": "  §e/kit edit <name>",
+            "plain": "  /kit edit <name>"
+          },
+          {
+            "formatted": "  §e/kit list",
+            "plain": "  /kit list"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7* Type can be §r§eNORMAL §r§7or §r§eKITMAP§r§7!",
+            "plain": " * Type can be NORMAL or KITMAP!"
+          },
+          {
+            "formatted": " §7* Set delay to §r§c-1 §r§7for one use only kits",
+            "plain": " * Set delay to -1 for one use only kits"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "kits-alias",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kits",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §6§lKit management",
+            "plain": " Kit management"
+          },
+          {
+            "formatted": "  §e/kit create <name> <type> <delay>",
+            "plain": "  /kit create <name> <type> <delay>"
+          },
+          {
+            "formatted": "  §e/kit delay <name> <delay>",
+            "plain": "  /kit delay <name> <delay>"
+          },
+          {
+            "formatted": "  §e/kit remove <name>",
+            "plain": "  /kit remove <name>"
+          },
+          {
+            "formatted": "  §e/kit give <player> <kit>",
+            "plain": "  /kit give <player> <kit>"
+          },
+          {
+            "formatted": "  §e/kit edit <name>",
+            "plain": "  /kit edit <name>"
+          },
+          {
+            "formatted": "  §e/kit list",
+            "plain": "  /kit list"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7* Type can be §r§eNORMAL §r§7or §r§eKITMAP§r§7!",
+            "plain": " * Type can be NORMAL or KITMAP!"
+          },
+          {
+            "formatted": " §7* Set delay to §r§c-1 §r§7for one use only kits",
+            "plain": " * Set delay to -1 for one use only kits"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "edit-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit edit",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /kit edit <kit>",
+            "plain": "Usage: /kit edit <kit>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "edit-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit edit NoSuchKit",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit with name §r§cNoSuchKit §r§edoes not exists!",
+            "plain": "Kit with name NoSuchKit does not exists!"
+          }
+        ]
+      }
+    }
+  ]
+}

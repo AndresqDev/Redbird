@@ -1,0 +1,261 @@
+{
+  "scenario": "kit-list-wildcard-reconnect",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-wild",
+      "action": "connect",
+      "player": "Wild",
+      "messages": {
+        "Admin": [],
+        "Wild": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Wild to §r§6HCF §r§emap 1",
+            "plain": " Welcome Wild to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-lazarus-kit-",
+      "action": "rcon",
+      "command": "rbh perm Wild grant lazarus.kit.*",
+      "output": "grant lazarus.kit.* for Wild",
+      "messages": {
+        "Admin": [],
+        "Wild": []
+      }
+    },
+    {
+      "id": "wild-list-without-list-permission",
+      "action": "chat",
+      "player": "Wild",
+      "command": "/kit list",
+      "messages": {
+        "Admin": [],
+        "Wild": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-alpha",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create Alpha NORMAL 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cAlpha §r§ehas been created.",
+            "plain": "Kit Alpha has been created."
+          }
+        ],
+        "Wild": []
+      }
+    },
+    {
+      "id": "create-beta",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create Beta NORMAL 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cBeta §r§ehas been created.",
+            "plain": "Kit Beta has been created."
+          }
+        ],
+        "Wild": []
+      }
+    },
+    {
+      "id": "grant-lazarus-kits-list",
+      "action": "rcon",
+      "command": "rbh perm Wild grant lazarus.kits.list",
+      "output": "grant lazarus.kits.list for Wild",
+      "messages": {
+        "Admin": [],
+        "Wild": []
+      }
+    },
+    {
+      "id": "wild-list-all-normal",
+      "action": "chat",
+      "player": "Wild",
+      "command": "/kit list",
+      "messages": {
+        "Admin": [],
+        "Wild": [
+          {
+            "formatted": "§eKits you can use: §r§aAlpha§r§7, §r§aBeta§r§7, §r§aStarter",
+            "plain": "Kits you can use: Alpha, Beta, Starter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quit-wild",
+      "action": "disconnect",
+      "player": "Wild",
+      "messages": {
+        "Admin": [],
+        "Wild": []
+      }
+    },
+    {
+      "id": "rejoin-wild",
+      "action": "connect",
+      "player": "Wild",
+      "messages": {
+        "Admin": [],
+        "Wild": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Wild to §r§6HCF §r§emap 1",
+            "plain": " Welcome Wild to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "wild-list-after-rejoin",
+      "action": "chat",
+      "player": "Wild",
+      "command": "/kit list",
+      "messages": {
+        "Admin": [],
+        "Wild": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-lazarus-kits-list",
+      "action": "rcon",
+      "command": "rbh perm Wild grant lazarus.kits.list",
+      "output": "grant lazarus.kits.list for Wild",
+      "messages": {
+        "Admin": [],
+        "Wild": []
+      }
+    },
+    {
+      "id": "wild-list-after-regrant",
+      "action": "chat",
+      "player": "Wild",
+      "command": "/kit list",
+      "messages": {
+        "Admin": [],
+        "Wild": [
+          {
+            "formatted": "§eYou have no §r§ckits §r§eto use right now!",
+            "plain": "You have no kits to use right now!"
+          }
+        ]
+      }
+    }
+  ]
+}

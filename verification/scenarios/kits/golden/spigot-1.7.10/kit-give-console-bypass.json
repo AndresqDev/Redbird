@@ -1,0 +1,164 @@
+{
+  "scenario": "kit-give-console-bypass",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-receiver",
+      "action": "connect",
+      "player": "Receiver",
+      "messages": {
+        "Receiver": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Receiver to §r§6HCF §r§emap 1",
+            "plain": " Welcome Receiver to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-give-starter",
+      "action": "rcon",
+      "command": "kit give Receiver Starter",
+      "output": "§eYou have applied kit §cStarter §eto §cReceiver§e.",
+      "messages": {
+        "Receiver": [
+          {
+            "formatted": "§eYou have received items from kit §r§cStarter§r§e.",
+            "plain": "You have received items from kit Starter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-starter",
+      "action": "rcon",
+      "command": "rbh inventory Receiver",
+      "output": "inventory Receiver count=2\nslot=0;type=FISHING_ROD;data=0;amount=1;name=-;enchants=-\nslot=1;type=COOKED_BEEF;data=0;amount=32;name=-;enchants=-",
+      "messages": {
+        "Receiver": []
+      }
+    },
+    {
+      "id": "console-give-kitmap-outside",
+      "action": "rcon",
+      "command": "kit give Receiver Archer",
+      "output": "§eYou have applied kit §cArcher §eto §cReceiver§e.",
+      "messages": {
+        "Receiver": [
+          {
+            "formatted": "§bArcher §r§7class warming up.",
+            "plain": "Archer class warming up."
+          },
+          {
+            "formatted": "§eYour §r§cinventory §r§eis full. Dropping some items on the §r§cfloor§r§e!",
+            "plain": "Your inventory is full. Dropping some items on the floor!"
+          },
+          {
+            "formatted": "§eYou have received items from kit §r§cArcher§r§e.",
+            "plain": "You have received items from kit Archer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-archer",
+      "action": "rcon",
+      "command": "rbh inventory Receiver",
+      "output": "inventory Receiver count=40\nslot=0;type=DIAMOND_SWORD;data=0;amount=1;name=-;enchants=DAMAGE_ALL:1,DURABILITY:3\nslot=1;type=ENDER_PEARL;data=0;amount=16;name=-;enchants=-\nslot=2;type=BOW;data=0;amount=1;name=-;enchants=ARROW_DAMAGE:4,ARROW_FIRE:1,ARROW_INFINITE:1,DURABILITY:3\nslot=3;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=4;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=5;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=6;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=7;type=SUGAR;data=0;amount=32;name=-;enchants=-\nslot=8;type=COOKED_BEEF;data=0;amount=64;name=-;enchants=-\nslot=9;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=10;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=11;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=12;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=13;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=14;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=15;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=16;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=17;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=18;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=19;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=20;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=21;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=22;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=23;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=24;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=25;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=26;type=FEATHER;data=0;amount=32;name=-;enchants=-\nslot=27;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=28;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=29;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=30;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=31;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=32;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=33;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=34;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=35;type=ARROW;data=0;amount=64;name=-;enchants=-\nslot=36;type=LEATHER_BOOTS;data=0;amount=1;name=-;enchants=DURABILITY:3,PROTECTION_ENVIRONMENTAL:1,PROTECTION_FALL:4\nslot=37;type=LEATHER_LEGGINGS;data=0;amount=1;name=-;enchants=DURABILITY:3,PROTECTION_ENVIRONMENTAL:1\nslot=38;type=LEATHER_CHESTPLATE;data=0;amount=1;name=-;enchants=DURABILITY:3,PROTECTION_ENVIRONMENTAL:1\nslot=39;type=LEATHER_HELMET;data=0;amount=1;name=-;enchants=DURABILITY:3,PROTECTION_ENVIRONMENTAL:1",
+      "messages": {
+        "Receiver": []
+      }
+    },
+    {
+      "id": "console-give-special",
+      "action": "rcon",
+      "command": "kit give Receiver King",
+      "output": "§eYou have applied kit §cKing §eto §cReceiver§e.",
+      "messages": {
+        "Receiver": [
+          {
+            "formatted": "§bArcher §r§cclass warmup cancelled!",
+            "plain": "Archer class warmup cancelled!"
+          },
+          {
+            "formatted": "§eYour §r§cinventory §r§eis full. Dropping some items on the §r§cfloor§r§e!",
+            "plain": "Your inventory is full. Dropping some items on the floor!"
+          },
+          {
+            "formatted": "§eYou have received items from kit §r§cKing§r§e.",
+            "plain": "You have received items from kit King."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-king",
+      "action": "rcon",
+      "command": "rbh inventory Receiver",
+      "output": "inventory Receiver count=40\nslot=0;type=DIAMOND_SWORD;data=0;amount=1;name=§8[§d§lKing Sword§8];enchants=DAMAGE_ALL:10,DURABILITY:10\nslot=1;type=ENDER_PEARL;data=0;amount=64;name=-;enchants=-\nslot=2;type=STICK;data=0;amount=1;name=§8[§d§lKing Stick§8];enchants=KNOCKBACK:10\nslot=3;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=4;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=5;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=6;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=7;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=8;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=9;type=ENDER_PEARL;data=0;amount=64;name=-;enchants=-\nslot=10;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=11;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=12;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=13;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=14;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=15;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=16;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=17;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=18;type=ENDER_PEARL;data=0;amount=64;name=-;enchants=-\nslot=19;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=20;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=21;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=22;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=23;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=24;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=25;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=26;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=27;type=ENDER_PEARL;data=0;amount=64;name=-;enchants=-\nslot=28;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=29;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=30;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=31;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=32;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=33;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=34;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=35;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=36;type=DIAMOND_BOOTS;data=0;amount=1;name=§8[§d§lKing Boots§8];enchants=DURABILITY:10,PROTECTION_ENVIRONMENTAL:10\nslot=37;type=DIAMOND_LEGGINGS;data=0;amount=1;name=§8[§d§lKing Leggings§8];enchants=DURABILITY:10,PROTECTION_ENVIRONMENTAL:10\nslot=38;type=DIAMOND_CHESTPLATE;data=0;amount=1;name=§8[§d§lKing Chestplate§8];enchants=DURABILITY:10,PROTECTION_ENVIRONMENTAL:10\nslot=39;type=DIAMOND_HELMET;data=0;amount=1;name=§8[§d§lKing Helmet§8];enchants=DURABILITY:10,PROTECTION_ENVIRONMENTAL:10",
+      "messages": {
+        "Receiver": []
+      }
+    },
+    {
+      "id": "console-give-unknown-player",
+      "action": "rcon",
+      "command": "kit give Ghost Starter",
+      "output": "§ePlayer §cGhost §eis not online!",
+      "messages": {
+        "Receiver": []
+      }
+    },
+    {
+      "id": "console-give-unknown-kit",
+      "action": "rcon",
+      "command": "kit give Receiver NoSuchKit",
+      "output": "§eKit with name §cNoSuchKit §edoes not exists!",
+      "messages": {
+        "Receiver": []
+      }
+    },
+    {
+      "id": "console-give-missing-kit",
+      "action": "rcon",
+      "command": "kit give Receiver",
+      "output": "§cUsage: /kit give <player> <kit>",
+      "messages": {
+        "Receiver": []
+      }
+    }
+  ]
+}

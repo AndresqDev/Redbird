@@ -1,0 +1,85 @@
+{
+  "scenario": "kit-console-commands",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "console-kit-usage",
+      "action": "rcon",
+      "command": "kit",
+      "output": "§7§m                                                                                \n §6§lKit management\n  §e/kit create <name> <type> <delay>\n  §e/kit delay <name> <delay>\n  §e/kit remove <name>\n  §e/kit give <player> <kit>\n  §e/kit edit <name>\n  §e/kit list\n\n §7* Type can be §eNORMAL §7or §eKITMAP§7!\n §7* Set delay to §c-1 §7for one use only kits\n§7§m                                                                                ",
+      "messages": {}
+    },
+    {
+      "id": "console-kit-list",
+      "action": "rcon",
+      "command": "kit list",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {}
+    },
+    {
+      "id": "console-kit-create-player-only",
+      "action": "rcon",
+      "command": "kit create ConsoleKit NORMAL 5",
+      "output": "",
+      "messages": {}
+    },
+    {
+      "id": "console-kit-edit-player-only",
+      "action": "rcon",
+      "command": "kit edit Starter",
+      "output": "",
+      "messages": {}
+    },
+    {
+      "id": "console-kit-known-kit",
+      "action": "rcon",
+      "command": "kit Starter",
+      "output": "§eKit with name §cStarter §edoes not exists!",
+      "messages": {}
+    },
+    {
+      "id": "console-kit-unknown-kit",
+      "action": "rcon",
+      "command": "kit NoSuchKit",
+      "output": "§eKit with name §cNoSuchKit §edoes not exists!",
+      "messages": {}
+    },
+    {
+      "id": "console-kit-delay-start",
+      "action": "rcon",
+      "command": "kit delay Starter 1h",
+      "output": "§cStarter's §edelay has been set to §c1 hour§e.",
+      "messages": {}
+    },
+    {
+      "id": "console-kit-remove-unknown",
+      "action": "rcon",
+      "command": "kit remove NoSuchKit",
+      "output": "§eKit with name §cNoSuchKit §edoes not exists!",
+      "messages": {}
+    },
+    {
+      "id": "console-kit-remove-special",
+      "action": "rcon",
+      "command": "kit remove King",
+      "output": "§eYou cannot remove §cspecial event §ekits!",
+      "messages": {}
+    },
+    {
+      "id": "console-kit-give-unknown-player",
+      "action": "rcon",
+      "command": "kit give Ghost Starter",
+      "output": "§ePlayer §cGhost §eis not online!",
+      "messages": {}
+    }
+  ]
+}

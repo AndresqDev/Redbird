@@ -1,0 +1,209 @@
+{
+  "scenario": "kit-persistence-userdata-restart",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-lazarus-kits-list",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kits.list",
+      "output": "grant lazarus.kits.list for Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-lazarus-kit-starter",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kit.Starter",
+      "output": "grant lazarus.kit.Starter for Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "use-starter",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit Starter",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have received items from kit §r§cStarter§r§e.",
+            "plain": "You have received items from kit Starter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-starter",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=2\nslot=0;type=FISHING_ROD;data=0;amount=1;name=-;enchants=-\nslot=1;type=COOKED_BEEF;data=0;amount=32;name=-;enchants=-",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "quit",
+      "action": "disconnect",
+      "player": "Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [],
+      "exitCode": 0
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "rejoin",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-after-restart-no-permission",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit list",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-lazarus-kits-list",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kits.list",
+      "output": "grant lazarus.kits.list for Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-lazarus-kit-starter",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kit.Starter",
+      "output": "grant lazarus.kit.Starter for Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "list-after-regrant",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit list",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eKits you can use: §r§cStarter",
+            "plain": "Kits you can use: Starter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "use-starter-after-restart",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit Starter",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have already used kit §r§cStarter§r§e.",
+            "plain": "You have already used kit Starter."
+          }
+        ]
+      }
+    }
+  ]
+}

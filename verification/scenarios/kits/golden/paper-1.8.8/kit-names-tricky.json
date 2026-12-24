@@ -1,0 +1,189 @@
+{
+  "scenario": "kit-names-tricky",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-mixed-name",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create MiXeD_Case NORMAL 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cMiXeD_Case §r§ehas been created.",
+            "plain": "Kit MiXeD_Case has been created."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "create-long-name",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create VeryLongKitName_0123456789_ABCDEFGHIJKLMNOPQRSTUVWXYZ NORMAL 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cVeryLongKitName_0123456789_ABCDEFGHIJKLMNOPQRSTUVWXYZ §r§ehas been created.",
+            "plain": "Kit VeryLongKitName_0123456789_ABCDEFGHIJKLMNOPQRSTUVWXYZ has been created."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-use-lowercase-long",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit verylongkitname_0123456789_abcdefghijklmnopqrstuvwxyz",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have received items from kit §r§cVeryLongKitName_0123456789_ABCDEFGHIJKLMNOPQRSTUVWXYZ§r§e.",
+            "plain": "You have received items from kit VeryLongKitName_0123456789_ABCDEFGHIJKLMNOPQRSTUVWXYZ."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-lazarus-kits-list",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kits.list",
+      "output": "grant lazarus.kits.list for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-lazarus-kit-mixed-case",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kit.MiXeD_Case",
+      "output": "grant lazarus.kit.MiXeD_Case for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-use-lowercase-mixed",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit mixed_case",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have received items from kit §r§cMiXeD_Case§r§e.",
+            "plain": "You have received items from kit MiXeD_Case."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-list-mixed",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eKits you can use: §r§aMiXeD_Case",
+            "plain": "Kits you can use: MiXeD_Case"
+          }
+        ]
+      }
+    }
+  ]
+}

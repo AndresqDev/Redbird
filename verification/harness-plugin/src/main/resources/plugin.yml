@@ -5,4 +5,4 @@ author: Redbird
 commands:
   rbh:
     description: Redbird test harness control
-    usage: /rbh <perm|run|online>
+    usage: /rbh <perm|run|online|inventory|tp|clear|has>

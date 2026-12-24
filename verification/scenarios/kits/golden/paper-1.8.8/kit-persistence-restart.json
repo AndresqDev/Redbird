@@ -1,0 +1,356 @@
+{
+  "scenario": "kit-persistence-restart",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-persist",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create PersistKit NORMAL 10",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cPersistKit §r§ehas been created.",
+            "plain": "Kit PersistKit has been created."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-removed",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create RemovedKit KITMAP 20",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cRemovedKit §r§ehas been created.",
+            "plain": "Kit RemovedKit has been created."
+          }
+        ]
+      }
+    },
+    {
+      "id": "change-starter-delay",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit delay Starter 7",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cStarter's §r§edelay has been set to §r§c7 seconds§r§e.",
+            "plain": "Starter's delay has been set to 7 seconds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "remove-kit",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit remove RemovedKit",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cRemovedKit §r§ehas been removed.",
+            "plain": "Kit RemovedKit has been removed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "remove-existing-kit",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit remove Rogue",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cRogue §r§ehas been removed.",
+            "plain": "Kit Rogue has been removed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kits-file-while-running",
+      "action": "state",
+      "path": "plugins/Lazarus/kits.yml",
+      "kind": "kits-yaml",
+      "exists": true,
+      "kits": [
+        {
+          "name": "Archer",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "Bard",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "Diamond",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "Builder",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "Mage",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "Bomber",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "King",
+          "type": "SPECIAL",
+          "delay": -1
+        },
+        {
+          "name": "Starter",
+          "type": "NORMAL",
+          "delay": -1
+        }
+      ],
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "kits-file-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/kits.yml",
+      "kind": "kits-yaml",
+      "exists": true,
+      "kits": [
+        {
+          "name": "Archer",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "Bard",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "Diamond",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "Builder",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "Mage",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "Bomber",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "King",
+          "type": "SPECIAL",
+          "delay": -1
+        },
+        {
+          "name": "Starter",
+          "type": "NORMAL",
+          "delay": 7
+        },
+        {
+          "name": "PersistKit",
+          "type": "NORMAL",
+          "delay": 10
+        }
+      ],
+      "messages": {}
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "kits-file-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/kits.yml",
+      "kind": "kits-yaml",
+      "exists": true,
+      "kits": [
+        {
+          "name": "Archer",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "Bard",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "Diamond",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "Builder",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "Mage",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "Bomber",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "King",
+          "type": "SPECIAL",
+          "delay": -1
+        },
+        {
+          "name": "Starter",
+          "type": "NORMAL",
+          "delay": 7
+        },
+        {
+          "name": "PersistKit",
+          "type": "NORMAL",
+          "delay": 10
+        }
+      ],
+      "messages": {}
+    },
+    {
+      "id": "rejoin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKits you can use: §r§aArcher§r§7, §r§aBard§r§7, §r§aBomber§r§7, §r§aBuilder§r§7, §r§aDiamond§r§7, §r§aKing§r§7, §r§aMage§r§7, §r§aPersistKit§r§7, §r§aStarter",
+            "plain": "Kits you can use: Archer, Bard, Bomber, Builder, Diamond, King, Mage, PersistKit, Starter"
+          }
+        ]
+      }
+    }
+  ]
+}

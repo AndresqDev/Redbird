@@ -5,6 +5,7 @@ const net = require('net');
 const AUTH_PACKET = 3;
 const COMMAND_PACKET = 2;
 const RESPONSE_PACKET = 0;
+const DRAIN_TIMEOUT = 100;
 
 function encodePacket(requestId, packetType, body) {
   const payloadLength = 10 + Buffer.byteLength(body, 'utf8');
@@ -59,6 +60,9 @@ class RconClient {
     const requestId = ++this.requestId;
     this.write(requestId, AUTH_PACKET, password);
     return this.readFrame().then((frame) => {
+      if (frame === null) {
+        throw new Error('rcon authentication timeout');
+      }
       if (frame.requestId === -1 || frame.packetType !== 2) {
         throw new Error('rcon authentication failed');
       }
@@ -66,18 +70,46 @@ class RconClient {
     });
   }
 
-  command(text) {
+  async command(text) {
     const requestId = ++this.requestId;
     this.write(requestId, COMMAND_PACKET, text);
     const chunks = [];
-    const readNext = () => this.readFrame().then((frame) => {
-      chunks.push(frame.body);
-      if (frame.requestId === requestId) {
-        return chunks.join('');
+    let frame = await this.readFrame(this.timeoutMs);
+    if (frame === null) {
+      throw new Error('rcon response timeout');
+    }
+    while (frame.requestId !== requestId && frame.requestId !== -1) {
+      frame = await this.readFrame(this.timeoutMs);
+      if (frame === null) {
+        throw new Error('rcon response timeout');
       }
-      return readNext();
-    });
-    return readNext();
+    }
+    if (frame.requestId === -1) {
+      throw new Error('rcon authentication rejected');
+    }
+    chunks.push(frame.body);
+    while (true) {
+      let next = null;
+      try {
+        next = await this.readFrame(DRAIN_TIMEOUT);
+      } catch (error) {
+        if (this.closed) {
+          break;
+        }
+        throw error;
+      }
+      if (next === null) {
+        break;
+      }
+      if (next.requestId !== requestId) {
+        if (next.requestId !== -1) {
+          this.frames.unshift(next);
+        }
+        break;
+      }
+      chunks.push(next.body);
+    }
+    return chunks.join('');
   }
 
   close() {
@@ -90,7 +122,7 @@ class RconClient {
     this.socket.write(encodePacket(requestId, packetType, body));
   }
 
-  readFrame() {
+  readFrame(timeoutMs = this.timeoutMs) {
     if (this.frames.length > 0) {
       return Promise.resolve(this.frames.shift());
     }
@@ -100,8 +132,8 @@ class RconClient {
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
         this.removeWaiter(waiter);
-        reject(new Error('rcon response timeout'));
-      }, this.timeoutMs);
+        resolve(null);
+      }, timeoutMs);
       const waiter = { resolve, reject, timer };
       this.waiters.push(waiter);
     });

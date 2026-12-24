@@ -25,10 +25,12 @@ class MinecraftServer {
     this.rconPort = options.rconPort || 25575;
     this.rconPassword = options.rconPassword || 'redbird';
     this.timeoutMs = options.timeoutMs || 90000;
+    this.shutdownTimeoutMs = options.shutdownTimeoutMs || 15000;
     this.logPath = path.resolve(options.logPath);
     this.process = null;
     this.rcon = null;
     this.logStream = null;
+    this.spawnError = null;
   }
 
   buildCommand() {
@@ -50,9 +52,17 @@ class MinecraftServer {
       cwd: this.serverDir,
       stdio: ['pipe', 'pipe', 'pipe']
     });
+    this.process.on('error', (error) => {
+      this.spawnError = error;
+    });
     this.process.stdout.pipe(this.logStream);
     this.process.stderr.pipe(this.logStream);
-    this.rcon = await this.waitForRcon();
+    try {
+      this.rcon = await this.waitForRcon();
+    } catch (error) {
+      await this.kill();
+      throw error;
+    }
     return this;
   }
 
@@ -60,6 +70,9 @@ class MinecraftServer {
     const deadline = Date.now() + this.timeoutMs;
     let lastError = null;
     while (Date.now() < deadline) {
+      if (this.spawnError) {
+        throw new Error(`server spawn failed: ${this.spawnError.message}`);
+      }
       if (this.process.exitCode !== null) {
         throw new Error(`server exited during startup with code ${this.process.exitCode}\n${readTail(this.logPath)}`);
       }
@@ -72,7 +85,7 @@ class MinecraftServer {
         });
       } catch (error) {
         lastError = error;
-        await sleep(500);
+        await sleep(200);
       }
     }
     throw new Error(`rcon did not become ready: ${lastError ? lastError.message : 'timeout'}`);
@@ -93,22 +106,38 @@ class MinecraftServer {
         this.rcon.close();
         this.rcon = null;
       }
-    } else {
-      this.process.kill('SIGTERM');
-      const termCode = await this.waitForExit(5000);
-      if (termCode === null) {
-        this.process.kill('SIGKILL');
-      }
     }
-    const exitCode = await this.waitForExit(15000);
+    let exitCode = await this.waitForExit(this.shutdownTimeoutMs);
     if (exitCode === null) {
+      this.process.kill('SIGKILL');
+      exitCode = await this.waitForExit(5000);
+    }
+    this.endLogStream();
+    return { exitCode: this.process.exitCode };
+  }
+
+  async kill() {
+    if (!this.process) {
+      return { exitCode: null };
+    }
+    if (this.rcon) {
+      this.rcon.close();
+      this.rcon = null;
+    }
+    this.process.stdin.end();
+    if (this.process.exitCode === null) {
       this.process.kill('SIGKILL');
       await this.waitForExit(5000);
     }
+    this.endLogStream();
+    return { exitCode: this.process.exitCode };
+  }
+
+  endLogStream() {
     if (this.logStream) {
       this.logStream.end();
+      this.logStream = null;
     }
-    return { exitCode: this.process.exitCode };
   }
 
   waitForExit(timeoutMs) {
@@ -116,11 +145,15 @@ class MinecraftServer {
       return Promise.resolve(this.process.exitCode);
     }
     return new Promise((resolve) => {
-      const timer = setTimeout(() => resolve(null), timeoutMs);
-      this.process.once('exit', (code) => {
+      const onExit = (code) => {
         clearTimeout(timer);
         resolve(code);
-      });
+      };
+      const timer = setTimeout(() => {
+        this.process.removeListener('exit', onExit);
+        resolve(null);
+      }, timeoutMs);
+      this.process.once('exit', onExit);
     });
   }
 }

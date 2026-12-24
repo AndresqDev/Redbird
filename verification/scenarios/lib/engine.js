@@ -1,0 +1,390 @@
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const { PlayerBot } = require('../../real_server/bot');
+const { MinecraftServer, sleep, readTail } = require('../../real_server/server');
+const { prepareFixture } = require('./fixture');
+const { normalizeMessageText } = require('./normalize');
+const { waitForPortsFree } = require('./ports');
+const { summarizeKitsYaml } = require('./yaml');
+
+function normalizeRcon(text) {
+  return String(text == null ? '' : text).replace(/\r\n/g, '\n').replace(/\r/g, '\n').replace(/\n+$/, '');
+}
+
+function messageList(bot, startIndex) {
+  return bot.messages.slice(startIndex).map((entry) => ({
+    formatted: normalizeMessageText(entry.formatted),
+    plain: normalizeMessageText(entry.plain)
+  }));
+}
+
+class ScenarioEngine {
+  constructor(options) {
+    this.options = options;
+    this.scenario = options.scenario;
+    this.serverName = options.serverName;
+    this.serverEntry = options.serverEntry;
+    this.config = options.config;
+    this.pluginJar = options.pluginJar;
+    this.harnessJar = options.harnessJar;
+    this.runtimeDir = options.runtimeDir;
+    this.logsDir = options.logsDir;
+    this.bots = new Map();
+    this.server = null;
+    this.startCounter = 0;
+    this.currentLogPath = null;
+  }
+
+  snapshotCursors() {
+    const cursors = {};
+    for (const [name, bot] of this.bots) {
+      cursors[name] = bot.messages.length;
+    }
+    return cursors;
+  }
+
+  collectMessages(cursors, extraBots = {}) {
+    const result = {};
+    for (const player of this.scenario.players || []) {
+      const name = player.name;
+      const bot = explicitLookup(extraBots, name) || this.bots.get(name);
+      if (!bot) {
+        continue;
+      }
+      const start = Object.prototype.hasOwnProperty.call(cursors, name) ? cursors[name] : 0;
+      result[name] = messageList(bot, start);
+    }
+    return result;
+  }
+
+  async waitForQuiet(quietMs, maxMs, extraBots = {}) {
+    const start = Date.now();
+    let total = this.totalMessages(extraBots);
+    let lastChange = Date.now();
+    while (Date.now() - start < maxMs) {
+      await sleep(20);
+      const next = this.totalMessages(extraBots);
+      if (next !== total) {
+        total = next;
+        lastChange = Date.now();
+      } else if (Date.now() - lastChange >= quietMs) {
+        return;
+      }
+    }
+  }
+
+  totalMessages(extraBots = {}) {
+    let total = 0;
+    for (const bot of this.bots.values()) {
+      total += bot.messages.length;
+    }
+    for (const bot of Object.values(extraBots)) {
+      if (bot && !Array.from(this.bots.values()).includes(bot)) {
+        total += bot.messages.length;
+      }
+    }
+    return total;
+  }
+
+  async startServer() {
+    const host = this.config.host || '127.0.0.1';
+    const serverPort = this.config.port || 25570;
+    const rconPort = this.config.rconPort || 25575;
+    await waitForPortsFree(host, [serverPort, rconPort]);
+    this.startCounter += 1;
+    fs.mkdirSync(this.logsDir, { recursive: true });
+    const suffix = this.startCounter === 1 ? '' : `-start${this.startCounter}`;
+    const logPath = path.join(this.logsDir, `${this.scenario.id}${suffix}.log`);
+    this.currentLogPath = logPath;
+    const server = new MinecraftServer({
+      serverDir: this.runtimeDir,
+      javaHome: this.config.javaHome,
+      host: this.config.host || '127.0.0.1',
+      rconPort: this.config.rconPort || 25575,
+      rconPassword: this.config.rconPassword || 'redbird',
+      classpathExtra: this.serverEntry.classpathExtra || [],
+      mainClass: this.serverEntry.mainClass,
+      timeoutMs: this.options.startupTimeoutMs || 90000,
+      shutdownTimeoutMs: this.options.shutdownTimeoutMs || 15000,
+      logPath
+    });
+    await server.start();
+    this.server = server;
+    let online = null;
+    for (let attempt = 0; attempt < 30; attempt += 1) {
+      try {
+        const response = normalizeRcon(await server.command('rbh online'));
+        if (response.startsWith('Online:')) {
+          online = response;
+          break;
+        }
+      } catch (error) {
+        online = null;
+      }
+      await sleep(100);
+    }
+    if (online === null) {
+      throw new Error(`harness did not become ready\n${readTail(logPath)}`);
+    }
+    return online;
+  }
+
+  async connectPlayer(step) {
+    if (this.bots.has(step.player)) {
+      throw new Error(`player already connected: ${step.player}`);
+    }
+    const player = (this.scenario.players || []).find((entry) => entry.name === step.player);
+    if (!player) {
+      throw new Error(`unknown scenario player: ${step.player}`);
+    }
+    const bot = new PlayerBot({
+      host: this.config.host || '127.0.0.1',
+      port: this.config.port || 25570,
+      username: player.name,
+      version: this.serverEntry.protocolVersion,
+      timeoutMs: step.timeoutMs || 15000
+    });
+    await bot.connect();
+    this.bots.set(player.name, bot);
+    const startIndex = 0;
+    if (step.waitForChat) {
+      const pattern = new RegExp(step.waitForChat);
+      await bot.waitForChat((entry) => pattern.test(entry.plain), step.timeoutMs || 5000, startIndex);
+      await this.waitForQuiet(step.quietMs || 120, step.maxSettleMs || 1000);
+    } else {
+      await sleep(step.settleMs || 300);
+      await this.waitForQuiet(step.quietMs || 150, step.maxSettleMs || 1000);
+    }
+    return bot;
+  }
+
+  async disconnectPlayer(name) {
+    const bot = this.bots.get(name);
+    if (!bot) {
+      throw new Error(`player not connected: ${name}`);
+    }
+    await bot.disconnect();
+    this.bots.delete(name);
+    let stillOnline = true;
+    for (let attempt = 0; attempt < 60; attempt += 1) {
+      const response = normalizeRcon(await this.server.command('rbh online'));
+      const listed = response.replace(/^Online:\s*/, '').split(',').map((entry) => entry.trim()).filter((entry) => entry.length > 0);
+      if (!listed.includes(name)) {
+        stillOnline = false;
+        break;
+      }
+      await sleep(50);
+    }
+    if (stillOnline) {
+      throw new Error(`player still online after disconnect: ${name}`);
+    }
+    await sleep(500);
+    return bot;
+  }
+
+  async run() {
+    const prepared = prepareFixture({
+      runtimeDir: this.runtimeDir,
+      serverName: this.serverName,
+      serverEntry: this.serverEntry,
+      pluginJar: this.pluginJar,
+      harnessJar: this.harnessJar,
+      scenario: this.scenario,
+      worldTemplateDir: this.options.worldTemplateDir,
+      config: this.config
+    });
+    const trace = {
+      scenario: this.scenario.id,
+      server: this.serverName,
+      config: prepared.overrides,
+      steps: []
+    };
+    const initialOnline = await this.startServer();
+    trace.steps.push({ id: 'server-start', action: 'server-start', rcon: initialOnline });
+    for (const step of this.scenario.steps) {
+      const entry = await this.executeStep(step);
+      trace.steps.push(entry);
+      if (this.options.verbose) {
+        console.log(`  [${this.scenario.id}] ${step.id}`);
+      }
+    }
+    await this.shutdown(true);
+    return trace;
+  }
+
+  async executeStep(step) {
+    if (step.action === 'connect') {
+      const cursors = this.snapshotCursors();
+      await this.connectPlayer(step);
+      return {
+        id: step.id,
+        action: 'connect',
+        player: step.player,
+        messages: this.collectMessages(cursors)
+      };
+    }
+    if (step.action === 'disconnect') {
+      if (!this.bots.has(step.player)) {
+        throw new Error(`player not connected: ${step.player}`);
+      }
+      const cursors = this.snapshotCursors();
+      const bot = await this.disconnectPlayer(step.player);
+      const messages = this.collectMessages(cursors, { [step.player]: bot });
+      return {
+        id: step.id,
+        action: 'disconnect',
+        player: step.player,
+        messages
+      };
+    }
+    if (step.action === 'chat') {
+      const bot = this.bots.get(step.player);
+      if (!bot) {
+        throw new Error(`player not connected: ${step.player}`);
+      }
+      const cursors = this.snapshotCursors();
+      const startIndex = bot.messages.length;
+      bot.sendChat(step.command);
+      if (step.expectResponse === false) {
+        await sleep(step.settleMs || 150);
+      } else if (step.waitForChat) {
+        const pattern = new RegExp(step.waitForChat);
+        await bot.waitForChat((entry) => pattern.test(entry.plain), step.timeoutMs || 5000, startIndex);
+      } else {
+        await bot.waitForChat(() => true, step.timeoutMs || 5000, startIndex);
+      }
+      await this.waitForQuiet(step.quietMs || 120, step.maxSettleMs || 1000);
+      return {
+        id: step.id,
+        action: 'chat',
+        player: step.player,
+        command: step.command,
+        messages: this.collectMessages(cursors)
+      };
+    }
+    if (step.action === 'rcon') {
+      const cursors = this.snapshotCursors();
+      const raw = await this.server.command(step.command);
+      await this.waitForQuiet(step.quietMs || 120, step.maxSettleMs || 1000);
+      return {
+        id: step.id,
+        action: 'rcon',
+        command: step.command,
+        output: normalizeRcon(raw),
+        messages: this.collectMessages(cursors)
+      };
+    }
+    if (step.action === 'tab') {
+      const bot = this.bots.get(step.player);
+      if (!bot) {
+        throw new Error(`player not connected: ${step.player}`);
+      }
+      const matches = await bot.tabComplete(step.text, step.timeoutMs || 5000);
+      return {
+        id: step.id,
+        action: 'tab',
+        player: step.player,
+        text: step.text,
+        matches
+      };
+    }
+    if (step.action === 'state') {
+      const cursors = this.snapshotCursors();
+      const result = { id: step.id, action: 'state' };
+      if (step.kind === 'kits-yaml') {
+        const fullPath = path.join(this.runtimeDir, step.path);
+        result.path = step.path;
+        result.kind = step.kind;
+        result.exists = fs.existsSync(fullPath);
+        result.kits = result.exists ? summarizeKitsYaml(fs.readFileSync(fullPath, 'utf8')) : [];
+      } else if (step.kind === 'exists') {
+        result.path = step.path;
+        result.kind = step.kind;
+        result.exists = fs.existsSync(path.join(this.runtimeDir, step.path));
+      } else {
+        throw new Error(`unknown state kind: ${step.kind}`);
+      }
+      await sleep(step.settleMs || 0);
+      result.messages = this.collectMessages(cursors);
+      return result;
+    }
+    if (step.action === 'stop') {
+      const disconnected = [];
+      for (const name of Array.from(this.bots.keys())) {
+        await this.bots.get(name).disconnect().catch(() => {});
+        this.bots.delete(name);
+        disconnected.push(name);
+      }
+      const result = await this.shutdown(true);
+      if (result.exitCode !== 0) {
+        throw new Error(`server stopped with exit code ${result.exitCode}`);
+      }
+      return {
+        id: step.id,
+        action: 'stop',
+        disconnected,
+        exitCode: result.exitCode
+      };
+    }
+    if (step.action === 'restart') {
+      const online = await this.startServer();
+      return {
+        id: step.id,
+        action: 'restart',
+        rcon: online
+      };
+    }
+    throw new Error(`unknown step action: ${step.action}`);
+  }
+
+  async shutdown(graceful) {
+    for (const [name, bot] of this.bots) {
+      await bot.disconnect('harness cleanup').catch(() => {});
+      this.bots.delete(name);
+    }
+    if (!this.server) {
+      return { exitCode: null };
+    }
+    const server = this.server;
+    this.server = null;
+    if (graceful) {
+      return server.stop();
+    }
+    return server.kill();
+  }
+
+  async forceKill() {
+    for (const bot of this.bots.values()) {
+      try {
+        await bot.disconnect('harness abort');
+      } catch (error) {
+        void error;
+      }
+    }
+    this.bots.clear();
+    if (this.server) {
+      const server = this.server;
+      this.server = null;
+      try {
+        await server.kill();
+      } catch (error) {
+        void error;
+      }
+    }
+  }
+
+  async cleanupAfterRun() {
+    await this.forceKill();
+  }
+}
+
+function explicitLookup(map, key) {
+  if (map && Object.prototype.hasOwnProperty.call(map, key)) {
+    return map[key];
+  }
+  return null;
+}
+
+module.exports = { ScenarioEngine, normalizeRcon };

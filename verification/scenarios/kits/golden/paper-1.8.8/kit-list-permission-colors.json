@@ -1,0 +1,158 @@
+{
+  "scenario": "kit-list-permission-colors",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-lazarus-kits-list",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kits.list",
+      "output": "grant lazarus.kits.list for Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "list-no-kits",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit list",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§ckits §r§eto use right now!",
+            "plain": "You have no kits to use right now!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-lazarus-kit-starter",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kit.Starter",
+      "output": "grant lazarus.kit.Starter for Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "list-starter-available",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit list",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eKits you can use: §r§aStarter",
+            "plain": "Kits you can use: Starter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "use-starter",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit Starter",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have received items from kit §r§cStarter§r§e.",
+            "plain": "You have received items from kit Starter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-starter",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=2\nslot=0;type=FISHING_ROD;data=0;amount=1;name=-;enchants=-\nslot=1;type=COOKED_BEEF;data=0;amount=32;name=-;enchants=-",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "list-starter-cooldown",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit list",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eKits you can use: §r§cStarter",
+            "plain": "Kits you can use: Starter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "use-starter-again",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit Starter",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have already used kit §r§cStarter§r§e.",
+            "plain": "You have already used kit Starter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-repeat",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=2\nslot=0;type=FISHING_ROD;data=0;amount=1;name=-;enchants=-\nslot=1;type=COOKED_BEEF;data=0;amount=32;name=-;enchants=-",
+      "messages": {
+        "Player": []
+      }
+    }
+  ]
+}

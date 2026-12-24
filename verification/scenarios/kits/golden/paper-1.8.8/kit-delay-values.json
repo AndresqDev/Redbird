@@ -1,0 +1,362 @@
+{
+  "scenario": "kit-delay-values",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-delay-kit",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create DelayKit NORMAL 10",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cDelayKit §r§ehas been created.",
+            "plain": "Kit DelayKit has been created."
+          }
+        ]
+      }
+    },
+    {
+      "id": "delay-1",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit delay DelayKit 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cDelayKit's §r§edelay has been set to §r§c0 seconds§r§e.",
+            "plain": "DelayKit's delay has been set to 0 seconds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "delay-2",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit delay DelayKit 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cDelayKit's §r§edelay has been set to §r§c1 second§r§e.",
+            "plain": "DelayKit's delay has been set to 1 second."
+          }
+        ]
+      }
+    },
+    {
+      "id": "delay-3",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit delay DelayKit 3599",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cDelayKit's §r§edelay has been set to §r§c59 minutes 59 seconds§r§e.",
+            "plain": "DelayKit's delay has been set to 59 minutes 59 seconds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "delay-4",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit delay DelayKit 1h",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cDelayKit's §r§edelay has been set to §r§c1 hour§r§e.",
+            "plain": "DelayKit's delay has been set to 1 hour."
+          }
+        ]
+      }
+    },
+    {
+      "id": "delay-5",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit delay DelayKit 30m",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cDelayKit's §r§edelay has been set to §r§c30 minutes§r§e.",
+            "plain": "DelayKit's delay has been set to 30 minutes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "delay-6",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit delay DelayKit 1d",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cDelayKit's §r§edelay has been set to §r§c1 day§r§e.",
+            "plain": "DelayKit's delay has been set to 1 day."
+          }
+        ]
+      }
+    },
+    {
+      "id": "delay-7",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit delay DelayKit 1h30m",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cDelayKit's §r§edelay has been set to §r§c1 hour 30 minutes§r§e.",
+            "plain": "DelayKit's delay has been set to 1 hour 30 minutes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "delay-8",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit delay DelayKit 0s",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cDelayKit's §r§edelay has been set to §r§c0 seconds§r§e.",
+            "plain": "DelayKit's delay has been set to 0 seconds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "delay-9",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit delay DelayKit -1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cDelayKit's §r§edelay has been set to §r§c-1 seconds§r§e.",
+            "plain": "DelayKit's delay has been set to -1 seconds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "delay-10",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit delay DelayKit -5",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cDelayKit's §r§edelay has been set to §r§c5 seconds§r§e.",
+            "plain": "DelayKit's delay has been set to 5 seconds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "delay-11",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit delay DelayKit abc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlease use a valid §r§ctime duration§r§e.",
+            "plain": "Please use a valid time duration."
+          }
+        ]
+      }
+    },
+    {
+      "id": "delay-12",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit delay DelayKit 5q",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlease use a valid §r§ctime duration§r§e.",
+            "plain": "Please use a valid time duration."
+          }
+        ]
+      }
+    },
+    {
+      "id": "delay-13",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit delay",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /kit setdelay <kit> <delay>",
+            "plain": "Usage: /kit setdelay <kit> <delay>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "delay-14",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit delay DelayKit",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /kit setdelay <kit> <delay>",
+            "plain": "Usage: /kit setdelay <kit> <delay>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "delay-15",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit delay NoSuchKit 5",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit with name §r§cNoSuchKit §r§edoes not exists!",
+            "plain": "Kit with name NoSuchKit does not exists!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "delay-16",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit delay DelayKit 10 extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cDelayKit's §r§edelay has been set to §r§c10 seconds§r§e.",
+            "plain": "DelayKit's delay has been set to 10 seconds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "kits-file-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/kits.yml",
+      "kind": "kits-yaml",
+      "exists": true,
+      "kits": [
+        {
+          "name": "Archer",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "Bard",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "Diamond",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "Builder",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "Rogue",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "Mage",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "Bomber",
+          "type": "KITMAP",
+          "delay": 5
+        },
+        {
+          "name": "King",
+          "type": "SPECIAL",
+          "delay": -1
+        },
+        {
+          "name": "Starter",
+          "type": "NORMAL",
+          "delay": -1
+        },
+        {
+          "name": "DelayKit",
+          "type": "NORMAL",
+          "delay": 10
+        }
+      ],
+      "messages": {}
+    }
+  ]
+}

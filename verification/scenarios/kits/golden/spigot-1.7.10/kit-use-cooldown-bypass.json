@@ -1,0 +1,259 @@
+{
+  "scenario": "kit-use-cooldown-bypass",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-slow-kit",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit create SlowKit NORMAL 3600",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eKit §r§cSlowKit §r§ehas been created.",
+            "plain": "Kit SlowKit has been created."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "op-use-first",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit SlowKit",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have received items from kit §r§cSlowKit§r§e.",
+            "plain": "You have received items from kit SlowKit."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "op-use-second",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kit SlowKit",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have received items from kit §r§cSlowKit§r§e.",
+            "plain": "You have received items from kit SlowKit."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-lazarus-kits-list",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kits.list",
+      "output": "grant lazarus.kits.list for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-lazarus-kit-slowkit",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kit.SlowKit",
+      "output": "grant lazarus.kit.SlowKit for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "list-green",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eKits you can use: §r§aSlowKit",
+            "plain": "Kits you can use: SlowKit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-use-first",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit SlowKit",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have received items from kit §r§cSlowKit§r§e.",
+            "plain": "You have received items from kit SlowKit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-red",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eKits you can use: §r§cSlowKit",
+            "plain": "Kits you can use: SlowKit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-cooldown-message",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit SlowKit",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou cannot use kit §r§cSlowKit §r§efor: §r§c<duration>",
+            "plain": "You cannot use kit SlowKit for: <duration>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-lazarus-kits-delay-bypass",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kits.delay.bypass",
+      "output": "grant lazarus.kits.delay.bypass for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "list-after-bypass",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eKits you can use: §r§aSlowKit",
+            "plain": "Kits you can use: SlowKit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-use-with-bypass",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit SlowKit",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have received items from kit §r§cSlowKit§r§e.",
+            "plain": "You have received items from kit SlowKit."
+          }
+        ]
+      }
+    }
+  ]
+}

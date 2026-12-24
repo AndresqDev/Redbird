@@ -1,0 +1,131 @@
+{
+  "scenario": "kit-kitmap-mode-on-inside",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITMAP_MODE.ENABLED": true,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-lazarus-kits-list",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kits.list",
+      "output": "grant lazarus.kits.list for Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "teleport-safezone",
+      "action": "rcon",
+      "command": "rbh tp Player 16 4 16",
+      "output": "teleport Player 16 4 16",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§aSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering Spawn (Non-Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-kitmap-kits",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit list",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eKits you can use: §r§aArcher§r§7, §r§aBard§r§7, §r§aBomber§r§7, §r§aBuilder§r§7, §r§aDiamond§r§7, §r§aMage§r§7, §r§aRogue",
+            "plain": "Kits you can use: Archer, Bard, Bomber, Builder, Diamond, Mage, Rogue"
+          }
+        ]
+      }
+    },
+    {
+      "id": "use-kitmap-inside",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit Archer",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have received items from kit §r§cArcher§r§e.",
+            "plain": "You have received items from kit Archer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-archer",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=40\nslot=0;type=DIAMOND_SWORD;data=0;amount=1;name=-;enchants=DAMAGE_ALL:1,DURABILITY:3\nslot=1;type=ENDER_PEARL;data=0;amount=16;name=-;enchants=-\nslot=2;type=BOW;data=0;amount=1;name=-;enchants=ARROW_DAMAGE:4,ARROW_FIRE:1,ARROW_INFINITE:1,DURABILITY:3\nslot=3;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=4;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=5;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=6;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=7;type=SUGAR;data=0;amount=32;name=-;enchants=-\nslot=8;type=COOKED_BEEF;data=0;amount=64;name=-;enchants=-\nslot=9;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=10;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=11;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=12;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=13;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=14;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=15;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=16;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=17;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=18;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=19;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=20;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=21;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=22;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=23;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=24;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=25;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=26;type=FEATHER;data=0;amount=32;name=-;enchants=-\nslot=27;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=28;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=29;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=30;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=31;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=32;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=33;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=34;type=POTION;data=16421;amount=1;name=-;enchants=-\nslot=35;type=ARROW;data=0;amount=64;name=-;enchants=-\nslot=36;type=LEATHER_BOOTS;data=0;amount=1;name=-;enchants=DURABILITY:3,PROTECTION_ENVIRONMENTAL:1,PROTECTION_FALL:4\nslot=37;type=LEATHER_LEGGINGS;data=0;amount=1;name=-;enchants=DURABILITY:3,PROTECTION_ENVIRONMENTAL:1\nslot=38;type=LEATHER_CHESTPLATE;data=0;amount=1;name=-;enchants=DURABILITY:3,PROTECTION_ENVIRONMENTAL:1\nslot=39;type=LEATHER_HELMET;data=0;amount=1;name=-;enchants=DURABILITY:3,PROTECTION_ENVIRONMENTAL:1",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "list-after-archer",
+      "action": "chat",
+      "player": "Player",
+      "command": "/kit list",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eKits you can use: §r§cArcher§r§7, §r§aBard§r§7, §r§aBomber§r§7, §r§aBuilder§r§7, §r§aDiamond§r§7, §r§aMage§r§7, §r§aRogue",
+            "plain": "Kits you can use: Archer, Bard, Bomber, Builder, Diamond, Mage, Rogue"
+          }
+        ]
+      }
+    }
+  ]
+}
