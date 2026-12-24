@@ -19,6 +19,7 @@ function scenario(id, description, spec) {
     config: Object.assign({}, DEFAULT_CONFIG, spec.config || {}),
     players: spec.players || [],
     files: spec.files || {},
+    chatDelayMs: spec.chatDelayMs || 0,
     steps: spec.steps
   };
 }
@@ -34,6 +35,7 @@ const lootState = (id) => ({ id, action: 'state', path: LOOT_FILE, kind: 'loot' 
 
 const list = [
   scenario('loot-usage-permissions', 'Loot usage for op, player and console, unknown subcommand, permission denials and grants', {
+    chatDelayMs: 350,
     players: [ADMIN, PLAYER],
     steps: [
       connect('join-admin', 'Admin'),
@@ -117,6 +119,7 @@ const list = [
     ]
   }),
   scenario('loot-setamount-cases', 'Loot setamount validation, absolute values, raw argument echo and list display', {
+    chatDelayMs: 350,
     config: {
       'LOOT.DEFAULT_REWARD_AMOUNT': 9
     },

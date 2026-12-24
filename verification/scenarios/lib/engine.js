@@ -305,6 +305,9 @@ class ScenarioEngine {
       if (!bot) {
         throw new Error(`player not connected: ${step.player}`);
       }
+      if (this.scenario.chatDelayMs) {
+        await sleep(this.scenario.chatDelayMs);
+      }
       const cursors = this.snapshotCursors();
       const startIndex = bot.messages.length;
       bot.sendChat(step.command);
