@@ -72,7 +72,8 @@ public final class ScheduleService {
     }
 
     public void start() {
-        this.schedules = this.repository.load();
+        this.schedules.clear();
+        this.schedules.addAll(this.repository.load());
         if(this.days.isEmpty()) {
             this.days.addAll(EnumSet.allOf(DayOfWeek.class));
         }
