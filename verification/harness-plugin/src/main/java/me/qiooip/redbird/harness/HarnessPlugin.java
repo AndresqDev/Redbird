@@ -546,7 +546,11 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         clearLoginInvulnerability(player);
         player.setNoDamageTicks(0);
+        double before = player.getHealth();
         player.damage(1000.0D);
+        Bukkit.getLogger().info("HARNESS kill " + player.getName() + " before=" + before + " after="
+            + player.getHealth() + " dead=" + player.isDead() + " loc=" + player.getLocation().getBlockX()
+            + "," + player.getLocation().getBlockY() + "," + player.getLocation().getBlockZ());
         sender.sendMessage("killed " + player.getName());
     }
 
