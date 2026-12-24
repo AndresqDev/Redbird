@@ -25,6 +25,9 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.permissions.PermissionAttachment;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -46,7 +49,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|clear|has|give|sign|interact|break|signlines>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|sign|interact|break|signlines|holo>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -67,6 +70,14 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("tp")) {
             handleTeleport(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("where")) {
+            handleWhere(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("holo")) {
+            handleHolograms(sender, args);
             return true;
         }
         if (args[0].equalsIgnoreCase("clear")) {
@@ -436,6 +447,173 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         sender.sendMessage("signlines " + coordinates[0] + " " + coordinates[1] + " " + coordinates[2]
             + " type=" + block.getType().name() + " lines=" + linesText);
+    }
+
+    private void handleWhere(CommandSender sender, String[] args) {
+        if (args.length < 2) {
+            sender.sendMessage("Usage: /rbh where <player>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        sender.sendMessage("where " + player.getName() + " " + describeLocation(player.getLocation()));
+    }
+
+    private void handleHolograms(CommandSender sender, String[] args) {
+        if (args.length < 2 || args[1].equalsIgnoreCase("dump")) {
+            dumpHolograms(sender);
+            return;
+        }
+        if (args[1].equalsIgnoreCase("update")) {
+            if (args.length < 5) {
+                sender.sendMessage("Usage: /rbh holo update <type> <name> <value>");
+                return;
+            }
+            updateLeaderboard(sender, args[2], args[3], parseInteger(args[4]));
+            return;
+        }
+        sender.sendMessage("Unknown holo command: " + args[1]);
+    }
+
+    private void dumpHolograms(CommandSender sender) {
+        try {
+            Object plugin = lazarusInstance();
+            Object manager = plugin.getClass().getMethod("getHologramManager").invoke(plugin);
+            Object result = manager == null ? null : manager.getClass().getMethod("getHolograms").invoke(manager);
+            if (result == null) {
+                sender.sendMessage("holo list=null");
+                return;
+            }
+            List<?> holograms = (List<?>) result;
+            sender.sendMessage("holo count=" + holograms.size());
+            for (Object hologram : holograms) {
+                dumpHologram(sender, hologram);
+            }
+        } catch (InvocationTargetException error) {
+            Throwable cause = error.getCause() == null ? error : error.getCause();
+            sender.sendMessage("holo error=" + cause.getClass().getSimpleName());
+        } catch (ReflectiveOperationException error) {
+            sender.sendMessage("holo reflect-error=" + error.getClass().getSimpleName());
+        }
+    }
+
+    private void dumpHologram(CommandSender sender, Object hologram) throws ReflectiveOperationException {
+        String type = hologram.getClass().getSimpleName();
+        Object id = invokeNoArg(hologram, "getId");
+        Object location = invokeNoArg(hologram, "getLocation");
+        String line = "holo id=" + id + " type=" + type + " location=" + describeLocation((Location) location);
+        if (type.equals("StaticHologram")) {
+            Object lines = invokeNoArg(hologram, "getLines");
+            line += " lines=" + ((List<?>) lines).size();
+            sender.sendMessage(line);
+            List<?> values = (List<?>) lines;
+            for (int index = 0; index < values.size(); index++) {
+                sender.sendMessage("  line[" + index + "]=" + escapeText(String.valueOf(values.get(index))));
+            }
+        } else {
+            Object leaderboardType = getField(hologram, "leaderboardType");
+            line += " lines=null leaderboardType=" + (leaderboardType == null ? "null" : ((Enum<?>) leaderboardType).name());
+            sender.sendMessage(line);
+        }
+        List<?> entries = (List<?>) invokeNoArg(hologram, "getEntries");
+        for (int index = 0; index < entries.size(); index++) {
+            Object entry = entries.get(index);
+            Object message = invokeNoArg(entry, "getMessage");
+            Object entryLocation = invokeNoArg(entry, "getLocation");
+            sender.sendMessage("  entry[" + index + "] message=" + escapeText(String.valueOf(message))
+                + " location=" + describeLocation((Location) entryLocation));
+        }
+    }
+
+    private void updateLeaderboard(CommandSender sender, String hologramType, String name, int value) {
+        if (value == Integer.MIN_VALUE) {
+            sender.sendMessage("holo update invalid");
+            return;
+        }
+        try {
+            boolean playerType = hologramType.toLowerCase(Locale.ROOT).startsWith("player");
+            String prefix = playerType ? "player" : "faction";
+            String suffix = hologramType.substring(prefix.length());
+            String enumClass = "me.qiooip.lazarus.handlers.leaderboard.type."
+                + (playerType ? "PlayerLeaderboardType" : "FactionLeaderboardType");
+            Object leaderboardType = Class.forName(enumClass).getMethod("getByName", String.class).invoke(null, suffix);
+            if (leaderboardType == null) {
+                sender.sendMessage("holo update unknown-type=" + hologramType);
+                return;
+            }
+            Object leaderboard = leaderboardType.getClass().getMethod("getLeaderboard").invoke(leaderboardType);
+            UUID key = UUID.nameUUIDFromBytes(("rbh:" + name).getBytes(StandardCharsets.UTF_8));
+            boolean found = false;
+            for (Object entry : (Iterable<?>) leaderboard) {
+                Object entryName = invokeNoArg(entry, "getName");
+                if (String.valueOf(entryName).equalsIgnoreCase(name)) {
+                    key = (UUID) invokeNoArg(entry, "getKey");
+                    found = true;
+                    break;
+                }
+            }
+            Object plugin = lazarusInstance();
+            Object handler = plugin.getClass().getMethod("getLeaderboardHandler").invoke(plugin);
+            Class<?> typeInterface = Class.forName("me.qiooip.lazarus.handlers.leaderboard.type.LeaderboardType");
+            Method update = handler.getClass().getDeclaredMethod("updateCacheValue", typeInterface,
+                UUID.class, String.class, int.class);
+            update.setAccessible(true);
+            update.invoke(handler, leaderboardType, key, name, value);
+            sender.sendMessage("holo update type=" + hologramType + " name=" + name + " value=" + value
+                + " found=" + found);
+        } catch (InvocationTargetException error) {
+            Throwable cause = error.getCause() == null ? error : error.getCause();
+            sender.sendMessage("holo update error=" + cause.getClass().getSimpleName());
+        } catch (ReflectiveOperationException error) {
+            sender.sendMessage("holo update reflect-error=" + error.getClass().getSimpleName());
+        }
+    }
+
+    private Object lazarusInstance() throws ReflectiveOperationException {
+        Class<?> lazarus = Class.forName("me.qiooip.lazarus.Lazarus");
+        return lazarus.getMethod("getInstance").invoke(null);
+    }
+
+    private static Object invokeNoArg(Object target, String methodName) throws ReflectiveOperationException {
+        return target.getClass().getMethod(methodName).invoke(target);
+    }
+
+    private static Object getField(Object target, String fieldName) throws ReflectiveOperationException {
+        Class<?> type = target.getClass();
+        while (type != null) {
+            try {
+                java.lang.reflect.Field field = type.getDeclaredField(fieldName);
+                field.setAccessible(true);
+                return field.get(target);
+            } catch (NoSuchFieldException error) {
+                type = type.getSuperclass();
+            }
+        }
+        throw new NoSuchFieldException(fieldName);
+    }
+
+    private static String describeLocation(Location location) {
+        if (location == null) {
+            return "null";
+        }
+        String world = location.getWorld() == null ? "null" : location.getWorld().getName();
+        return String.format(Locale.ROOT, "%s:%.3f,%.3f,%.3f", world, location.getX(), location.getY(),
+            location.getZ());
+    }
+
+    private static String escapeText(String text) {
+        return text.replace("\\", "\\\\").replace("\u00a7", "\\u00A7").replace("\n", "\\n");
+    }
+
+    private int parseInteger(String value) {
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException error) {
+            return Integer.MIN_VALUE;
+        }
     }
 
     private int[] parseCoordinates(String[] args, int start) {
