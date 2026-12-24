@@ -92,26 +92,43 @@ class ScenarioEngine {
     const host = this.config.host || '127.0.0.1';
     const serverPort = this.config.port || 25570;
     const rconPort = this.config.rconPort || 25575;
-    await waitForPortsFree(host, [serverPort, rconPort]);
-    this.startCounter += 1;
-    fs.mkdirSync(this.logsDir, { recursive: true });
-    const suffix = this.startCounter === 1 ? '' : `-start${this.startCounter}`;
-    const logPath = path.join(this.logsDir, `${this.scenario.id}${suffix}.log`);
-    this.currentLogPath = logPath;
-    const server = new MinecraftServer({
-      serverDir: this.runtimeDir,
-      javaHome: this.config.javaHome,
-      host: this.config.host || '127.0.0.1',
-      rconPort: this.config.rconPort || 25575,
-      rconPassword: this.config.rconPassword || 'redbird',
-      classpathExtra: this.serverEntry.classpathExtra || [],
-      mainClass: this.serverEntry.mainClass,
-      timeoutMs: this.options.startupTimeoutMs || 90000,
-      shutdownTimeoutMs: this.options.shutdownTimeoutMs || 15000,
-      logPath
-    });
-    await server.start();
-    this.server = server;
+    let server = null;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      await waitForPortsFree(host, [serverPort, rconPort]);
+      this.startCounter += 1;
+      fs.mkdirSync(this.logsDir, { recursive: true });
+      const suffix = this.startCounter === 1 ? '' : `-start${this.startCounter}`;
+      const logPath = path.join(this.logsDir, `${this.scenario.id}${suffix}.log`);
+      this.currentLogPath = logPath;
+      const candidate = new MinecraftServer({
+        serverDir: this.runtimeDir,
+        javaHome: this.config.javaHome,
+        host,
+        rconPort,
+        rconPassword: this.config.rconPassword || 'redbird',
+        classpathExtra: this.serverEntry.classpathExtra || [],
+        mainClass: this.serverEntry.mainClass,
+        timeoutMs: this.options.startupTimeoutMs || 90000,
+        shutdownTimeoutMs: this.options.shutdownTimeoutMs || 15000,
+        logPath
+      });
+      try {
+        await candidate.start();
+        server = candidate;
+        this.server = candidate;
+        break;
+      } catch (error) {
+        await candidate.kill().catch(() => {});
+        const rconRace = error && /rcon did not become ready/.test(error.message || '');
+        if (attempt === 2 || !rconRace) {
+          throw error;
+        }
+        if (this.options.verbose) {
+          console.error(`  [${this.scenario.id}] retrying server start after RCON race`);
+        }
+        await sleep(300);
+      }
+    }
     let online = null;
     for (let attempt = 0; attempt < 30; attempt += 1) {
       try {
