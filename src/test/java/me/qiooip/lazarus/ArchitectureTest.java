@@ -22,9 +22,57 @@ class ArchitectureTest {
         .should().dependOnClassesThat().resideInAPackage("org.bukkit..");
 
     @ArchTest
-    static final ArchRule kitDomainDoesNotDependOnBukkit = noClasses()
-        .that().resideInAPackage("..modules.kits.domain..")
+    static final ArchRule moduleDomainsDoNotDependOnBukkit = noClasses()
+        .that().resideInAPackage("..modules..domain..")
         .should().dependOnClassesThat().resideInAPackage("org.bukkit..");
+
+    @ArchTest
+    static final ArchRule modulesDoNotDependOnCompat = noClasses()
+        .that().resideInAPackage("..modules..")
+        .should().dependOnClassesThat().resideInAPackage("..compat..");
+
+    @ArchTest
+    static final ArchRule modulesDoNotDependOnLegacyPackages = noClasses()
+        .that().resideInAPackage("..modules..")
+        .should().dependOnClassesThat().resideInAnyPackage(
+            "me.qiooip.lazarus.Lazarus",
+            "me.qiooip.lazarus.abilities..",
+            "me.qiooip.lazarus.classes..",
+            "me.qiooip.lazarus.commands..",
+            "me.qiooip.lazarus.config..",
+            "me.qiooip.lazarus.database..",
+            "me.qiooip.lazarus.deathban..",
+            "me.qiooip.lazarus.economy..",
+            "me.qiooip.lazarus.factions..",
+            "me.qiooip.lazarus.games..",
+            "me.qiooip.lazarus.glass..",
+            "me.qiooip.lazarus.handlers..",
+            "me.qiooip.lazarus.hologram..",
+            "me.qiooip.lazarus.integration..",
+            "me.qiooip.lazarus.lunarclient..",
+            "me.qiooip.lazarus.scoreboard..",
+            "me.qiooip.lazarus.selection..",
+            "me.qiooip.lazarus.staffmode..",
+            "me.qiooip.lazarus.tab..",
+            "me.qiooip.lazarus.timer..",
+            "me.qiooip.lazarus.userdata..",
+            "me.qiooip.lazarus.utils.."
+        );
+
+    @ArchTest
+    static final ArchRule platformDoesNotDependOnModulesCompatOrLegacy = noClasses()
+        .that().resideInAPackage("..platform..")
+        .should().dependOnClassesThat().resideInAnyPackage(
+            "..modules..",
+            "..compat..",
+            "me.qiooip.lazarus.Lazarus",
+            "me.qiooip.lazarus.config..",
+            "me.qiooip.lazarus.utils..",
+            "me.qiooip.lazarus.handlers..",
+            "me.qiooip.lazarus.factions..",
+            "me.qiooip.lazarus.userdata..",
+            "me.qiooip.lazarus.staffmode.."
+        );
 
     @ArchTest
     static final ArchRule newPackagesHaveNoMutableStaticFields = fields()
