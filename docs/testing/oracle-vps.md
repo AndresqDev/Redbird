@@ -107,6 +107,16 @@ node verification/scenarios/runner.js --suite hologram \
 
 Dorados del legado: 14/14 GOLDEN (Paper 7 escenarios; Spigot 7 escenarios; trazas idénticas entre servidores) tras subir `holo-usage-permissions` a `chatDelayMs: 800` para evitar `disconnect.spam`; control del legado 14/14 PASS (Paper 108,2 s, Spigot 114,5 s, total 222,6 s). Con el JAR de Redbird del corte Hologram (`sha256 21fdd629a127996e773875644a9812f24254e3f29a3e376199a45965316499ec`): 14/14 PASS (Paper 111,7 s, Spigot 112,1 s, total 223,8 s). `mvn test` en la VPS: 401/401. Regresiones post-Loot (JAR `0990f50c...`): SignShops 22/22, Economy 18/18, Profiles 12/12, Kits 56/56 y Schedule 20/20.
 
+## Suite `staff`
+
+```bash
+node verification/scenarios/runner.js --suite staff \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+El arnés `RedbirdHarness` debe recompilarse en la VPS (`mvn -q -B -f verification/harness-plugin/pom.xml package`) antes de correr la suite. Dorados del legado: 10/10 GOLDEN (5 escenarios por servidor, trazas idénticas entre Paper 1.8.8 y Spigot 1.7.10, `cross-server-diffs: []`). Control del legado 10/10 PASS en 225,8 s (Paper 97,1 s, Spigot 128,7 s). Con el JAR de Redbird del corte de Staff (`sha256 5bb08da808f0301553719ce2ad9f01e743c9fe958208314c854c3230869cc94b`): 10/10 PASS en 275,6 s (Paper 97,2 s, Spigot 178,3 s), sin diferencias. `mvn test` en la VPS: 467/467.
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).

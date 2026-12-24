@@ -451,6 +451,44 @@ node verification/scenarios/runner.js --suite hologram \
   --server all --scenario all --startup-timeout-ms 20000
 ```
 
+## Suite `staff`
+
+La suite `verification/scenarios/staff/scenarios.js` contiene 5 escenarios centrados en `StaffModeManager`, `VanishManager` y sus comandos, ejecutados con el mismo motor, fixture aislado y contrato diferencial. Por defecto fija `VANISH.VANISH_ON_JOIN_ENABLED: false` (el recurso base lo trae en `true`) para aislar las pruebas de visibilidad; el escenario de arranque lo activa junto con `STAFF_MODE.STAFF_MODE_ON_JOIN_ENABLED`. El runner descubre la suite automáticamente y lee sus dorados por defecto en `verification/scenarios/staff/golden/<servidor>/<escenario>.json`.
+
+Alcance cubierto: permisos y denegaciones de `staffmode`/`staff`/`mod`, `vanish`/`v`, `hidestaff`, `inventoryinspect`/`invinspect`/`invi`/`ii`, `randomteleport`/`randomtp`/`rtp` y `list`; reglas de consola y de jugador; concesión individual de permisos y broadcasts a `lazarus.staff`; toggle de staff mode con guardado/restauración de inventario, armadura y gamemode, ítems de `STAFF_MODE_ITEMS` según estado de vanish y omisión de materiales inválidos; interacción con ítems de staff (`VANISH_ON`/`VANISH_OFF`) con comando y reemplazo; restricciones de bloques/daño/interacción; vista previa de inventario con `rbh openinv`; visibilidad de jugadores vanidos con `rbh cansee`; `hidestaff`; `vanish build`; bloqueo de bloques, buckets/ítems y cofres silenciosos; filtrado de `/list`; y arranque automático con staff mode + vanish en el mismo join.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `staff-usage-permissions` | Comandos, aliases, permisos, consola, grants y vista previa | Admin (op), Player (no op), Plain (no op): denegaciones iniciales de los cinco comandos de staff y `/list`; `/list` de Admin; toggles de `staffmode`, `vanish` y `vanish build` con snapshots `rbh staffstate`, `rbh inventory`, `rbh cansee`; `hidestaff`; comandos de consola RCON con reglas `playerOnly`, args faltantes y target online; grants sucesivos a Player de `lazarus.vanish`, `lazarus.vanish.others`, `lazarus.staff`, `lazarus.staffmode`, `lazarus.staffmode.others`, `lazarus.invinspect` y `lazarus.randomteleport`; `/v` alias; ocultación de Player vanido a Admin; `/vanish Admin` y `/staffmode Admin` como Player; `rbh tp`, `rbh where` y `/rtp` con solo dos jugadores online; `/inventoryinspect Admin` y layout de `Inventory preview` con `rbh openinv`. |
+| `staff-mode-lifecycle` | Inventario, ítems, restricciones, vanish por ítem y restauración | Admin (op), Target (no op con grants): `rbh give` de diamantes; `/staffmode` de Target; `rbh inventory` con ítems de staff; `rbh hold` del ítem `VANISH_ON` (slot 6); bloqueo de `rbh place`/`rbh break` en staff mode; `rbh interact` con el ítem Vanish que ejecuta `/vanish`, cambia el ítem a `VANISH_OFF` y activa vanish; segundo `rbh interact` desactiva vanish y restaura `VANISH_ON`; salida de staff mode con `rbh inventory` restaurado; `/inventoryinspect Target` de Admin y `rbh openinv` con placeholder, salud/hambre, calavera y botón de cierre. |
+| `staff-vanish-visibility` | Vanish, visibilidad, hide staff, vanish a otros y `/list` | Admin (op), Staff (no op), Plain (no op): `/list` inicial; grants a Staff de `lazarus.vanish`, `lazarus.staff` y `lazarus.vanish.others`; `/vanish` de Staff con `rbh staffstate` y `rbh cansee` desde Plain/Admin; `/list` mientras hay vanish (excluye al vanido del conteo y del listado de staff); `hidestaff` de Admin oculta y muestra a Staff vanido; `/vanish Admin` de Staff con broadcasts a Staff y visibilidad desde Plain; apagado de vanish y `/list` final. |
+| `staff-vanish-interactions` | Bloqueos, bypass de build, ítems, cofre silencioso y bloques clicables | Admin (op), Staff (no op con grant `lazarus.vanish`): `/vanish`; `rbh place`/`rbh break` denegados; `/vanish build` permite place/break; nuevo `place` deja bloque; tras apagar build, `break` vuelve a denegarse; `rbh give`/`rbh hold` de perla e interact denegado por `VANISH_INTERACT_DENY`; Admin coloca cofre y Staff interactúa abriendo `Silent View` (verificado con `rbh openinv`); Admin coloca lever y la interacción de Staff vanido se deniega; `/vanish` off y `place`/`break` permitidos. |
+| `staff-join-startup` | Orden de handlers de join con staff mode y vanish automáticos | Admin (op), Plain (no op); overrides `STAFF_MODE.STAFF_MODE_ON_JOIN_ENABLED: true` y `VANISH.VANISH_ON_JOIN_ENABLED: true`: Admin entra en staff mode y vanish en el mismo join; `rbh staffstate` confirma ambos flags y `gamemode=CREATIVE`; `rbh inventory` confirma el ítem `VANISH_ON` (rareza de orden: staff mode se habilita antes que vanish); al entrar Plain sin permisos se oculta Admin vanido (`rbh cansee`); desconexión de Admin con ambos estados activos. |
+
+Notas de la suite `staff`:
+
+- **Arnés nuevo**: `HarnessPlugin` añade `rbh staffstate <jugador>` (modo staff, vanish, contador de vanidos y gamemode por reflexión sobre `getStaffModeManager`/`getVanishManager`), `rbh cansee <viewer> <target>`, `rbh openinv <jugador>` (título, tamaño e ítems visibles del inventario superior abierto), `rbh hold <jugador> <slot>` (mueve la ranura caliente y sostiene el ítem) y `rbh place <jugador> <x> <y> <z> <material>` (dispara `BlockPlaceEvent` y coloca el bloque si no se cancela). Se reutilizan `rbh give`, `rbh inventory`, `rbh break`, `rbh interact`, `rbh tp` y `rbh perm`.
+- **Estado `staff` sin archivo**: no hay persistencia en disco; los escenarios fijan el estado en memoria con `rbh staffstate`, `rbh cansee`, `rbh inventory` y `rbh openinv`. El inventario de staff incluye nombres con códigos `§` y durabilidades; el resumen de `openinv` omite el lore (que contiene playtime variable) y conserva tipo, datos, cantidad y nombre.
+- **Aislamiento del join automático**: el recurso base trae `VANISH_ON_JOIN_ENABLED=true`, por lo que sin override los operadores aparecerían vanidos al conectar (como ya ocurre en las suites anteriores). La suite fija el override a `false` salvo en `staff-join-startup`, que captura la combinación y el orden de listeners.
+- **Coordenadas fuera del Warzone**: el radio de Warzone por defecto es 1000; las pruebas de colocación/rotura usan `x/z=1100` y alrededores para que el único cancelador sea Staff/Vanish y no el listener de claims (en coordenadas cercanas al spawn el mensaje sería `You cannot build in the territory of Warzone.`).
+- **Exclusiones**: no se renderizan entidades ocultas ni se inspeccionan paquetes de colisión; no hay Koth/Conquest activos en los escenarios, por lo que el toggle de capzones se cubre en pruebas unitarias; los clics en el botón de cierre de la vista previa, la niebla de agacharse ante cofres, daño/objetivo/recogida/soltado y el resto de ítems de staff quedan cubiertos por pruebas unitarias con eventos reales.
+- **Dorados y resultados VPS (2026-12-24)**: 10/10 dorados generados con el JAR legado en `verification/scenarios/staff/golden/paper-1.8.8/` y `verification/scenarios/staff/golden/spigot-1.7.10/`, con trazas idénticas entre servidores (`cross-server-diffs: []`). Control legado 10/10 PASS en 225,8 s (Paper 97,1 s, Spigot 128,7 s). Redbird con el JAR del corte de Staff (`sha256 5bb08da808f0301553719ce2ad9f01e743c9fe958208314c854c3230869cc94b`): 10/10 PASS en 275,6 s (Paper 97,2 s, Spigot 178,3 s), sin diferencias frente a los dorados.
+- **Comandos de ejecución**:
+
+```bash
+mvn -f verification/harness-plugin/pom.xml package
+
+node verification/scenarios/runner.js --suite staff --list
+
+node verification/scenarios/runner.js --suite staff \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --write-golden --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite staff \
+  --plugin-jar /ruta/al/lazarus-refactorizado.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
 ## Evidencia y resultados
 
 Entorno: 2026-12-24, JDK 8 Temurin `1.8.0_512` en `/home/andresq/.local/toolchains/jdk8`, `Lazarus-1.4.6-baseline.jar` con SHA-256 `bd6e48c9722989191051fb248b6278748e9f72658a04e474da7fce782a090039`, Paper 1.8.8 y Spigot 1.7.10 en `/home/andresq/IdeaProjects/redbird-test-servers/`.
