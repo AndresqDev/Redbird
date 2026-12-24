@@ -1,0 +1,319 @@
+{
+  "scenario": "economy-pay-limit",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-payer",
+      "action": "connect",
+      "player": "Payer",
+      "messages": {
+        "Admin": [],
+        "Payer": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Payer to §r§6HCF §r§emap 1",
+            "plain": " Welcome Payer to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-target",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Payer": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-set-target-999950",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy set Target 999950",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cTarget's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c999950§r§e.",
+            "plain": "Target's balance changed by Admin. New balance: $999950."
+          }
+        ],
+        "Payer": [],
+        "Target": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cAdmin§r§e. New balance: §r§a$§r§c999950§r§e.",
+            "plain": "Your balance has been changed by Admin. New balance: $999950."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-balance-target-seeded",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/balance Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cTarget §r§ehas §r§a$§r§c999950§r§e.",
+            "plain": "Target has $999950."
+          }
+        ],
+        "Payer": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "payer-balance-before-limit",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/balance",
+      "messages": {
+        "Admin": [],
+        "Payer": [
+          {
+            "formatted": "§eYou have §r§a$§r§c200§r§e.",
+            "plain": "You have $200."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "payer-pay-over-limit",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/pay Target 100",
+      "messages": {
+        "Admin": [],
+        "Payer": [
+          {
+            "formatted": "§cTarget §r§ehas exceeded §r§cmaximum money §r§eamount.",
+            "plain": "Target has exceeded maximum money amount."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "payer-balance-after-over-limit",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/balance",
+      "messages": {
+        "Admin": [],
+        "Payer": [
+          {
+            "formatted": "§eYou have §r§a$§r§c200§r§e.",
+            "plain": "You have $200."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-balance-target-after-over-limit",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/balance Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cTarget §r§ehas §r§a$§r§c999950§r§e.",
+            "plain": "Target has $999950."
+          }
+        ],
+        "Payer": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "payer-pay-exact-boundary",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/pay Target 50",
+      "messages": {
+        "Admin": [],
+        "Payer": [
+          {
+            "formatted": "§eYou have sent §r§a$§r§c50 §r§eto §r§cTarget§r§e.",
+            "plain": "You have sent $50 to Target."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§eYou have received §r§a$§r§c50 §r§efrom §r§cPayer§r§e.",
+            "plain": "You have received $50 from Payer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-balance-target-at-max",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/balance Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cTarget §r§ehas §r§a$§r§c1000000§r§e.",
+            "plain": "Target has $1000000."
+          }
+        ],
+        "Payer": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "payer-pay-over-max",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/pay Target 1",
+      "messages": {
+        "Admin": [],
+        "Payer": [
+          {
+            "formatted": "§cTarget §r§ehas exceeded §r§cmaximum money §r§eamount.",
+            "plain": "Target has exceeded maximum money amount."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "payer-balance-after-max-failure",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/balance",
+      "messages": {
+        "Admin": [],
+        "Payer": [
+          {
+            "formatted": "§eYou have §r§a$§r§c150§r§e.",
+            "plain": "You have $150."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-balance-target-after-max-failure",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/balance Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cTarget §r§ehas §r§a$§r§c1000000§r§e.",
+            "plain": "Target has $1000000."
+          }
+        ],
+        "Payer": [],
+        "Target": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "scenario": "economy-pay-basic",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-payer",
+      "action": "connect",
+      "player": "Payer",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Payer to §r§6HCF §r§emap 1",
+            "plain": " Welcome Payer to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-receiver",
+      "action": "connect",
+      "player": "Receiver",
+      "messages": {
+        "Payer": [],
+        "Receiver": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Receiver to §r§6HCF §r§emap 1",
+            "plain": " Welcome Receiver to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-offline-target",
+      "action": "connect",
+      "player": "OfflineTarget",
+      "messages": {
+        "Payer": [],
+        "Receiver": [],
+        "OfflineTarget": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome OfflineTarget to §r§6HCF §r§emap 1",
+            "plain": " Welcome OfflineTarget to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-pay-player-only",
+      "action": "rcon",
+      "command": "pay Receiver 10",
+      "output": "",
+      "messages": {
+        "Payer": [],
+        "Receiver": [],
+        "OfflineTarget": []
+      }
+    },
+    {
+      "id": "payer-pay-usage-no-args",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/pay",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§cUsage: /pay <player> <amount>",
+            "plain": "Usage: /pay <player> <amount>"
+          }
+        ],
+        "Receiver": [],
+        "OfflineTarget": []
+      }
+    },
+    {
+      "id": "payer-pay-usage-missing-amount",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/pay Receiver",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§cUsage: /pay <player> <amount>",
+            "plain": "Usage: /pay <player> <amount>"
+          }
+        ],
+        "Receiver": [],
+        "OfflineTarget": []
+      }
+    },
+    {
+      "id": "payer-pay-never-played",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/pay Ghost 10",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§ehas never played before!",
+            "plain": "Player Ghost has never played before!"
+          }
+        ],
+        "Receiver": [],
+        "OfflineTarget": []
+      }
+    },
+    {
+      "id": "payer-pay-online-success",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/pay Receiver 50",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§eYou have sent §r§a$§r§c50 §r§eto §r§cReceiver§r§e.",
+            "plain": "You have sent $50 to Receiver."
+          }
+        ],
+        "Receiver": [
+          {
+            "formatted": "§eYou have received §r§a$§r§c50 §r§efrom §r§cPayer§r§e.",
+            "plain": "You have received $50 from Payer."
+          }
+        ],
+        "OfflineTarget": []
+      }
+    },
+    {
+      "id": "receiver-balance-after-online-pay",
+      "action": "chat",
+      "player": "Receiver",
+      "command": "/balance",
+      "messages": {
+        "Payer": [],
+        "Receiver": [
+          {
+            "formatted": "§eYou have §r§a$§r§c250§r§e.",
+            "plain": "You have $250."
+          }
+        ],
+        "OfflineTarget": []
+      }
+    },
+    {
+      "id": "payer-balance-after-online-pay",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/balance",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§eYou have §r§a$§r§c150§r§e.",
+            "plain": "You have $150."
+          }
+        ],
+        "Receiver": [],
+        "OfflineTarget": []
+      }
+    },
+    {
+      "id": "payer-pay-extra-args",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/pay Receiver 25 ignored",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§eYou have sent §r§a$§r§c25 §r§eto §r§cReceiver§r§e.",
+            "plain": "You have sent $25 to Receiver."
+          }
+        ],
+        "Receiver": [
+          {
+            "formatted": "§eYou have received §r§a$§r§c25 §r§efrom §r§cPayer§r§e.",
+            "plain": "You have received $25 from Payer."
+          }
+        ],
+        "OfflineTarget": []
+      }
+    },
+    {
+      "id": "receiver-balance-after-extra-args",
+      "action": "chat",
+      "player": "Receiver",
+      "command": "/balance",
+      "messages": {
+        "Payer": [],
+        "Receiver": [
+          {
+            "formatted": "§eYou have §r§a$§r§c275§r§e.",
+            "plain": "You have $275."
+          }
+        ],
+        "OfflineTarget": []
+      }
+    },
+    {
+      "id": "quit-offline-target",
+      "action": "disconnect",
+      "player": "OfflineTarget",
+      "messages": {
+        "Payer": [],
+        "Receiver": [],
+        "OfflineTarget": []
+      }
+    },
+    {
+      "id": "payer-pay-offline-success",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/pay OfflineTarget 25",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§eYou have sent §r§a$§r§c25 §r§eto §r§cOfflineTarget§r§e.",
+            "plain": "You have sent $25 to OfflineTarget."
+          }
+        ],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "payer-balance-after-offline-pay",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/balance",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§eYou have §r§a$§r§c100§r§e.",
+            "plain": "You have $100."
+          }
+        ],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "payer-balance-offline-target",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/balance OfflineTarget",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§cOfflineTarget §r§ehas §r§a$§r§c225§r§e.",
+            "plain": "OfflineTarget has $225."
+          }
+        ],
+        "Receiver": []
+      }
+    }
+  ]
+}

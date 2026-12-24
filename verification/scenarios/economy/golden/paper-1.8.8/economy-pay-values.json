@@ -1,0 +1,305 @@
+{
+  "scenario": "economy-pay-values",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-payer",
+      "action": "connect",
+      "player": "Payer",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Payer to §r§6HCF §r§emap 1",
+            "plain": " Welcome Payer to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-receiver",
+      "action": "connect",
+      "player": "Receiver",
+      "messages": {
+        "Payer": [],
+        "Receiver": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Receiver to §r§6HCF §r§emap 1",
+            "plain": " Welcome Receiver to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "payer-pay-zero",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/pay Receiver 0",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§ePlease use §r§cpositive §r§etransaction amount!",
+            "plain": "Please use positive transaction amount!"
+          }
+        ],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "payer-pay-negative",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/pay Receiver -5",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§ePlease use §r§cpositive §r§etransaction amount!",
+            "plain": "Please use positive transaction amount!"
+          }
+        ],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "payer-pay-invalid-text",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/pay Receiver abc",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "payer-pay-invalid-decimal",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/pay Receiver 1.5",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "payer-pay-invalid-overflow",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/pay Receiver 2147483648",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "payer-pay-insufficient",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/pay Receiver 500",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§eYou do not have §r§cenough §r§emoney.",
+            "plain": "You do not have enough money."
+          }
+        ],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "payer-balance-before-all",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/balance",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§eYou have §r§a$§r§c200§r§e.",
+            "plain": "You have $200."
+          }
+        ],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "payer-pay-all",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/pay Receiver all",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§eYou have sent §r§a$§r§c200 §r§eto §r§cReceiver§r§e.",
+            "plain": "You have sent $200 to Receiver."
+          }
+        ],
+        "Receiver": [
+          {
+            "formatted": "§eYou have received §r§a$§r§c200 §r§efrom §r§cPayer§r§e.",
+            "plain": "You have received $200 from Payer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "payer-balance-after-all",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/balance",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§eYou have §r§a$§r§c0§r§e.",
+            "plain": "You have $0."
+          }
+        ],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "receiver-balance-after-all",
+      "action": "chat",
+      "player": "Receiver",
+      "command": "/balance",
+      "messages": {
+        "Payer": [],
+        "Receiver": [
+          {
+            "formatted": "§eYou have §r§a$§r§c400§r§e.",
+            "plain": "You have $400."
+          }
+        ]
+      }
+    },
+    {
+      "id": "payer-pay-all-empty-balance",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/pay Receiver all",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§ePlease use §r§cpositive §r§etransaction amount!",
+            "plain": "Please use positive transaction amount!"
+          }
+        ],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "payer-pay-insufficient-after-all",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/pay Receiver 1",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§eYou do not have §r§cenough §r§emoney.",
+            "plain": "You do not have enough money."
+          }
+        ],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "payer-balance-final",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/balance",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§eYou have §r§a$§r§c0§r§e.",
+            "plain": "You have $0."
+          }
+        ],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "receiver-balance-final",
+      "action": "chat",
+      "player": "Receiver",
+      "command": "/balance",
+      "messages": {
+        "Payer": [],
+        "Receiver": [
+          {
+            "formatted": "§eYou have §r§a$§r§c400§r§e.",
+            "plain": "You have $400."
+          }
+        ]
+      }
+    }
+  ]
+}

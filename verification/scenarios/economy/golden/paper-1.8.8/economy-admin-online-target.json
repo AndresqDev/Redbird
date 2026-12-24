@@ -1,0 +1,617 @@
+{
+  "scenario": "economy-admin-online-target",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-give-100",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy give Player 100",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c300§r§e.",
+            "plain": "Player's balance changed by Admin. New balance: $300."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cAdmin§r§e. New balance: §r§a$§r§c300§r§e.",
+            "plain": "Your balance has been changed by Admin. New balance: $300."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-add-50",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy add Player 50",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c350§r§e.",
+            "plain": "Player's balance changed by Admin. New balance: $350."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cAdmin§r§e. New balance: §r§a$§r§c350§r§e.",
+            "plain": "Your balance has been changed by Admin. New balance: $350."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-remove-25",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy remove Player 25",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c325§r§e.",
+            "plain": "Player's balance changed by Admin. New balance: $325."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cAdmin§r§e. New balance: §r§a$§r§c325§r§e.",
+            "plain": "Your balance has been changed by Admin. New balance: $325."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-set-500",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy set Player 500",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c500§r§e.",
+            "plain": "Player's balance changed by Admin. New balance: $500."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cAdmin§r§e. New balance: §r§a$§r§c500§r§e.",
+            "plain": "Your balance has been changed by Admin. New balance: $500."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-give-negative-100",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy give Player -100",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c600§r§e.",
+            "plain": "Player's balance changed by Admin. New balance: $600."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cAdmin§r§e. New balance: §r§a$§r§c600§r§e.",
+            "plain": "Your balance has been changed by Admin. New balance: $600."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-add-negative-50",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy add Player -50",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c650§r§e.",
+            "plain": "Player's balance changed by Admin. New balance: $650."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cAdmin§r§e. New balance: §r§a$§r§c650§r§e.",
+            "plain": "Your balance has been changed by Admin. New balance: $650."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-remove-negative-25",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy remove Player -25",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c625§r§e.",
+            "plain": "Player's balance changed by Admin. New balance: $625."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cAdmin§r§e. New balance: §r§a$§r§c625§r§e.",
+            "plain": "Your balance has been changed by Admin. New balance: $625."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-set-negative-75",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy set Player -75",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c75§r§e.",
+            "plain": "Player's balance changed by Admin. New balance: $75."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cAdmin§r§e. New balance: §r§a$§r§c75§r§e.",
+            "plain": "Your balance has been changed by Admin. New balance: $75."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-set-999950",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy set Player 999950",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c999950§r§e.",
+            "plain": "Player's balance changed by Admin. New balance: $999950."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cAdmin§r§e. New balance: §r§a$§r§c999950§r§e.",
+            "plain": "Your balance has been changed by Admin. New balance: $999950."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-give-clamp-max",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy give Player 100",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c1000000§r§e.",
+            "plain": "Player's balance changed by Admin. New balance: $1000000."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cAdmin§r§e. New balance: §r§a$§r§c1000000§r§e.",
+            "plain": "Your balance has been changed by Admin. New balance: $1000000."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-add-clamp-max",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy add Player 50",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c1000000§r§e.",
+            "plain": "Player's balance changed by Admin. New balance: $1000000."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cAdmin§r§e. New balance: §r§a$§r§c1000000§r§e.",
+            "plain": "Your balance has been changed by Admin. New balance: $1000000."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-set-clamp-max",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy set Player 2000000",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c1000000§r§e.",
+            "plain": "Player's balance changed by Admin. New balance: $1000000."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cAdmin§r§e. New balance: §r§a$§r§c1000000§r§e.",
+            "plain": "Your balance has been changed by Admin. New balance: $1000000."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-remove-clamp-zero",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy remove Player 2000000",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c0§r§e.",
+            "plain": "Player's balance changed by Admin. New balance: $0."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cAdmin§r§e. New balance: §r§a$§r§c0§r§e.",
+            "plain": "Your balance has been changed by Admin. New balance: $0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-remove-at-zero",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy remove Player 10",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c0§r§e.",
+            "plain": "Player's balance changed by Admin. New balance: $0."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cAdmin§r§e. New balance: §r§a$§r§c0§r§e.",
+            "plain": "Your balance has been changed by Admin. New balance: $0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-set-negative-clamp-max",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy set Player -2000000",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c1000000§r§e.",
+            "plain": "Player's balance changed by Admin. New balance: $1000000."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cAdmin§r§e. New balance: §r§a$§r§c1000000§r§e.",
+            "plain": "Your balance has been changed by Admin. New balance: $1000000."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-set-min-int",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy set Player -2147483648",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c-2147483648§r§e.",
+            "plain": "Player's balance changed by Admin. New balance: $-2147483648."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cAdmin§r§e. New balance: §r§a$§r§c-2147483648§r§e.",
+            "plain": "Your balance has been changed by Admin. New balance: $-2147483648."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-balance-min-int",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/balance Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer §r§ehas §r§a$§r§c-2147483648§r§e.",
+            "plain": "Player has $-2147483648."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-set-final-750",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy set Player 750",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c750§r§e.",
+            "plain": "Player's balance changed by Admin. New balance: $750."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cAdmin§r§e. New balance: §r§a$§r§c750§r§e.",
+            "plain": "Your balance has been changed by Admin. New balance: $750."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-balance-final",
+      "action": "chat",
+      "player": "Player",
+      "command": "/balance",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§a$§r§c750§r§e.",
+            "plain": "You have $750."
+          }
+        ]
+      }
+    },
+    {
+      "id": "quit-player",
+      "action": "disconnect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "profile-after-quit",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/a01e3843-e521-3998-958a-f459800e4d11.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "a01e3843-e521-3998-958a-f459800e4d11",
+        "name": "Player",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 750,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "profile-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/a01e3843-e521-3998-958a-f459800e4d11.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "a01e3843-e521-3998-958a-f459800e4d11",
+        "name": "Player",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 750,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {}
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "profile-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/a01e3843-e521-3998-958a-f459800e4d11.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "a01e3843-e521-3998-958a-f459800e4d11",
+        "name": "Player",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 750,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {}
+    },
+    {
+      "id": "rejoin-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-balance-after-restart",
+      "action": "chat",
+      "player": "Player",
+      "command": "/balance",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have §r§a$§r§c750§r§e.",
+            "plain": "You have $750."
+          }
+        ]
+      }
+    }
+  ]
+}

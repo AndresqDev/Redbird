@@ -1,0 +1,286 @@
+{
+  "scenario": "economy-balance-read",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-target",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-balance-self",
+      "action": "chat",
+      "player": "Player",
+      "command": "/balance",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§a$§r§c200§r§e.",
+            "plain": "You have $200."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-bal-self",
+      "action": "chat",
+      "player": "Player",
+      "command": "/bal",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§a$§r§c200§r§e.",
+            "plain": "You have $200."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-money-self",
+      "action": "chat",
+      "player": "Player",
+      "command": "/money",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§a$§r§c200§r§e.",
+            "plain": "You have $200."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-balance-online-player",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/balance Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer §r§ehas §r§a$§r§c200§r§e.",
+            "plain": "Player has $200."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-balance-online-target-extra",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/balance Target extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cTarget §r§ehas §r§a$§r§c200§r§e.",
+            "plain": "Target has $200."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-balance-never-played",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/balance Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§ehas never played before!",
+            "plain": "Player Ghost has never played before!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-balance-no-args",
+      "action": "rcon",
+      "command": "balance",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-balance-target",
+      "action": "rcon",
+      "command": "balance Player",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "quit-target",
+      "action": "disconnect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-balance-offline-target",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/balance Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cTarget §r§ehas §r§a$§r§c200§r§e.",
+            "plain": "Target has $200."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-balance-offline-target",
+      "action": "rcon",
+      "command": "balance Target",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    }
+  ]
+}

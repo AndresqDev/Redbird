@@ -1,0 +1,717 @@
+{
+  "scenario": "economy-pay-persistence",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-payer",
+      "action": "connect",
+      "player": "Payer",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Payer to §r§6HCF §r§emap 1",
+            "plain": " Welcome Payer to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-receiver",
+      "action": "connect",
+      "player": "Receiver",
+      "messages": {
+        "Payer": [],
+        "Receiver": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Receiver to §r§6HCF §r§emap 1",
+            "plain": " Welcome Receiver to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-offline-target",
+      "action": "connect",
+      "player": "OfflineTarget",
+      "messages": {
+        "Payer": [],
+        "Receiver": [],
+        "OfflineTarget": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome OfflineTarget to §r§6HCF §r§emap 1",
+            "plain": " Welcome OfflineTarget to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "offline-target-initial-balance",
+      "action": "chat",
+      "player": "OfflineTarget",
+      "command": "/balance",
+      "messages": {
+        "Payer": [],
+        "Receiver": [],
+        "OfflineTarget": [
+          {
+            "formatted": "§eYou have §r§a$§r§c200§r§e.",
+            "plain": "You have $200."
+          }
+        ]
+      }
+    },
+    {
+      "id": "quit-offline-target-before-pay",
+      "action": "disconnect",
+      "player": "OfflineTarget",
+      "messages": {
+        "Payer": [],
+        "Receiver": [],
+        "OfflineTarget": []
+      }
+    },
+    {
+      "id": "offline-profile-before-pay",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/13e5522c-9b75-3753-b523-6747a2c5162d.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "13e5522c-9b75-3753-b523-6747a2c5162d",
+        "name": "OfflineTarget",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {
+        "Payer": [],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "payer-pay-online",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/pay Receiver 40",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§eYou have sent §r§a$§r§c40 §r§eto §r§cReceiver§r§e.",
+            "plain": "You have sent $40 to Receiver."
+          }
+        ],
+        "Receiver": [
+          {
+            "formatted": "§eYou have received §r§a$§r§c40 §r§efrom §r§cPayer§r§e.",
+            "plain": "You have received $40 from Payer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "payer-pay-offline",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/pay OfflineTarget 30",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§eYou have sent §r§a$§r§c30 §r§eto §r§cOfflineTarget§r§e.",
+            "plain": "You have sent $30 to OfflineTarget."
+          }
+        ],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "payer-balance-after-pays",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/balance",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§eYou have §r§a$§r§c130§r§e.",
+            "plain": "You have $130."
+          }
+        ],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "receiver-balance-after-pay",
+      "action": "chat",
+      "player": "Receiver",
+      "command": "/balance",
+      "messages": {
+        "Payer": [],
+        "Receiver": [
+          {
+            "formatted": "§eYou have §r§a$§r§c240§r§e.",
+            "plain": "You have $240."
+          }
+        ]
+      }
+    },
+    {
+      "id": "payer-balance-offline-cached",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/balance OfflineTarget",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§cOfflineTarget §r§ehas §r§a$§r§c230§r§e.",
+            "plain": "OfflineTarget has $230."
+          }
+        ],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "offline-profile-before-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/13e5522c-9b75-3753-b523-6747a2c5162d.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "13e5522c-9b75-3753-b523-6747a2c5162d",
+        "name": "OfflineTarget",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {
+        "Payer": [],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "quit-payer",
+      "action": "disconnect",
+      "player": "Payer",
+      "messages": {
+        "Payer": [],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "quit-receiver",
+      "action": "disconnect",
+      "player": "Receiver",
+      "messages": {
+        "Receiver": []
+      }
+    },
+    {
+      "id": "payer-profile-after-quit",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/ad24a3ae-be1f-342c-ba7c-ead5009fbb6e.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "ad24a3ae-be1f-342c-ba7c-ead5009fbb6e",
+        "name": "Payer",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 130,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {}
+    },
+    {
+      "id": "receiver-profile-after-quit",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/6be697de-9873-323c-8d40-158b913974b6.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "6be697de-9873-323c-8d40-158b913974b6",
+        "name": "Receiver",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 240,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {}
+    },
+    {
+      "id": "offline-profile-after-online-quits",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/13e5522c-9b75-3753-b523-6747a2c5162d.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "13e5522c-9b75-3753-b523-6747a2c5162d",
+        "name": "OfflineTarget",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {}
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [],
+      "exitCode": 0
+    },
+    {
+      "id": "payer-profile-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/ad24a3ae-be1f-342c-ba7c-ead5009fbb6e.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "ad24a3ae-be1f-342c-ba7c-ead5009fbb6e",
+        "name": "Payer",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 130,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {}
+    },
+    {
+      "id": "receiver-profile-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/6be697de-9873-323c-8d40-158b913974b6.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "6be697de-9873-323c-8d40-158b913974b6",
+        "name": "Receiver",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 240,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {}
+    },
+    {
+      "id": "offline-profile-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/13e5522c-9b75-3753-b523-6747a2c5162d.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "13e5522c-9b75-3753-b523-6747a2c5162d",
+        "name": "OfflineTarget",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 230,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {}
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "payer-profile-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/ad24a3ae-be1f-342c-ba7c-ead5009fbb6e.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "ad24a3ae-be1f-342c-ba7c-ead5009fbb6e",
+        "name": "Payer",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 130,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {}
+    },
+    {
+      "id": "receiver-profile-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/6be697de-9873-323c-8d40-158b913974b6.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "6be697de-9873-323c-8d40-158b913974b6",
+        "name": "Receiver",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 240,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {}
+    },
+    {
+      "id": "offline-profile-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/13e5522c-9b75-3753-b523-6747a2c5162d.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "13e5522c-9b75-3753-b523-6747a2c5162d",
+        "name": "OfflineTarget",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 230,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {}
+    },
+    {
+      "id": "rejoin-payer",
+      "action": "connect",
+      "player": "Payer",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Payer to §r§6HCF §r§emap 1",
+            "plain": " Welcome Payer to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "rejoin-receiver",
+      "action": "connect",
+      "player": "Receiver",
+      "messages": {
+        "Payer": [],
+        "Receiver": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Receiver to §r§6HCF §r§emap 1",
+            "plain": " Welcome Receiver to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "rejoin-offline-target",
+      "action": "connect",
+      "player": "OfflineTarget",
+      "messages": {
+        "Payer": [],
+        "Receiver": [],
+        "OfflineTarget": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome OfflineTarget to §r§6HCF §r§emap 1",
+            "plain": " Welcome OfflineTarget to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "payer-balance-after-restart",
+      "action": "chat",
+      "player": "Payer",
+      "command": "/balance",
+      "messages": {
+        "Payer": [
+          {
+            "formatted": "§eYou have §r§a$§r§c130§r§e.",
+            "plain": "You have $130."
+          }
+        ],
+        "Receiver": [],
+        "OfflineTarget": []
+      }
+    },
+    {
+      "id": "receiver-balance-after-restart",
+      "action": "chat",
+      "player": "Receiver",
+      "command": "/balance",
+      "messages": {
+        "Payer": [],
+        "Receiver": [
+          {
+            "formatted": "§eYou have §r§a$§r§c240§r§e.",
+            "plain": "You have $240."
+          }
+        ],
+        "OfflineTarget": []
+      }
+    },
+    {
+      "id": "offline-target-balance-after-restart",
+      "action": "chat",
+      "player": "OfflineTarget",
+      "command": "/balance",
+      "messages": {
+        "Payer": [],
+        "Receiver": [],
+        "OfflineTarget": [
+          {
+            "formatted": "§eYou have §r§a$§r§c230§r§e.",
+            "plain": "You have $230."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,402 @@
+{
+  "scenario": "economy-admin-offline-target",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-offline-target",
+      "action": "connect",
+      "player": "OfflineTarget",
+      "messages": {
+        "Admin": [],
+        "OfflineTarget": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome OfflineTarget to §r§6HCF §r§emap 1",
+            "plain": " Welcome OfflineTarget to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "offline-target-initial-balance",
+      "action": "chat",
+      "player": "OfflineTarget",
+      "command": "/balance",
+      "messages": {
+        "Admin": [],
+        "OfflineTarget": [
+          {
+            "formatted": "§eYou have §r§a$§r§c200§r§e.",
+            "plain": "You have $200."
+          }
+        ]
+      }
+    },
+    {
+      "id": "quit-offline-target",
+      "action": "disconnect",
+      "player": "OfflineTarget",
+      "messages": {
+        "Admin": [],
+        "OfflineTarget": []
+      }
+    },
+    {
+      "id": "profile-offline-after-quit",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/13e5522c-9b75-3753-b523-6747a2c5162d.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "13e5522c-9b75-3753-b523-6747a2c5162d",
+        "name": "OfflineTarget",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "admin-give-offline",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy give OfflineTarget 100",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cOfflineTarget's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c300§r§e.",
+            "plain": "OfflineTarget's balance changed by Admin. New balance: $300."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-add-offline",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy add OfflineTarget 50",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cOfflineTarget's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c350§r§e.",
+            "plain": "OfflineTarget's balance changed by Admin. New balance: $350."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-remove-offline",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy remove OfflineTarget 25",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cOfflineTarget's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c325§r§e.",
+            "plain": "OfflineTarget's balance changed by Admin. New balance: $325."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-set-offline",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy set OfflineTarget 500",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cOfflineTarget's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c500§r§e.",
+            "plain": "OfflineTarget's balance changed by Admin. New balance: $500."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-give-negative-offline",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy give OfflineTarget -100",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cOfflineTarget's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c600§r§e.",
+            "plain": "OfflineTarget's balance changed by Admin. New balance: $600."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-remove-negative-offline",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy remove OfflineTarget -100",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cOfflineTarget's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c500§r§e.",
+            "plain": "OfflineTarget's balance changed by Admin. New balance: $500."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-set-negative-offline",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy set OfflineTarget -250",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cOfflineTarget's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c250§r§e.",
+            "plain": "OfflineTarget's balance changed by Admin. New balance: $250."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-balance-offline-cached",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/balance OfflineTarget",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cOfflineTarget §r§ehas §r§a$§r§c250§r§e.",
+            "plain": "OfflineTarget has $250."
+          }
+        ]
+      }
+    },
+    {
+      "id": "profile-offline-before-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/13e5522c-9b75-3753-b523-6747a2c5162d.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "13e5522c-9b75-3753-b523-6747a2c5162d",
+        "name": "OfflineTarget",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "profile-offline-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/13e5522c-9b75-3753-b523-6747a2c5162d.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "13e5522c-9b75-3753-b523-6747a2c5162d",
+        "name": "OfflineTarget",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 250,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {}
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "profile-offline-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/13e5522c-9b75-3753-b523-6747a2c5162d.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "13e5522c-9b75-3753-b523-6747a2c5162d",
+        "name": "OfflineTarget",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 250,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {}
+    },
+    {
+      "id": "rejoin-offline-target",
+      "action": "connect",
+      "player": "OfflineTarget",
+      "messages": {
+        "OfflineTarget": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome OfflineTarget to §r§6HCF §r§emap 1",
+            "plain": " Welcome OfflineTarget to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "offline-target-balance-after-restart",
+      "action": "chat",
+      "player": "OfflineTarget",
+      "command": "/balance",
+      "messages": {
+        "OfflineTarget": [
+          {
+            "formatted": "§eYou have §r§a$§r§c250§r§e.",
+            "plain": "You have $250."
+          }
+        ]
+      }
+    }
+  ]
+}

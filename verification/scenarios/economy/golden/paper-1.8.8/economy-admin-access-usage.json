@@ -1,0 +1,399 @@
+{
+  "scenario": "economy-admin-access-usage",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-economy-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/economy give Player 10",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-eco-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/eco give Player 10",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-econ-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/econ give Player 10",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-economy-permission",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.economy",
+      "output": "grant lazarus.economy for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-economy-usage-no-args",
+      "action": "chat",
+      "player": "Player",
+      "command": "/economy",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lEconomy management",
+            "plain": " Economy management"
+          },
+          {
+            "formatted": "  §e/economy add <player> <amount>",
+            "plain": "  /economy add <player> <amount>"
+          },
+          {
+            "formatted": "  §e/economy remove <player> <amount>",
+            "plain": "  /economy remove <player> <amount>"
+          },
+          {
+            "formatted": "  §e/economy set <player> <amount>",
+            "plain": "  /economy set <player> <amount>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-economy-usage-short-args",
+      "action": "chat",
+      "player": "Player",
+      "command": "/eco give Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lEconomy management",
+            "plain": " Economy management"
+          },
+          {
+            "formatted": "  §e/economy add <player> <amount>",
+            "plain": "  /economy add <player> <amount>"
+          },
+          {
+            "formatted": "  §e/economy remove <player> <amount>",
+            "plain": "  /economy remove <player> <amount>"
+          },
+          {
+            "formatted": "  §e/economy set <player> <amount>",
+            "plain": "  /economy set <player> <amount>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-economy-invalid-number",
+      "action": "chat",
+      "player": "Player",
+      "command": "/economy give Player abc",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-economy-invalid-decimal",
+      "action": "chat",
+      "player": "Player",
+      "command": "/economy set Player 1.5",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-economy-unknown-action",
+      "action": "chat",
+      "player": "Player",
+      "command": "/economy bogus Player 10",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lEconomy management",
+            "plain": " Economy management"
+          },
+          {
+            "formatted": "  §e/economy add <player> <amount>",
+            "plain": "  /economy add <player> <amount>"
+          },
+          {
+            "formatted": "  §e/economy remove <player> <amount>",
+            "plain": "  /economy remove <player> <amount>"
+          },
+          {
+            "formatted": "  §e/economy set <player> <amount>",
+            "plain": "  /economy set <player> <amount>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-economy-unknown-target",
+      "action": "chat",
+      "player": "Player",
+      "command": "/economy give Ghost 10",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§ehas never played before!",
+            "plain": "Player Ghost has never played before!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-economy-usage",
+      "action": "rcon",
+      "command": "economy",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-economy-give",
+      "action": "rcon",
+      "command": "economy give Player 10",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cRcon§r§e. New balance: §r§a$§r§c210§r§e.",
+            "plain": "Your balance has been changed by Rcon. New balance: $210."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-balance-after-console-give",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/balance Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer §r§ehas §r§a$§r§c210§r§e.",
+            "plain": "Player has $210."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-eco-add",
+      "action": "rcon",
+      "command": "eco add Player 5",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cRcon§r§e. New balance: §r§a$§r§c215§r§e.",
+            "plain": "Your balance has been changed by Rcon. New balance: $215."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-balance-after-console-add",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/balance Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer §r§ehas §r§a$§r§c215§r§e.",
+            "plain": "Player has $215."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-econ-remove",
+      "action": "rcon",
+      "command": "econ remove Player 5",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cRcon§r§e. New balance: §r§a$§r§c210§r§e.",
+            "plain": "Your balance has been changed by Rcon. New balance: $210."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-balance-after-console-remove",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/balance Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer §r§ehas §r§a$§r§c210§r§e.",
+            "plain": "Player has $210."
+          }
+        ],
+        "Player": []
+      }
+    }
+  ]
+}
