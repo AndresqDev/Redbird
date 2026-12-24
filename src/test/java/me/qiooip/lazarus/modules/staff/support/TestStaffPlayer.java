@@ -3,22 +3,17 @@ package me.qiooip.lazarus.modules.staff.support;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.Statistic;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
-import org.bukkit.potion.PotionEffect;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
@@ -41,7 +36,6 @@ public final class TestStaffPlayer {
     private final List<Inventory> openedInventories = new ArrayList<>();
     private final Set<Player> hidden = new HashSet<>();
     private final List<Entity> teleportedEntities = new ArrayList<>();
-    private final List<PotionEffect> effects = new ArrayList<>();
     private final Player player;
     private final PlayerInventory inventory;
     private final Player.Spigot spigot;
@@ -54,9 +48,6 @@ public final class TestStaffPlayer {
     private boolean collidesWithEntities = true;
     private int closeInventoryCalls;
     private int updateInventoryCalls;
-    private int playTime;
-    private double health = 20.0D;
-    private int foodLevel = 20;
 
     @SuppressWarnings("unchecked")
     public TestStaffPlayer(String name, World world) {
@@ -139,10 +130,6 @@ public final class TestStaffPlayer {
             return null;
         }).when(this.player).setItemInHand(any(ItemStack.class));
         when(this.player.isSneaking()).thenAnswer(invocation -> this.sneaking);
-        when(this.player.getHealth()).thenAnswer(invocation -> this.health);
-        when(this.player.getFoodLevel()).thenAnswer(invocation -> this.foodLevel);
-        when(this.player.getActivePotionEffects()).thenAnswer(invocation -> new ArrayList<>(this.effects));
-        when(this.player.getStatistic(any(Statistic.class))).thenAnswer(invocation -> this.playTime);
 
         when(this.inventory.getContents()).thenAnswer(invocation -> Arrays.copyOf(this.contents, this.contents.length));
         doAnswer(invocation -> {
@@ -237,27 +224,6 @@ public final class TestStaffPlayer {
 
     public TestStaffPlayer sneaking(boolean sneaking) {
         this.sneaking = sneaking;
-        return this;
-    }
-
-    public TestStaffPlayer playTime(int ticks) {
-        this.playTime = ticks;
-        return this;
-    }
-
-    public TestStaffPlayer health(double health) {
-        this.health = health;
-        return this;
-    }
-
-    public TestStaffPlayer foodLevel(int foodLevel) {
-        this.foodLevel = foodLevel;
-        return this;
-    }
-
-    public TestStaffPlayer effects(PotionEffect... values) {
-        this.effects.clear();
-        this.effects.addAll(Arrays.asList(values));
         return this;
     }
 

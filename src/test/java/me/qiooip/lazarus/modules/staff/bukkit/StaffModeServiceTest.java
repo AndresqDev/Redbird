@@ -10,6 +10,7 @@ import me.qiooip.lazarus.modules.staff.support.FakeStaffPlayers;
 import me.qiooip.lazarus.modules.staff.support.FakeStaffScheduler;
 import me.qiooip.lazarus.modules.staff.support.FakeStaffSettings;
 import me.qiooip.lazarus.modules.staff.support.FakeStaffTabRelations;
+import me.qiooip.lazarus.modules.staff.support.FakeStaffTargetStats;
 import me.qiooip.lazarus.modules.staff.support.FakeVanishApi;
 import me.qiooip.lazarus.modules.staff.support.RecordingListenerRegistrar;
 import me.qiooip.lazarus.modules.staff.support.TestBukkitServer;
@@ -52,6 +53,7 @@ class StaffModeServiceTest {
     private FakeVanishApi vanishApi;
     private FakeStaffCapzones capzones;
     private FakeStaffTabRelations tabRelations;
+    private FakeStaffTargetStats targetStats;
     private FakeStaffEvents events;
     private FakeStaffScheduler scheduler;
     private RecordingListenerRegistrar listeners;
@@ -74,6 +76,7 @@ class StaffModeServiceTest {
         this.vanishApi = new FakeVanishApi();
         this.capzones = new FakeStaffCapzones();
         this.tabRelations = new FakeStaffTabRelations();
+        this.targetStats = new FakeStaffTargetStats();
         this.events = new FakeStaffEvents();
         this.scheduler = new FakeStaffScheduler();
         this.listeners = new RecordingListenerRegistrar();
@@ -91,7 +94,7 @@ class StaffModeServiceTest {
             .addItem(new StaffItemConfig(8, "randomteleport", "RANDOM_TELEPORT", null, this.randomTeleport))
             .addItem(new StaffItemConfig(7, "ss <player>", "FREEZE", null, this.freeze));
         this.service = new StaffModeService(this.settings, this.messages, this.players, this.vanishApi,
-            this.capzones, this.tabRelations, this.events, this.scheduler, this.listeners);
+            this.capzones, this.tabRelations, this.targetStats, this.events, this.scheduler, this.listeners);
     }
 
     @AfterEach
@@ -309,13 +312,13 @@ class StaffModeServiceTest {
         List<PotionEffect> effects = Arrays.asList(
             effect("SPEED", 1, 600),
             effect("CUSTOM", 0, 40));
+        this.targetStats.health = 15.7D;
+        this.targetStats.foodLevel = 12;
+        this.targetStats.playTimeTicks = 72000;
+        this.targetStats.effects.addAll(effects);
         TestStaffPlayer target = new TestStaffPlayer("Target", this.world)
             .contents(this.teleporter, this.inspect)
-            .armor(this.freeze)
-            .health(15.7D)
-            .foodLevel(12)
-            .playTime(72000)
-            .effects(effects.toArray(new PotionEffect[0]));
+            .armor(this.freeze);
         TestStaffPlayer inspector = new TestStaffPlayer("Inspector", this.world);
         this.start();
 

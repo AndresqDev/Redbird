@@ -8,6 +8,7 @@ import me.qiooip.lazarus.modules.staff.support.FakeStaffPlayers;
 import me.qiooip.lazarus.modules.staff.support.FakeStaffScheduler;
 import me.qiooip.lazarus.modules.staff.support.FakeStaffSettings;
 import me.qiooip.lazarus.modules.staff.support.FakeStaffTabRelations;
+import me.qiooip.lazarus.modules.staff.support.FakeStaffTargetStats;
 import me.qiooip.lazarus.modules.staff.support.FakeVanishApi;
 import me.qiooip.lazarus.modules.staff.support.RecordingListenerRegistrar;
 import me.qiooip.lazarus.modules.staff.support.TestBukkitServer;
@@ -90,8 +91,8 @@ class StaffModeEventsTest {
             .addItem(new StaffItemConfig(1, "invinspect <player>", "INV_INSPECT", null, this.inspect))
             .addItem(new StaffItemConfig(8, "randomteleport", "RANDOM_TELEPORT", null, this.randomTeleport));
         this.service = new StaffModeService(settings, this.messages, this.players, vanishApi,
-            new FakeStaffCapzones(), new FakeStaffTabRelations(), new FakeStaffEvents(),
-            this.scheduler, new RecordingListenerRegistrar());
+            new FakeStaffCapzones(), new FakeStaffTabRelations(), new FakeStaffTargetStats(),
+            new FakeStaffEvents(), this.scheduler, new RecordingListenerRegistrar());
         this.player = new TestStaffPlayer("Admin", this.world).permission("lazarus.staffmode");
         this.target = new TestStaffPlayer("Target", this.world);
         this.players.add(this.player);

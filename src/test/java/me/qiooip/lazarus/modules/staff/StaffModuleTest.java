@@ -20,6 +20,7 @@ import me.qiooip.lazarus.modules.staff.support.FakeStaffPlayers;
 import me.qiooip.lazarus.modules.staff.support.FakeStaffScheduler;
 import me.qiooip.lazarus.modules.staff.support.FakeStaffSettings;
 import me.qiooip.lazarus.modules.staff.support.FakeStaffTabRelations;
+import me.qiooip.lazarus.modules.staff.support.FakeStaffTargetStats;
 import me.qiooip.lazarus.modules.staff.support.RecordingCommandRegistrar;
 import me.qiooip.lazarus.modules.staff.support.RecordingListenerRegistrar;
 import me.qiooip.lazarus.modules.staff.support.TestBukkitServer;
@@ -60,6 +61,7 @@ class StaffModuleTest {
     private FakeStaffBroadcasts broadcasts;
     private FakeStaffCapzones capzones;
     private FakeStaffTabRelations tabRelations;
+    private FakeStaffTargetStats targetStats;
     private FakeStaffEvents events;
     private FakeStaffScheduler scheduler;
     private FakeStaffClickableBlocks clickableBlocks;
@@ -79,6 +81,7 @@ class StaffModuleTest {
         this.broadcasts = new FakeStaffBroadcasts();
         this.capzones = new FakeStaffCapzones();
         this.tabRelations = new FakeStaffTabRelations();
+        this.targetStats = new FakeStaffTargetStats();
         this.events = new FakeStaffEvents();
         this.scheduler = new FakeStaffScheduler();
         this.clickableBlocks = new FakeStaffClickableBlocks();
@@ -99,7 +102,8 @@ class StaffModuleTest {
 
     private StaffModule newModule() {
         return new StaffModule(this.settings, this.messages, this.players, this.broadcasts, this.capzones,
-            this.tabRelations, this.events, this.scheduler, this.clickableBlocks, this.listeners, this.commands);
+            this.tabRelations, this.targetStats, this.events, this.scheduler, this.clickableBlocks,
+            this.listeners, this.commands);
     }
 
     @Test

@@ -121,6 +121,7 @@ public final class TestBukkitServer implements AutoCloseable {
             lore[0] = value == null ? null : new ArrayList<>(value);
             return null;
         }).when(meta).setLore(any());
+        when(meta.clone()).thenReturn(meta);
 
         return meta;
     }
