@@ -1,0 +1,200 @@
+{
+  "scenario": "loot-list-default-async",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "loot-file-initial",
+      "action": "state",
+      "path": "plugins/Lazarus/games/loot.json",
+      "kind": "loot",
+      "exists": true,
+      "empty": true,
+      "entries": [],
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-list-default",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lLoot List",
+            "plain": " Loot List"
+          },
+          {
+            "formatted": "  §c- §r§aConquest §r§7(1 items), Reward amount: §r§31",
+            "plain": "  - Conquest (1 items), Reward amount: 1"
+          },
+          {
+            "formatted": "  §c- §r§aDTC §r§7(1 items), Reward amount: §r§31",
+            "plain": "  - DTC (1 items), Reward amount: 1"
+          },
+          {
+            "formatted": "  §c- §r§aEnderDragon §r§7(1 items), Reward amount: §r§31",
+            "plain": "  - EnderDragon (1 items), Reward amount: 1"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-list-default",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lLoot List",
+            "plain": " Loot List"
+          },
+          {
+            "formatted": "  §c- §r§aConquest §r§7(1 items), Reward amount: §r§31",
+            "plain": "  - Conquest (1 items), Reward amount: 1"
+          },
+          {
+            "formatted": "  §c- §r§aDTC §r§7(1 items), Reward amount: §r§31",
+            "plain": "  - DTC (1 items), Reward amount: 1"
+          },
+          {
+            "formatted": "  §c- §r§aEnderDragon §r§7(1 items), Reward amount: §r§31",
+            "plain": "  - EnderDragon (1 items), Reward amount: 1"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-list-default",
+      "action": "rcon",
+      "command": "loot list",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "loot-file-after-list",
+      "action": "state",
+      "path": "plugins/Lazarus/games/loot.json",
+      "kind": "loot",
+      "exists": true,
+      "empty": true,
+      "entries": [],
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    }
+  ]
+}

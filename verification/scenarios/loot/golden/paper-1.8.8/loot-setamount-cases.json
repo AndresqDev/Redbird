@@ -1,0 +1,331 @@
+{
+  "scenario": "loot-setamount-cases",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "LOOT.DEFAULT_REWARD_AMOUNT": 9
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-default-amount",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lLoot List",
+            "plain": " Loot List"
+          },
+          {
+            "formatted": "  §c- §r§aConquest §r§7(1 items), Reward amount: §r§39",
+            "plain": "  - Conquest (1 items), Reward amount: 9"
+          },
+          {
+            "formatted": "  §c- §r§aDTC §r§7(1 items), Reward amount: §r§39",
+            "plain": "  - DTC (1 items), Reward amount: 9"
+          },
+          {
+            "formatted": "  §c- §r§aEnderDragon §r§7(1 items), Reward amount: §r§39",
+            "plain": "  - EnderDragon (1 items), Reward amount: 9"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "setamount-no-args",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot setamount",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§7Usage: §r§e/§r§7loot setamount §r§e<§r§7loot§r§e> <§r§7amount§r§e>",
+            "plain": "[Loot] Usage: /loot setamount <loot> <amount>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "setamount-missing-amount",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot setamount Conquest",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§7Usage: §r§e/§r§7loot setamount §r§e<§r§7loot§r§e> <§r§7amount§r§e>",
+            "plain": "[Loot] Usage: /loot setamount <loot> <amount>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "setamount-unknown-loot",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot setamount UnknownLoot 5",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§7Loot §r§eUnknownLoot §r§7doesn't exist.",
+            "plain": "[Loot] Loot UnknownLoot doesn't exist."
+          }
+        ]
+      }
+    },
+    {
+      "id": "setamount-non-number",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot setamount Conquest abc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "[Loot] Please use a valid integer value."
+          }
+        ]
+      }
+    },
+    {
+      "id": "setamount-decimal",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot setamount Conquest 1.5",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "[Loot] Please use a valid integer value."
+          }
+        ]
+      }
+    },
+    {
+      "id": "setamount-negative-five",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot setamount Conquest -5",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§eConquest's §r§7reward amount set to §r§b-5§r§7.",
+            "plain": "[Loot] Conquest's reward amount set to -5."
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-after-negative-five",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lLoot List",
+            "plain": " Loot List"
+          },
+          {
+            "formatted": "  §c- §r§aConquest §r§7(1 items), Reward amount: §r§35",
+            "plain": "  - Conquest (1 items), Reward amount: 5"
+          },
+          {
+            "formatted": "  §c- §r§aDTC §r§7(1 items), Reward amount: §r§39",
+            "plain": "  - DTC (1 items), Reward amount: 9"
+          },
+          {
+            "formatted": "  §c- §r§aEnderDragon §r§7(1 items), Reward amount: §r§39",
+            "plain": "  - EnderDragon (1 items), Reward amount: 9"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "setamount-negative-one",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot setamount Conquest -1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§eConquest's §r§7reward amount set to §r§b-1§r§7.",
+            "plain": "[Loot] Conquest's reward amount set to -1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-after-negative-one",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lLoot List",
+            "plain": " Loot List"
+          },
+          {
+            "formatted": "  §c- §r§aConquest §r§7(1 items), Reward amount: §r§31",
+            "plain": "  - Conquest (1 items), Reward amount: 1"
+          },
+          {
+            "formatted": "  §c- §r§aDTC §r§7(1 items), Reward amount: §r§39",
+            "plain": "  - DTC (1 items), Reward amount: 9"
+          },
+          {
+            "formatted": "  §c- §r§aEnderDragon §r§7(1 items), Reward amount: §r§39",
+            "plain": "  - EnderDragon (1 items), Reward amount: 9"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "setamount-zero",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot setamount DTC 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§eDTC's §r§7reward amount set to §r§b0§r§7.",
+            "plain": "[Loot] DTC's reward amount set to 0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "setamount-lowercase-extra",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot setamount enderdragon 7 ignored",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§eEnderDragon's §r§7reward amount set to §r§b7§r§7.",
+            "plain": "[Loot] EnderDragon's reward amount set to 7."
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-after-setamounts",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lLoot List",
+            "plain": " Loot List"
+          },
+          {
+            "formatted": "  §c- §r§aConquest §r§7(1 items), Reward amount: §r§31",
+            "plain": "  - Conquest (1 items), Reward amount: 1"
+          },
+          {
+            "formatted": "  §c- §r§aDTC §r§7(1 items), Reward amount: §r§30",
+            "plain": "  - DTC (1 items), Reward amount: 0"
+          },
+          {
+            "formatted": "  §c- §r§aEnderDragon §r§7(1 items), Reward amount: §r§37",
+            "plain": "  - EnderDragon (1 items), Reward amount: 7"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "loot-file-while-running",
+      "action": "state",
+      "path": "plugins/Lazarus/games/loot.json",
+      "kind": "loot",
+      "exists": true,
+      "empty": true,
+      "entries": [],
+      "messages": {
+        "Admin": []
+      }
+    }
+  ]
+}

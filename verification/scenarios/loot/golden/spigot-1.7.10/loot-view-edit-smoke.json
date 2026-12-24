@@ -1,0 +1,281 @@
+{
+  "scenario": "loot-view-edit-smoke",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-view-no-args",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot view",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§7Usage: §r§e/§r§7loot view §r§e<§r§7loot§r§e>",
+            "plain": "[Loot] Usage: /loot view <loot>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-view-unknown-loot",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot view UnknownLoot",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§7Loot §r§eUnknownLoot §r§7doesn't exist.",
+            "plain": "[Loot] Loot UnknownLoot doesn't exist."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-view-valid-lowercase",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot view conquest",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "player-online-after-view",
+      "action": "rcon",
+      "command": "rbh online",
+      "output": "Online: Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "quit-player-after-view",
+      "action": "disconnect",
+      "player": "Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "console-view-no-args",
+      "action": "rcon",
+      "command": "loot view",
+      "output": "§8[§b§lLoot§8] §7Usage: §e/§7loot view §e<§7loot§e>",
+      "messages": {}
+    },
+    {
+      "id": "console-view-unknown",
+      "action": "rcon",
+      "command": "loot view UnknownLoot",
+      "output": "§8[§b§lLoot§8] §7Loot §eUnknownLoot §7doesn't exist.",
+      "messages": {}
+    },
+    {
+      "id": "console-view-valid",
+      "action": "rcon",
+      "command": "loot view Conquest",
+      "output": "",
+      "messages": {}
+    },
+    {
+      "id": "console-edit-no-args",
+      "action": "rcon",
+      "command": "loot edit",
+      "output": "§8[§b§lLoot§8] §7Usage: §e/§7loot edit §e<§7loot§e>",
+      "messages": {}
+    },
+    {
+      "id": "console-edit-unknown",
+      "action": "rcon",
+      "command": "loot edit UnknownLoot",
+      "output": "§8[§b§lLoot§8] §7Loot §eUnknownLoot §7doesn't exist.",
+      "messages": {}
+    },
+    {
+      "id": "console-edit-valid",
+      "action": "rcon",
+      "command": "loot edit Conquest",
+      "output": "",
+      "messages": {}
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-edit-no-args",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot edit",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§7Usage: §r§e/§r§7loot edit §r§e<§r§7loot§r§e>",
+            "plain": "[Loot] Usage: /loot edit <loot>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-edit-unknown-loot",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot edit UnknownLoot",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§7Loot §r§eUnknownLoot §r§7doesn't exist.",
+            "plain": "[Loot] Loot UnknownLoot doesn't exist."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-edit-valid-lowercase",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot edit conquest",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "admin-online-after-edit",
+      "action": "rcon",
+      "command": "rbh online",
+      "output": "Online: Admin",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "loot-file-while-editing",
+      "action": "state",
+      "path": "plugins/Lazarus/games/loot.json",
+      "kind": "loot",
+      "exists": true,
+      "empty": true,
+      "entries": [],
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "stop-while-editing",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "loot-file-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/games/loot.json",
+      "kind": "loot",
+      "exists": true,
+      "empty": false,
+      "entries": [
+        {
+          "name": "Conquest",
+          "amount": -1,
+          "itemsBase64Length": 584
+        },
+        {
+          "name": "DTC",
+          "amount": -1,
+          "itemsBase64Length": 584
+        },
+        {
+          "name": "EnderDragon",
+          "amount": -1,
+          "itemsBase64Length": 584
+        }
+      ],
+      "messages": {}
+    }
+  ]
+}

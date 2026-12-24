@@ -1,0 +1,206 @@
+{
+  "scenario": "loot-clear-cases",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "clear-no-args",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot clear",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§7Usage: §r§e/§r§7loot clear §r§e<§r§7loot§r§e>",
+            "plain": "[Loot] Usage: /loot clear <loot>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "clear-unknown-loot",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot clear UnknownLoot",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§7Loot §r§eUnknownLoot §r§7doesn't exist.",
+            "plain": "[Loot] Loot UnknownLoot doesn't exist."
+          }
+        ]
+      }
+    },
+    {
+      "id": "clear-lowercase-conquest",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot clear conquest",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§7Loot §r§eConquest §r§7has been cleared.",
+            "plain": "[Loot] Loot Conquest has been cleared."
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-after-first-clear",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lLoot List",
+            "plain": " Loot List"
+          },
+          {
+            "formatted": "  §c- §r§aConquest §r§7(0 items), Reward amount: §r§31",
+            "plain": "  - Conquest (0 items), Reward amount: 1"
+          },
+          {
+            "formatted": "  §c- §r§aDTC §r§7(1 items), Reward amount: §r§31",
+            "plain": "  - DTC (1 items), Reward amount: 1"
+          },
+          {
+            "formatted": "  §c- §r§aEnderDragon §r§7(1 items), Reward amount: §r§31",
+            "plain": "  - EnderDragon (1 items), Reward amount: 1"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "clear-dtc-extra-args",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot clear dtc ignored",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§7Loot §r§eDTC §r§7has been cleared.",
+            "plain": "[Loot] Loot DTC has been cleared."
+          }
+        ]
+      }
+    },
+    {
+      "id": "clear-conquest-uppercase-again",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot clear CONQUEST",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§7Loot §r§eConquest §r§7has been cleared.",
+            "plain": "[Loot] Loot Conquest has been cleared."
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-after-clears",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lLoot List",
+            "plain": " Loot List"
+          },
+          {
+            "formatted": "  §c- §r§aConquest §r§7(0 items), Reward amount: §r§31",
+            "plain": "  - Conquest (0 items), Reward amount: 1"
+          },
+          {
+            "formatted": "  §c- §r§aDTC §r§7(0 items), Reward amount: §r§31",
+            "plain": "  - DTC (0 items), Reward amount: 1"
+          },
+          {
+            "formatted": "  §c- §r§aEnderDragon §r§7(1 items), Reward amount: §r§31",
+            "plain": "  - EnderDragon (1 items), Reward amount: 1"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "loot-file-while-running",
+      "action": "state",
+      "path": "plugins/Lazarus/games/loot.json",
+      "kind": "loot",
+      "exists": true,
+      "empty": true,
+      "entries": [],
+      "messages": {
+        "Admin": []
+      }
+    }
+  ]
+}

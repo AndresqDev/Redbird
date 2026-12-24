@@ -1,0 +1,622 @@
+{
+  "scenario": "loot-usage-permissions",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-loot-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §a§lLoot Help",
+            "plain": " Loot Help"
+          },
+          {
+            "formatted": "  §b/loot clear <loot> §r§f- §r§7Clear loot",
+            "plain": "  /loot clear <loot> - Clear loot"
+          },
+          {
+            "formatted": "  §b/loot edit <loot> §r§f- §r§7Edit loot",
+            "plain": "  /loot edit <loot> - Edit loot"
+          },
+          {
+            "formatted": "  §b/loot view <loot> §r§f- §r§7View loot",
+            "plain": "  /loot view <loot> - View loot"
+          },
+          {
+            "formatted": "  §b/loot setamount <loot> <amount> §r§f- §r§7Set amount",
+            "plain": "  /loot setamount <loot> <amount> - Set amount"
+          },
+          {
+            "formatted": "  §b/loot list §r§f- §r§7List all loot",
+            "plain": "  /loot list - List all loot"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-loot-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §a§lLoot Help",
+            "plain": " Loot Help"
+          },
+          {
+            "formatted": "  §b/loot list §r§f- §r§7List all loot",
+            "plain": "  /loot list - List all loot"
+          },
+          {
+            "formatted": "  §b/loot view <loot> §r§f- §r§7View loot",
+            "plain": "  /loot view <loot> - View loot"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-unknown-subcommand",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot bogus",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§eCommand §r§cbogus §r§ecould not be found!",
+            "plain": "[Loot] Command bogus could not be found!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-clear-denied-no-args",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot clear",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Loot] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-clear-denied-with-args",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot clear Conquest",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Loot] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-edit-denied-no-args",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot edit",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Loot] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-edit-denied-with-args",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot edit Conquest",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Loot] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-setamount-denied-no-args",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot setamount",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Loot] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-setamount-denied-with-args",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot setamount Conquest 5",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Loot] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-clear-permission",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.loot.clear",
+      "output": "grant lazarus.loot.clear for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-clear-usage-after-grant",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot clear",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§7Usage: §r§e/§r§7loot clear §r§e<§r§7loot§r§e>",
+            "plain": "[Loot] Usage: /loot clear <loot>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-clear-unknown-after-grant",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot clear UnknownLoot",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§7Loot §r§eUnknownLoot §r§7doesn't exist.",
+            "plain": "[Loot] Loot UnknownLoot doesn't exist."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-edit-still-denied-after-clear-grant",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot edit Conquest",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Loot] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-setamount-still-denied-after-clear-grant",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot setamount Conquest 5",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Loot] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-edit-permission",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.loot.edit",
+      "output": "grant lazarus.loot.edit for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-edit-usage-after-grant",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot edit",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§7Usage: §r§e/§r§7loot edit §r§e<§r§7loot§r§e>",
+            "plain": "[Loot] Usage: /loot edit <loot>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-edit-unknown-after-grant",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot edit UnknownLoot",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§7Loot §r§eUnknownLoot §r§7doesn't exist.",
+            "plain": "[Loot] Loot UnknownLoot doesn't exist."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-setamount-still-denied-after-edit-grant",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot setamount Conquest 5",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Loot] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-setamount-permission",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.loot.setamount",
+      "output": "grant lazarus.loot.setamount for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-setamount-usage-after-grant",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot setamount",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§7Usage: §r§e/§r§7loot setamount §r§e<§r§7loot§r§e> <§r§7amount§r§e>",
+            "plain": "[Loot] Usage: /loot setamount <loot> <amount>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-setamount-unknown-after-grant",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot setamount UnknownLoot 5",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§7Loot §r§eUnknownLoot §r§7doesn't exist.",
+            "plain": "[Loot] Loot UnknownLoot doesn't exist."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-usage-before-admin-grant",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §a§lLoot Help",
+            "plain": " Loot Help"
+          },
+          {
+            "formatted": "  §b/loot list §r§f- §r§7List all loot",
+            "plain": "  /loot list - List all loot"
+          },
+          {
+            "formatted": "  §b/loot view <loot> §r§f- §r§7View loot",
+            "plain": "  /loot view <loot> - View loot"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-admin-permission",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.loot.admin",
+      "output": "grant lazarus.loot.admin for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-usage-after-admin-grant",
+      "action": "chat",
+      "player": "Player",
+      "command": "/loot",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §a§lLoot Help",
+            "plain": " Loot Help"
+          },
+          {
+            "formatted": "  §b/loot clear <loot> §r§f- §r§7Clear loot",
+            "plain": "  /loot clear <loot> - Clear loot"
+          },
+          {
+            "formatted": "  §b/loot edit <loot> §r§f- §r§7Edit loot",
+            "plain": "  /loot edit <loot> - Edit loot"
+          },
+          {
+            "formatted": "  §b/loot view <loot> §r§f- §r§7View loot",
+            "plain": "  /loot view <loot> - View loot"
+          },
+          {
+            "formatted": "  §b/loot setamount <loot> <amount> §r§f- §r§7Set amount",
+            "plain": "  /loot setamount <loot> <amount> - Set amount"
+          },
+          {
+            "formatted": "  §b/loot list §r§f- §r§7List all loot",
+            "plain": "  /loot list - List all loot"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-loot-usage",
+      "action": "rcon",
+      "command": "loot",
+      "output": "§7§m                                                                                \n §a§lLoot Help\n  §b/loot clear <loot> §f- §7Clear loot\n  §b/loot edit <loot> §f- §7Edit loot\n  §b/loot view <loot> §f- §7View loot\n  §b/loot setamount <loot> <amount> §f- §7Set amount\n  §b/loot list §f- §7List all loot\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-loot-unknown",
+      "action": "rcon",
+      "command": "loot bogus",
+      "output": "§8[§b§lLoot§8] §eCommand §cbogus §ecould not be found!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-loot-clear-usage",
+      "action": "rcon",
+      "command": "loot clear",
+      "output": "§8[§b§lLoot§8] §7Usage: §e/§7loot clear §e<§7loot§e>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-loot-clear-unknown",
+      "action": "rcon",
+      "command": "loot clear UnknownLoot",
+      "output": "§8[§b§lLoot§8] §7Loot §eUnknownLoot §7doesn't exist.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-loot-edit-usage",
+      "action": "rcon",
+      "command": "loot edit",
+      "output": "§8[§b§lLoot§8] §7Usage: §e/§7loot edit §e<§7loot§e>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-loot-edit-unknown",
+      "action": "rcon",
+      "command": "loot edit UnknownLoot",
+      "output": "§8[§b§lLoot§8] §7Loot §eUnknownLoot §7doesn't exist.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-loot-setamount-usage",
+      "action": "rcon",
+      "command": "loot setamount",
+      "output": "§8[§b§lLoot§8] §7Usage: §e/§7loot setamount §e<§7loot§e> <§7amount§e>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-loot-setamount-missing-amount",
+      "action": "rcon",
+      "command": "loot setamount Conquest",
+      "output": "§8[§b§lLoot§8] §7Usage: §e/§7loot setamount §e<§7loot§e> <§7amount§e>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-loot-setamount-unknown",
+      "action": "rcon",
+      "command": "loot setamount UnknownLoot 5",
+      "output": "§8[§b§lLoot§8] §7Loot §eUnknownLoot §7doesn't exist.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-loot-list-async",
+      "action": "rcon",
+      "command": "loot list",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    }
+  ]
+}

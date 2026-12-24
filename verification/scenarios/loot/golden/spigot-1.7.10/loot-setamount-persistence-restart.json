@@ -1,0 +1,282 @@
+{
+  "scenario": "loot-setamount-persistence-restart",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "loot-file-initial",
+      "action": "state",
+      "path": "plugins/Lazarus/games/loot.json",
+      "kind": "loot",
+      "exists": true,
+      "empty": true,
+      "entries": [],
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "setamount-conquest-negative-five",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot setamount Conquest -5",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§eConquest's §r§7reward amount set to §r§b-5§r§7.",
+            "plain": "[Loot] Conquest's reward amount set to -5."
+          }
+        ]
+      }
+    },
+    {
+      "id": "setamount-dtc-zero",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot setamount DTC 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lLoot§r§8] §r§eDTC's §r§7reward amount set to §r§b0§r§7.",
+            "plain": "[Loot] DTC's reward amount set to 0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "loot-file-after-setamount-running",
+      "action": "state",
+      "path": "plugins/Lazarus/games/loot.json",
+      "kind": "loot",
+      "exists": true,
+      "empty": true,
+      "entries": [],
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "list-before-stop",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lLoot List",
+            "plain": " Loot List"
+          },
+          {
+            "formatted": "  §c- §r§aConquest §r§7(1 items), Reward amount: §r§35",
+            "plain": "  - Conquest (1 items), Reward amount: 5"
+          },
+          {
+            "formatted": "  §c- §r§aDTC §r§7(1 items), Reward amount: §r§30",
+            "plain": "  - DTC (1 items), Reward amount: 0"
+          },
+          {
+            "formatted": "  §c- §r§aEnderDragon §r§7(1 items), Reward amount: §r§31",
+            "plain": "  - EnderDragon (1 items), Reward amount: 1"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "loot-file-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/games/loot.json",
+      "kind": "loot",
+      "exists": true,
+      "empty": false,
+      "entries": [
+        {
+          "name": "Conquest",
+          "amount": 5,
+          "itemsBase64Length": 584
+        },
+        {
+          "name": "DTC",
+          "amount": 0,
+          "itemsBase64Length": 584
+        },
+        {
+          "name": "EnderDragon",
+          "amount": -1,
+          "itemsBase64Length": 584
+        }
+      ],
+      "messages": {}
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "loot-file-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/games/loot.json",
+      "kind": "loot",
+      "exists": true,
+      "empty": false,
+      "entries": [
+        {
+          "name": "Conquest",
+          "amount": 5,
+          "itemsBase64Length": 584
+        },
+        {
+          "name": "DTC",
+          "amount": 0,
+          "itemsBase64Length": 584
+        },
+        {
+          "name": "EnderDragon",
+          "amount": -1,
+          "itemsBase64Length": 584
+        }
+      ],
+      "messages": {}
+    },
+    {
+      "id": "rejoin-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/loot list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lLoot List",
+            "plain": " Loot List"
+          },
+          {
+            "formatted": "  §c- §r§aConquest §r§7(1 items), Reward amount: §r§35",
+            "plain": "  - Conquest (1 items), Reward amount: 5"
+          },
+          {
+            "formatted": "  §c- §r§aDTC §r§7(1 items), Reward amount: §r§30",
+            "plain": "  - DTC (1 items), Reward amount: 0"
+          },
+          {
+            "formatted": "  §c- §r§aEnderDragon §r§7(1 items), Reward amount: §r§31",
+            "plain": "  - EnderDragon (1 items), Reward amount: 1"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    }
+  ]
+}
