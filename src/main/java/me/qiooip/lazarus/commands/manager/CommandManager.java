@@ -31,7 +31,6 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new CopyInventoryCommand());
         this.commands.add(new CrowbarCommand());
         this.commands.add(new CustomTimerCommand());
-        this.commands.add(new DeathbanCommand());
         this.commands.add(new EndPortalCommand());
         this.commands.add(new EotwCommand());
         this.commands.add(new ExitCommand());
@@ -42,7 +41,6 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new LagCommand());
         this.commands.add(new LastDeathsCommand());
         this.commands.add(new LastKillsCommand());
-        this.commands.add(new LivesCommand());
         this.commands.add(new NotesCommand());
         this.commands.add(new PlaytimeCommand());
         this.commands.add(new PurgeCommand());

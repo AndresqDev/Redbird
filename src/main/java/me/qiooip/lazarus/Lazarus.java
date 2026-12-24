@@ -8,6 +8,11 @@ import me.qiooip.lazarus.abilities.AbilitiesManager;
 import me.qiooip.lazarus.classes.manager.PvpClassManager;
 import me.qiooip.lazarus.commands.manager.CommandManager;
 import me.qiooip.lazarus.commands.manager.SubCommandExecutor;
+import me.qiooip.lazarus.compat.lazarus.LegacyDeathbanJsonCodec;
+import me.qiooip.lazarus.compat.lazarus.LegacyDeathbanLives;
+import me.qiooip.lazarus.compat.lazarus.LegacyDeathbanMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyDeathbanServer;
+import me.qiooip.lazarus.compat.lazarus.LegacyDeathbanSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyEconomyMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyEconomySettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyHologramEvents;
@@ -59,7 +64,6 @@ import me.qiooip.lazarus.core.Core;
 import me.qiooip.lazarus.database.MongoManager;
 import me.qiooip.lazarus.database.impl.MongoClaimManager;
 import me.qiooip.lazarus.database.impl.MongoFactionsManager;
-import me.qiooip.lazarus.deathban.DeathbanManager;
 import me.qiooip.lazarus.factions.FactionsManager;
 import me.qiooip.lazarus.factions.claim.ClaimManager;
 import me.qiooip.lazarus.factions.commands.FactionsCommandExecutor;
@@ -111,6 +115,9 @@ import me.qiooip.lazarus.handlers.timer.PurgeHandler;
 import me.qiooip.lazarus.handlers.timer.SotwHandler;
 import me.qiooip.lazarus.integration.vault.Economy_Lazarus;
 import me.qiooip.lazarus.lunarclient.LunarClientManager;
+import me.qiooip.lazarus.modules.deathban.DeathbanModule;
+import me.qiooip.lazarus.modules.deathban.api.DeathbanApi;
+import me.qiooip.lazarus.modules.deathban.storage.JsonDeathbanRepository;
 import me.qiooip.lazarus.modules.economy.EconomyModule;
 import me.qiooip.lazarus.modules.economy.SignShopModule;
 import me.qiooip.lazarus.modules.economy.api.EconomyApi;
@@ -189,7 +196,8 @@ public class Lazarus extends JavaPlugin {
 
     @Setter private MongoManager mongoManager;
     @Setter private ProfilesApi userdataManager;
-    private DeathbanManager deathbanManager;
+    private DeathbanApi deathbanManager;
+    private DeathbanModule deathbanModule;
     private EconomyApi economyManager;
     private EconomyModule economyModule;
     private GlassManager glassManager;
@@ -350,7 +358,7 @@ public class Lazarus extends JavaPlugin {
     }
 
     private void disableManagers() {
-        this.deathbanManager.disable();
+        this.core.stop("deathban");
         this.handlerManager.disable();
         this.glassManager.disable();
         this.inventoryRestoreManager.disable();
@@ -457,6 +465,10 @@ public class Lazarus extends JavaPlugin {
 
     private void setupManagers() throws Exception {
         for(Field field : this.getClass().getDeclaredFields()) {
+            if(field.getType() == DeathbanModule.class) {
+                this.startDeathbanModule();
+                continue;
+            }
             if(field.getType() == EconomyModule.class) {
                 this.startEconomyModule();
                 continue;
@@ -500,6 +512,24 @@ public class Lazarus extends JavaPlugin {
         if(Config.LUNAR_CLIENT_API_ENABLED && Bukkit.getPluginManager().isPluginEnabled("LunarClient-API")) {
             this.lunarClientManager = new LunarClientManager();
         }
+    }
+
+    private void startDeathbanModule() {
+        DeathbanModule module = new DeathbanModule(
+            new JsonDeathbanRepository(new File(Config.DEATHBAN_DIR, "deathbans.json"),
+                new LegacyDeathbanJsonCodec()),
+            new LegacyDeathbanSettings(),
+            new LegacyDeathbanMessages(),
+            new LegacyDeathbanLives(this.userdataManager),
+            new LegacyDeathbanServer(this),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS),
+            Clock.systemUTC());
+
+        this.core.register(module);
+        this.core.start();
+        this.deathbanModule = module;
+        this.deathbanManager = module;
     }
 
     private void startEconomyModule() {
