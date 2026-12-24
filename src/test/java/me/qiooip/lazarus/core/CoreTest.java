@@ -121,22 +121,93 @@ class CoreTest {
     }
 
     @Test
-    void startCanOnlyRunOnce() {
+    void modulesCanBeRegisteredAndStartedInStages() {
+        List<String> calls = new ArrayList<>();
         Core core = new Core(Logger.getAnonymousLogger());
+        core.register(new RecordingModule("profiles", calls));
         core.start();
+        core.register(new RecordingModule("kits", calls));
+        core.register(new RecordingModule("holograms", calls));
+        core.start();
+        core.start();
+        core.stop();
 
-        assertThrows(IllegalStateException.class, core::start);
+        assertEquals(Arrays.asList(
+            "start:profiles", "start:kits", "start:holograms",
+            "stop:holograms", "stop:kits", "stop:profiles"
+        ), calls);
     }
 
     @Test
-    void modulesCannotBeRegisteredAfterStartOrStop() {
-        Core started = new Core(Logger.getAnonymousLogger());
-        started.start();
-        assertThrows(IllegalStateException.class, () -> started.register(new RecordingModule("late", new ArrayList<>())));
+    void stopByNameStopsOnlyThatModuleAndLaterStopPreservesReverseOrder() {
+        List<String> calls = new ArrayList<>();
+        Core core = new Core(Logger.getAnonymousLogger());
+        core.register(new RecordingModule("profiles", calls));
+        core.register(new RecordingModule("kits", calls));
+        core.register(new RecordingModule("hud", calls));
+        core.start();
 
+        core.stop("kits");
+        core.stop("missing");
+        core.stop();
+
+        assertEquals(Arrays.asList(
+            "start:profiles", "start:kits", "start:hud",
+            "stop:kits", "stop:hud", "stop:profiles"
+        ), calls);
+    }
+
+    @Test
+    void stopByNameLogsFailureWithoutThrowing() {
+        List<String> calls = new ArrayList<>();
+        List<String> logs = new ArrayList<>();
+        Core core = new Core(capturingLogger(logs));
+        core.register(new RecordingModule("profiles", calls));
+        core.register(new RecordingModule("kits", calls).failOnStop(new IllegalStateException("boom")));
+        core.start();
+
+        core.stop("kits");
+        core.stop();
+
+        assertEquals(Arrays.asList("start:profiles", "start:kits", "stop:kits", "stop:profiles"), calls);
+        assertEquals(1, logs.size());
+        assertTrue(logs.get(0).contains("Failed to stop module kits"));
+    }
+
+    @Test
+    void duplicateModuleRegistrationIsRejected() {
+        Core core = new Core(Logger.getAnonymousLogger());
+        RecordingModule module = new RecordingModule("alpha", new ArrayList<>());
+        core.register(module);
+
+        assertThrows(IllegalArgumentException.class, () -> core.register(module));
+
+        core.start();
+        assertThrows(IllegalArgumentException.class, () -> core.register(module));
+    }
+
+    @Test
+    void modulesCannotBeRegisteredOrStartedAfterStop() {
         Core stopped = new Core(Logger.getAnonymousLogger());
         stopped.stop();
         assertThrows(IllegalStateException.class, () -> stopped.register(new RecordingModule("late", new ArrayList<>())));
+        assertThrows(IllegalStateException.class, stopped::start);
+    }
+
+    @Test
+    void failedStagedStartRollsBackEarlierStagesAndPermanentlyStopsCore() {
+        List<String> calls = new ArrayList<>();
+        Core core = new Core(Logger.getAnonymousLogger());
+        core.register(new RecordingModule("profiles", calls));
+        core.start();
+        core.register(new RecordingModule("kits", calls).failOnStart(new IllegalStateException("boom")));
+
+        assertThrows(IllegalStateException.class, core::start);
+
+        assertEquals(Arrays.asList("start:profiles", "start:kits", "stop:kits", "stop:profiles"), calls);
+        assertThrows(IllegalStateException.class, () -> core.register(new RecordingModule("late", calls)));
+        core.stop();
+        assertEquals(Arrays.asList("start:profiles", "start:kits", "stop:kits", "stop:profiles"), calls);
     }
 
     @Test
