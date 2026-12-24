@@ -7,9 +7,6 @@ import me.qiooip.lazarus.commands.*;
 import me.qiooip.lazarus.commands.base.*;
 import me.qiooip.lazarus.commands.staff.*;
 import me.qiooip.lazarus.config.Config;
-import me.qiooip.lazarus.economy.commands.BalanceCommand;
-import me.qiooip.lazarus.economy.commands.EconomyCommand;
-import me.qiooip.lazarus.economy.commands.PayCommand;
 import me.qiooip.lazarus.utils.ManagerEnabler;
 import me.qiooip.lazarus.utils.nms.NmsUtils;
 import org.bukkit.command.CommandMap;
@@ -64,10 +61,6 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new TimerCommand());
         this.commands.add(new VanishCommand());
         this.commands.add(new ViewDistanceCommand());
-
-        this.commands.add(new BalanceCommand());
-        this.commands.add(new EconomyCommand());
-        this.commands.add(new PayCommand());
 
         this.commands.add(new BottleCommand());
         this.commands.add(new CoordsCommand());

@@ -8,6 +8,8 @@ import me.qiooip.lazarus.abilities.AbilitiesManager;
 import me.qiooip.lazarus.classes.manager.PvpClassManager;
 import me.qiooip.lazarus.commands.manager.CommandManager;
 import me.qiooip.lazarus.commands.manager.SubCommandExecutor;
+import me.qiooip.lazarus.compat.lazarus.LegacyEconomyMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyEconomySettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyKitMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyKitSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyPlayerKitDelays;
@@ -26,7 +28,6 @@ import me.qiooip.lazarus.database.MongoManager;
 import me.qiooip.lazarus.database.impl.MongoClaimManager;
 import me.qiooip.lazarus.database.impl.MongoFactionsManager;
 import me.qiooip.lazarus.deathban.DeathbanManager;
-import me.qiooip.lazarus.economy.EconomyManager;
 import me.qiooip.lazarus.economy.SignShopManager;
 import me.qiooip.lazarus.factions.FactionsManager;
 import me.qiooip.lazarus.factions.claim.ClaimManager;
@@ -85,6 +86,8 @@ import me.qiooip.lazarus.hologram.HologramManager;
 import me.qiooip.lazarus.hologram.command.HologramCommandExecutor;
 import me.qiooip.lazarus.integration.vault.Economy_Lazarus;
 import me.qiooip.lazarus.lunarclient.LunarClientManager;
+import me.qiooip.lazarus.modules.economy.EconomyModule;
+import me.qiooip.lazarus.modules.economy.api.EconomyApi;
 import me.qiooip.lazarus.modules.kits.KitsModule;
 import me.qiooip.lazarus.modules.kits.api.KitsApi;
 import me.qiooip.lazarus.modules.kits.storage.Base64KitItemCodec;
@@ -150,7 +153,8 @@ public class Lazarus extends JavaPlugin {
     @Setter private MongoManager mongoManager;
     @Setter private ProfilesApi userdataManager;
     private DeathbanManager deathbanManager;
-    private EconomyManager economyManager;
+    private EconomyApi economyManager;
+    private EconomyModule economyModule;
     private GlassManager glassManager;
     private InventoryRestoreManager inventoryRestoreManager;
     private KitsModule kitsModule;
@@ -419,6 +423,10 @@ public class Lazarus extends JavaPlugin {
 
     private void setupManagers() throws Exception {
         for(Field field : this.getClass().getDeclaredFields()) {
+            if(field.getType() == EconomyModule.class) {
+                this.startEconomyModule();
+                continue;
+            }
             if(field.getType() == KitsModule.class) {
                 this.startKitsModule();
                 continue;
@@ -438,6 +446,19 @@ public class Lazarus extends JavaPlugin {
         if(Config.LUNAR_CLIENT_API_ENABLED && Bukkit.getPluginManager().isPluginEnabled("LunarClient-API")) {
             this.lunarClientManager = new LunarClientManager();
         }
+    }
+
+    private void startEconomyModule() {
+        this.economyModule = new EconomyModule(
+            this.userdataManager,
+            new LegacyEconomyMessages(),
+            new LegacyEconomySettings(),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS),
+            task -> Bukkit.getScheduler().runTaskAsynchronously(this, task));
+
+        this.core.register(this.economyModule);
+        this.core.start();
+        this.economyManager = this.economyModule;
     }
 
     private void startKitsModule() {

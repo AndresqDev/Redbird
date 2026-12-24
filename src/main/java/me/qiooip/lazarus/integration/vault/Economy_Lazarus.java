@@ -2,7 +2,8 @@ package me.qiooip.lazarus.integration.vault;
 
 import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.config.Config;
-import me.qiooip.lazarus.economy.EconomyManager.TransactionResult;
+import me.qiooip.lazarus.modules.economy.api.TransactionResult;
+import me.qiooip.lazarus.modules.profiles.api.ProfilesApi;
 import me.qiooip.lazarus.userdata.Userdata;
 import net.milkbowl.vault.economy.Economy;
 import net.milkbowl.vault.economy.EconomyResponse;
@@ -52,7 +53,8 @@ public class Economy_Lazarus implements Economy {
 
     @Override
     public boolean hasAccount(OfflinePlayer offlinePlayer) {
-        return Lazarus.getInstance().getUserdataManager().getUserdata(offlinePlayer) != null;
+        ProfilesApi profiles = Lazarus.getInstance().getUserdataManager();
+        return profiles.getUserdata(offlinePlayer) != null;
     }
 
     @Override
@@ -72,7 +74,8 @@ public class Economy_Lazarus implements Economy {
 
     @Override
     public double getBalance(OfflinePlayer offlinePlayer) {
-        Userdata userdata = Lazarus.getInstance().getUserdataManager().getUserdata(offlinePlayer);
+        ProfilesApi profiles = Lazarus.getInstance().getUserdataManager();
+        Userdata userdata = profiles.getUserdata(offlinePlayer);
         return userdata == null ? 0 : userdata.getBalance();
     }
 
@@ -113,7 +116,8 @@ public class Economy_Lazarus implements Economy {
 
     @Override
     public EconomyResponse withdrawPlayer(OfflinePlayer offlinePlayer, double amount) {
-        Userdata userdata = Lazarus.getInstance().getUserdataManager().getUserdata(offlinePlayer);
+        ProfilesApi profiles = Lazarus.getInstance().getUserdataManager();
+        Userdata userdata = profiles.getUserdata(offlinePlayer);
 
         if(userdata == null) {
             return new EconomyResponse(0, 0, ResponseType.FAILURE, "User " + offlinePlayer.getName() + " never played on this server!");
@@ -147,7 +151,8 @@ public class Economy_Lazarus implements Economy {
 
     @Override
     public EconomyResponse depositPlayer(OfflinePlayer offlinePlayer, double amount) {
-        Userdata userdata = Lazarus.getInstance().getUserdataManager().getUserdata(offlinePlayer);
+        ProfilesApi profiles = Lazarus.getInstance().getUserdataManager();
+        Userdata userdata = profiles.getUserdata(offlinePlayer);
 
         if(userdata == null) {
             return new EconomyResponse(0, 0, ResponseType.FAILURE, "User " + offlinePlayer.getName() + " never played on this server!");
