@@ -19,4 +19,9 @@ class ArchitectureTest {
     static final ArchRule coreDoesNotDependOnBukkit = noClasses()
         .that().resideInAPackage("..core..")
         .should().dependOnClassesThat().resideInAPackage("org.bukkit..");
+
+    @ArchTest
+    static final ArchRule kitDomainDoesNotDependOnBukkit = noClasses()
+        .that().resideInAPackage("..modules.kits.domain..")
+        .should().dependOnClassesThat().resideInAPackage("org.bukkit..");
 }
