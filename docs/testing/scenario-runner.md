@@ -247,7 +247,7 @@ Notas de la suite `economy`:
 - **`DISABLED_LAZARUS_COMMANDS` no cubierto**: `verification/scenarios/lib/yaml.js` (`overrideScalar`) solo reemplaza escalares YAML y no listas, por lo que no se añadió un escenario que desactive comandos de economía mediante configuración.
 - **Persistencia offline**: las modificaciones a un objetivo offline quedan en la caché de `Userdata` y no se escriben hasta `UserdataManager.disable()` en el `stop`; los snapshots antes y después de stop fijan esa rareza. Los snapshots `profile` excluyen timestamps y `lastLocation`, y comparan el saldo exacto.
 - **Auto-pago**: el escenario `economy-pay-self` no asume el resultado de la comparación `player == target`; fija en la traza el comportamiento real del legado para el nombre exacto y para variantes de mayúsculas.
-- **Dorados pendientes**: aún no existe `verification/scenarios/economy/golden/`; las trazas doradas deben generarse en la VPS con el JAR legado y revisarse antes de ejecutar comparaciones. No se declaran resultados de ejecución para esta suite.
+- **Dorados generados y verificados**: `verification/scenarios/economy/golden/` contiene 9 trazas por servidor (18 en total), generadas en la VPS con el JAR legado el 2026-12-24 (Paper 106,6 s; Spigot 111,3 s; total 217,9 s). La comparación de control del legado dio 18/18 PASS (243,8 s) y la comparación del JAR de Redbird del corte de Economy dio 18/18 PASS (Paper 131,5 s; Spigot 137,6 s; total 269,0 s). Los tiempos incluyen reintentos acotados por la carrera RCON. La salida exacta de RCON y los casteos asíncronos quedaron fijados por las trazas del legado; no se añadió ningún normalizador nuevo.
 
 ```bash
 node verification/scenarios/runner.js --suite economy --list

@@ -57,6 +57,16 @@ node verification/scenarios/runner.js --suite profiles \
 
 Dorados del legado generados en la VPS (12/12 GOLDEN, 171,6 s); control del legado 12/12 PASS (198,3 s). Con el JAR de Redbird del corte de Profiles (`sha256 d5e29f8b...`): Paper 1.8.8 6/6, Spigot 1.7.10 6/6, total 12/12 PASS en 173,2 s. La regresión posterior de Kits dio 56/56 PASS en 435,9 s. `mvn test` en la VPS: 148/148.
 
+## Suite `economy`
+
+```bash
+node verification/scenarios/runner.js --suite economy \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+Dorados del legado: 18/18 GOLDEN (217,9 s); control del legado 18/18 PASS (243,8 s). Con el JAR de Redbird del corte de Economy (`sha256 de0dbb2adecfec2af2ee9d281c445df433adefb1f21c9e16cfe258acf6f82371`): 18/18 PASS en 269,0 s. Regresiones: Profiles 12/12 PASS (172,3 s) y Kits 56/56 PASS (514,1 s). `mvn test` en la VPS: 185/185 (Mockito 3.12.4 añadido solo para pruebas).
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).
