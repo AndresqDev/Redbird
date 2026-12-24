@@ -10,6 +10,7 @@ import me.qiooip.lazarus.modules.economy.support.FakeSignShopSettings;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.block.Sign;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event.Result;
@@ -366,10 +367,7 @@ class SignShopServiceTest {
         Sign sign = this.sign(location, new String[] {"&a[Buy]", "Diamond", "5", "$10"});
         Block signBlock = this.signBlock(Material.WALL_SIGN, location, sign);
 
-        PlayerInteractEvent leftClick = mock(PlayerInteractEvent.class);
-        when(leftClick.getAction()).thenReturn(Action.LEFT_CLICK_BLOCK);
-        when(leftClick.getClickedBlock()).thenReturn(signBlock);
-        when(leftClick.getPlayer()).thenReturn(player);
+        PlayerInteractEvent leftClick = spy(new PlayerInteractEvent(player, Action.LEFT_CLICK_BLOCK, null, signBlock, BlockFace.UP));
         this.listener.onPlayerInteract(leftClick);
 
         verify(leftClick, never()).setUseInteractedBlock(Result.DENY);
@@ -789,11 +787,7 @@ class SignShopServiceTest {
     }
 
     private PlayerInteractEvent interactEvent(Player player, Block block) {
-        PlayerInteractEvent event = mock(PlayerInteractEvent.class);
-        when(event.getAction()).thenReturn(Action.RIGHT_CLICK_BLOCK);
-        when(event.getClickedBlock()).thenReturn(block);
-        when(event.getPlayer()).thenReturn(player);
-        return event;
+        return spy(new PlayerInteractEvent(player, Action.RIGHT_CLICK_BLOCK, null, block, BlockFace.UP));
     }
 
     private BlockBreakEvent breakEvent(Block block) {
