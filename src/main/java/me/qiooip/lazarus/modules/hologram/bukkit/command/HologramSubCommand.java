@@ -17,7 +17,7 @@ abstract class HologramSubCommand {
     private final List<String> aliases;
     private final String permission;
     private final boolean forPlayersOnly;
-    private String prefix;
+    protected String prefix;
 
     HologramSubCommand(
         HologramApi api,
