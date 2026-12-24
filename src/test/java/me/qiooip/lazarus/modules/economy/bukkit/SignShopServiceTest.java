@@ -21,6 +21,7 @@ import org.bukkit.event.block.SignChangeEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -736,7 +737,7 @@ class SignShopServiceTest {
     private FakePlayer newPlayer(String name) {
         FakePlayer player = new FakePlayer(name);
         player.permission("lazarus.economy.sign.create");
-        Inventory inventory = mock(Inventory.class);
+        PlayerInventory inventory = mock(PlayerInventory.class);
         when(player.asPlayer().getInventory()).thenReturn(inventory);
         return player;
     }

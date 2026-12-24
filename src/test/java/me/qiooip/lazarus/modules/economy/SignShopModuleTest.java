@@ -16,6 +16,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.SignChangeEvent;
 import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -122,7 +123,7 @@ class SignShopModuleTest {
         this.items.itemName(item, "Diamond");
         FakePlayer alice = new FakePlayer("Alice").permission("lazarus.economy.sign.create");
         Player player = alice.asPlayer();
-        Inventory inventory = mock(Inventory.class);
+        PlayerInventory inventory = mock(PlayerInventory.class);
         when(player.getInventory()).thenReturn(inventory);
 
         SignChangeEvent event = mock(SignChangeEvent.class);

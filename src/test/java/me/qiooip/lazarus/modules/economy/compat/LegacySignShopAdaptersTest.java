@@ -16,6 +16,7 @@ import org.bukkit.Server;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.material.MaterialData;
 import org.bukkit.scheduler.BukkitScheduler;
@@ -204,7 +205,7 @@ class LegacySignShopAdaptersTest {
         when(content.getData()).thenReturn(data);
         when(content.getAmount()).thenReturn(5);
         Player player = mock(Player.class);
-        Inventory inventory = mock(Inventory.class);
+        PlayerInventory inventory = mock(PlayerInventory.class);
         when(player.getInventory()).thenReturn(inventory);
         when(inventory.getContents()).thenReturn(new ItemStack[] {content});
         LegacySignShopItems items = new LegacySignShopItems();
