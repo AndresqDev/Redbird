@@ -137,7 +137,7 @@ class ScenarioEngine {
     const serverPort = this.config.port || 25570;
     const rconPort = this.config.rconPort || 25575;
     let server = null;
-    for (let attempt = 0; attempt < 3; attempt += 1) {
+    for (let attempt = 0; attempt < 6; attempt += 1) {
       await waitForPortsFree(host, [serverPort, rconPort]);
       this.startCounter += 1;
       fs.mkdirSync(this.logsDir, { recursive: true });
@@ -164,7 +164,7 @@ class ScenarioEngine {
       } catch (error) {
         await candidate.kill().catch(() => {});
         const rconRace = error && /rcon did not become ready/.test(error.message || '');
-        if (attempt === 2 || !rconRace) {
+        if (attempt === 5 || !rconRace) {
           throw error;
         }
         if (this.options.verbose) {
