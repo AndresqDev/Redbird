@@ -530,7 +530,7 @@ class VanishServiceTest {
 
         this.service.onProjectileCancel(pearlEvent);
 
-        assertTrue(pearlEvent.isCancelled());
+        assertEquals(org.bukkit.event.Event.Result.DENY, pearlEvent.useItemInHand());
         assertEquals(1, this.alice.updateInventoryCalls());
         assertEquals(Collections.singletonList("PVANISH_INTERACT_DENY"), this.alice.messages());
 
@@ -540,25 +540,30 @@ class VanishServiceTest {
         PlayerInteractEvent bowEvent = new PlayerInteractEvent(this.alice.asPlayer(),
             Action.RIGHT_CLICK_AIR, this.alice.itemInHand(), null, null);
         this.service.onProjectileCancel(bowEvent);
-        assertTrue(bowEvent.isCancelled());
+        assertEquals(org.bukkit.event.Event.Result.DENY, bowEvent.useItemInHand());
 
         this.alice.clearContents();
+        assertFalse(this.alice.inventory().contains(Material.ARROW));
         PlayerInteractEvent bowWithoutArrow = new PlayerInteractEvent(this.alice.asPlayer(),
             Action.RIGHT_CLICK_AIR, this.alice.itemInHand(), null, null);
+        assertEquals(org.bukkit.event.Event.Result.DEFAULT, bowWithoutArrow.useItemInHand());
         this.service.onProjectileCancel(bowWithoutArrow);
-        assertFalse(bowWithoutArrow.isCancelled());
+        assertEquals(org.bukkit.event.Event.Result.DEFAULT, bowWithoutArrow.useItemInHand());
 
         this.alice.itemInHand(new ItemStack(Material.DIAMOND));
         PlayerInteractEvent diamondEvent = new PlayerInteractEvent(this.alice.asPlayer(),
             Action.RIGHT_CLICK_AIR, this.alice.itemInHand(), null, null);
         this.service.onProjectileCancel(diamondEvent);
-        assertFalse(diamondEvent.isCancelled());
+        assertEquals(org.bukkit.event.Event.Result.DEFAULT, diamondEvent.useItemInHand());
 
+        int updatesBeforeDenied = this.alice.updateInventoryCalls();
+        int messagesBeforeDenied = this.alice.messages().size();
         PlayerInteractEvent denied = spyEvent(this.alice, Action.RIGHT_CLICK_AIR, pearl);
         denied.setUseInteractedBlock(org.bukkit.event.Event.Result.DENY);
         denied.setUseItemInHand(org.bukkit.event.Event.Result.DENY);
         this.service.onProjectileCancel(denied);
-        assertFalse(denied.isCancelled());
+        assertEquals(updatesBeforeDenied, this.alice.updateInventoryCalls());
+        assertEquals(messagesBeforeDenied, this.alice.messages().size());
     }
 
     private static PlayerInteractEvent spyEvent(TestStaffPlayer player, Action action, ItemStack item) {
