@@ -10,6 +10,7 @@ import me.qiooip.lazarus.modules.staff.api.StaffPlayers;
 import me.qiooip.lazarus.modules.staff.api.StaffScheduler;
 import me.qiooip.lazarus.modules.staff.api.StaffSettings;
 import me.qiooip.lazarus.modules.staff.api.StaffTabRelations;
+import me.qiooip.lazarus.modules.staff.api.StaffTargetStats;
 import me.qiooip.lazarus.modules.staff.api.VanishApi;
 import me.qiooip.lazarus.modules.staff.domain.StaffItemType;
 import me.qiooip.lazarus.platform.bukkit.events.ListenerRegistrar;
@@ -18,7 +19,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
-import org.bukkit.Statistic;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -63,6 +63,7 @@ public final class StaffModeService implements StaffModeApi, Listener {
     private final VanishApi vanishApi;
     private final StaffCapzones capzones;
     private final StaffTabRelations tabRelations;
+    private final StaffTargetStats targetStats;
     private final StaffEvents events;
     private final StaffScheduler scheduler;
     private final ListenerRegistrar listenerRegistrar;
@@ -79,6 +80,7 @@ public final class StaffModeService implements StaffModeApi, Listener {
         VanishApi vanishApi,
         StaffCapzones capzones,
         StaffTabRelations tabRelations,
+        StaffTargetStats targetStats,
         StaffEvents events,
         StaffScheduler scheduler,
         ListenerRegistrar listenerRegistrar
@@ -89,6 +91,7 @@ public final class StaffModeService implements StaffModeApi, Listener {
         this.vanishApi = Objects.requireNonNull(vanishApi, "vanishApi");
         this.capzones = Objects.requireNonNull(capzones, "capzones");
         this.tabRelations = Objects.requireNonNull(tabRelations, "tabRelations");
+        this.targetStats = Objects.requireNonNull(targetStats, "targetStats");
         this.events = Objects.requireNonNull(events, "events");
         this.scheduler = Objects.requireNonNull(scheduler, "scheduler");
         this.listenerRegistrar = Objects.requireNonNull(listenerRegistrar, "listenerRegistrar");
@@ -240,22 +243,22 @@ public final class StaffModeService implements StaffModeApi, Listener {
         IntStream.rangeClosed(36, 44).forEach(i -> inventory.setItem(i, placeholder));
         inventory.setItem(49, placeholder);
 
-        inventory.setItem(50, this.namedItem(Material.SPECKLED_MELON, (int) target.getHealth(), 0,
+        inventory.setItem(50, this.namedItem(Material.SPECKLED_MELON, (int) this.targetStats.health(target), 0,
             ChatColor.RED + "Health", null));
-        inventory.setItem(51, this.namedItem(Material.GRILLED_PORK, target.getFoodLevel(), 0,
+        inventory.setItem(51, this.namedItem(Material.GRILLED_PORK, this.targetStats.foodLevel(target), 0,
             ChatColor.RED + "Hunger", null));
 
         List<String> lore = new ArrayList<>();
         lore.add("");
         lore.add(ChatColor.AQUA + "Playtime:");
 
-        long playTime = target.getStatistic(Statistic.PLAY_ONE_TICK);
+        long playTime = this.targetStats.playTimeTicks(target);
         lore.add(ChatColor.GRAY + DurationFormatUtils.formatDurationWords(playTime * 50, true, true));
 
         lore.add("");
         lore.add(ChatColor.AQUA + "PotionEffects:");
 
-        target.getActivePotionEffects().forEach(effect -> lore.add(ChatColor.GRAY + potionEffectName(effect)
+        this.targetStats.activePotionEffects(target).forEach(effect -> lore.add(ChatColor.GRAY + potionEffectName(effect)
             + ", duration: " + (effect.getDuration() / 20) + ", level: " + (effect.getAmplifier() + 1)));
 
         inventory.setItem(52, this.namedItem(Material.SKULL_ITEM, 1, 3,

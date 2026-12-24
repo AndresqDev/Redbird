@@ -49,6 +49,7 @@ import me.qiooip.lazarus.compat.lazarus.LegacyStaffPlayers;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffScheduler;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffTabRelations;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffTargetStats;
 import me.qiooip.lazarus.compat.lazarus.LegacyTerritoryQuery;
 import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.config.ConfigFile;
@@ -552,6 +553,7 @@ public class Lazarus extends JavaPlugin {
             new LegacyStaffBroadcasts(),
             new LegacyStaffCapzones(),
             new LegacyStaffTabRelations(),
+            new LegacyStaffTargetStats(),
             new LegacyStaffEvents(),
             new LegacyStaffScheduler(this),
             new LegacyStaffClickableBlocks(),
