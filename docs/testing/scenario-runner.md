@@ -265,7 +265,7 @@ Al igual que en el resto de suites, `--write-golden` debe usarse solo con el JAR
 
 ## Suite `signshops`
 
-La suite `verification/scenarios/signshops/scenarios.js` contiene 11 escenarios centrados en la tienda de carteles legacy (`SignShopManager`) y su integración con la economía, ejecutados con el mismo motor, fixture aislado y contrato diferencial que las suites Kits, Profiles y Economy. El runner descubre la suite automáticamente y lee sus dorados por defecto en `verification/scenarios/signshops/golden/<servidor>/<escenario>.json`. Los dorados de esta suite están **pendientes de generación en la VPS** con el JAR legado; no se creó ningún directorio `golden/` en este cambio.
+La suite `verification/scenarios/signshops/scenarios.js` contiene 11 escenarios centrados en la tienda de carteles legacy (`SignShopManager`) y su integración con la economía, ejecutados con el mismo motor, fixture aislado y contrato diferencial que las suites Kits, Profiles y Economy. El runner descubre la suite automáticamente y lee sus dorados por defecto en `verification/scenarios/signshops/golden/<servidor>/<escenario>.json`. Los dorados están generados con el JAR legado en la VPS (22/22 GOLDEN; Paper 135,7 s, Spigot 113,9 s). Control del legado: 22/22 PASS (249,5 s). Redbird: 22/22 PASS (Paper 110,8 s, Spigot 113,3 s, total 224,1 s).
 
 Configuración y fixture comunes:
 
@@ -308,7 +308,7 @@ Notas de la suite `signshops`:
 - **Caché y `rbh sign` sin permiso**: la edición de líneas del quirk se hace con `Buyer` (sin `lazarus.economy.sign.create`) para que `onSignChange` retorne antes de reescribir desde la caché; el arnés traduce `&` a `§` para que la línea 0 quede exactamente como `Config.SELL_SIGN_LINES.get(0)` sin depender del charset de entrada de RCON. En la recreación se usa `Creator` con permiso para que la creación formatee y cree la nueva entrada de caché.
 - **Exclusiones**: no se prueban persistencia en disco de la caché (es solo memoria), actualizaciones visuales asíncronas de líneas ni paquetes de cartel; tampoco se cubre la edición de carteles por comandos de otros plugins. El caso `Crowbar` se incluye porque la creación/compra/venta es determinista y el resumen de `rbh inventory` conserva nombre y material.
 - **Supuestos a confirmar en la VPS**: el formato exacto de las respuestas RCON nuevas (incluidos `cancelled`, `useInteractedBlock` y los códigos `§`), que `rbh sign` en 1.7.10/1.8.8 produzca el mismo `SignChangeEvent` y actualización de bloque, que el override `WARZONE_RADIUS.OVERWORLD=8` permita `rbh break` en `(10,4,10)`, que el arnés recién compilado se use en ambos servidores y que la rama `Crowbar` y los mensajes de error de creación coincidan entre versiones. La salida exacta de los dorados debe revisarse al generarlos; no se añadió ningún normalizador nuevo.
-- **Estado de dorados**: pendientes. El JAR del arnés (`verification/harness-plugin/target/RedbirdHarness.jar`) debe recompilarse en la VPS antes de generar dorados; no se ejecutó Maven localmente. Comandos previstos:
+- **Estado de dorados**: generados y verificados en la VPS con el JAR legado. El JAR del arnés (`verification/harness-plugin/target/RedbirdHarness.jar`) se recompila en la VPS antes de ejecutar la suite. Comandos:
 
 ```bash
 mvn -f verification/harness-plugin/pom.xml package
