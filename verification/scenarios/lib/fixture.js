@@ -44,6 +44,7 @@ function buildServerProperties(options = {}) {
   const serverPort = options.serverPort || 25570;
   const rconPort = options.rconPort || 25575;
   const rconPassword = options.rconPassword || 'redbird';
+  const host = options.host || '127.0.0.1';
   return [
     'spawn-protection=0',
     'generator-settings=',
@@ -68,7 +69,7 @@ function buildServerProperties(options = {}) {
     `rcon.port=${rconPort}`,
     `server-port=${serverPort}`,
     'debug=false',
-    'server-ip=',
+    `server-ip=${host}`,
     'spawn-npcs=false',
     'spawn-animals=false',
     'allow-flight=false',
@@ -125,6 +126,7 @@ function prepareFixture(options) {
   fs.writeFileSync(path.join(runtimeDir, 'eula.txt'), 'eula=true\n');
   fs.writeFileSync(path.join(runtimeDir, '.update-lock'), '');
   fs.writeFileSync(path.join(runtimeDir, 'server.properties'), buildServerProperties({
+    host: config.host || '127.0.0.1',
     serverPort: config.port,
     rconPort: config.rconPort,
     rconPassword: config.rconPassword
@@ -198,6 +200,7 @@ async function ensureWorldTemplate(options) {
   fs.writeFileSync(path.join(generatorDir, 'eula.txt'), 'eula=true\n');
   fs.writeFileSync(path.join(generatorDir, '.update-lock'), '');
   fs.writeFileSync(path.join(generatorDir, 'server.properties'), buildServerProperties({
+    host: config.host || '127.0.0.1',
     serverPort: config.port || 25570,
     rconPort: config.rconPort,
     rconPassword: config.rconPassword
