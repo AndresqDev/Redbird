@@ -92,7 +92,7 @@ class LegacyDeathbanAdaptersTest {
             adapter.logDeleted(6);
             verify(plugin).log("- &7Loaded &a4 &7deathbans.");
             verify(plugin).log("- &7Saved &a5 &7deathbans.");
-            verify(plugin).log("- &cDeleted &e6 &7cdeathbans.");
+            verify(plugin).log("- &cDeleted &e6 &cdeathbans.");
 
             Runnable task = mock(Runnable.class);
             adapter.runSyncLater(task, 20L);

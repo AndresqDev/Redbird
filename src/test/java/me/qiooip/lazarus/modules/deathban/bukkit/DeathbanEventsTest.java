@@ -185,7 +185,7 @@ class DeathbanEventsTest {
         this.service.onAsyncPlayerPreLoginEvent(event);
 
         assertEquals(Result.ALLOWED, event.getLoginResult());
-        assertNull(event.getKickMessage());
+        assertEquals("", event.getKickMessage());
     }
 
     @Test
@@ -261,7 +261,7 @@ class DeathbanEventsTest {
         this.service.onAsyncPlayerPreLoginEvent(third);
 
         assertEquals(Result.ALLOWED, third.getLoginResult());
-        assertNull(third.getKickMessage());
+        assertEquals("", third.getKickMessage());
         assertEquals(1, this.lives.stored(banned));
     }
 

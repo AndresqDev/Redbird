@@ -154,8 +154,10 @@ class DeathbanCommandTest {
         this.livesCommand.execute(this.admin.asPlayer(), "lives", new String[] {"set", "Target"});
         this.runPending();
 
-        assertEquals(Arrays.asList("PCOMMANDS_NO_PERMISSION", "PCOMMANDS_NO_PERMISSION", "PLIVES_ADD_USAGE",
-            "PLIVES_ADD_USAGE", "PLIVES_SET_USAGE", "PLIVES_SET_USAGE"), this.player.messages());
+        assertEquals(Arrays.asList("PCOMMANDS_NO_PERMISSION", "PCOMMANDS_NO_PERMISSION"),
+            this.player.messages());
+        assertEquals(Arrays.asList("PLIVES_ADD_USAGE", "PLIVES_ADD_USAGE", "PLIVES_SET_USAGE",
+            "PLIVES_SET_USAGE"), this.admin.messages());
         verifyNoInteractions(this.api);
     }
 

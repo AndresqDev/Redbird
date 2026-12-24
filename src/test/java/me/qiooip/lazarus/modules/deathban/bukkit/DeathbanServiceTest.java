@@ -303,7 +303,7 @@ class DeathbanServiceTest {
         player.clearMessages();
 
         this.service.reviveUsingLives(player.asPlayer(), target.asPlayer());
-        assertEquals(Collections.singletonList("PZERO"), player.messages());
+        assertEquals(Collections.singletonList("PLIVES_ZERO_LIVES"), player.messages());
         assertNotNull(this.service.getDeathban(target.getUniqueId()));
         player.clearMessages();
 
