@@ -1,17 +1,20 @@
-package me.qiooip.lazarus.staffmode;
+package me.qiooip.lazarus.modules.staff.bukkit;
 
-import me.qiooip.lazarus.Lazarus;
-import me.qiooip.lazarus.config.Config;
-import me.qiooip.lazarus.config.Language;
-import me.qiooip.lazarus.utils.ManagerEnabler;
-import me.qiooip.lazarus.utils.Messages;
-import me.qiooip.lazarus.utils.PlayerUtils;
-import me.qiooip.lazarus.utils.nms.NmsUtils;
+import me.qiooip.lazarus.modules.staff.api.StaffBroadcasts;
+import me.qiooip.lazarus.modules.staff.api.StaffCapzones;
+import me.qiooip.lazarus.modules.staff.api.StaffClickableBlocks;
+import me.qiooip.lazarus.modules.staff.api.StaffMessage;
+import me.qiooip.lazarus.modules.staff.api.StaffMessages;
+import me.qiooip.lazarus.modules.staff.api.StaffPlayers;
+import me.qiooip.lazarus.modules.staff.api.StaffSettings;
+import me.qiooip.lazarus.modules.staff.api.VanishApi;
+import me.qiooip.lazarus.platform.bukkit.events.ListenerRegistrar;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.Chest;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Projectile;
 import org.bukkit.event.Event.Result;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -31,6 +34,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerPickupItemEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.Inventory;
+import org.bukkit.projectiles.ProjectileSource;
 
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -39,49 +43,78 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
-public class VanishManager implements Listener, ManagerEnabler {
+public final class VanishService implements VanishApi, Listener {
+
+    private final StaffSettings settings;
+    private final StaffMessages messages;
+    private final StaffPlayers players;
+    private final StaffBroadcasts broadcasts;
+    private final StaffCapzones capzones;
+    private final StaffClickableBlocks clickableBlocks;
+    private final ListenerRegistrar listenerRegistrar;
 
     private final List<UUID> vanished;
-
     private final List<UUID> hideStaff;
     private final List<UUID> buildEnabled;
-
     private final Set<Material> interactables;
+    private boolean listenerRegistered;
 
-    public VanishManager() {
+    public VanishService(
+        StaffSettings settings,
+        StaffMessages messages,
+        StaffPlayers players,
+        StaffBroadcasts broadcasts,
+        StaffCapzones capzones,
+        StaffClickableBlocks clickableBlocks,
+        ListenerRegistrar listenerRegistrar
+    ) {
+        this.settings = Objects.requireNonNull(settings, "settings");
+        this.messages = Objects.requireNonNull(messages, "messages");
+        this.players = Objects.requireNonNull(players, "players");
+        this.broadcasts = Objects.requireNonNull(broadcasts, "broadcasts");
+        this.capzones = Objects.requireNonNull(capzones, "capzones");
+        this.clickableBlocks = Objects.requireNonNull(clickableBlocks, "clickableBlocks");
+        this.listenerRegistrar = Objects.requireNonNull(listenerRegistrar, "listenerRegistrar");
+
         this.vanished = new ArrayList<>();
-
         this.hideStaff = new ArrayList<>();
         this.buildEnabled = new ArrayList<>();
-
         this.interactables = EnumSet.of(Material.ENDER_PEARL, Material.SNOW_BALL,
-        Material.FISHING_ROD, Material.POTION, Material.EGG);
-
-        Bukkit.getPluginManager().registerEvents(this, Lazarus.getInstance());
+            Material.FISHING_ROD, Material.POTION, Material.EGG);
     }
 
-    public void disable() {
-        this.vanished.forEach(uuid -> this.disableVanish(Bukkit.getPlayer(uuid), true));
+    public void start() {
+        this.listenerRegistrar.register(this);
+        this.listenerRegistered = true;
+    }
+
+    public void stop() {
+        this.vanished.forEach(uuid -> this.disableVanish(this.players.getPlayer(uuid), true));
         this.vanished.clear();
 
         this.hideStaff.clear();
         this.buildEnabled.clear();
-
         this.interactables.clear();
+
+        if(this.listenerRegistered) {
+            this.listenerRegistrar.unregister(this);
+            this.listenerRegistered = false;
+        }
     }
 
     private void enableVanish(Player player, boolean onJoin) {
         this.vanished.add(player.getUniqueId());
 
-        Bukkit.getOnlinePlayers().forEach(online -> {
+        this.players.onlinePlayers().forEach(online -> {
             if(!online.hasPermission("lazarus.vanish")) online.hidePlayer(player);
         });
 
         player.spigot().setCollidesWithEntities(false);
 
         if(!onJoin) {
-            Messages.sendMessageWithoutPlayer(player, Language.PREFIX + Language.VANISH_ENABLED_STAFF_BROADCAST
-            .replace("<player>", player.getName()), "lazarus.vanish");
+            this.broadcasts.sendToPermittedWithout(player,
+                this.messages.prefix() + this.messages.message(StaffMessage.VANISH_ENABLED_STAFF_BROADCAST)
+                    .replace("<player>", player.getName()), "lazarus.vanish");
         }
     }
 
@@ -90,78 +123,85 @@ public class VanishManager implements Listener, ManagerEnabler {
             this.vanished.remove(player.getUniqueId());
         }
 
-        Bukkit.getOnlinePlayers().forEach(online -> {
+        this.players.onlinePlayers().forEach(online -> {
             if(!online.canSee(player)) online.showPlayer(player);
         });
 
         player.spigot().setCollidesWithEntities(true);
     }
 
+    @Override
     public void toggleVanish(Player player) {
         if(this.isVanished(player)) {
             this.disableVanish(player, false);
 
-            Messages.sendMessageWithoutPlayer(player, Language.PREFIX + Language.VANISH_DISABLED_STAFF_BROADCAST
-            .replace("<player>", player.getName()), "lazarus.vanish");
+            this.broadcasts.sendToPermittedWithout(player,
+                this.messages.prefix() + this.messages.message(StaffMessage.VANISH_DISABLED_STAFF_BROADCAST)
+                    .replace("<player>", player.getName()), "lazarus.vanish");
 
-            player.sendMessage(Language.PREFIX + Language.VANISH_DISABLED);
+            player.sendMessage(this.messages.prefix() + this.messages.message(StaffMessage.VANISH_DISABLED));
         } else {
             this.enableVanish(player, false);
-            player.sendMessage(Language.PREFIX + Language.VANISH_ENABLED);
+            player.sendMessage(this.messages.prefix() + this.messages.message(StaffMessage.VANISH_ENABLED));
         }
 
         boolean vanished = this.isVanished(player);
 
-        Lazarus.getInstance().getKothManager().togglePlayerCapzone(player, !vanished);
-        Lazarus.getInstance().getConquestManager().togglePlayerCapzone(player, !vanished);
+        this.capzones.togglePlayerCapzone(player, !vanished);
     }
 
-    boolean isVanished(UUID uuid) {
+    @Override
+    public boolean isVanished(UUID uuid) {
         return this.vanished.contains(uuid);
     }
 
+    @Override
     public boolean isVanished(Player player) {
         return this.isVanished(player.getUniqueId());
     }
 
+    @Override
     public List<UUID> getAllVanished() {
         return this.vanished;
     }
 
+    @Override
     public void toggleHideStaff(Player player) {
         if(this.hideStaff.contains(player.getUniqueId())) {
             this.showStaff(player);
-            player.sendMessage(Language.PREFIX + Language.HIDE_STAFF_SHOWN);
+            player.sendMessage(this.messages.prefix() + this.messages.message(StaffMessage.HIDE_STAFF_SHOWN));
         } else {
             this.hideStaff(player);
-            player.sendMessage(Language.PREFIX + Language.HIDE_STAFF_HIDDEN);
+            player.sendMessage(this.messages.prefix() + this.messages.message(StaffMessage.HIDE_STAFF_HIDDEN));
         }
     }
 
     private void hideStaff(Player player) {
         this.hideStaff.add(player.getUniqueId());
-        this.vanished.forEach(uuid -> player.hidePlayer(Bukkit.getPlayer(uuid)));
+        this.vanished.forEach(uuid -> player.hidePlayer(this.players.getPlayer(uuid)));
     }
 
     private void showStaff(Player player) {
         this.hideStaff.remove(player.getUniqueId());
-        this.vanished.forEach(uuid -> player.showPlayer(Bukkit.getPlayer(uuid)));
+        this.vanished.forEach(uuid -> player.showPlayer(this.players.getPlayer(uuid)));
     }
 
     private boolean isBuildEnabled(Player player) {
         return this.buildEnabled.contains(player.getUniqueId());
     }
 
+    @Override
     public void toggleVanishBuild(Player player) {
         if(this.isBuildEnabled(player)) {
             this.buildEnabled.remove(player.getUniqueId());
-            player.sendMessage(Language.PREFIX+ Language.VANISH_BUILD_DISABLED);
+            player.sendMessage(this.messages.prefix() + this.messages.message(StaffMessage.VANISH_BUILD_DISABLED));
         } else {
             this.buildEnabled.add(player.getUniqueId());
-            player.sendMessage(Language.PREFIX + Language.VANISH_BUILD_ENABLED);
+            player.sendMessage(this.messages.prefix() + this.messages.message(StaffMessage.VANISH_BUILD_ENABLED));
         }
     }
 
+    @Override
     public int vanishedAmount() {
         return this.vanished.size();
     }
@@ -179,7 +219,7 @@ public class VanishManager implements Listener, ManagerEnabler {
         if(!this.isVanished(event.getPlayer()) || this.isBuildEnabled(event.getPlayer())) return;
 
         event.setCancelled(true);
-        event.getPlayer().sendMessage(Language.PREFIX + Language.VANISH_BREAK_DENY);
+        event.getPlayer().sendMessage(this.messages.prefix() + this.messages.message(StaffMessage.VANISH_BREAK_DENY));
     }
 
     @EventHandler(ignoreCancelled = true, priority = EventPriority.LOWEST)
@@ -187,7 +227,7 @@ public class VanishManager implements Listener, ManagerEnabler {
         if(!this.isVanished(event.getPlayer()) || this.isBuildEnabled(event.getPlayer())) return;
 
         event.setCancelled(true);
-        event.getPlayer().sendMessage(Language.PREFIX + Language.VANISH_PLACE_DENY);
+        event.getPlayer().sendMessage(this.messages.prefix() + this.messages.message(StaffMessage.VANISH_PLACE_DENY));
 
         Block block = event.getBlock();
 
@@ -201,7 +241,7 @@ public class VanishManager implements Listener, ManagerEnabler {
         if(!this.isVanished(event.getPlayer())) return;
 
         event.setCancelled(true);
-        event.getPlayer().sendMessage(Language.PREFIX + Language.VANISH_PLACE_DENY);
+        event.getPlayer().sendMessage(this.messages.prefix() + this.messages.message(StaffMessage.VANISH_PLACE_DENY));
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -209,7 +249,7 @@ public class VanishManager implements Listener, ManagerEnabler {
         if(!this.isVanished(event.getPlayer())) return;
 
         event.setCancelled(true);
-        event.getPlayer().sendMessage(Language.PREFIX + Language.VANISH_BREAK_DENY);
+        event.getPlayer().sendMessage(this.messages.prefix() + this.messages.message(StaffMessage.VANISH_BREAK_DENY));
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -251,13 +291,13 @@ public class VanishManager implements Listener, ManagerEnabler {
             inventory.setContents(chest.getInventory().getContents());
 
             player.openInventory(inventory);
-            player.sendMessage(Language.VANISH_CHEST_MESSAGE);
+            player.sendMessage(this.messages.message(StaffMessage.VANISH_CHEST_MESSAGE));
             return;
         }
 
-        if(NmsUtils.getInstance().getClickableItems().contains(block.getType())) {
+        if(this.clickableBlocks.clickableBlocks().contains(block.getType())) {
             event.setCancelled(true);
-            player.sendMessage(Language.PREFIX + Language.VANISH_INTERACT_DENY);
+            player.sendMessage(this.messages.prefix() + this.messages.message(StaffMessage.VANISH_INTERACT_DENY));
         }
     }
 
@@ -271,11 +311,12 @@ public class VanishManager implements Listener, ManagerEnabler {
         Player player = event.getPlayer();
         Material material = player.getItemInHand().getType();
 
-        if(this.interactables.contains(material) || (material == Material.BOW && player.getInventory().contains(Material.ARROW))) {
+        if(this.interactables.contains(material) || (material == Material.BOW
+            && player.getInventory().contains(Material.ARROW))) {
             event.setCancelled(true);
 
             player.updateInventory();
-            player.sendMessage(Language.PREFIX + Language.VANISH_INTERACT_DENY);
+            player.sendMessage(this.messages.prefix() + this.messages.message(StaffMessage.VANISH_INTERACT_DENY));
         }
     }
 
@@ -289,11 +330,27 @@ public class VanishManager implements Listener, ManagerEnabler {
 
     @EventHandler(ignoreCancelled = true, priority = EventPriority.LOWEST)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
-        Player attacker = PlayerUtils.getAttacker(event);
+        Player attacker = attacker(event);
         if(attacker == null || !this.isVanished(attacker)) return;
 
         event.setCancelled(true);
-        attacker.sendMessage(Language.PREFIX + Language.VANISH_DAMAGE_DENY);
+        attacker.sendMessage(this.messages.prefix() + this.messages.message(StaffMessage.VANISH_DAMAGE_DENY));
+    }
+
+    private static Player attacker(EntityDamageByEntityEvent event) {
+        if(event.getDamager() instanceof Player) {
+            return (Player) event.getDamager();
+        }
+
+        if(event.getDamager() instanceof Projectile) {
+            ProjectileSource shooter = ((Projectile) event.getDamager()).getShooter();
+
+            if(shooter instanceof Player) {
+                return (Player) shooter;
+            }
+        }
+
+        return null;
     }
 
     @EventHandler
@@ -301,14 +358,17 @@ public class VanishManager implements Listener, ManagerEnabler {
         Player player = event.getPlayer();
 
         if(!player.hasPermission("lazarus.vanish")) {
-            this.vanished.stream().map(Bukkit::getPlayer).filter(Objects::nonNull).forEach(player::hidePlayer);
+            this.vanished.forEach(uuid -> {
+                Player vanishedPlayer = this.players.getPlayer(uuid);
+                if(vanishedPlayer != null) player.hidePlayer(vanishedPlayer);
+            });
             return;
         }
 
-        if(Config.VANISH_ON_JOIN_ENABLED && player.hasPermission("lazarus.vanish.onjoin")) {
+        if(this.settings.vanishOnJoinEnabled() && player.hasPermission("lazarus.vanish.onjoin")) {
             this.enableVanish(player, true);
 
-            Messages.sendMessage(Language.STAFF_JOIN_MESSAGE_VANISHED
+            this.broadcasts.sendToPermitted(this.messages.message(StaffMessage.STAFF_JOIN_MESSAGE_VANISHED)
                 .replace("<player>", player.getName()), "lazarus.vanish");
         }
     }

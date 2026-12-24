@@ -39,7 +39,16 @@ import me.qiooip.lazarus.compat.lazarus.LegacySignShopItems;
 import me.qiooip.lazarus.compat.lazarus.LegacySignShopMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacySignShopScheduler;
 import me.qiooip.lazarus.compat.lazarus.LegacySignShopSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffCapzones;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffClickableBlocks;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffEvents;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffModeQuery;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffPlayers;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffScheduler;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffTabRelations;
 import me.qiooip.lazarus.compat.lazarus.LegacyTerritoryQuery;
 import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.config.ConfigFile;
@@ -122,12 +131,13 @@ import me.qiooip.lazarus.modules.profiles.storage.SettingsCodec;
 import me.qiooip.lazarus.modules.schedule.ScheduleModule;
 import me.qiooip.lazarus.modules.schedule.api.ScheduleApi;
 import me.qiooip.lazarus.modules.schedule.storage.JsonScheduleRepository;
+import me.qiooip.lazarus.modules.staff.StaffModule;
+import me.qiooip.lazarus.modules.staff.api.StaffModeApi;
+import me.qiooip.lazarus.modules.staff.api.VanishApi;
 import me.qiooip.lazarus.platform.bukkit.commands.BukkitCommandRegistrar;
 import me.qiooip.lazarus.platform.bukkit.events.BukkitListenerRegistrar;
 import me.qiooip.lazarus.scoreboard.ScoreboardManager;
 import me.qiooip.lazarus.selection.SelectionManager;
-import me.qiooip.lazarus.staffmode.StaffModeManager;
-import me.qiooip.lazarus.staffmode.VanishManager;
 import me.qiooip.lazarus.tab.TabManager;
 import me.qiooip.lazarus.timer.TimerManager;
 import me.qiooip.lazarus.userdata.settings.Settings;
@@ -189,8 +199,9 @@ public class Lazarus extends JavaPlugin {
     private PvpClassManager pvpClassManager;
     private SelectionManager selectionManager;
     private SignShopModule signShopModule;
-    private StaffModeManager staffModeManager;
-    private VanishManager vanishManager;
+    private StaffModeApi staffModeManager;
+    private VanishApi vanishManager;
+    private StaffModule staffModule;
     private AbilitiesManager abilitiesManager;
     private ScoreboardManager scoreboardManager;
     @Setter private TabManager tabManager;
@@ -345,8 +356,7 @@ public class Lazarus extends JavaPlugin {
         this.pvpClassManager.disable();
         this.selectionManager.disable();
         this.core.stop("sign-shop");
-        this.staffModeManager.disable();
-        this.vanishManager.disable();
+        this.core.stop("staff");
         this.core.stop("hologram");
         this.abilitiesManager.disable();
 
@@ -457,6 +467,10 @@ public class Lazarus extends JavaPlugin {
                 this.startSignShopModule();
                 continue;
             }
+            if(field.getType() == StaffModule.class) {
+                this.startStaffModule();
+                continue;
+            }
             if(field.getType() == HologramModule.class) {
                 this.startHologramModule();
                 continue;
@@ -528,6 +542,27 @@ public class Lazarus extends JavaPlugin {
 
         this.core.register(this.signShopModule);
         this.core.start();
+    }
+
+    private void startStaffModule() {
+        StaffModule module = new StaffModule(
+            new LegacyStaffSettings(),
+            new LegacyStaffMessages(),
+            new LegacyStaffPlayers(),
+            new LegacyStaffBroadcasts(),
+            new LegacyStaffCapzones(),
+            new LegacyStaffTabRelations(),
+            new LegacyStaffEvents(),
+            new LegacyStaffScheduler(this),
+            new LegacyStaffClickableBlocks(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.staffModule = module;
+        this.staffModeManager = module;
+        this.vanishManager = module;
     }
 
     private void startHologramModule() {

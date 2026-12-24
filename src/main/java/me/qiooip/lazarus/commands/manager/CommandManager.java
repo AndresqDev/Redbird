@@ -38,8 +38,6 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new FreezeAllCommand());
         this.commands.add(new FreezeCommand());
         this.commands.add(new HardResetCommand());
-        this.commands.add(new HideStaffCommand());
-        this.commands.add(new InventoryInspectCommand());
         this.commands.add(new InventoryRestoreCommand());
         this.commands.add(new LagCommand());
         this.commands.add(new LastDeathsCommand());
@@ -48,7 +46,6 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new NotesCommand());
         this.commands.add(new PlaytimeCommand());
         this.commands.add(new PurgeCommand());
-        this.commands.add(new RandomTeleportCommand());
         this.commands.add(new RebootCommand());
         this.commands.add(new SaleCommand());
         this.commands.add(new SetExitCommand());
@@ -56,10 +53,8 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new SetSlotsCommand());
         this.commands.add(new SetSpawnCommand());
         this.commands.add(new StaffChatCommand());
-        this.commands.add(new StaffModeCommand());
         this.commands.add(new StaffScoreboardCommand());
         this.commands.add(new TimerCommand());
-        this.commands.add(new VanishCommand());
         this.commands.add(new ViewDistanceCommand());
 
         this.commands.add(new BottleCommand());

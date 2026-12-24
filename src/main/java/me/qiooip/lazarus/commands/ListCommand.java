@@ -4,7 +4,7 @@ import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.commands.manager.BaseCommand;
 import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.config.Language;
-import me.qiooip.lazarus.staffmode.VanishManager;
+import me.qiooip.lazarus.modules.staff.api.VanishApi;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 
@@ -20,7 +20,7 @@ public class ListCommand extends BaseCommand {
     @Override
     public void execute(CommandSender sender, String[] args) {
         List<String> staff = new ArrayList<>();
-        VanishManager manager = Lazarus.getInstance().getVanishManager();
+        VanishApi manager = Lazarus.getInstance().getVanishManager();
 
         Bukkit.getOnlinePlayers().stream().filter(online -> online.hasPermission("lazarus.staff")).forEach(online -> {
             if(!Config.LIST_SHOW_VANISHED_STAFF && manager.isVanished(online)) return;
