@@ -326,6 +326,50 @@ node verification/scenarios/runner.js --suite signshops \
 
 `--write-golden` debe usarse solo con el JAR legado; la comparación normal omite esa opción y exige que existan los 22 dorados (11 por servidor) en `verification/scenarios/signshops/golden/`.
 
+## Suite `schedule`
+
+La suite `verification/scenarios/schedule/scenarios.js` contiene 10 escenarios centrados en los comandos y la persistencia legacy del calendario (`ScheduleManager`, `schedule.json`), ejecutados con el mismo motor, fixture aislado, configuración por defecto (`KITS.FIRST_JOIN_KIT_ENABLED=false` y `COMMANDS_COOLDOWN=0` forzado por el fixture) y contrato diferencial que las suites Kits, Profiles, Economy y SignShops. El runner descubre la suite automáticamente y leerá sus dorados por defecto en `verification/scenarios/schedule/golden/<servidor>/<escenario>.json` (pendientes de generar en la VPS con el JAR legado).
+
+Alcance cubierto: ayuda y uso de `/schedule` para op, jugador sin permisos, jugador con `lazarus.schedule.admin` y consola RCON; validaciones y formatos de `create`; días ingleses, `daily` y `all`; horas `HH` y `HH:mm`; aliases `new` y `remove`; `list` y `next` vacíos y poblados con formatos de admin/jugador y respuestas asíncronas; `delete` válido, inválido, inexistente y renumeración de IDs; `clear` vacío y poblado con broadcast a `lazarus.staff`; concesión individual de permisos y reset al reconectar; persistencia de altas no guardadas hasta `stop`, borrado/limpieza con guardado inmediato y recarga tras `restart`.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `schedule-usage-permissions` | Ayuda/uso y denegaciones de subcomandos | Admin (op), Player: `/schedule` de admin y de jugador; `list`/`next` vacíos; `create`/`new`/`delete`/`remove`/`clear` denegados por permiso; subcomando desconocido; grant de `lazarus.schedule.admin` cambia la ayuda de `/schedule` a la de admin sin habilitar `create`. |
+| `schedule-create-validation` | Validaciones de `create`, rareza de colon extra e IDs tras rechazos | Admin (op): argumentos faltantes, evento desconocido, día inválido, horas `24:00`/`24`/`-1`, minutos `60`, textos inválidos, `:30`, `12:30:45` aceptado conservando `timeString` y parseando `12:30`, hora sola `09` como `09:00`; lista final con IDs 1 y 2. |
+| `schedule-create-valid-days-times` | Eventos especiales, mayúsculas, días y formatos de hora | Admin (op), Player: `Conquest`, `DTC`, `EnderDragon` y variantes de mayúsculas/minúsculas conservando el nombre crudo; días mezclados; `7`→`7:00`, `08:05`, `7:5`; argumento extra ignorado; `list` en formato admin y jugador. |
+| `schedule-create-daily-all` | Expansión `daily`/`all` y orden estable por día | Admin (op): `Conquest daily 6` genera 7 mensajes de éxito con IDs 1..7 y lista por día; `clear`; `DTC ALL 18` reinicia IDs 1..7 y lista por día. |
+| `schedule-list-next-format` | `list` y `next` poblados, formatos y consola | Admin (op), Player: único evento `Conquest Sunday 20:00`; `list` admin con ID y jugador sin ID; `next` admin/jugador y `/schedule` sin args de jugador con duración normalizada; RCON `schedule` (ayuda admin síncrona), `schedule list` y `schedule next` asíncronos. |
+| `schedule-delete-renumber` | Borrado, errores, aliases y renumeración | Admin (op): eventos en días distintos con IDs no alineados al orden de días; `/schedule delete` sin args, no numérico, `99`, `0`, `-1`; borrado de ID 1 con argumento extra renombra 2→1 y 3→2; alias `remove`; lista tras cada paso; recreación con ID 1 tras quedar vacío. |
+| `schedule-clear-behavior` | `clear` vacío/poblado, permiso y broadcast staff | Admin (op), Staff (grant `lazarus.staff`), Player: `clear` vacío; denegación a Staff sin `lazarus.schedule.clear`; altas en memoria; snapshot de archivo aún vacío; `clear` poblado con broadcast solo a Admin y Staff (no a Player); archivo guardado como `[]`; lista vacía. |
+| `schedule-permission-grants` | Permisos individuales, formato admin, reset al reconectar | Player: `list`/`next` sin permiso; grants sucesivos de `create`, `delete`, `clear`, `staff` y `admin`; aliases `new`/`remove`; formato admin de `list`; `next` poblado; `clear` con broadcast propio; reconexión limpia attachments y vuelve a denegar `create` y a mostrar `next` vacío en `/schedule`. |
+| `schedule-persistence-restart` | Persistencia y rarezas de guardado | Admin (op): archivo inicial vacío; altas en memoria no guardadas; `list`; `delete` guarda de inmediato; alta posterior sin guardar; `stop` guarda todo; `restart` recarga y conserva `list`; borrado guarda; `next` con un solo evento; `clear` guarda `[]`; segundo `stop`/`restart` y `list` vacío. |
+| `schedule-console-commands` | Comandos de consola por RCON y broadcast de `clear` | Staff (grant `lazarus.staff`): RCON `schedule`, subcomando desconocido, `create` inválido/válido, `list`/`next` asíncronos, `delete` válido/inexistente/no numérico, alias `remove`/`new`, `clear` poblado con broadcast a Staff y `clear` vacío. |
+
+Notas de la suite `schedule`:
+
+- **Normalizadores nuevos**: se añadieron dos normalizadores explícitos en `verification/scenarios/lib/normalize.js`, aplicados a `formatted` y `plain`:
+  - `SCHEDULE_CURRENT_TIME`: `^(.*Current time is: )(.+)$` -> `$1<current-time>`. Normaliza solo el valor formateado de `LocalDateTime.now(Config.TIMEZONE.toZoneId()).format(EEEE, dd.MM HH:mm:ss)` en la línea `SCHEDULE_LIST_CURRENT_TIME` de `list`. Conserva prefijo, color y texto `Current time is: `; el día, la fecha y la hora actuales no se comparan. Las etiquetas de día de las secciones de `list` sí se comparan literalmente.
+  - `SCHEDULE_NEXT_DURATION`: `^(.*starts in: (?:\u00a7[0-9a-fk-or])*)(.+)$` -> `$1<duration>`. Normaliza solo el token `<time>` de `UPCOMING_EVENTS_FORMAT` en `next` y en `/schedule` sin args de no admin, calculado con `StringUtils.formatMillis(current.until(schedule.getTime(), ChronoUnit.MILLIS))`. Conserva ID posicional, nombre del evento, prefijo, textos y códigos de color; la duración restante exacta no se compara y queda cubierta por las pruebas unitarias del módulo nuevo. No se normalizan nombres, colores, orden de líneas, formatos de admin/jugador, mensajes de error ni respuestas RCON.
+- **Determinismo frente a la fecha real**: `createSchedule` calcula fechas de la semana actual y `cacheNextEventSchedule`/`calculateScheduleOffsets` avanzan +7 días las fechas pasadas y reordenan la lista, por lo que el orden cronológico de dos eventos del mismo día puede cambiar según el día/hora de ejecución. Los escenarios usan como máximo un evento por día de la semana en cada `list`, `next` y snapshot (o un solo evento antes de `next`), y separan `daily`/`all` con `clear` para no mezclar dos eventos del mismo día. Los snapshots de estado ordenan las entradas por `id` para no depender del orden serializado tras `calculateScheduleOffsets`.
+- **Estado `schedule`**: los escenarios usan `state` con `kind: "schedule"` sobre `plugins/Lazarus/games/schedule.json`. El resumen devuelve `{exists, empty, schedules}` donde `empty` distingue el archivo recién creado de 0 bytes (`true`, tras arrancar o crear sin guardar) de un archivo guardado con `[]` (`false`, tras `clear`/`disable`), y `schedules` es un array ordenado por `id` con `{id, name, timeString, hasTime}`. Omite el valor exacto de `time` (`LocalDateTime` serializado por reflexión con campos de fecha variables) y solo comprueba su presencia con `hasTime`.
+- **Exclusiones**: no se prueba el disparo real de tareas de `ScheduleTask` (requiere esperar el segundo 0, arranca managers de Conquest/DTC/EnderDragon o KOTH y puede borrar schedules de KOTH inexistentes), ni la creación/eliminación de un KOTH con limpieza de schedules homónimos (requiere selección, facción, loot y datos de juego), ni el valor exacto de `LocalDateTime` en `schedule.json`, ni la variación de `SCHEDULE.LIST_EVENT_AMOUNT`, ni tab completion de `/schedule`. La validación de eventos KOTH existentes no se cubre porque el fixture no crea KOTHs; sí se cubren los tres eventos especiales siempre reconocidos y el rechazo de un evento desconocido.
+- **Supuestos a confirmar en la VPS**: formato exacto y códigos `§` de las respuestas RCON síncronas de `schedule`/`create`/`delete`/`clear`; que `schedule list` y `schedule next` por RCON devuelvan salida vacía por ejecutarse en `Tasks.async` después de cerrarse la captura de `RemoteControlCommandListener`; que el broadcast de `clear` llegue solo a jugadores con `lazarus.staff` (incluido el emisor op o con grant) y en el orden esperado; que los dos normalizadores cubran el formato real de `formatted`/`plain` en ambos servidores; que el archivo inicial sea de 0 bytes y `clear`/`disable` escriban `[]`; que `hasTime` sea `true` en las entradas guardadas; y que ningún horario fijo de los escenarios coincida con el minuto de ejecución provocando el disparo de `ScheduleTask`. Las trazas doradas deben revisarse al generarlas; no se generaron dorados localmente.
+- **Estado de dorados**: pendientes de generar en la VPS con el JAR legado (`verification/scenarios/schedule/golden/` aún no existe). Comandos previstos:
+
+```bash
+node verification/scenarios/runner.js --suite schedule --list
+
+node verification/scenarios/runner.js --suite schedule \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --write-golden --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite schedule \
+  --plugin-jar /ruta/al/lazarus-refactorizado.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+Al igual que en el resto de suites, `--write-golden` debe usarse solo con el JAR legado; la comparación normal omite esa opción y exigirá los 20 dorados (10 por servidor) en `verification/scenarios/schedule/golden/`.
+
 ## Evidencia y resultados
 
 Entorno: 2026-12-24, JDK 8 Temurin `1.8.0_512` en `/home/andresq/.local/toolchains/jdk8`, `Lazarus-1.4.6-baseline.jar` con SHA-256 `bd6e48c9722989191051fb248b6278748e9f72658a04e474da7fce782a090039`, Paper 1.8.8 y Spigot 1.7.10 en `/home/andresq/IdeaProjects/redbird-test-servers/`.

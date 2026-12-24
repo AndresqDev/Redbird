@@ -14,6 +14,23 @@ function normalizeRcon(text) {
   return String(text == null ? '' : text).replace(/\r\n/g, '\n').replace(/\r/g, '\n').replace(/\n+$/, '');
 }
 
+function summarizeScheduleJson(text) {
+  const trimmed = String(text == null ? '' : text).trim();
+  if (trimmed.length === 0) {
+    return [];
+  }
+  const parsed = JSON.parse(trimmed);
+  if (!Array.isArray(parsed)) {
+    throw new Error('schedule.json is not an array');
+  }
+  return parsed.map((entry) => ({
+    id: entry.id,
+    name: entry.name,
+    timeString: entry.timeString,
+    hasTime: entry.time !== undefined && entry.time !== null
+  })).sort((left, right) => left.id - right.id);
+}
+
 function messageList(bot, startIndex) {
   return bot.messages.slice(startIndex).map((entry) => ({
     formatted: normalizeMessageText(entry.formatted),
@@ -325,6 +342,15 @@ class ScenarioEngine {
         result.profile = result.exists
           ? summarizeProfile(JSON.parse(fs.readFileSync(fullPath, 'utf8')))
           : null;
+      } else if (step.kind === 'schedule') {
+        const fullPath = path.join(this.runtimeDir, step.path);
+        const exists = fs.existsSync(fullPath);
+        const text = exists ? fs.readFileSync(fullPath, 'utf8') : '';
+        result.path = step.path;
+        result.kind = step.kind;
+        result.exists = exists;
+        result.empty = exists ? text.trim().length === 0 : true;
+        result.schedules = summarizeScheduleJson(text);
       } else if (step.kind === 'exists') {
         result.path = step.path;
         result.kind = step.kind;
