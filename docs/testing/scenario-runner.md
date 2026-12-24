@@ -263,6 +263,69 @@ node verification/scenarios/runner.js --suite economy \
 
 Al igual que en el resto de suites, `--write-golden` debe usarse solo con el JAR legado; en comparación normal se omite.
 
+## Suite `signshops`
+
+La suite `verification/scenarios/signshops/scenarios.js` contiene 11 escenarios centrados en la tienda de carteles legacy (`SignShopManager`) y su integración con la economía, ejecutados con el mismo motor, fixture aislado y contrato diferencial que las suites Kits, Profiles y Economy. El runner descubre la suite automáticamente y lee sus dorados por defecto en `verification/scenarios/signshops/golden/<servidor>/<escenario>.json`. Los dorados de esta suite están **pendientes de generación en la VPS** con el JAR legado; no se creó ningún directorio `golden/` en este cambio.
+
+Configuración y fixture comunes:
+
+- Overrides por defecto: `KITS.FIRST_JOIN_KIT_ENABLED=false` y `WARZONE_RADIUS.OVERWORLD=8` (el fixture fuerza además `COMMANDS_COOLDOWN=0`). La reducción de `WARZONE_RADIUS.OVERWORLD` deja las coordenadas fijas `(10,4,10)` y `(12,4,10)` en wilderness para que `BlockBreakEvent` de `rbh break` no sea cancelado por la protección de facciones al invalidar la caché; el resto de la suite no asume claims ni teleports.
+- Coordenadas fijas en el mundo flat de la plantilla: `SIGN_A=(10,4,10)` y `SIGN_B=(12,4,10)`, ambas en el chunk inicial cargado y a `y=4`. Los comandos con jugador (`sign`, `interact`, `break`) usan el mundo del jugador; `signlines` usa el mundo llamado `world` o, si no existe, el primer mundo cargado. Los jugadores no se mueven.
+- Configuración de carteles: `BUY_SIGN.LINES` y `SELL_SIGN.LINES` traducen `&a[Buy]`/`&c[Sell]` a `§a[Buy]`/`§c[Sell]`. La creación reconoce `[buy]`/`[sell]` sin distinguir mayúsculas y reescribe las cuatro líneas con la plantilla; la interacción exige que la línea 0 del cartel sea exactamente la línea 0 traducida de la config. Cuando se edita un cartel ya cacheado sin permiso de creación, las líneas nuevas deben llevar ya el código de color de la config.
+- Los mensajes de la tienda de carteles enviados con `player.sendSignChange` no son paquetes de chat y el bot no los captura; los escenarios verifican estado observable: saldo con `/balance`, inventario con `rbh inventory`, líneas del cartel con `rbh signlines` y, en `signshop-buy-success`, el saldo persistido en el snapshot `profile` tras desconectar. Los mensajes de error de creación (`INVALID_MATERIAL`, `INVALID_AMOUNT`, `INVALID_PRICE`) sí se envían con `player.sendMessage` y quedan capturados como chat.
+- La actualización asíncrona de líneas programada por `onPlayerInteract` (40 ticks) no se espera con pasos `wait`: el estado consultado es síncrono y el bot ignora los paquetes de actualización de cartel.
+
+### Comandos nuevos del arnés `rbh`
+
+El arnés `RedbirdHarness` (API Spigot 1.8.8, compatible en ejecución con 1.7.10) añade estos comandos. Todas las respuestas van al `CommandSender` (consola RCON) y no se envían al chat de los jugadores; los listeners reales del plugin sí pueden enviar mensajes al jugador como parte del comportamiento probado.
+
+| Comando | Comportamiento y respuesta |
+|---|---|
+| `rbh give <player> <material> [amount] [data]` | Añade `amount` (por defecto 1) ítems del material indicado (nombre Bukkit o id numérico vía `Material.matchMaterial`, con fallback a `Material.valueOf`) con durabilidad `data` (por defecto 0). Rechaza material desconocido, `amount <= 0` o `data` inválido. Respuesta correcta: `gave <player> <MATERIAL> amount=<n> data=<d> leftover=<restantes>`. |
+| `rbh sign <player> <x> <y> <z> <line0>\|<line1>\|<line2>\|<line3>` | Coloca `Material.SIGN_POST` si el bloque no lo es ya, construye `SignChangeEvent(block, player, lines)`, lo dispara con `callEvent`, escribe las líneas resultantes en el estado `Sign` y llama a `update()`. Las líneas se separan por `\|` con `split(-1)`, por lo que las líneas vacías se conservan (por ejemplo `[buy]\|Diamond\|\|100`); los códigos `&` se traducen a `§` antes del evento. Respuesta: `sign <x> <y> <z> cancelled=<bool> lines=<l0>\|<l1>\|<l2>\|<l3>`. Un error de cantidad de líneas responde `Invalid lines: expected 4 pipe-separated lines`. |
+| `rbh interact <player> <x> <y> <z>` | Construye y dispara `PlayerInteractEvent(player, Action.RIGHT_CLICK_BLOCK, player.getItemInHand(), block, BlockFace.UP)`. Respuesta: `interact <player> <x> <y> <z> block=<tipo> cancelled=<bool> useInteractedBlock=<resultado>`. |
+| `rbh break <player> <x> <y> <z>` | Construye y dispara `BlockBreakEvent(block, player)`; si no queda cancelado fija el bloque a `Material.AIR`. Respuesta: `break <player> <x> <y> <z> block=<tipo original> cancelled=<bool> after=<tipo final>`. |
+| `rbh signlines <x> <y> <z>` | Devuelve las líneas almacenadas en el estado `Sign` del bloque: `signlines <x> <y> <z> type=<tipo> lines=<l0>\|<l1>\|<l2>\|<l3>` (si no es un cartel, `lines=` vacío). |
+
+### Matriz de escenarios (11)
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `signshop-create-buy-permission` | Creación de cartel de compra con y sin permiso, líneas vacías, normalización de precio y material | Player: `rbh sign` sin permiso deja `[buy]\|Diamond\|\|100` intacto; grant de `lazarus.economy.sign.create`; `[buy]\|Diamond\|x16\|$-100` se formatea a `§a[Buy]\|Diamond\|16\|$100`; `[BUY]\|DiamondChestplate\|2\|$300` usa el id `311:0` por longitud del nombre; `signlines` confirma ambas líneas. |
+| `signshop-create-invalid` | Mensajes de material/cantidad/precio inválidos, líneas intactas y sin caché residual | Creator con permiso: intentos con `NotAMaterial`, `abc` en cantidad y `abc` en precio; captura de los tres mensajes de chat, verificación de líneas sin cambios tras cada intento y creación válida posterior en la misma ubicación. |
+| `signshop-create-sell` | Creación y formateo de cartel de venta | Creator con permiso: `[SeLl]\|264\|x3\|$150` se normaliza a líneas `§c[Sell]\|Diamond\|3\|$150` y se verifica con `signlines`. |
+| `signshop-buy-success` | Compra correcta con saldo y hueco libre | Admin (op), Buyer: `/economy set Buyer 500`, `rbh clear`, cartel `OrangeWool` 4 por 80; `rbh interact` descuenta a 420, añade `WOOL data=1 amount=4` en slot 0, líneas intactas y snapshot `profile` tras quit con saldo 420. |
+| `signshop-buy-no-space` | Compra sin hueco libre | Admin (op), Buyer: 36 llamadas `rbh give Buyer STONE 64` llenan los 36 slots; interacción deja saldo 500, inventario de 36 stacks sin cambios y líneas intactas. |
+| `signshop-buy-cannot-afford` | Compra con saldo insuficiente | Admin (op), Buyer: `/economy set Buyer 50` frente a cartel de precio 100; interacción deja saldo 50, inventario vacío y líneas intactas. |
+| `signshop-sell-success` | Venta con pila exacta | Admin (op), Seller: cartel `OrangeWool` 4 por 100; `rbh give Seller WOOL 4 1`; interacción suma 100 al saldo (200→300), elimina los ítems y conserva líneas. |
+| `signshop-sell-partial-fractional` | Venta parcial, truncamiento entero y no llevar ítems | Admin (op), Seller: cartel `Diamond` 3 por 100; vender 2 paga 66 (truncado) y vender 1 paga 33; interacción posterior sin ítems no cambia saldo (299) ni inventario. |
+| `signshop-sell-supply-and-data` | Venta limitada por `Math.min` y datos distintos | Admin (op), Seller: cartel `Diamond` 3 por 100 con 5 diamantes vende 3 y deja 2 (saldo 300); cartel `OrangeWool` 4 por 100 con `WOOL data=0` (data distinto de 1) paga 0 y no quita ítems. |
+| `signshop-cache-quirk` | Caché por ubicación tras editar líneas y rebote hasta romper | Admin (op), Creator (permiso), Buyer: creación BUY 16/100, compra, limpieza, edición sin permiso con `&c[Sell]\|Diamond\|1\|$999` (el arnés traduce `&c` a `§c`), nueva interacción compra con la caché antigua (saldo 300, 16 diamantes); `rbh break` borra caché, recreación SELL 1/$999, venta de 1 diamante lleva el saldo a 1299. |
+| `signshop-crowbar` | Rama especial `Crowbar` de compra y venta | Admin (op), Buyer: cartel `[buy]|Crowbar|1|50` entrega el ítem personalizado (`GOLD_HOE data=0 amount=1 name=§3§lCrowbar` en `rbh inventory`, saldo 150); cartel `[sell]|Crowbar|1|30` lo vende y deja saldo 180 e inventario vacío. |
+
+Notas de la suite `signshops`:
+
+- **Caché y `rbh sign` sin permiso**: la edición de líneas del quirk se hace con `Buyer` (sin `lazarus.economy.sign.create`) para que `onSignChange` retorne antes de reescribir desde la caché; el arnés traduce `&` a `§` para que la línea 0 quede exactamente como `Config.SELL_SIGN_LINES.get(0)` sin depender del charset de entrada de RCON. En la recreación se usa `Creator` con permiso para que la creación formatee y cree la nueva entrada de caché.
+- **Exclusiones**: no se prueban persistencia en disco de la caché (es solo memoria), actualizaciones visuales asíncronas de líneas ni paquetes de cartel; tampoco se cubre la edición de carteles por comandos de otros plugins. El caso `Crowbar` se incluye porque la creación/compra/venta es determinista y el resumen de `rbh inventory` conserva nombre y material.
+- **Supuestos a confirmar en la VPS**: el formato exacto de las respuestas RCON nuevas (incluidos `cancelled`, `useInteractedBlock` y los códigos `§`), que `rbh sign` en 1.7.10/1.8.8 produzca el mismo `SignChangeEvent` y actualización de bloque, que el override `WARZONE_RADIUS.OVERWORLD=8` permita `rbh break` en `(10,4,10)`, que el arnés recién compilado se use en ambos servidores y que la rama `Crowbar` y los mensajes de error de creación coincidan entre versiones. La salida exacta de los dorados debe revisarse al generarlos; no se añadió ningún normalizador nuevo.
+- **Estado de dorados**: pendientes. El JAR del arnés (`verification/harness-plugin/target/RedbirdHarness.jar`) debe recompilarse en la VPS antes de generar dorados; no se ejecutó Maven localmente. Comandos previstos:
+
+```bash
+mvn -f verification/harness-plugin/pom.xml package
+
+node verification/scenarios/runner.js --suite signshops --list
+
+node verification/scenarios/runner.js --suite signshops \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --write-golden --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite signshops \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+`--write-golden` debe usarse solo con el JAR legado; la comparación normal omite esa opción y exige que existan los 22 dorados (11 por servidor) en `verification/scenarios/signshops/golden/`.
+
 ## Evidencia y resultados
 
 Entorno: 2026-12-24, JDK 8 Temurin `1.8.0_512` en `/home/andresq/.local/toolchains/jdk8`, `Lazarus-1.4.6-baseline.jar` con SHA-256 `bd6e48c9722989191051fb248b6278748e9f72658a04e474da7fce782a090039`, Paper 1.8.8 y Spigot 1.7.10 en `/home/andresq/IdeaProjects/redbird-test-servers/`.

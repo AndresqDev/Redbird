@@ -1,13 +1,24 @@
 package me.qiooip.redbird.harness;
 
 import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
 import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
+import org.bukkit.block.BlockState;
+import org.bukkit.block.Sign;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.SignChangeEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -18,6 +29,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.UUID;
@@ -34,7 +46,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|clear|has>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|clear|has|give|sign|interact|break|signlines>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -63,6 +75,26 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("has")) {
             handleHas(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("give")) {
+            handleGive(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("sign")) {
+            handleSign(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("interact")) {
+            handleInteract(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("break")) {
+            handleBreak(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("signlines")) {
+            handleSignLines(sender, args);
             return true;
         }
         sender.sendMessage("Unknown harness command: " + args[0]);
@@ -232,6 +264,231 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             return;
         }
         sender.sendMessage("has " + player.getName() + " " + args[2] + " " + player.hasPermission(args[2]));
+    }
+
+    private void handleGive(CommandSender sender, String[] args) {
+        if (args.length < 3) {
+            sender.sendMessage("Usage: /rbh give <player> <material> [amount] [data]");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        Material material = parseMaterial(args[2]);
+        if (material == null || material == Material.AIR) {
+            sender.sendMessage("Unknown material: " + args[2]);
+            return;
+        }
+        int amount = 1;
+        if (args.length >= 4) {
+            try {
+                amount = Integer.parseInt(args[3]);
+            } catch (NumberFormatException error) {
+                sender.sendMessage("Invalid amount: " + args[3]);
+                return;
+            }
+            if (amount <= 0) {
+                sender.sendMessage("Invalid amount: " + args[3]);
+                return;
+            }
+        }
+        int data = 0;
+        if (args.length >= 5) {
+            try {
+                data = Integer.parseInt(args[4]);
+            } catch (NumberFormatException error) {
+                sender.sendMessage("Invalid data: " + args[4]);
+                return;
+            }
+            if (data < 0 || data > Short.MAX_VALUE) {
+                sender.sendMessage("Invalid data: " + args[4]);
+                return;
+            }
+        }
+        ItemStack item = new ItemStack(material, amount, (short) data);
+        Map<Integer, ItemStack> leftover = player.getInventory().addItem(item);
+        int leftoverAmount = 0;
+        for (ItemStack remaining : leftover.values()) {
+            if (remaining != null) {
+                leftoverAmount += remaining.getAmount();
+            }
+        }
+        player.updateInventory();
+        sender.sendMessage("gave " + player.getName() + " " + material.name() + " amount=" + amount
+            + " data=" + data + " leftover=" + leftoverAmount);
+    }
+
+    private void handleSign(CommandSender sender, String[] args) {
+        if (args.length < 6) {
+            sender.sendMessage("Usage: /rbh sign <player> <x> <y> <z> <line0>|<line1>|<line2>|<line3>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        int[] coordinates = parseCoordinates(args, 2);
+        if (coordinates == null) {
+            sender.sendMessage("Invalid coordinates");
+            return;
+        }
+        String[] lines = parseSignLines(args, 5);
+        if (lines == null) {
+            sender.sendMessage("Invalid lines: expected 4 pipe-separated lines");
+            return;
+        }
+        World world = player.getWorld();
+        Block block = world.getBlockAt(coordinates[0], coordinates[1], coordinates[2]);
+        if (block.getType() != Material.SIGN_POST) {
+            block.setType(Material.SIGN_POST);
+        }
+        BlockState state = block.getState();
+        if (!(state instanceof Sign)) {
+            sender.sendMessage("Not a sign block at " + coordinates[0] + " " + coordinates[1] + " " + coordinates[2]);
+            return;
+        }
+        SignChangeEvent event = new SignChangeEvent(block, player, lines);
+        Bukkit.getPluginManager().callEvent(event);
+        String[] finalLines = event.getLines();
+        Sign sign = (Sign) block.getState();
+        for (int index = 0; index < 4; index++) {
+            sign.setLine(index, finalLines[index]);
+        }
+        sign.update();
+        sender.sendMessage("sign " + coordinates[0] + " " + coordinates[1] + " " + coordinates[2]
+            + " cancelled=" + event.isCancelled() + " lines=" + String.join("|", finalLines));
+    }
+
+    private void handleInteract(CommandSender sender, String[] args) {
+        if (args.length < 5) {
+            sender.sendMessage("Usage: /rbh interact <player> <x> <y> <z>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        int[] coordinates = parseCoordinates(args, 2);
+        if (coordinates == null) {
+            sender.sendMessage("Invalid coordinates");
+            return;
+        }
+        Block block = player.getWorld().getBlockAt(coordinates[0], coordinates[1], coordinates[2]);
+        PlayerInteractEvent event = new PlayerInteractEvent(player, Action.RIGHT_CLICK_BLOCK,
+            player.getItemInHand(), block, BlockFace.UP);
+        Bukkit.getPluginManager().callEvent(event);
+        sender.sendMessage("interact " + player.getName() + " " + coordinates[0] + " " + coordinates[1] + " "
+            + coordinates[2] + " block=" + block.getType().name() + " cancelled=" + event.isCancelled()
+            + " useInteractedBlock=" + event.useInteractedBlock().name());
+    }
+
+    private void handleBreak(CommandSender sender, String[] args) {
+        if (args.length < 5) {
+            sender.sendMessage("Usage: /rbh break <player> <x> <y> <z>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        int[] coordinates = parseCoordinates(args, 2);
+        if (coordinates == null) {
+            sender.sendMessage("Invalid coordinates");
+            return;
+        }
+        Block block = player.getWorld().getBlockAt(coordinates[0], coordinates[1], coordinates[2]);
+        String originalType = block.getType().name();
+        BlockBreakEvent event = new BlockBreakEvent(block, player);
+        Bukkit.getPluginManager().callEvent(event);
+        if (!event.isCancelled()) {
+            block.setType(Material.AIR);
+        }
+        sender.sendMessage("break " + player.getName() + " " + coordinates[0] + " " + coordinates[1] + " "
+            + coordinates[2] + " block=" + originalType + " cancelled=" + event.isCancelled()
+            + " after=" + block.getType().name());
+    }
+
+    private void handleSignLines(CommandSender sender, String[] args) {
+        if (args.length < 4) {
+            sender.sendMessage("Usage: /rbh signlines <x> <y> <z>");
+            return;
+        }
+        int[] coordinates = parseCoordinates(args, 1);
+        if (coordinates == null) {
+            sender.sendMessage("Invalid coordinates");
+            return;
+        }
+        World world = resolveWorld();
+        if (world == null) {
+            sender.sendMessage("World not loaded");
+            return;
+        }
+        Block block = world.getBlockAt(coordinates[0], coordinates[1], coordinates[2]);
+        BlockState state = block.getState();
+        String linesText = "";
+        if (state instanceof Sign) {
+            linesText = String.join("|", ((Sign) state).getLines());
+        }
+        sender.sendMessage("signlines " + coordinates[0] + " " + coordinates[1] + " " + coordinates[2]
+            + " type=" + block.getType().name() + " lines=" + linesText);
+    }
+
+    private int[] parseCoordinates(String[] args, int start) {
+        try {
+            return new int[] {
+                Integer.parseInt(args[start]),
+                Integer.parseInt(args[start + 1]),
+                Integer.parseInt(args[start + 2])
+            };
+        } catch (NumberFormatException error) {
+            return null;
+        }
+    }
+
+    private String[] parseSignLines(String[] args, int start) {
+        String raw = String.join(" ", Arrays.copyOfRange(args, start, args.length));
+        String[] parts = raw.split("\\|", -1);
+        if (parts.length != 4) {
+            return null;
+        }
+        for (int index = 0; index < parts.length; index++) {
+            parts[index] = ChatColor.translateAlternateColorCodes('&', parts[index]);
+        }
+        return parts;
+    }
+
+    private Material parseMaterial(String token) {
+        Material material = null;
+        try {
+            material = Material.matchMaterial(token);
+        } catch (RuntimeException error) {
+            material = null;
+        }
+        if (material != null) {
+            return material;
+        }
+        try {
+            return Material.valueOf(token.toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException error) {
+            return null;
+        }
+    }
+
+    private World resolveWorld() {
+        World world = Bukkit.getWorld("world");
+        if (world != null) {
+            return world;
+        }
+        List<World> worlds = Bukkit.getWorlds();
+        if (worlds.isEmpty()) {
+            return null;
+        }
+        return worlds.get(0);
     }
 
     private List<String> onlineNames() {
