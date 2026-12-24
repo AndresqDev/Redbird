@@ -265,6 +265,7 @@ class PlayerBot extends EventEmitter {
     this.login = null;
     this.client = null;
     this.tabWaiters = [];
+    this.kick = null;
   }
 
   connect() {
@@ -315,6 +316,13 @@ class PlayerBot extends EventEmitter {
         finish();
       });
       client.on('packet', (data, meta) => {
+        if (meta && (meta.name === 'disconnect' || meta.name === 'kick_disconnect') && data && data.reason !== undefined) {
+          const reason = formatMessage(data.reason);
+          this.kick = reason;
+          this.emit('kick', reason.plain);
+          this.emit('disconnectReason', reason.plain);
+          return;
+        }
         if (!meta || meta.state !== 'play') {
           return;
         }
@@ -340,11 +348,6 @@ class PlayerBot extends EventEmitter {
             waiter.resolve(matches);
           }
           this.emit('tabComplete', matches);
-        }
-        if (meta.name === 'kick_disconnect') {
-          const reason = formatMessage(data.reason);
-          this.emit('kick', reason.plain);
-          this.emit('disconnectReason', reason.plain);
         }
       });
       client.on('error', (error) => {

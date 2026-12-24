@@ -78,6 +78,29 @@ function summarizeHologramJson(text) {
   });
 }
 
+function summarizeDeathbanJson(text, now) {
+  const trimmed = String(text == null ? '' : text).trim();
+  if (trimmed.length === 0) {
+    return [];
+  }
+  const parsed = JSON.parse(trimmed);
+  if (parsed == null || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error('deathbans.json is not an object');
+  }
+  const currentTime = typeof now === 'number' ? now : Date.now();
+  return Object.keys(parsed).sort().map((uuid) => {
+    const entry = parsed[uuid] && typeof parsed[uuid] === 'object' ? parsed[uuid] : {};
+    const hasBannedUntil = typeof entry.bannedUntil === 'number';
+    return {
+      uuid,
+      reason: entry.reason === undefined ? null : entry.reason,
+      location: entry.location === undefined ? null : entry.location,
+      hasBannedUntil,
+      active: hasBannedUntil && entry.bannedUntil > currentTime
+    };
+  });
+}
+
 function messageList(bot, startIndex) {
   return bot.messages.slice(startIndex).map((entry) => ({
     formatted: normalizeMessageText(entry.formatted),
@@ -242,13 +265,7 @@ class ScenarioEngine {
     return bot;
   }
 
-  async disconnectPlayer(name) {
-    const bot = this.bots.get(name);
-    if (!bot) {
-      throw new Error(`player not connected: ${name}`);
-    }
-    await bot.disconnect();
-    this.bots.delete(name);
+  async waitUntilOffline(name) {
     let stillOnline = true;
     for (let attempt = 0; attempt < 60; attempt += 1) {
       const response = normalizeRcon(await this.server.command('rbh online'));
@@ -262,8 +279,111 @@ class ScenarioEngine {
     if (stillOnline) {
       throw new Error(`player still online after disconnect: ${name}`);
     }
+  }
+
+  async disconnectPlayer(name) {
+    const bot = this.bots.get(name);
+    if (!bot) {
+      throw new Error(`player not connected: ${name}`);
+    }
+    await bot.disconnect();
+    this.bots.delete(name);
+    await this.waitUntilOffline(name);
     await sleep(500);
     return bot;
+  }
+
+  async loginAttempt(step) {
+    const player = (this.scenario.players || []).find((entry) => entry.name === step.player);
+    if (!player) {
+      throw new Error(`unknown scenario player: ${step.player}`);
+    }
+    if (this.bots.has(step.player)) {
+      throw new Error(`player already connected: ${step.player}`);
+    }
+    const cursors = this.snapshotCursors();
+    const bot = new PlayerBot({
+      host: this.config.host || '127.0.0.1',
+      port: this.config.port || 25570,
+      username: player.name,
+      version: this.serverEntry.protocolVersion,
+      timeoutMs: step.timeoutMs || 15000
+    });
+    try {
+      await bot.connect();
+    } catch (error) {
+      await sleep(step.settleMs || 300);
+      if (!bot.kick) {
+        throw new Error(`login attempt for ${step.player} failed without kick reason: ${error.message}`);
+      }
+      const reason = {
+        formatted: normalizeMessageText(bot.kick.formatted),
+        plain: normalizeMessageText(bot.kick.plain)
+      };
+      await bot.disconnect('login attempt cleanup').catch(() => {});
+      await this.waitUntilOffline(step.player);
+      const messages = this.collectMessages(cursors);
+      return {
+        id: step.id,
+        action: 'login-attempt',
+        player: step.player,
+        result: 'kicked',
+        reason,
+        messages
+      };
+    }
+    this.bots.set(step.player, bot);
+    await sleep(step.settleMs || 300);
+    await this.waitForQuiet(step.quietMs || 150, step.maxSettleMs || 1000);
+    const disconnected = await this.disconnectPlayer(step.player);
+    await this.waitForQuiet(step.quietMs || 150, step.maxSettleMs || 1000);
+    const messages = this.collectMessages(cursors, { [step.player]: disconnected });
+    return {
+      id: step.id,
+      action: 'login-attempt',
+      player: step.player,
+      result: 'allowed',
+      reason: null,
+      messages
+    };
+  }
+
+  async awaitKick(step) {
+    const bot = this.bots.get(step.player);
+    if (!bot) {
+      throw new Error(`player not connected: ${step.player}`);
+    }
+    const cursors = this.snapshotCursors();
+    if (!bot.kick) {
+      await new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          bot.removeListener('kick', listener);
+          reject(new Error(`kick timeout for ${step.player}`));
+        }, step.timeoutMs || 5000);
+        const listener = () => {
+          clearTimeout(timer);
+          resolve();
+        };
+        bot.once('kick', listener);
+      });
+    }
+    const reason = {
+      formatted: normalizeMessageText(bot.kick.formatted),
+      plain: normalizeMessageText(bot.kick.plain)
+    };
+    await sleep(step.settleMs || 100);
+    const messages = this.collectMessages(cursors, { [step.player]: bot });
+    await bot.disconnect('harness kick cleanup').catch(() => {});
+    this.bots.delete(step.player);
+    await this.waitUntilOffline(step.player);
+    await this.waitForQuiet(step.quietMs || 120, step.maxSettleMs || 1000);
+    return {
+      id: step.id,
+      action: 'await-kick',
+      player: step.player,
+      reason,
+      messages
+    };
   }
 
   async run() {
@@ -306,6 +426,12 @@ class ScenarioEngine {
         player: step.player,
         messages: this.collectMessages(cursors)
       };
+    }
+    if (step.action === 'login-attempt') {
+      return this.loginAttempt(step);
+    }
+    if (step.action === 'await-kick') {
+      return this.awaitKick(step);
     }
     if (step.action === 'disconnect') {
       if (!this.bots.has(step.player)) {
@@ -419,6 +545,15 @@ class ScenarioEngine {
         result.exists = exists;
         result.empty = exists ? text.trim().length === 0 : true;
         result.entries = summarizeHologramJson(text);
+      } else if (step.kind === 'deathban') {
+        const fullPath = path.join(this.runtimeDir, step.path);
+        const exists = fs.existsSync(fullPath);
+        const text = exists ? fs.readFileSync(fullPath, 'utf8') : '';
+        result.path = step.path;
+        result.kind = step.kind;
+        result.exists = exists;
+        result.empty = exists ? text.trim().length === 0 : true;
+        result.entries = summarizeDeathbanJson(text);
       } else if (step.kind === 'exists') {
         result.path = step.path;
         result.kind = step.kind;

@@ -51,7 +51,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|sign|interact|break|place|hold|openinv|staffstate|cansee|signlines|holo>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|sign|interact|break|place|hold|openinv|staffstate|cansee|bantime|kill|signlines|holo>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -88,6 +88,14 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("cansee")) {
             handleCanSee(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("bantime")) {
+            handleBanTime(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("kill")) {
+            handleKill(sender, args);
             return true;
         }
         if (args[0].equalsIgnoreCase("openinv")) {
@@ -500,6 +508,44 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         } catch (ReflectiveOperationException error) {
             sender.sendMessage("staffstate reflect-error=" + error.getClass().getSimpleName());
         }
+    }
+
+    private void handleBanTime(CommandSender sender, String[] args) {
+        if (args.length < 2) {
+            sender.sendMessage("Usage: /rbh bantime <player>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        try {
+            Object plugin = lazarusInstance();
+            Object deathbanManager = plugin.getClass().getMethod("getDeathbanManager").invoke(plugin);
+            int millis = (Integer) deathbanManager.getClass().getMethod("getBanTime", Player.class)
+                .invoke(deathbanManager, player);
+            sender.sendMessage("bantime player=" + player.getName() + " millis=" + millis);
+        } catch (InvocationTargetException error) {
+            Throwable cause = error.getCause() == null ? error : error.getCause();
+            sender.sendMessage("bantime error=" + cause.getClass().getSimpleName());
+        } catch (ReflectiveOperationException error) {
+            sender.sendMessage("bantime reflect-error=" + error.getClass().getSimpleName());
+        }
+    }
+
+    private void handleKill(CommandSender sender, String[] args) {
+        if (args.length < 2) {
+            sender.sendMessage("Usage: /rbh kill <player>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        player.damage(1000.0D);
+        sender.sendMessage("killed " + player.getName());
     }
 
     private void handleCanSee(CommandSender sender, String[] args) {
