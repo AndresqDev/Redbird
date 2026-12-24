@@ -39,6 +39,7 @@ import me.qiooip.lazarus.compat.lazarus.LegacySignShopItems;
 import me.qiooip.lazarus.compat.lazarus.LegacySignShopMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacySignShopScheduler;
 import me.qiooip.lazarus.compat.lazarus.LegacySignShopSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffAttackers;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffBroadcasts;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffCapzones;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffClickableBlocks;
@@ -554,6 +555,7 @@ public class Lazarus extends JavaPlugin {
             new LegacyStaffCapzones(),
             new LegacyStaffTabRelations(),
             new LegacyStaffTargetStats(),
+            new LegacyStaffAttackers(),
             new LegacyStaffEvents(),
             new LegacyStaffScheduler(this),
             new LegacyStaffClickableBlocks(),

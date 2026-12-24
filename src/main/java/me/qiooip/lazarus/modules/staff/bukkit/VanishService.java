@@ -1,5 +1,6 @@
 package me.qiooip.lazarus.modules.staff.bukkit;
 
+import me.qiooip.lazarus.modules.staff.api.StaffAttackers;
 import me.qiooip.lazarus.modules.staff.api.StaffBroadcasts;
 import me.qiooip.lazarus.modules.staff.api.StaffCapzones;
 import me.qiooip.lazarus.modules.staff.api.StaffClickableBlocks;
@@ -14,7 +15,6 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.Chest;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.Projectile;
 import org.bukkit.event.Event.Result;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -34,7 +34,6 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerPickupItemEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.Inventory;
-import org.bukkit.projectiles.ProjectileSource;
 
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -50,6 +49,7 @@ public final class VanishService implements VanishApi, Listener {
     private final StaffPlayers players;
     private final StaffBroadcasts broadcasts;
     private final StaffCapzones capzones;
+    private final StaffAttackers attackers;
     private final StaffClickableBlocks clickableBlocks;
     private final ListenerRegistrar listenerRegistrar;
 
@@ -65,6 +65,7 @@ public final class VanishService implements VanishApi, Listener {
         StaffPlayers players,
         StaffBroadcasts broadcasts,
         StaffCapzones capzones,
+        StaffAttackers attackers,
         StaffClickableBlocks clickableBlocks,
         ListenerRegistrar listenerRegistrar
     ) {
@@ -73,6 +74,7 @@ public final class VanishService implements VanishApi, Listener {
         this.players = Objects.requireNonNull(players, "players");
         this.broadcasts = Objects.requireNonNull(broadcasts, "broadcasts");
         this.capzones = Objects.requireNonNull(capzones, "capzones");
+        this.attackers = Objects.requireNonNull(attackers, "attackers");
         this.clickableBlocks = Objects.requireNonNull(clickableBlocks, "clickableBlocks");
         this.listenerRegistrar = Objects.requireNonNull(listenerRegistrar, "listenerRegistrar");
 
@@ -330,27 +332,11 @@ public final class VanishService implements VanishApi, Listener {
 
     @EventHandler(ignoreCancelled = true, priority = EventPriority.LOWEST)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
-        Player attacker = attacker(event);
+        Player attacker = this.attackers.getAttacker(event);
         if(attacker == null || !this.isVanished(attacker)) return;
 
         event.setCancelled(true);
         attacker.sendMessage(this.messages.prefix() + this.messages.message(StaffMessage.VANISH_DAMAGE_DENY));
-    }
-
-    private static Player attacker(EntityDamageByEntityEvent event) {
-        if(event.getDamager() instanceof Player) {
-            return (Player) event.getDamager();
-        }
-
-        if(event.getDamager() instanceof Projectile) {
-            ProjectileSource shooter = ((Projectile) event.getDamager()).getShooter();
-
-            if(shooter instanceof Player) {
-                return (Player) shooter;
-            }
-        }
-
-        return null;
     }
 
     @EventHandler

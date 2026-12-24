@@ -1,6 +1,7 @@
 package me.qiooip.lazarus.modules.staff;
 
 import me.qiooip.lazarus.core.Module;
+import me.qiooip.lazarus.modules.staff.api.StaffAttackers;
 import me.qiooip.lazarus.modules.staff.api.StaffBroadcasts;
 import me.qiooip.lazarus.modules.staff.api.StaffCapzones;
 import me.qiooip.lazarus.modules.staff.api.StaffClickableBlocks;
@@ -50,6 +51,7 @@ public final class StaffModule implements Module, StaffModeApi, VanishApi {
         StaffCapzones capzones,
         StaffTabRelations tabRelations,
         StaffTargetStats targetStats,
+        StaffAttackers attackers,
         StaffEvents events,
         StaffScheduler scheduler,
         StaffClickableBlocks clickableBlocks,
@@ -60,10 +62,10 @@ public final class StaffModule implements Module, StaffModeApi, VanishApi {
         this.players = Objects.requireNonNull(players, "players");
         this.broadcasts = Objects.requireNonNull(broadcasts, "broadcasts");
         this.commandRegistrar = Objects.requireNonNull(commandRegistrar, "commandRegistrar");
-        this.vanishService = new VanishService(settings, messages, players, broadcasts, capzones,
+        this.vanishService = new VanishService(settings, messages, players, broadcasts, capzones, attackers,
             clickableBlocks, listenerRegistrar);
         this.staffModeService = new StaffModeService(settings, messages, players, this.vanishService, capzones,
-            tabRelations, targetStats, events, scheduler, listenerRegistrar);
+            tabRelations, targetStats, attackers, events, scheduler, listenerRegistrar);
     }
 
     @Override

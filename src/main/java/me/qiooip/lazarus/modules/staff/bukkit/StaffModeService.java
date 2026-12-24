@@ -1,5 +1,6 @@
 package me.qiooip.lazarus.modules.staff.bukkit;
 
+import me.qiooip.lazarus.modules.staff.api.StaffAttackers;
 import me.qiooip.lazarus.modules.staff.api.StaffCapzones;
 import me.qiooip.lazarus.modules.staff.api.StaffEvents;
 import me.qiooip.lazarus.modules.staff.api.StaffItemConfig;
@@ -22,7 +23,6 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.Projectile;
 import org.bukkit.event.Event.Result;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -44,7 +44,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.projectiles.ProjectileSource;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -64,6 +63,7 @@ public final class StaffModeService implements StaffModeApi, Listener {
     private final StaffCapzones capzones;
     private final StaffTabRelations tabRelations;
     private final StaffTargetStats targetStats;
+    private final StaffAttackers attackers;
     private final StaffEvents events;
     private final StaffScheduler scheduler;
     private final ListenerRegistrar listenerRegistrar;
@@ -81,6 +81,7 @@ public final class StaffModeService implements StaffModeApi, Listener {
         StaffCapzones capzones,
         StaffTabRelations tabRelations,
         StaffTargetStats targetStats,
+        StaffAttackers attackers,
         StaffEvents events,
         StaffScheduler scheduler,
         ListenerRegistrar listenerRegistrar
@@ -92,6 +93,7 @@ public final class StaffModeService implements StaffModeApi, Listener {
         this.capzones = Objects.requireNonNull(capzones, "capzones");
         this.tabRelations = Objects.requireNonNull(tabRelations, "tabRelations");
         this.targetStats = Objects.requireNonNull(targetStats, "targetStats");
+        this.attackers = Objects.requireNonNull(attackers, "attackers");
         this.events = Objects.requireNonNull(events, "events");
         this.scheduler = Objects.requireNonNull(scheduler, "scheduler");
         this.listenerRegistrar = Objects.requireNonNull(listenerRegistrar, "listenerRegistrar");
@@ -370,29 +372,11 @@ public final class StaffModeService implements StaffModeApi, Listener {
     public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
         if(!(event.getEntity() instanceof Player)) return;
 
-        Player attacker = attacker(event);
+        Player attacker = this.attackers.getAttacker(event);
         if(attacker == null || !this.isInStaffMode(attacker)) return;
 
         event.setCancelled(true);
         attacker.sendMessage(this.messages.prefix() + this.messages.message(StaffMessage.STAFF_MODE_DAMAGE_DENY));
-    }
-
-    private static Player attacker(EntityDamageByEntityEvent event) {
-        Entity damager = event.getDamager();
-
-        if(damager instanceof Player) {
-            return (Player) damager;
-        }
-
-        if(damager instanceof Projectile) {
-            ProjectileSource shooter = ((Projectile) damager).getShooter();
-
-            if(shooter instanceof Player) {
-                return (Player) shooter;
-            }
-        }
-
-        return null;
     }
 
     @EventHandler(ignoreCancelled = true)
