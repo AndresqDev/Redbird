@@ -73,7 +73,6 @@ class LegacyDeathbanAdaptersTest {
 
         try(TestBukkitServer server = TestBukkitServer.install()) {
             Lazarus plugin = mock(Lazarus.class);
-            when(plugin.log(any(String.class))).thenReturn(null);
             instanceField.set(null, plugin);
             Language.WORLD_NAMES_OVERWORLD = "Over";
             Plugin bukkitPlugin = mock(Plugin.class);
