@@ -7,14 +7,13 @@ import me.qiooip.lazarus.modules.hologram.support.FakeHologramLeaderboards;
 import me.qiooip.lazarus.modules.hologram.support.FakeHologramLocationFormatter;
 import me.qiooip.lazarus.modules.hologram.support.FakeHologramMessages;
 import me.qiooip.lazarus.modules.hologram.support.FakeHologramPackets;
+import me.qiooip.lazarus.modules.hologram.support.FakeHologramPlayers;
 import me.qiooip.lazarus.modules.hologram.support.FakeHologramRepository;
 import me.qiooip.lazarus.modules.hologram.support.FakeHologramScheduler;
 import me.qiooip.lazarus.modules.hologram.support.RecordingListenerRegistrar;
-import me.qiooip.lazarus.modules.hologram.support.TestBukkitServer;
 import me.qiooip.lazarus.modules.hologram.support.TestPlayer;
 import org.bukkit.Location;
 import org.bukkit.World;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -29,34 +28,29 @@ import static org.mockito.Mockito.when;
 
 class HologramRenderTaskTest {
 
-    private TestBukkitServer server;
     private World world;
     private FakeHologramRepository repository;
     private FakeHologramPackets packets;
+    private FakeHologramPlayers players;
     private FakeHologramScheduler scheduler;
     private FakeHologramLeaderboards leaderboards;
     private HologramService service;
 
     @BeforeEach
     void setUp() {
-        this.server = TestBukkitServer.install();
         this.world = mock(World.class);
         when(this.world.getName()).thenReturn("world");
         this.repository = new FakeHologramRepository();
         this.packets = new FakeHologramPackets();
+        this.players = new FakeHologramPlayers();
         this.scheduler = new FakeHologramScheduler();
         this.leaderboards = new FakeHologramLeaderboards()
             .put(LeaderboardKind.PLAYER_KILLS, Arrays.asList("H"), "#<number> <player>: <value>",
                 Arrays.asList("F"), new LeaderboardEntry("Alice", 10), new LeaderboardEntry("Bob", 5))
             .parameter("playerKills", LeaderboardKind.PLAYER_KILLS);
         this.service = new HologramService(this.repository, new FakeHologramMessages(), this.leaderboards,
-            this.packets, this.scheduler, new FakeHologramEvents(), new FakeHologramLocationFormatter(),
-            new RecordingListenerRegistrar());
-    }
-
-    @AfterEach
-    void tearDown() {
-        this.server.close();
+            this.packets, this.players, this.scheduler, new FakeHologramEvents(),
+            new FakeHologramLocationFormatter(), new RecordingListenerRegistrar());
     }
 
     private void enable() {
@@ -73,7 +67,7 @@ class HologramRenderTaskTest {
         this.repository.loaded.add(this.staticHologram(1, 10.0D, 64.0D, 10.0D));
         this.enable();
         TestPlayer player = new TestPlayer("Viewer", this.world).location(12.0D, 64.0D, 10.0D);
-        this.server.addOnline(player);
+        this.players.add(player);
 
         this.service.getRenderTask().renderOrRemoveHolograms(player.asPlayer());
 
@@ -99,7 +93,7 @@ class HologramRenderTaskTest {
         World otherWorld = mock(World.class);
         when(otherWorld.getName()).thenReturn("other");
         TestPlayer player = new TestPlayer("Other", otherWorld).location(10.0D, 64.0D, 10.0D);
-        this.server.addOnline(player);
+        this.players.add(player);
 
         this.service.getRenderTask().renderOrRemoveHolograms(player.asPlayer());
 
@@ -114,7 +108,7 @@ class HologramRenderTaskTest {
         this.repository.loaded.add(this.staticHologram(1, 10.0D, 64.0D, 10.0D));
         this.enable();
         TestPlayer player = new TestPlayer("Far", this.world).location(100.0D, 64.0D, 10.0D);
-        this.server.addOnline(player);
+        this.players.add(player);
 
         this.service.getRenderTask().renderOrRemoveHolograms(player.asPlayer());
 
@@ -138,7 +132,7 @@ class HologramRenderTaskTest {
         this.repository.loaded.add(hologram);
         this.enable();
         TestPlayer viewer = new TestPlayer("Viewer", this.world).location(10.0D, 64.0D, 10.0D);
-        this.server.addOnline(viewer);
+        this.players.add(viewer);
         hologram.getViewers().add(viewer.getUniqueId());
         hologram.getUpdate().set(true);
         this.packets.clear();
@@ -164,7 +158,7 @@ class HologramRenderTaskTest {
         this.repository.loaded.add(this.staticHologram(2, 10.0D, 64.0D, 10.0D));
         this.enable();
         TestPlayer viewer = new TestPlayer("Viewer", this.world).location(10.0D, 64.0D, 10.0D);
-        this.server.addOnline(viewer);
+        this.players.add(viewer);
         hologram.getViewers().add(viewer.getUniqueId());
         this.service.getHolograms().get(1).getViewers().add(viewer.getUniqueId());
         this.packets.clear();
@@ -196,7 +190,7 @@ class HologramRenderTaskTest {
         this.repository.loaded.add(this.staticHologram(1, 10.0D, 64.0D, 10.0D));
         this.enable();
         TestPlayer viewer = new TestPlayer("Far", this.world).location(200.0D, 64.0D, 10.0D);
-        this.server.addOnline(viewer);
+        this.players.add(viewer);
         Hologram hologram = this.service.getHolograms().get(0);
         hologram.getViewers().add(viewer.getUniqueId());
 

@@ -8,17 +8,16 @@ import me.qiooip.lazarus.modules.hologram.support.FakeHologramLeaderboards;
 import me.qiooip.lazarus.modules.hologram.support.FakeHologramLocationFormatter;
 import me.qiooip.lazarus.modules.hologram.support.FakeHologramMessages;
 import me.qiooip.lazarus.modules.hologram.support.FakeHologramPackets;
+import me.qiooip.lazarus.modules.hologram.support.FakeHologramPlayers;
 import me.qiooip.lazarus.modules.hologram.support.FakeHologramRepository;
 import me.qiooip.lazarus.modules.hologram.support.FakeHologramScheduler;
 import me.qiooip.lazarus.modules.hologram.support.RecordingListenerRegistrar;
-import me.qiooip.lazarus.modules.hologram.support.TestBukkitServer;
 import me.qiooip.lazarus.modules.hologram.support.TestConsoleSender;
 import me.qiooip.lazarus.modules.hologram.support.TestPlayer;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -38,12 +37,12 @@ import static org.mockito.Mockito.when;
 
 class HologramServiceTest {
 
-    private TestBukkitServer server;
     private World world;
     private FakeHologramRepository repository;
     private FakeHologramMessages messages;
     private FakeHologramLeaderboards leaderboards;
     private FakeHologramPackets packets;
+    private FakeHologramPlayers players;
     private FakeHologramScheduler scheduler;
     private FakeHologramEvents events;
     private RecordingListenerRegistrar listeners;
@@ -52,24 +51,20 @@ class HologramServiceTest {
 
     @BeforeEach
     void setUp() {
-        this.server = TestBukkitServer.install();
         this.world = mock(World.class);
         when(this.world.getName()).thenReturn("world");
         this.repository = new FakeHologramRepository();
         this.messages = new FakeHologramMessages();
         this.leaderboards = new FakeHologramLeaderboards();
         this.packets = new FakeHologramPackets();
+        this.players = new FakeHologramPlayers();
         this.scheduler = new FakeHologramScheduler();
         this.events = new FakeHologramEvents();
         this.listeners = new RecordingListenerRegistrar();
         this.admin = new TestPlayer("Admin", this.world).location(1.5D, 70.0D, 2.5D);
         this.service = new HologramService(this.repository, this.messages, this.leaderboards,
-            this.packets, this.scheduler, this.events, new FakeHologramLocationFormatter(), this.listeners);
-    }
-
-    @AfterEach
-    void tearDown() {
-        this.server.close();
+            this.packets, this.players, this.scheduler, this.events, new FakeHologramLocationFormatter(),
+            this.listeners);
     }
 
     private void enable() {
@@ -200,8 +195,8 @@ class HologramServiceTest {
     void createNormalHologramSendsSpawnToOnlinePlayersAndRejectsUnknownTypes() {
         this.enable();
         TestPlayer other = new TestPlayer("Other", this.world);
-        this.server.addOnline(this.admin);
-        this.server.addOnline(other);
+        this.players.add(this.admin);
+        this.players.add(other);
         this.admin.eyeLocation(1.5D, 70.62D, 2.5D);
         this.packets.clear();
 
@@ -245,7 +240,7 @@ class HologramServiceTest {
     void createLeaderboardHologramUsesResolvedKindAndBuildsLayout() {
         this.putLeaderboardLayout();
         this.enable();
-        this.server.addOnline(this.admin);
+        this.players.add(this.admin);
         this.admin.eyeLocation(3.5D, 80.62D, 4.5D);
         this.packets.clear();
 
@@ -275,7 +270,7 @@ class HologramServiceTest {
         this.service.addHologram(second);
         this.service.addHologram(third);
         second.getViewers().add(this.admin.getUniqueId());
-        this.server.addOnline(this.admin);
+        this.players.add(this.admin);
         this.packets.clear();
 
         this.service.deleteHologram(this.admin.asPlayer(), 2);
@@ -308,7 +303,7 @@ class HologramServiceTest {
         StaticHologram hologram = this.staticHologram(1, 0.5D, 65.62D, 0.5D);
         hologram.getViewers().add(this.admin.getUniqueId());
         this.service.addHologram(hologram);
-        this.server.addOnline(this.admin);
+        this.players.add(this.admin);
         this.packets.clear();
 
         this.service.addHologramLine(this.admin.asPlayer(), 1, "&cHello");
@@ -358,7 +353,7 @@ class HologramServiceTest {
         hologram.addLine("second");
         hologram.getViewers().add(this.admin.getUniqueId());
         this.service.addHologram(hologram);
-        this.server.addOnline(this.admin);
+        this.players.add(this.admin);
         this.packets.clear();
 
         this.service.insertHologramLine(this.admin.asPlayer(), 1, 2, "&bInserted");
@@ -401,7 +396,7 @@ class HologramServiceTest {
         StaticHologram hologram = this.staticHologram(1, 0.5D, 65.62D, 0.5D);
         hologram.getViewers().add(this.admin.getUniqueId());
         this.service.addHologram(hologram);
-        this.server.addOnline(this.admin);
+        this.players.add(this.admin);
         this.packets.clear();
 
         this.service.updateHologramLine(this.admin.asPlayer(), 1, 1, "&aUpdated");
@@ -446,7 +441,7 @@ class HologramServiceTest {
         hologram.addLine("second");
         hologram.getViewers().add(this.admin.getUniqueId());
         this.service.addHologram(hologram);
-        this.server.addOnline(this.admin);
+        this.players.add(this.admin);
         List<Integer> oldEntityIds = Arrays.asList(hologram.getEntry(0).getEntityId(),
             hologram.getEntry(1).getEntityId());
         this.packets.clear();
@@ -587,7 +582,7 @@ class HologramServiceTest {
         this.enable();
         StaticHologram hologram = this.staticHologram(1, 0.5D, 65.62D, 0.5D);
         this.service.addHologram(hologram);
-        this.server.addOnline(this.admin);
+        this.players.add(this.admin);
         this.packets.clear();
 
         this.service.onPlayerJoin(new PlayerJoinEvent(this.admin.asPlayer(), ""));
@@ -609,7 +604,7 @@ class HologramServiceTest {
         StaticHologram hologram = this.staticHologram(1, 0.5D, 65.62D, 0.5D);
         hologram.getViewers().add(this.admin.getUniqueId());
         this.service.addHologram(hologram);
-        this.server.addOnline(this.admin);
+        this.players.add(this.admin);
         this.packets.clear();
 
         this.service.stop();

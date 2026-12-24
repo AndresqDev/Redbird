@@ -7,6 +7,7 @@ import me.qiooip.lazarus.modules.hologram.api.HologramLeaderboards;
 import me.qiooip.lazarus.modules.hologram.api.HologramLocationFormatter;
 import me.qiooip.lazarus.modules.hologram.api.HologramMessages;
 import me.qiooip.lazarus.modules.hologram.api.HologramPackets;
+import me.qiooip.lazarus.modules.hologram.api.HologramPlayers;
 import me.qiooip.lazarus.modules.hologram.api.HologramScheduler;
 import me.qiooip.lazarus.modules.hologram.bukkit.Hologram;
 import me.qiooip.lazarus.modules.hologram.bukkit.HologramService;
@@ -36,6 +37,7 @@ public final class HologramModule implements Module, HologramApi {
         HologramMessages messages,
         HologramLeaderboards leaderboards,
         HologramPackets packets,
+        HologramPlayers players,
         HologramScheduler scheduler,
         HologramEvents events,
         HologramLocationFormatter locationFormatter,
@@ -44,8 +46,8 @@ public final class HologramModule implements Module, HologramApi {
     ) {
         this.messages = Objects.requireNonNull(messages, "messages");
         this.commandRegistrar = Objects.requireNonNull(commandRegistrar, "commandRegistrar");
-        this.service = new HologramService(repository, messages, leaderboards, packets, scheduler, events,
-            locationFormatter, listenerRegistrar);
+        this.service = new HologramService(repository, messages, leaderboards, packets, players, scheduler,
+            events, locationFormatter, listenerRegistrar);
     }
 
     @Override

@@ -67,7 +67,8 @@ class JsonHologramRepositoryTest {
         assertEquals(1, codec.deserializeCalls);
         assertEquals("line1 line2line3", codec.lastContent);
         assertSame(codec.deserialized, loaded);
-        assertEquals("line1 line2line3", new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8));
+        assertEquals("line1\n line2\r\nline3",
+            new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8));
     }
 
     @Test

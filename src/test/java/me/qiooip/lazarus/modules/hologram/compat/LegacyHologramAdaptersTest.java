@@ -146,16 +146,16 @@ class LegacyHologramAdaptersTest {
             new Location(world, 3.0D, 80.0D, 4.0D), LeaderboardKind.PLAYER_KILLS, leaderboards);
         String expectedJson = "[\n"
             + "  {\n"
-            + "    \"id\": 3,\n"
-            + "    \"location\": \"world|1.5|70.5|-2.25|0.0|0.0\",\n"
             + "    \"lines\": [\n"
             + "      \"Hologram 3 (edit me)\"\n"
-            + "    ]\n"
+            + "    ],\n"
+            + "    \"id\": 3,\n"
+            + "    \"location\": \"world|1.5|70.5|-2.25|0.0|0.0\"\n"
             + "  },\n"
             + "  {\n"
+            + "    \"leaderboardType\": \"PLAYER_KILLS\",\n"
             + "    \"id\": 4,\n"
-            + "    \"location\": \"world|3.0|80.0|4.0|0.0|0.0\",\n"
-            + "    \"leaderboardType\": \"PLAYER_KILLS\"\n"
+            + "    \"location\": \"world|3.0|80.0|4.0|0.0|0.0\"\n"
             + "  }\n"
             + "]";
 

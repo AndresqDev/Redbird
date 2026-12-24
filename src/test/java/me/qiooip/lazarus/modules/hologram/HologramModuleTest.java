@@ -16,17 +16,16 @@ import me.qiooip.lazarus.modules.hologram.support.FakeHologramLeaderboards;
 import me.qiooip.lazarus.modules.hologram.support.FakeHologramLocationFormatter;
 import me.qiooip.lazarus.modules.hologram.support.FakeHologramMessages;
 import me.qiooip.lazarus.modules.hologram.support.FakeHologramPackets;
+import me.qiooip.lazarus.modules.hologram.support.FakeHologramPlayers;
 import me.qiooip.lazarus.modules.hologram.support.FakeHologramRepository;
 import me.qiooip.lazarus.modules.hologram.support.FakeHologramScheduler;
 import me.qiooip.lazarus.modules.hologram.support.RecordingCommandRegistrar;
 import me.qiooip.lazarus.modules.hologram.support.RecordingListenerRegistrar;
-import me.qiooip.lazarus.modules.hologram.support.TestBukkitServer;
 import me.qiooip.lazarus.modules.hologram.support.TestConsoleSender;
 import me.qiooip.lazarus.modules.hologram.support.TestPlayer;
 import me.qiooip.lazarus.platform.bukkit.commands.CommandHandler;
 import org.bukkit.Location;
 import org.bukkit.World;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -49,12 +48,12 @@ import static org.mockito.Mockito.when;
 
 class HologramModuleTest {
 
-    private TestBukkitServer server;
     private World world;
     private FakeHologramRepository repository;
     private FakeHologramMessages messages;
     private FakeHologramLeaderboards leaderboards;
     private FakeHologramPackets packets;
+    private FakeHologramPlayers players;
     private FakeHologramScheduler scheduler;
     private FakeHologramEvents events;
     private RecordingListenerRegistrar listeners;
@@ -63,7 +62,6 @@ class HologramModuleTest {
 
     @BeforeEach
     void setUp() {
-        this.server = TestBukkitServer.install();
         this.world = mock(World.class);
         when(this.world.getName()).thenReturn("world");
         this.repository = new FakeHologramRepository();
@@ -74,6 +72,7 @@ class HologramModuleTest {
                 new LeaderboardEntry("Alice", 10))
             .parameter("playerKills", LeaderboardKind.PLAYER_KILLS);
         this.packets = new FakeHologramPackets();
+        this.players = new FakeHologramPlayers();
         this.scheduler = new FakeHologramScheduler();
         this.events = new FakeHologramEvents();
         this.listeners = new RecordingListenerRegistrar();
@@ -81,14 +80,10 @@ class HologramModuleTest {
         this.admin = new TestPlayer("Admin", this.world).permission("lazarus.holograms");
     }
 
-    @AfterEach
-    void tearDown() {
-        this.server.close();
-    }
-
     private HologramModule newModule() {
         return new HologramModule(this.repository, this.messages, this.leaderboards, this.packets,
-            this.scheduler, this.events, new FakeHologramLocationFormatter(), this.listeners, this.commands);
+            this.players, this.scheduler, this.events, new FakeHologramLocationFormatter(),
+            this.listeners, this.commands);
     }
 
     @Test
@@ -120,7 +115,7 @@ class HologramModuleTest {
         assertEquals(1, this.events.bindCalls);
         assertEquals(1, this.scheduler.timerSchedules);
 
-        this.server.addOnline(this.admin);
+        this.players.add(this.admin);
         assertTrue(registration.handler.execute(this.admin.asPlayer(), "hologram",
             new String[] {"create", "normal"}));
         assertEquals(1, module.getHolograms().size());
@@ -150,7 +145,7 @@ class HologramModuleTest {
         HologramModule module = this.newModule();
         module.start();
         this.scheduler.runAllSyncLater();
-        this.server.addOnline(this.admin);
+        this.players.add(this.admin);
         this.admin.location(0.5D, 64.0D, 0.5D);
 
         module.createHologram(this.admin.asPlayer(), "playerKills");

@@ -2,8 +2,8 @@ package me.qiooip.lazarus.modules.hologram.bukkit;
 
 import me.qiooip.lazarus.modules.hologram.api.HologramLeaderboards;
 import me.qiooip.lazarus.modules.hologram.api.HologramPackets;
+import me.qiooip.lazarus.modules.hologram.api.HologramPlayers;
 import me.qiooip.lazarus.modules.hologram.api.HologramScheduler;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
@@ -110,20 +110,20 @@ public abstract class Hologram {
         }
     }
 
-    public void refreshForViewers(HologramPackets packets) {
+    public void refreshForViewers(HologramPackets packets, HologramPlayers players) {
         this.forEachViewer(viewer -> {
             this.removeHologram(viewer, packets);
             this.sendHologram(viewer, packets);
-        });
+        }, players);
     }
 
-    public void refreshForViewersAsync(HologramScheduler scheduler, HologramPackets packets) {
-        scheduler.runAsync(() -> this.refreshForViewers(packets));
+    public void refreshForViewersAsync(HologramScheduler scheduler, HologramPackets packets, HologramPlayers players) {
+        scheduler.runAsync(() -> this.refreshForViewers(packets, players));
     }
 
-    public void forEachViewer(Consumer<Player> action) {
+    public void forEachViewer(Consumer<Player> action, HologramPlayers players) {
         for(UUID viewer : this.viewers) {
-            Player player = Bukkit.getPlayer(viewer);
+            Player player = players.getPlayer(viewer);
 
             if(player != null) {
                 action.accept(player);
@@ -131,8 +131,8 @@ public abstract class Hologram {
         }
     }
 
-    public void forEachViewerAsync(Consumer<Player> action, HologramScheduler scheduler) {
-        scheduler.runAsync(() -> this.forEachViewer(action));
+    public void forEachViewerAsync(Consumer<Player> action, HologramScheduler scheduler, HologramPlayers players) {
+        scheduler.runAsync(() -> this.forEachViewer(action, players));
     }
 
     public boolean isInSameWorld(Player player) {

@@ -2,8 +2,8 @@ package me.qiooip.lazarus.modules.hologram.bukkit;
 
 import me.qiooip.lazarus.modules.hologram.api.Cancellable;
 import me.qiooip.lazarus.modules.hologram.api.HologramPackets;
+import me.qiooip.lazarus.modules.hologram.api.HologramPlayers;
 import me.qiooip.lazarus.modules.hologram.api.HologramScheduler;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import java.util.List;
@@ -16,11 +16,14 @@ public final class HologramRenderTask implements Runnable {
 
     private final HologramService service;
     private final HologramPackets packets;
+    private final HologramPlayers players;
     private final Cancellable handle;
 
-    public HologramRenderTask(HologramService service, HologramPackets packets, HologramScheduler scheduler) {
+    public HologramRenderTask(HologramService service, HologramPackets packets, HologramPlayers players,
+                              HologramScheduler scheduler) {
         this.service = service;
         this.packets = packets;
+        this.players = players;
         this.handle = scheduler.scheduleAsyncTimer(this, 0L, 40L);
     }
 
@@ -58,7 +61,7 @@ public final class HologramRenderTask implements Runnable {
         if(!hologram.getUpdate().get()) return;
 
         hologram.forEachViewer(viewer -> hologram.getEntries().forEach(entry ->
-            this.packets.updateMessage(viewer, entry.getEntityId(), entry.getMessage())));
+            this.packets.updateMessage(viewer, entry.getEntityId(), entry.getMessage())), this.players);
 
         hologram.getUpdate().set(false);
     }
@@ -69,7 +72,7 @@ public final class HologramRenderTask implements Runnable {
         if(holograms.isEmpty()) return;
 
         for(Hologram hologram : holograms) {
-            for(Player player : Bukkit.getOnlinePlayers()) {
+            for(Player player : this.players.onlinePlayers()) {
                 this.renderOrRemoveHologram(player, hologram);
             }
 

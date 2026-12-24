@@ -6,11 +6,11 @@ import me.qiooip.lazarus.modules.hologram.api.HologramLocationFormatter;
 import me.qiooip.lazarus.modules.hologram.api.HologramMessage;
 import me.qiooip.lazarus.modules.hologram.api.HologramMessages;
 import me.qiooip.lazarus.modules.hologram.api.HologramPackets;
+import me.qiooip.lazarus.modules.hologram.api.HologramPlayers;
 import me.qiooip.lazarus.modules.hologram.api.HologramScheduler;
 import me.qiooip.lazarus.modules.hologram.domain.LeaderboardKind;
 import me.qiooip.lazarus.modules.hologram.storage.HologramRepository;
 import me.qiooip.lazarus.platform.bukkit.events.ListenerRegistrar;
-import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.command.CommandSender;
@@ -31,6 +31,7 @@ public final class HologramService implements Listener {
     private final HologramMessages messages;
     private final HologramLeaderboards leaderboards;
     private final HologramPackets packets;
+    private final HologramPlayers players;
     private final HologramScheduler scheduler;
     private final HologramEvents events;
     private final HologramLocationFormatter locationFormatter;
@@ -46,6 +47,7 @@ public final class HologramService implements Listener {
         HologramMessages messages,
         HologramLeaderboards leaderboards,
         HologramPackets packets,
+        HologramPlayers players,
         HologramScheduler scheduler,
         HologramEvents events,
         HologramLocationFormatter locationFormatter,
@@ -55,6 +57,7 @@ public final class HologramService implements Listener {
         this.messages = Objects.requireNonNull(messages, "messages");
         this.leaderboards = Objects.requireNonNull(leaderboards, "leaderboards");
         this.packets = Objects.requireNonNull(packets, "packets");
+        this.players = Objects.requireNonNull(players, "players");
         this.scheduler = Objects.requireNonNull(scheduler, "scheduler");
         this.events = Objects.requireNonNull(events, "events");
         this.locationFormatter = Objects.requireNonNull(locationFormatter, "locationFormatter");
@@ -67,7 +70,7 @@ public final class HologramService implements Listener {
 
     private void enable() {
         this.loadHolograms();
-        this.renderTask = new HologramRenderTask(this, this.packets, this.scheduler);
+        this.renderTask = new HologramRenderTask(this, this.packets, this.players, this.scheduler);
 
         this.listenerRegistrar.register(this);
         this.listenerRegistered = true;
@@ -84,7 +87,8 @@ public final class HologramService implements Listener {
         }
 
         if(this.holograms != null && !this.holograms.isEmpty()) {
-            this.holograms.forEach(hologram -> hologram.forEachViewer(viewer -> hologram.removeHologram(viewer, this.packets)));
+            this.holograms.forEach(hologram -> hologram.forEachViewer(
+                viewer -> hologram.removeHologram(viewer, this.packets), this.players));
         }
 
         if(this.listenerRegistered) {
@@ -134,7 +138,7 @@ public final class HologramService implements Listener {
         if(hologram == null) return;
 
         hologram.createHologramLines(this.leaderboards);
-        Bukkit.getOnlinePlayers().forEach(online -> hologram.sendHologram(online, this.packets));
+        this.players.onlinePlayers().forEach(online -> hologram.sendHologram(online, this.packets));
 
         this.addHologram(hologram);
         player.sendMessage(this.messages.prefix() + this.messages.message(HologramMessage.CREATE_CREATED));
@@ -164,7 +168,8 @@ public final class HologramService implements Listener {
         if(hologram == null) return;
 
         this.removeHologramById(hologramId);
-        hologram.forEachViewerAsync(viewer -> hologram.removeHologram(viewer, this.packets), this.scheduler);
+        hologram.forEachViewerAsync(viewer -> hologram.removeHologram(viewer, this.packets), this.scheduler,
+            this.players);
 
         for(Hologram remaining : this.holograms) {
             if(remaining.getId() > hologramId) {
@@ -201,7 +206,7 @@ public final class HologramService implements Listener {
         String lineText = text.equalsIgnoreCase("EMPTY") ? "" : ChatColor.translateAlternateColorCodes('&', text);
 
         staticHologram.addLine(lineText);
-        staticHologram.refreshForViewersAsync(this.scheduler, this.packets);
+        staticHologram.refreshForViewersAsync(this.scheduler, this.packets, this.players);
 
         sender.sendMessage(this.messages.prefix() + this.messages.message(HologramMessage.ADD_LINE_LINE_ADDED)
             .replace("<id>", String.valueOf(hologramId)));
@@ -220,7 +225,7 @@ public final class HologramService implements Listener {
             return;
         }
 
-        staticHologram.refreshForViewersAsync(this.scheduler, this.packets);
+        staticHologram.refreshForViewersAsync(this.scheduler, this.packets, this.players);
 
         sender.sendMessage(this.messages.prefix() + this.messages.message(HologramMessage.INSERT_LINE_INSERTED)
             .replace("<id>", String.valueOf(hologramId)));
@@ -239,7 +244,7 @@ public final class HologramService implements Listener {
             return;
         }
 
-        staticHologram.refreshForViewersAsync(this.scheduler, this.packets);
+        staticHologram.refreshForViewersAsync(this.scheduler, this.packets, this.players);
 
         sender.sendMessage(this.messages.prefix() + this.messages.message(HologramMessage.UPDATE_LINE_UPDATED)
             .replace("<id>", String.valueOf(hologramId)));
@@ -263,7 +268,7 @@ public final class HologramService implements Listener {
         staticHologram.forEachViewerAsync(viewer -> {
             entityIds.forEach(id -> this.packets.destroy(viewer, id));
             staticHologram.sendHologram(viewer, this.packets);
-        }, this.scheduler);
+        }, this.scheduler, this.players);
 
         sender.sendMessage(this.messages.prefix() + this.messages.message(HologramMessage.REMOVE_LINE_REMOVED)
             .replace("<id>", String.valueOf(hologramId)));

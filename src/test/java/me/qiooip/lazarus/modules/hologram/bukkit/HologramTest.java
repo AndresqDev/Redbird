@@ -1,12 +1,11 @@
 package me.qiooip.lazarus.modules.hologram.bukkit;
 
 import me.qiooip.lazarus.modules.hologram.support.FakeHologramPackets;
+import me.qiooip.lazarus.modules.hologram.support.FakeHologramPlayers;
 import me.qiooip.lazarus.modules.hologram.support.FakeHologramScheduler;
-import me.qiooip.lazarus.modules.hologram.support.TestBukkitServer;
 import me.qiooip.lazarus.modules.hologram.support.TestPlayer;
 import org.bukkit.Location;
 import org.bukkit.World;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -22,22 +21,15 @@ import static org.mockito.Mockito.when;
 
 class HologramTest {
 
-    private TestBukkitServer server;
     private World world;
     private World otherWorld;
 
     @BeforeEach
     void setUp() {
-        this.server = TestBukkitServer.install();
         this.world = mock(World.class);
         this.otherWorld = mock(World.class);
         when(this.world.getName()).thenReturn("world");
         when(this.otherWorld.getName()).thenReturn("world");
-    }
-
-    @AfterEach
-    void tearDown() {
-        this.server.close();
     }
 
     private StaticHologram newHologram() {
@@ -141,7 +133,8 @@ class HologramTest {
     void viewerIterationAndRefreshUseOnlinePlayersOnly() {
         TestPlayer online = new TestPlayer("Online", this.world);
         TestPlayer offline = new TestPlayer("Offline", this.world);
-        this.server.addOnline(online);
+        FakeHologramPlayers players = new FakeHologramPlayers();
+        players.add(online);
         FakeHologramPackets packets = new FakeHologramPackets();
         FakeHologramScheduler scheduler = new FakeHologramScheduler();
         StaticHologram hologram = this.newHologram();
@@ -149,14 +142,14 @@ class HologramTest {
         hologram.getViewers().add(offline.getUniqueId());
         AtomicInteger visited = new AtomicInteger();
 
-        hologram.forEachViewer(viewer -> visited.incrementAndGet());
+        hologram.forEachViewer(viewer -> visited.incrementAndGet(), players);
 
         assertEquals(1, visited.get());
-        hologram.refreshForViewers(packets);
+        hologram.refreshForViewers(packets, players);
         assertEquals(1, packets.destroys.size());
         assertEquals(1, packets.spawns.size());
         packets.clear();
-        hologram.refreshForViewersAsync(scheduler, packets);
+        hologram.refreshForViewersAsync(scheduler, packets, players);
         assertTrue(packets.spawns.isEmpty());
         assertEquals(1, scheduler.asyncTasks.size());
         scheduler.runAllAsync();
@@ -164,7 +157,7 @@ class HologramTest {
         assertEquals(1, packets.spawns.size());
         packets.clear();
         AtomicInteger asyncVisited = new AtomicInteger();
-        hologram.forEachViewerAsync(viewer -> asyncVisited.incrementAndGet(), scheduler);
+        hologram.forEachViewerAsync(viewer -> asyncVisited.incrementAndGet(), scheduler, players);
         assertEquals(0, asyncVisited.get());
         scheduler.runAllAsync();
         assertEquals(1, asyncVisited.get());
@@ -172,9 +165,10 @@ class HologramTest {
 
     @Test
     void sameWorldComparesWorldNames() {
+        World differentWorld = mock(World.class);
+        when(differentWorld.getName()).thenReturn("other");
         TestPlayer sameName = new TestPlayer("Same", this.otherWorld);
-        TestPlayer different = new TestPlayer("Other", mock(World.class));
-        when(different.getWorld().getName()).thenReturn("other");
+        TestPlayer different = new TestPlayer("Other", differentWorld);
         StaticHologram hologram = this.newHologram();
 
         assertTrue(hologram.isInSameWorld(sameName.asPlayer()));

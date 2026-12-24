@@ -16,6 +16,7 @@ import me.qiooip.lazarus.compat.lazarus.LegacyHologramLeaderboards;
 import me.qiooip.lazarus.compat.lazarus.LegacyHologramLocationFormatter;
 import me.qiooip.lazarus.compat.lazarus.LegacyHologramMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyHologramPackets;
+import me.qiooip.lazarus.compat.lazarus.LegacyHologramPlayers;
 import me.qiooip.lazarus.compat.lazarus.LegacyHologramScheduler;
 import me.qiooip.lazarus.compat.lazarus.LegacyKitMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyKitSettings;
@@ -535,6 +536,7 @@ public class Lazarus extends JavaPlugin {
             new LegacyHologramMessages(),
             new LegacyHologramLeaderboards(),
             new LegacyHologramPackets(),
+            new LegacyHologramPlayers(),
             new LegacyHologramScheduler(this),
             new LegacyHologramEvents(new BukkitListenerRegistrar(this)),
             new LegacyHologramLocationFormatter(),
