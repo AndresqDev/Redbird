@@ -10,6 +10,13 @@ import me.qiooip.lazarus.commands.manager.CommandManager;
 import me.qiooip.lazarus.commands.manager.SubCommandExecutor;
 import me.qiooip.lazarus.compat.lazarus.LegacyEconomyMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyEconomySettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyHologramEvents;
+import me.qiooip.lazarus.compat.lazarus.LegacyHologramJsonCodec;
+import me.qiooip.lazarus.compat.lazarus.LegacyHologramLeaderboards;
+import me.qiooip.lazarus.compat.lazarus.LegacyHologramLocationFormatter;
+import me.qiooip.lazarus.compat.lazarus.LegacyHologramMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyHologramPackets;
+import me.qiooip.lazarus.compat.lazarus.LegacyHologramScheduler;
 import me.qiooip.lazarus.compat.lazarus.LegacyKitMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyKitSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyLootJsonCodec;
@@ -90,13 +97,14 @@ import me.qiooip.lazarus.handlers.staff.WarpsHandler;
 import me.qiooip.lazarus.handlers.timer.EotwHandler;
 import me.qiooip.lazarus.handlers.timer.PurgeHandler;
 import me.qiooip.lazarus.handlers.timer.SotwHandler;
-import me.qiooip.lazarus.hologram.HologramManager;
-import me.qiooip.lazarus.hologram.command.HologramCommandExecutor;
 import me.qiooip.lazarus.integration.vault.Economy_Lazarus;
 import me.qiooip.lazarus.lunarclient.LunarClientManager;
 import me.qiooip.lazarus.modules.economy.EconomyModule;
 import me.qiooip.lazarus.modules.economy.SignShopModule;
 import me.qiooip.lazarus.modules.economy.api.EconomyApi;
+import me.qiooip.lazarus.modules.hologram.HologramModule;
+import me.qiooip.lazarus.modules.hologram.api.HologramApi;
+import me.qiooip.lazarus.modules.hologram.storage.JsonHologramRepository;
 import me.qiooip.lazarus.modules.kits.KitsModule;
 import me.qiooip.lazarus.modules.kits.api.KitsApi;
 import me.qiooip.lazarus.modules.kits.storage.Base64KitItemCodec;
@@ -186,7 +194,8 @@ public class Lazarus extends JavaPlugin {
     private ScoreboardManager scoreboardManager;
     @Setter private TabManager tabManager;
     private HandlerManager handlerManager;
-    private HologramManager hologramManager;
+    private HologramApi hologramManager;
+    private HologramModule hologramModule;
 
     private ConquestManager conquestManager;
     private EnderDragonManager enderDragonManager;
@@ -199,7 +208,6 @@ public class Lazarus extends JavaPlugin {
     private ScheduleModule scheduleModule;
 
     private CommandManager commandManager;
-    private HologramCommandExecutor hologramCommandExecutor;
     private ConquestCommandExecutor conquestCommandExecutor;
     private EnderDragonCommandExecutor enderDragonCommandExecutor;
     private DtcCommandExecutor dtcCommandExecutor;
@@ -338,7 +346,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("sign-shop");
         this.staffModeManager.disable();
         this.vanishManager.disable();
-        this.hologramManager.disable();
+        this.core.stop("hologram");
         this.abilitiesManager.disable();
 
         if(this.lunarClientManager != null) {
@@ -359,7 +367,6 @@ public class Lazarus extends JavaPlugin {
 
     private void disableCommandManagers() {
         this.commandManager.disable();
-        this.hologramCommandExecutor.disable();
         this.conquestCommandExecutor.disable();
         this.enderDragonCommandExecutor.disable();
         this.dtcCommandExecutor.disable();
@@ -449,6 +456,10 @@ public class Lazarus extends JavaPlugin {
                 this.startSignShopModule();
                 continue;
             }
+            if(field.getType() == HologramModule.class) {
+                this.startHologramModule();
+                continue;
+            }
             if(field.getType() == LootModule.class) {
                 this.startLootModule();
                 continue;
@@ -516,6 +527,24 @@ public class Lazarus extends JavaPlugin {
 
         this.core.register(this.signShopModule);
         this.core.start();
+    }
+
+    private void startHologramModule() {
+        HologramModule module = new HologramModule(
+            new JsonHologramRepository(new File(Config.HOLOGRAMS_DIR, "holograms.json"), new LegacyHologramJsonCodec()),
+            new LegacyHologramMessages(),
+            new LegacyHologramLeaderboards(),
+            new LegacyHologramPackets(),
+            new LegacyHologramScheduler(this),
+            new LegacyHologramEvents(new BukkitListenerRegistrar(this)),
+            new LegacyHologramLocationFormatter(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.hologramModule = module;
+        this.hologramManager = module;
     }
 
     private void startLootModule() {

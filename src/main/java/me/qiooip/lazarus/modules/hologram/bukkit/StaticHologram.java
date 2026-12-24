@@ -1,18 +1,17 @@
-package me.qiooip.lazarus.hologram.impl;
+package me.qiooip.lazarus.modules.hologram.bukkit;
 
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import me.qiooip.lazarus.hologram.Hologram;
+import me.qiooip.lazarus.modules.hologram.api.HologramLeaderboards;
 import org.bukkit.Location;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Getter
-@NoArgsConstructor
 public class StaticHologram extends Hologram {
 
     private List<String> lines;
+
+    public StaticHologram() {
+    }
 
     public StaticHologram(int id, Location location) {
         super(id, location);
@@ -20,7 +19,11 @@ public class StaticHologram extends Hologram {
         this.lines = new ArrayList<>();
         this.lines.add("Hologram " + id + " (edit me)");
 
-        this.createHologramLines();
+        this.createHologramLines(null);
+    }
+
+    public List<String> getLines() {
+        return this.lines;
     }
 
     public Location getLastLineLocation() {
@@ -78,7 +81,7 @@ public class StaticHologram extends Hologram {
     }
 
     @Override
-    public void createHologramLines() {
+    public void createHologramLines(HologramLeaderboards leaderboards) {
         this.entries.clear();
         Location lineLocation = this.location.clone();
 

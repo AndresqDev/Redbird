@@ -16,7 +16,7 @@ import me.qiooip.lazarus.factions.type.SystemFaction;
 import me.qiooip.lazarus.games.koth.KothData;
 import me.qiooip.lazarus.games.loot.LootData;
 import me.qiooip.lazarus.games.mountain.MountainData;
-import me.qiooip.lazarus.hologram.Hologram;
+import me.qiooip.lazarus.modules.hologram.bukkit.Hologram;
 
 import java.lang.reflect.Type;
 import java.util.List;
