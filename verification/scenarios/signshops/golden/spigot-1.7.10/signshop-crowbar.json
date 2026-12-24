@@ -1,0 +1,240 @@
+{
+  "scenario": "signshop-crowbar",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "WARZONE_RADIUS.OVERWORLD": 8
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-buyer",
+      "action": "connect",
+      "player": "Buyer",
+      "messages": {
+        "Admin": [],
+        "Buyer": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Buyer to §r§6HCF §r§emap 1",
+            "plain": " Welcome Buyer to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "clear-buyer",
+      "action": "rcon",
+      "command": "rbh clear Buyer",
+      "output": "cleared Buyer",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "buyer-balance-before",
+      "action": "chat",
+      "player": "Buyer",
+      "command": "/balance",
+      "messages": {
+        "Admin": [],
+        "Buyer": [
+          {
+            "formatted": "§eYou have §r§a$§r§c200§r§e.",
+            "plain": "You have $200."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-crowbar-buy-sign",
+      "action": "rcon",
+      "command": "rbh sign Admin 10 4 10 [buy]|Crowbar|1|50",
+      "output": "sign 10 4 10 cancelled=false lines=§a[Buy]|Crowbar|1|$50",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "signlines-buy",
+      "action": "rcon",
+      "command": "rbh signlines 10 4 10",
+      "output": "signlines 10 4 10 type=SIGN_POST lines=§a[Buy]|Crowbar|1|$50",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "interact-buy-crowbar",
+      "action": "rcon",
+      "command": "rbh interact Buyer 10 4 10",
+      "output": "interact Buyer 10 4 10 block=SIGN_POST cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "balance-after-buy",
+      "action": "chat",
+      "player": "Buyer",
+      "command": "/balance",
+      "messages": {
+        "Admin": [],
+        "Buyer": [
+          {
+            "formatted": "§eYou have §r§a$§r§c150§r§e.",
+            "plain": "You have $150."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-buy",
+      "action": "rcon",
+      "command": "rbh inventory Buyer",
+      "output": "inventory Buyer count=1\nslot=0;type=GOLD_HOE;data=0;amount=1;name=§3§lCrowbar;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "create-crowbar-sell-sign",
+      "action": "rcon",
+      "command": "rbh sign Admin 12 4 10 [sell]|Crowbar|1|30",
+      "output": "sign 12 4 10 cancelled=false lines=§c[Sell]|Crowbar|1|$30",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "signlines-sell",
+      "action": "rcon",
+      "command": "rbh signlines 12 4 10",
+      "output": "signlines 12 4 10 type=SIGN_POST lines=§c[Sell]|Crowbar|1|$30",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "interact-sell-crowbar",
+      "action": "rcon",
+      "command": "rbh interact Buyer 12 4 10",
+      "output": "interact Buyer 12 4 10 block=SIGN_POST cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "balance-after-sell",
+      "action": "chat",
+      "player": "Buyer",
+      "command": "/balance",
+      "messages": {
+        "Admin": [],
+        "Buyer": [
+          {
+            "formatted": "§eYou have §r§a$§r§c180§r§e.",
+            "plain": "You have $180."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-sell",
+      "action": "rcon",
+      "command": "rbh inventory Buyer",
+      "output": "inventory Buyer count=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "signlines-sell-after",
+      "action": "rcon",
+      "command": "rbh signlines 12 4 10",
+      "output": "signlines 12 4 10 type=SIGN_POST lines=§c[Sell]|Crowbar|1|$30",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    }
+  ]
+}

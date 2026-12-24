@@ -1,0 +1,149 @@
+{
+  "scenario": "signshop-create-invalid",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "WARZONE_RADIUS.OVERWORLD": 8
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-creator",
+      "action": "connect",
+      "player": "Creator",
+      "messages": {
+        "Creator": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Creator to §r§6HCF §r§emap 1",
+            "plain": " Welcome Creator to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-sign-create",
+      "action": "rcon",
+      "command": "rbh perm Creator grant lazarus.economy.sign.create",
+      "output": "grant lazarus.economy.sign.create for Creator",
+      "messages": {
+        "Creator": []
+      }
+    },
+    {
+      "id": "invalid-material",
+      "action": "rcon",
+      "command": "rbh sign Creator 10 4 10 [buy]|NotAMaterial|16|100",
+      "output": "sign 10 4 10 cancelled=false lines=[buy]|NotAMaterial|16|100",
+      "messages": {
+        "Creator": [
+          {
+            "formatted": "§ePlease use valid §r§cmaterial§r§e.",
+            "plain": "Please use valid material."
+          }
+        ]
+      }
+    },
+    {
+      "id": "signlines-invalid-material",
+      "action": "rcon",
+      "command": "rbh signlines 10 4 10",
+      "output": "signlines 10 4 10 type=SIGN_POST lines=[buy]|NotAMaterial|16|100",
+      "messages": {
+        "Creator": []
+      }
+    },
+    {
+      "id": "invalid-amount",
+      "action": "rcon",
+      "command": "rbh sign Creator 10 4 10 [buy]|Diamond|abc|100",
+      "output": "sign 10 4 10 cancelled=false lines=[buy]|Diamond|abc|100",
+      "messages": {
+        "Creator": [
+          {
+            "formatted": "§ePlease use valid item §r§cquantity§r§e.",
+            "plain": "Please use valid item quantity."
+          }
+        ]
+      }
+    },
+    {
+      "id": "signlines-invalid-amount",
+      "action": "rcon",
+      "command": "rbh signlines 10 4 10",
+      "output": "signlines 10 4 10 type=SIGN_POST lines=[buy]|Diamond|abc|100",
+      "messages": {
+        "Creator": []
+      }
+    },
+    {
+      "id": "invalid-price",
+      "action": "rcon",
+      "command": "rbh sign Creator 10 4 10 [buy]|Diamond|16|abc",
+      "output": "sign 10 4 10 cancelled=false lines=[buy]|Diamond|16|abc",
+      "messages": {
+        "Creator": [
+          {
+            "formatted": "§ePlease use valid item §r§cprice§r§e.",
+            "plain": "Please use valid item price."
+          }
+        ]
+      }
+    },
+    {
+      "id": "signlines-invalid-price",
+      "action": "rcon",
+      "command": "rbh signlines 10 4 10",
+      "output": "signlines 10 4 10 type=SIGN_POST lines=[buy]|Diamond|16|abc",
+      "messages": {
+        "Creator": []
+      }
+    },
+    {
+      "id": "valid-create-after-invalid",
+      "action": "rcon",
+      "command": "rbh sign Creator 10 4 10 [buy]|Diamond|16|100",
+      "output": "sign 10 4 10 cancelled=false lines=§a[Buy]|Diamond|16|$100",
+      "messages": {
+        "Creator": []
+      }
+    },
+    {
+      "id": "signlines-valid-after-invalid",
+      "action": "rcon",
+      "command": "rbh signlines 10 4 10",
+      "output": "signlines 10 4 10 type=SIGN_POST lines=§a[Buy]|Diamond|16|$100",
+      "messages": {
+        "Creator": []
+      }
+    }
+  ]
+}

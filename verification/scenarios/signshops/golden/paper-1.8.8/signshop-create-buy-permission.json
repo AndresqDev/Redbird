@@ -1,0 +1,116 @@
+{
+  "scenario": "signshop-create-buy-permission",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "WARZONE_RADIUS.OVERWORLD": 8
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "sign-without-permission",
+      "action": "rcon",
+      "command": "rbh sign Player 10 4 10 [buy]|Diamond||100",
+      "output": "sign 10 4 10 cancelled=false lines=[buy]|Diamond||100",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "signlines-without-permission",
+      "action": "rcon",
+      "command": "rbh signlines 10 4 10",
+      "output": "signlines 10 4 10 type=SIGN_POST lines=[buy]|Diamond||100",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-sign-create",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.economy.sign.create",
+      "output": "grant lazarus.economy.sign.create for Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "sign-buy-normalized",
+      "action": "rcon",
+      "command": "rbh sign Player 10 4 10 [buy]|Diamond|x16|$-100",
+      "output": "sign 10 4 10 cancelled=false lines=§a[Buy]|Diamond|16|$100",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "signlines-buy-normalized",
+      "action": "rcon",
+      "command": "rbh signlines 10 4 10",
+      "output": "signlines 10 4 10 type=SIGN_POST lines=§a[Buy]|Diamond|16|$100",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "sign-buy-uppercase-long-material",
+      "action": "rcon",
+      "command": "rbh sign Player 12 4 10 [BUY]|DiamondChestplate|2|$300",
+      "output": "sign 12 4 10 cancelled=false lines=§a[Buy]|311:0|2|$300",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "signlines-buy-long-material",
+      "action": "rcon",
+      "command": "rbh signlines 12 4 10",
+      "output": "signlines 12 4 10 type=SIGN_POST lines=§a[Buy]|311:0|2|$300",
+      "messages": {
+        "Player": []
+      }
+    }
+  ]
+}

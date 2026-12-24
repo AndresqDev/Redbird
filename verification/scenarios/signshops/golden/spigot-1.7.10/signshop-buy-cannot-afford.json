@@ -1,0 +1,190 @@
+{
+  "scenario": "signshop-buy-cannot-afford",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "WARZONE_RADIUS.OVERWORLD": 8
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-buyer",
+      "action": "connect",
+      "player": "Buyer",
+      "messages": {
+        "Admin": [],
+        "Buyer": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Buyer to §r§6HCF §r§emap 1",
+            "plain": " Welcome Buyer to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "clear-buyer",
+      "action": "rcon",
+      "command": "rbh clear Buyer",
+      "output": "cleared Buyer",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "admin-set-balance",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy set Buyer 50",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cBuyer's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c50§r§e.",
+            "plain": "Buyer's balance changed by Admin. New balance: $50."
+          }
+        ],
+        "Buyer": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cAdmin§r§e. New balance: §r§a$§r§c50§r§e.",
+            "plain": "Your balance has been changed by Admin. New balance: $50."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-buy-sign",
+      "action": "rcon",
+      "command": "rbh sign Admin 10 4 10 [buy]|Diamond|16|100",
+      "output": "sign 10 4 10 cancelled=false lines=§a[Buy]|Diamond|16|$100",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "signlines-before",
+      "action": "rcon",
+      "command": "rbh signlines 10 4 10",
+      "output": "signlines 10 4 10 type=SIGN_POST lines=§a[Buy]|Diamond|16|$100",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "interact-buy",
+      "action": "rcon",
+      "command": "rbh interact Buyer 10 4 10",
+      "output": "interact Buyer 10 4 10 block=SIGN_POST cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "buyer-balance-after",
+      "action": "chat",
+      "player": "Buyer",
+      "command": "/balance",
+      "messages": {
+        "Admin": [],
+        "Buyer": [
+          {
+            "formatted": "§eYou have §r§a$§r§c50§r§e.",
+            "plain": "You have $50."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after",
+      "action": "rcon",
+      "command": "rbh inventory Buyer",
+      "output": "inventory Buyer count=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "signlines-after",
+      "action": "rcon",
+      "command": "rbh signlines 10 4 10",
+      "output": "signlines 10 4 10 type=SIGN_POST lines=§a[Buy]|Diamond|16|$100",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,560 @@
+{
+  "scenario": "signshop-buy-no-space",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "WARZONE_RADIUS.OVERWORLD": 8
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-buyer",
+      "action": "connect",
+      "player": "Buyer",
+      "messages": {
+        "Admin": [],
+        "Buyer": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Buyer to §r§6HCF §r§emap 1",
+            "plain": " Welcome Buyer to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "clear-buyer",
+      "action": "rcon",
+      "command": "rbh clear Buyer",
+      "output": "cleared Buyer",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "admin-set-balance",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/economy set Buyer 500",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cBuyer's §r§ebalance changed by §r§cAdmin§r§e. New balance: §r§a$§r§c500§r§e.",
+            "plain": "Buyer's balance changed by Admin. New balance: $500."
+          }
+        ],
+        "Buyer": [
+          {
+            "formatted": "§eYour balance has been changed by §r§cAdmin§r§e. New balance: §r§a$§r§c500§r§e.",
+            "plain": "Your balance has been changed by Admin. New balance: $500."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-buy-sign",
+      "action": "rcon",
+      "command": "rbh sign Admin 10 4 10 [buy]|Diamond|16|100",
+      "output": "sign 10 4 10 cancelled=false lines=§a[Buy]|Diamond|16|$100",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "signlines-before",
+      "action": "rcon",
+      "command": "rbh signlines 10 4 10",
+      "output": "signlines 10 4 10 type=SIGN_POST lines=§a[Buy]|Diamond|16|$100",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-1",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-2",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-3",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-4",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-5",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-6",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-7",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-8",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-9",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-10",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-11",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-12",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-13",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-14",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-15",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-16",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-17",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-18",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-19",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-20",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-21",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-22",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-23",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-24",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-25",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-26",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-27",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-28",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-29",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-30",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-31",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-32",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-33",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-34",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-35",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "fill-slot-36",
+      "action": "rcon",
+      "command": "rbh give Buyer STONE 64",
+      "output": "gave Buyer STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "inventory-before-interact",
+      "action": "rcon",
+      "command": "rbh inventory Buyer",
+      "output": "inventory Buyer count=36\nslot=0;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=1;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=2;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=3;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=4;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=5;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=6;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=7;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=8;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=9;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=10;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=11;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=12;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=13;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=14;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=15;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=16;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=17;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=18;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=19;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=20;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=21;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=22;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=23;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=24;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=25;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=26;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=27;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=28;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=29;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=30;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=31;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=32;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=33;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=34;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=35;type=STONE;data=0;amount=64;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "interact-buy",
+      "action": "rcon",
+      "command": "rbh interact Buyer 10 4 10",
+      "output": "interact Buyer 10 4 10 block=SIGN_POST cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "buyer-balance-after",
+      "action": "chat",
+      "player": "Buyer",
+      "command": "/balance",
+      "messages": {
+        "Admin": [],
+        "Buyer": [
+          {
+            "formatted": "§eYou have §r§a$§r§c500§r§e.",
+            "plain": "You have $500."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-interact",
+      "action": "rcon",
+      "command": "rbh inventory Buyer",
+      "output": "inventory Buyer count=36\nslot=0;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=1;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=2;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=3;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=4;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=5;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=6;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=7;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=8;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=9;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=10;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=11;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=12;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=13;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=14;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=15;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=16;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=17;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=18;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=19;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=20;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=21;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=22;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=23;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=24;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=25;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=26;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=27;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=28;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=29;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=30;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=31;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=32;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=33;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=34;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=35;type=STONE;data=0;amount=64;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    },
+    {
+      "id": "signlines-after",
+      "action": "rcon",
+      "command": "rbh signlines 10 4 10",
+      "output": "signlines 10 4 10 type=SIGN_POST lines=§a[Buy]|Diamond|16|$100",
+      "messages": {
+        "Admin": [],
+        "Buyer": []
+      }
+    }
+  ]
+}

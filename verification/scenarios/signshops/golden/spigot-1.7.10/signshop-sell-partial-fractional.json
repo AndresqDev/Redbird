@@ -1,0 +1,280 @@
+{
+  "scenario": "signshop-sell-partial-fractional",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "WARZONE_RADIUS.OVERWORLD": 8
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-seller",
+      "action": "connect",
+      "player": "Seller",
+      "messages": {
+        "Admin": [],
+        "Seller": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Seller to §r§6HCF §r§emap 1",
+            "plain": " Welcome Seller to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "clear-seller",
+      "action": "rcon",
+      "command": "rbh clear Seller",
+      "output": "cleared Seller",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    },
+    {
+      "id": "create-sell-sign",
+      "action": "rcon",
+      "command": "rbh sign Admin 10 4 10 [sell]|Diamond|3|100",
+      "output": "sign 10 4 10 cancelled=false lines=§c[Sell]|Diamond|3|$100",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    },
+    {
+      "id": "signlines-before",
+      "action": "rcon",
+      "command": "rbh signlines 10 4 10",
+      "output": "signlines 10 4 10 type=SIGN_POST lines=§c[Sell]|Diamond|3|$100",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    },
+    {
+      "id": "give-two-diamonds",
+      "action": "rcon",
+      "command": "rbh give Seller DIAMOND 2",
+      "output": "gave Seller DIAMOND amount=2 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    },
+    {
+      "id": "inventory-before-two",
+      "action": "rcon",
+      "command": "rbh inventory Seller",
+      "output": "inventory Seller count=1\nslot=0;type=DIAMOND;data=0;amount=2;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    },
+    {
+      "id": "interact-two-diamonds",
+      "action": "rcon",
+      "command": "rbh interact Seller 10 4 10",
+      "output": "interact Seller 10 4 10 block=SIGN_POST cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    },
+    {
+      "id": "balance-after-two-diamonds",
+      "action": "chat",
+      "player": "Seller",
+      "command": "/balance",
+      "messages": {
+        "Admin": [],
+        "Seller": [
+          {
+            "formatted": "§eYou have §r§a$§r§c266§r§e.",
+            "plain": "You have $266."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-two-diamonds",
+      "action": "rcon",
+      "command": "rbh inventory Seller",
+      "output": "inventory Seller count=0",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    },
+    {
+      "id": "give-one-diamond",
+      "action": "rcon",
+      "command": "rbh give Seller DIAMOND 1",
+      "output": "gave Seller DIAMOND amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    },
+    {
+      "id": "inventory-before-one",
+      "action": "rcon",
+      "command": "rbh inventory Seller",
+      "output": "inventory Seller count=1\nslot=0;type=DIAMOND;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    },
+    {
+      "id": "interact-one-diamond",
+      "action": "rcon",
+      "command": "rbh interact Seller 10 4 10",
+      "output": "interact Seller 10 4 10 block=SIGN_POST cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    },
+    {
+      "id": "balance-after-one-diamond",
+      "action": "chat",
+      "player": "Seller",
+      "command": "/balance",
+      "messages": {
+        "Admin": [],
+        "Seller": [
+          {
+            "formatted": "§eYou have §r§a$§r§c299§r§e.",
+            "plain": "You have $299."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-one-diamond",
+      "action": "rcon",
+      "command": "rbh inventory Seller",
+      "output": "inventory Seller count=0",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    },
+    {
+      "id": "interact-not-carrying",
+      "action": "rcon",
+      "command": "rbh interact Seller 10 4 10",
+      "output": "interact Seller 10 4 10 block=SIGN_POST cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    },
+    {
+      "id": "balance-after-not-carrying",
+      "action": "chat",
+      "player": "Seller",
+      "command": "/balance",
+      "messages": {
+        "Admin": [],
+        "Seller": [
+          {
+            "formatted": "§eYou have §r§a$§r§c299§r§e.",
+            "plain": "You have $299."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-not-carrying",
+      "action": "rcon",
+      "command": "rbh inventory Seller",
+      "output": "inventory Seller count=0",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    },
+    {
+      "id": "signlines-after",
+      "action": "rcon",
+      "command": "rbh signlines 10 4 10",
+      "output": "signlines 10 4 10 type=SIGN_POST lines=§c[Sell]|Diamond|3|$100",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    }
+  ]
+}

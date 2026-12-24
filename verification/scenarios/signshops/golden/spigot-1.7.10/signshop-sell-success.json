@@ -1,0 +1,205 @@
+{
+  "scenario": "signshop-sell-success",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "WARZONE_RADIUS.OVERWORLD": 8
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-seller",
+      "action": "connect",
+      "player": "Seller",
+      "messages": {
+        "Admin": [],
+        "Seller": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Seller to §r§6HCF §r§emap 1",
+            "plain": " Welcome Seller to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "clear-seller",
+      "action": "rcon",
+      "command": "rbh clear Seller",
+      "output": "cleared Seller",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    },
+    {
+      "id": "seller-balance-before",
+      "action": "chat",
+      "player": "Seller",
+      "command": "/balance",
+      "messages": {
+        "Admin": [],
+        "Seller": [
+          {
+            "formatted": "§eYou have §r§a$§r§c200§r§e.",
+            "plain": "You have $200."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-sell-sign",
+      "action": "rcon",
+      "command": "rbh sign Admin 10 4 10 [sell]|OrangeWool|4|100",
+      "output": "sign 10 4 10 cancelled=false lines=§c[Sell]|OrangeWool|4|$100",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    },
+    {
+      "id": "signlines-before",
+      "action": "rcon",
+      "command": "rbh signlines 10 4 10",
+      "output": "signlines 10 4 10 type=SIGN_POST lines=§c[Sell]|OrangeWool|4|$100",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    },
+    {
+      "id": "give-exact-stack",
+      "action": "rcon",
+      "command": "rbh give Seller WOOL 4 1",
+      "output": "gave Seller WOOL amount=4 data=1 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    },
+    {
+      "id": "inventory-before",
+      "action": "rcon",
+      "command": "rbh inventory Seller",
+      "output": "inventory Seller count=1\nslot=0;type=WOOL;data=1;amount=4;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    },
+    {
+      "id": "interact-sell",
+      "action": "rcon",
+      "command": "rbh interact Seller 10 4 10",
+      "output": "interact Seller 10 4 10 block=SIGN_POST cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    },
+    {
+      "id": "seller-balance-after",
+      "action": "chat",
+      "player": "Seller",
+      "command": "/balance",
+      "messages": {
+        "Admin": [],
+        "Seller": [
+          {
+            "formatted": "§eYou have §r§a$§r§c300§r§e.",
+            "plain": "You have $300."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after",
+      "action": "rcon",
+      "command": "rbh inventory Seller",
+      "output": "inventory Seller count=0",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    },
+    {
+      "id": "signlines-after",
+      "action": "rcon",
+      "command": "rbh signlines 10 4 10",
+      "output": "signlines 10 4 10 type=SIGN_POST lines=§c[Sell]|OrangeWool|4|$100",
+      "messages": {
+        "Admin": [],
+        "Seller": []
+      }
+    }
+  ]
+}
