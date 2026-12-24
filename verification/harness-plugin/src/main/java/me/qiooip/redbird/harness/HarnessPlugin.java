@@ -17,9 +17,11 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.block.SignChangeEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.permissions.PermissionAttachment;
@@ -49,7 +51,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|sign|interact|break|signlines|holo>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|sign|interact|break|place|hold|openinv|staffstate|cansee|signlines|holo>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -78,6 +80,26 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("holo")) {
             handleHolograms(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("staffstate")) {
+            handleStaffState(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("cansee")) {
+            handleCanSee(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("openinv")) {
+            handleOpenInventory(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("hold")) {
+            handleHold(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("place")) {
+            handlePlace(sender, args);
             return true;
         }
         if (args[0].equalsIgnoreCase("clear")) {
@@ -447,6 +469,156 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         sender.sendMessage("signlines " + coordinates[0] + " " + coordinates[1] + " " + coordinates[2]
             + " type=" + block.getType().name() + " lines=" + linesText);
+    }
+
+    private void handleStaffState(CommandSender sender, String[] args) {
+        if (args.length < 2) {
+            sender.sendMessage("Usage: /rbh staffstate <player>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        try {
+            Object plugin = lazarusInstance();
+            Object staffManager = plugin.getClass().getMethod("getStaffModeManager").invoke(plugin);
+            Object vanishManager = plugin.getClass().getMethod("getVanishManager").invoke(plugin);
+            boolean staff = (Boolean) staffManager.getClass().getMethod("isInStaffMode", Player.class)
+                .invoke(staffManager, player);
+            boolean vanished = (Boolean) vanishManager.getClass().getMethod("isVanished", Player.class)
+                .invoke(vanishManager, player);
+            int vanishedAmount = (Integer) vanishManager.getClass().getMethod("vanishedAmount")
+                .invoke(vanishManager);
+            sender.sendMessage("staffstate player=" + player.getName() + " staff=" + staff
+                + " vanished=" + vanished + " vanishedCount=" + vanishedAmount
+                + " gamemode=" + player.getGameMode().name());
+        } catch (InvocationTargetException error) {
+            Throwable cause = error.getCause() == null ? error : error.getCause();
+            sender.sendMessage("staffstate error=" + cause.getClass().getSimpleName());
+        } catch (ReflectiveOperationException error) {
+            sender.sendMessage("staffstate reflect-error=" + error.getClass().getSimpleName());
+        }
+    }
+
+    private void handleCanSee(CommandSender sender, String[] args) {
+        if (args.length < 3) {
+            sender.sendMessage("Usage: /rbh cansee <viewer> <target>");
+            return;
+        }
+        Player viewer = Bukkit.getPlayerExact(args[1]);
+        if (viewer == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        Player target = Bukkit.getPlayerExact(args[2]);
+        if (target == null) {
+            sender.sendMessage("Player not online: " + args[2]);
+            return;
+        }
+        sender.sendMessage("cansee viewer=" + viewer.getName() + " target=" + target.getName()
+            + " canSee=" + viewer.canSee(target));
+    }
+
+    private void handleOpenInventory(CommandSender sender, String[] args) {
+        if (args.length < 2) {
+            sender.sendMessage("Usage: /rbh openinv <player>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        Inventory inventory = player.getOpenInventory().getTopInventory();
+        sender.sendMessage("openinv player=" + player.getName() + " name=" + inventory.getName()
+            + " size=" + inventory.getSize());
+        for (int slot = 0; slot < inventory.getSize(); slot++) {
+            ItemStack item = inventory.getItem(slot);
+            if (item == null || item.getType() == null || item.getType().name().equals("AIR")) {
+                continue;
+            }
+            String displayName = "-";
+            ItemMeta meta = item.getItemMeta();
+            if (meta != null && meta.hasDisplayName()) {
+                displayName = meta.getDisplayName();
+            }
+            sender.sendMessage("  slot=" + slot + " type=" + item.getType().name()
+                + " data=" + item.getDurability() + " amount=" + item.getAmount()
+                + " name=" + escapeText(displayName));
+        }
+    }
+
+    private void handleHold(CommandSender sender, String[] args) {
+        if (args.length < 3) {
+            sender.sendMessage("Usage: /rbh hold <player> <slot>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        int slot;
+        try {
+            slot = Integer.parseInt(args[2]);
+        } catch (NumberFormatException error) {
+            sender.sendMessage("Invalid slot: " + args[2]);
+            return;
+        }
+        if (slot < 0 || slot >= player.getInventory().getSize()) {
+            sender.sendMessage("Invalid slot: " + args[2]);
+            return;
+        }
+        ItemStack item = player.getInventory().getItem(slot);
+        player.setItemInHand(item);
+        player.updateInventory();
+        String material = item == null ? "-" : item.getType().name();
+        String displayName = "-";
+        if (item != null && item.getItemMeta() != null && item.getItemMeta().hasDisplayName()) {
+            displayName = escapeText(item.getItemMeta().getDisplayName());
+        }
+        sender.sendMessage("hold player=" + player.getName() + " slot=" + slot
+            + " type=" + material + " name=" + displayName);
+    }
+
+    private void handlePlace(CommandSender sender, String[] args) {
+        if (args.length < 6) {
+            sender.sendMessage("Usage: /rbh place <player> <x> <y> <z> <material>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        int[] coordinates = parseCoordinates(args, 2);
+        if (coordinates == null) {
+            sender.sendMessage("Invalid coordinates");
+            return;
+        }
+        Material material = parseMaterial(args[5]);
+        if (material == null || material == Material.AIR) {
+            sender.sendMessage("Unknown material: " + args[5]);
+            return;
+        }
+        World world = player.getWorld();
+        Block block = world.getBlockAt(coordinates[0], coordinates[1], coordinates[2]);
+        BlockState state = block.getState();
+        ItemStack hand = player.getItemInHand();
+        if (hand == null || hand.getType() == Material.AIR) {
+            hand = new ItemStack(material);
+        }
+        BlockPlaceEvent event = new BlockPlaceEvent(block, state, block.getRelative(BlockFace.DOWN),
+            hand, player, true);
+        Bukkit.getPluginManager().callEvent(event);
+        if (!event.isCancelled()) {
+            block.setType(material);
+        }
+        sender.sendMessage("place player=" + player.getName() + " " + coordinates[0] + " "
+            + coordinates[1] + " " + coordinates[2] + " material=" + material.name()
+            + " cancelled=" + event.isCancelled() + " after=" + block.getType().name());
     }
 
     private void handleWhere(CommandSender sender, String[] args) {
