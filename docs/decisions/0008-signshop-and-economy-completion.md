@@ -1,6 +1,6 @@
 # ADR 0008: SignShop y cierre del módulo Economy
 
-- Estado: aceptada, verificación de regresión en curso
+- Estado: aceptada, verificada en servidor real 1.7.10 y 1.8.8
 - Fecha: 2026-12-24
 
 ## Contexto
@@ -34,7 +34,10 @@ Tras migrar cuentas y comandos, `economy/SignShopManager.java` era el único res
   - Dorados del legado en la VPS: 22/22 GOLDEN (Paper 135,7 s; Spigot 113,9 s; total 249,7 s).
   - Control del legado contra dorados: 22/22 PASS (Spigot 114,8 s; total 249,5 s).
   - Redbird contra dorados: 22/22 PASS (Paper 110,8 s; Spigot 113,3 s; total 224,1 s).
-- Regresiones de Economy, Profiles y Kits con el JAR de Redbird: en ejecución.
+- Regresiones con el JAR de Redbird:
+  - Economy: 18/18 PASS en 244,1 s (Spigot 113,2 s).
+  - Profiles: 12/12 PASS en 198,3 s (Spigot 114,2 s).
+  - Kits: 56/56 PASS en 460,5 s (Spigot 249,0 s).
 
 ## Límites conocidos
 

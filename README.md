@@ -16,7 +16,8 @@ Fork of Lazarus HCF Core under a behavior-preserving architectural refactor.
 - Phase 3 complete: instance-scoped `Core`, Kits module skeleton and ArchUnit boundary rules.
 - Phase 4 complete: Kits migrated end to end. 28 differential scenarios pass on both Paper 1.8.8 and PaperSpigot 1.7.10 (56/56, no trace differences).
 - Profiles cut complete: sessions and JSON/Mongo persistence moved to `modules/profiles` behind `Core`; `Userdata` remains frozen as compatibility API.
-- Economy cut complete: accounts, `/balance`/`/pay`/`/economy` and the Vault bridge now live in `modules/economy` over `ProfilesApi`; `SignShopManager` remains a legacy consumer. 185 unit/architecture tests green; 9 economy scenarios pass on both servers (18/18), with Profiles 12/12 and Kits 56/56 regressions green.
+- Economy cut complete: accounts, `/balance`/`/pay`/`/economy`, the Vault bridge and sign shops now live in `modules/economy` (`EconomyModule` + `SignShopModule`); the legacy `economy` package is gone. 185+ tests green; economy 18/18 and sign shops 22/22 scenarios pass on both servers.
+- Schedule cut implemented: scheduler, task, commands, JSON persistence and Kits/API adapters moved to `modules/schedule`; public schedule event classes remain in place. Verification in progress on the Oracle VPS.
 
 ## Build and tests
 
