@@ -41,7 +41,7 @@ class ArchitectureTest {
             "me.qiooip.lazarus.commands..",
             "me.qiooip.lazarus.config..",
             "me.qiooip.lazarus.database..",
-            "me.qiooip.lazarus.deathban..",
+            "me.qiooip.lazarus.deathban.event..",
             "me.qiooip.lazarus.economy..",
             "me.qiooip.lazarus.factions..",
             "me.qiooip.lazarus.games",
