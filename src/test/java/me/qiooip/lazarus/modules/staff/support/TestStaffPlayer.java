@@ -208,6 +208,11 @@ public final class TestStaffPlayer {
         return this;
     }
 
+    public TestStaffPlayer clearContents() {
+        this.contents = new ItemStack[36];
+        return this;
+    }
+
     public TestStaffPlayer gameMode(GameMode gameMode) {
         this.gameMode = gameMode;
         return this;

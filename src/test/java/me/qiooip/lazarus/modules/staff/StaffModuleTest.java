@@ -11,6 +11,7 @@ import me.qiooip.lazarus.modules.staff.bukkit.command.InventoryInspectCommand;
 import me.qiooip.lazarus.modules.staff.bukkit.command.RandomTeleportCommand;
 import me.qiooip.lazarus.modules.staff.bukkit.command.StaffModeCommand;
 import me.qiooip.lazarus.modules.staff.bukkit.command.VanishCommand;
+import me.qiooip.lazarus.modules.staff.support.FakeStaffAttackers;
 import me.qiooip.lazarus.modules.staff.support.FakeStaffBroadcasts;
 import me.qiooip.lazarus.modules.staff.support.FakeStaffCapzones;
 import me.qiooip.lazarus.modules.staff.support.FakeStaffClickableBlocks;
@@ -102,8 +103,8 @@ class StaffModuleTest {
 
     private StaffModule newModule() {
         return new StaffModule(this.settings, this.messages, this.players, this.broadcasts, this.capzones,
-            this.tabRelations, this.targetStats, this.events, this.scheduler, this.clickableBlocks,
-            this.listeners, this.commands);
+            this.tabRelations, this.targetStats, new FakeStaffAttackers(), this.events, this.scheduler,
+            this.clickableBlocks, this.listeners, this.commands);
     }
 
     @Test

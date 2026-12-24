@@ -1,6 +1,6 @@
 package me.qiooip.lazarus.modules.staff.bukkit;
 
-import me.qiooip.lazarus.modules.staff.api.StaffMessage;
+import me.qiooip.lazarus.modules.staff.support.FakeStaffAttackers;
 import me.qiooip.lazarus.modules.staff.support.FakeStaffBroadcasts;
 import me.qiooip.lazarus.modules.staff.support.FakeStaffCapzones;
 import me.qiooip.lazarus.modules.staff.support.FakeStaffClickableBlocks;
@@ -11,15 +11,14 @@ import me.qiooip.lazarus.modules.staff.support.RecordingListenerRegistrar;
 import me.qiooip.lazarus.modules.staff.support.TestBukkitServer;
 import me.qiooip.lazarus.modules.staff.support.TestInventories;
 import me.qiooip.lazarus.modules.staff.support.TestStaffPlayer;
-import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.block.BlockState;
 import org.bukkit.block.Chest;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.Player;
-import org.bukkit.entity.Projectile;
+import org.bukkit.entity.Item;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
@@ -63,6 +62,7 @@ class VanishServiceTest {
     private FakeStaffPlayers players;
     private FakeStaffBroadcasts broadcasts;
     private FakeStaffCapzones capzones;
+    private FakeStaffAttackers attackers;
     private FakeStaffClickableBlocks clickable;
     private RecordingListenerRegistrar listeners;
     private VanishService service;
@@ -80,10 +80,11 @@ class VanishServiceTest {
         this.players = new FakeStaffPlayers();
         this.broadcasts = new FakeStaffBroadcasts();
         this.capzones = new FakeStaffCapzones();
+        this.attackers = new FakeStaffAttackers();
         this.clickable = new FakeStaffClickableBlocks();
         this.listeners = new RecordingListenerRegistrar();
         this.service = new VanishService(this.settings, this.messages, this.players, this.broadcasts,
-            this.capzones, this.clickable, this.listeners);
+            this.capzones, this.attackers, this.clickable, this.listeners);
         this.alice = new TestStaffPlayer("Alice", this.world).permission("lazarus.vanish");
         this.bob = new TestStaffPlayer("Bob", this.world).permission("lazarus.vanish");
         this.outsider = new TestStaffPlayer("Outsider", this.world);
@@ -193,7 +194,7 @@ class VanishServiceTest {
         assertTrue(eligible.messages().isEmpty());
         assertEquals(1, this.broadcasts.sent.size());
         assertSame(null, this.broadcasts.sent.get(0).excluded);
-        assertEquals("PJOIN_VANISHED Eligible", this.broadcasts.sent.get(0).message);
+        assertEquals("JOIN_VANISHED Eligible", this.broadcasts.sent.get(0).message);
         assertEquals("lazarus.vanish", this.broadcasts.sent.get(0).permission);
         assertTrue(this.capzones.toggles.isEmpty());
 
@@ -275,11 +276,9 @@ class VanishServiceTest {
         assertFalse(allowedBreak.isCancelled());
         assertTrue(this.alice.messages().isEmpty());
 
-        BlockPlaceEvent allowedPlace = mock(BlockPlaceEvent.class);
-        when(allowedPlace.getPlayer()).thenReturn(this.alice.asPlayer());
-        when(allowedPlace.getBlock()).thenReturn(block);
+        BlockPlaceEvent allowedPlace = placeEvent(block, this.alice);
         this.service.onBlockPlace(allowedPlace);
-        verify(allowedPlace, never()).setCancelled(true);
+        assertFalse(allowedPlace.isCancelled());
 
         this.service.toggleVanishBuild(this.alice.asPlayer());
         assertEquals(Collections.singletonList("PVANISH_BUILD_DISABLED"), this.alice.messages());
@@ -313,21 +312,21 @@ class VanishServiceTest {
     void entityTargetAndDamageEventsCancelForVanishedPlayers() {
         this.start();
         this.vanish(this.alice);
-
-        EntityTargetEvent targetEvent = mock(EntityTargetEvent.class);
-        when(targetEvent.getTarget()).thenReturn(this.alice.asPlayer());
+        Entity entity = mock(Entity.class);
+        EntityTargetEvent targetEvent = new EntityTargetEvent(entity, this.alice.asPlayer(),
+            EntityTargetEvent.TargetReason.CLOSEST_PLAYER);
         this.service.onEntityTarget(targetEvent);
-        verify(targetEvent).setCancelled(true);
+        assertTrue(targetEvent.isCancelled());
 
-        EntityTargetEvent nonPlayerTarget = mock(EntityTargetEvent.class);
-        when(nonPlayerTarget.getTarget()).thenReturn(mock(Entity.class));
+        EntityTargetEvent nonPlayerTarget = new EntityTargetEvent(entity, mock(Entity.class),
+            EntityTargetEvent.TargetReason.CLOSEST_PLAYER);
         this.service.onEntityTarget(nonPlayerTarget);
-        verify(nonPlayerTarget, never()).setCancelled(true);
+        assertFalse(nonPlayerTarget.isCancelled());
 
-        EntityTargetEvent normalTarget = mock(EntityTargetEvent.class);
-        when(normalTarget.getTarget()).thenReturn(this.bob.asPlayer());
+        EntityTargetEvent normalTarget = new EntityTargetEvent(entity, this.bob.asPlayer(),
+            EntityTargetEvent.TargetReason.CLOSEST_PLAYER);
         this.service.onEntityTarget(normalTarget);
-        verify(normalTarget, never()).setCancelled(true);
+        assertFalse(normalTarget.isCancelled());
 
         EntityDamageEvent damageEvent = new EntityDamageEvent(this.alice.asPlayer(),
             EntityDamageEvent.DamageCause.FALL, 2.0D);
@@ -349,20 +348,21 @@ class VanishServiceTest {
     void entityDamageByEntityCancelsForVanishedAttackerAndProjectileShooter() {
         this.start();
         this.vanish(this.alice);
-
+        this.attackers.map(this.alice.asPlayer(), this.alice.asPlayer());
         EntityDamageByEntityEvent direct = new EntityDamageByEntityEvent(this.alice.asPlayer(),
             this.bob.asPlayer(), EntityDamageEvent.DamageCause.ENTITY_ATTACK, 1.0D);
         this.service.onEntityDamageByEntity(direct);
         assertTrue(direct.isCancelled());
         assertEquals(Collections.singletonList("PVANISH_DAMAGE_DENY"), this.alice.messages());
 
-        Projectile projectile = mock(Projectile.class);
-        when(projectile.getShooter()).thenReturn(this.alice.asPlayer());
+        Entity projectile = mock(Entity.class);
+        this.attackers.map(projectile, this.alice.asPlayer());
         EntityDamageByEntityEvent ranged = new EntityDamageByEntityEvent(projectile,
             this.bob.asPlayer(), EntityDamageEvent.DamageCause.PROJECTILE, 1.0D);
         this.service.onEntityDamageByEntity(ranged);
         assertTrue(ranged.isCancelled());
 
+        this.attackers.map(this.bob.asPlayer(), this.bob.asPlayer());
         EntityDamageByEntityEvent normal = new EntityDamageByEntityEvent(this.bob.asPlayer(),
             this.alice.asPlayer(), EntityDamageEvent.DamageCause.ENTITY_ATTACK, 1.0D);
         this.service.onEntityDamageByEntity(normal);
@@ -380,24 +380,22 @@ class VanishServiceTest {
         this.vanish(this.alice);
         this.service.toggleVanishBuild(this.alice.asPlayer());
 
-        BlockPlaceEvent place = mock(BlockPlaceEvent.class);
         Block sign = mock(Block.class);
-        when(place.getPlayer()).thenReturn(this.alice.asPlayer());
-        when(place.getBlock()).thenReturn(sign);
         when(sign.getType()).thenReturn(Material.SIGN_POST);
+        BlockPlaceEvent place = placeEvent(sign, this.alice);
         this.service.onBlockPlace(place);
-        verify(place, never()).setCancelled(true);
+        assertFalse(place.isCancelled());
 
-        PlayerBucketEmptyEvent empty = mock(PlayerBucketEmptyEvent.class);
-        when(empty.getPlayer()).thenReturn(this.alice.asPlayer());
+        PlayerBucketEmptyEvent empty = new PlayerBucketEmptyEvent(this.alice.asPlayer(),
+            mock(Block.class), BlockFace.UP, Material.WATER_BUCKET, mock(ItemStack.class));
         this.service.onBlockPlace(empty);
-        verify(empty).setCancelled(true);
+        assertTrue(empty.isCancelled());
         assertEquals("PVANISH_PLACE_DENY", this.alice.messages().get(this.alice.messages().size() - 1));
 
-        PlayerBucketFillEvent fill = mock(PlayerBucketFillEvent.class);
-        when(fill.getPlayer()).thenReturn(this.alice.asPlayer());
+        PlayerBucketFillEvent fill = new PlayerBucketFillEvent(this.alice.asPlayer(),
+            mock(Block.class), BlockFace.UP, Material.WATER_BUCKET, mock(ItemStack.class));
         this.service.onBlockBreak(fill);
-        verify(fill).setCancelled(true);
+        assertTrue(fill.isCancelled());
         assertEquals("PVANISH_BREAK_DENY", this.alice.messages().get(this.alice.messages().size() - 1));
     }
 
@@ -407,20 +405,22 @@ class VanishServiceTest {
         this.vanish(this.alice);
         Block sign = mock(Block.class);
         when(sign.getType()).thenReturn(Material.WALL_SIGN);
-        BlockPlaceEvent place = mock(BlockPlaceEvent.class);
-        when(place.getPlayer()).thenReturn(this.alice.asPlayer());
-        when(place.getBlock()).thenReturn(sign);
+        BlockPlaceEvent place = placeEvent(sign, this.alice);
 
         this.service.onBlockPlace(place);
 
-        verify(place).setCancelled(true);
+        assertTrue(place.isCancelled());
         assertEquals("PVANISH_PLACE_DENY", this.alice.messages().get(0));
         assertEquals(1, this.alice.closeInventoryCalls());
 
-        BlockPlaceEvent normal = mock(BlockPlaceEvent.class);
-        when(normal.getPlayer()).thenReturn(this.outsider.asPlayer());
+        BlockPlaceEvent normal = placeEvent(sign, this.outsider);
         this.service.onBlockPlace(normal);
-        verify(normal, never()).setCancelled(true);
+        assertFalse(normal.isCancelled());
+    }
+
+    private static BlockPlaceEvent placeEvent(Block block, TestStaffPlayer player) {
+        return new BlockPlaceEvent(block, mock(BlockState.class), mock(Block.class),
+            new ItemStack(Material.STONE), player.asPlayer(), true);
     }
 
     @Test
@@ -428,26 +428,23 @@ class VanishServiceTest {
         this.start();
         this.vanish(this.alice);
         this.service.toggleVanishBuild(this.alice.asPlayer());
+        Item item = mock(Item.class);
 
-        PlayerPickupItemEvent pickup = mock(PlayerPickupItemEvent.class);
-        when(pickup.getPlayer()).thenReturn(this.alice.asPlayer());
+        PlayerPickupItemEvent pickup = new PlayerPickupItemEvent(this.alice.asPlayer(), item, 0);
         this.service.onPlayerPickupItem(pickup);
-        verify(pickup).setCancelled(true);
+        assertTrue(pickup.isCancelled());
 
-        PlayerDropItemEvent drop = mock(PlayerDropItemEvent.class);
-        when(drop.getPlayer()).thenReturn(this.alice.asPlayer());
+        PlayerDropItemEvent drop = new PlayerDropItemEvent(this.alice.asPlayer(), item);
         this.service.onPlayerDropItem(drop);
-        verify(drop).setCancelled(true);
+        assertTrue(drop.isCancelled());
 
-        PlayerPickupItemEvent normalPickup = mock(PlayerPickupItemEvent.class);
-        when(normalPickup.getPlayer()).thenReturn(this.bob.asPlayer());
+        PlayerPickupItemEvent normalPickup = new PlayerPickupItemEvent(this.bob.asPlayer(), item, 0);
         this.service.onPlayerPickupItem(normalPickup);
-        verify(normalPickup, never()).setCancelled(true);
+        assertFalse(normalPickup.isCancelled());
 
-        PlayerDropItemEvent normalDrop = mock(PlayerDropItemEvent.class);
-        when(normalDrop.getPlayer()).thenReturn(this.bob.asPlayer());
+        PlayerDropItemEvent normalDrop = new PlayerDropItemEvent(this.bob.asPlayer(), item);
         this.service.onPlayerDropItem(normalDrop);
-        verify(normalDrop, never()).setCancelled(true);
+        assertFalse(normalDrop.isCancelled());
     }
 
     @Test
@@ -545,7 +542,7 @@ class VanishServiceTest {
         this.service.onProjectileCancel(bowEvent);
         assertTrue(bowEvent.isCancelled());
 
-        this.alice.contents();
+        this.alice.clearContents();
         PlayerInteractEvent bowWithoutArrow = new PlayerInteractEvent(this.alice.asPlayer(),
             Action.RIGHT_CLICK_AIR, this.alice.itemInHand(), null, null);
         this.service.onProjectileCancel(bowWithoutArrow);
@@ -570,8 +567,9 @@ class VanishServiceTest {
 
     private static InventoryView view(Inventory inventory, TestStaffPlayer player) {
         InventoryView view = mock(InventoryView.class);
+        Inventory bottom = TestInventories.create(36, "Player");
         when(view.getTopInventory()).thenReturn(inventory);
-        when(view.getBottomInventory()).thenReturn(TestInventories.create(36, "Player"));
+        when(view.getBottomInventory()).thenReturn(bottom);
         when(view.getPlayer()).thenReturn(player.asPlayer());
         when(view.getItem(anyInt())).thenAnswer(invocation -> inventory.getItem(invocation.getArgument(0)));
         return view;

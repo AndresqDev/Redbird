@@ -1,6 +1,7 @@
 package me.qiooip.lazarus.modules.staff.bukkit;
 
 import me.qiooip.lazarus.modules.staff.api.StaffItemConfig;
+import me.qiooip.lazarus.modules.staff.support.FakeStaffAttackers;
 import me.qiooip.lazarus.modules.staff.support.FakeStaffCapzones;
 import me.qiooip.lazarus.modules.staff.support.FakeStaffEvents;
 import me.qiooip.lazarus.modules.staff.support.FakeStaffMessages;
@@ -18,9 +19,9 @@ import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockState;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.Player;
-import org.bukkit.entity.Projectile;
+import org.bukkit.entity.Item;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
@@ -62,6 +63,7 @@ class StaffModeEventsTest {
     private World world;
     private FakeStaffMessages messages;
     private FakeStaffPlayers players;
+    private FakeStaffAttackers attackers;
     private FakeStaffScheduler scheduler;
     private StaffModeService service;
     private ItemStack vanishOn;
@@ -79,6 +81,7 @@ class StaffModeEventsTest {
         FakeStaffSettings settings = new FakeStaffSettings();
         this.messages = new FakeStaffMessages();
         this.players = new FakeStaffPlayers();
+        this.attackers = new FakeStaffAttackers();
         FakeVanishApi vanishApi = new FakeVanishApi();
         this.scheduler = new FakeStaffScheduler();
         this.vanishOn = item(Material.WOOL, 14, "Vanish");
@@ -91,7 +94,7 @@ class StaffModeEventsTest {
             .addItem(new StaffItemConfig(1, "invinspect <player>", "INV_INSPECT", null, this.inspect))
             .addItem(new StaffItemConfig(8, "randomteleport", "RANDOM_TELEPORT", null, this.randomTeleport));
         this.service = new StaffModeService(settings, this.messages, this.players, vanishApi,
-            new FakeStaffCapzones(), new FakeStaffTabRelations(), new FakeStaffTargetStats(),
+            new FakeStaffCapzones(), new FakeStaffTabRelations(), new FakeStaffTargetStats(), this.attackers,
             new FakeStaffEvents(), this.scheduler, new RecordingListenerRegistrar());
         this.player = new TestStaffPlayer("Admin", this.world).permission("lazarus.staffmode");
         this.target = new TestStaffPlayer("Target", this.world);
@@ -141,92 +144,84 @@ class StaffModeEventsTest {
     @Test
     void blockPlaceCancelsDeniesAndClosesInventoryOnlyForSigns() {
         this.enterStaffMode(this.player);
-        BlockPlaceEvent stone = mock(BlockPlaceEvent.class);
         Block stoneBlock = mock(Block.class);
-        when(stone.getPlayer()).thenReturn(this.player.asPlayer());
-        when(stone.getBlock()).thenReturn(stoneBlock);
         when(stoneBlock.getType()).thenReturn(Material.STONE);
+        BlockPlaceEvent stone = placeEvent(stoneBlock, this.player);
 
         this.service.onBlockPlace(stone);
 
-        verify(stone).setCancelled(true);
+        assertTrue(stone.isCancelled());
         assertEquals(Collections.singletonList("PSTAFF_MODE_PLACE_DENY"), this.player.messages());
         assertEquals(0, this.player.closeInventoryCalls());
 
-        BlockPlaceEvent sign = mock(BlockPlaceEvent.class);
         Block signBlock = mock(Block.class);
-        when(sign.getPlayer()).thenReturn(this.player.asPlayer());
-        when(sign.getBlock()).thenReturn(signBlock);
         when(signBlock.getType()).thenReturn(Material.SIGN_POST);
+        BlockPlaceEvent sign = placeEvent(signBlock, this.player);
 
         this.service.onBlockPlace(sign);
 
-        verify(sign).setCancelled(true);
+        assertTrue(sign.isCancelled());
         assertEquals(1, this.player.closeInventoryCalls());
 
-        BlockPlaceEvent wallSign = mock(BlockPlaceEvent.class);
         Block wallSignBlock = mock(Block.class);
-        when(wallSign.getPlayer()).thenReturn(this.player.asPlayer());
-        when(wallSign.getBlock()).thenReturn(wallSignBlock);
         when(wallSignBlock.getType()).thenReturn(Material.WALL_SIGN);
+        BlockPlaceEvent wallSign = placeEvent(wallSignBlock, this.player);
         this.service.onBlockPlace(wallSign);
         assertEquals(2, this.player.closeInventoryCalls());
 
-        BlockPlaceEvent normal = mock(BlockPlaceEvent.class);
-        when(normal.getPlayer()).thenReturn(this.target.asPlayer());
+        BlockPlaceEvent normal = placeEvent(stoneBlock, this.target);
         this.service.onBlockPlace(normal);
-        verify(normal, never()).setCancelled(true);
+        assertFalse(normal.isCancelled());
+    }
+
+    private static BlockPlaceEvent placeEvent(Block block, TestStaffPlayer player) {
+        return new BlockPlaceEvent(block, mock(BlockState.class), mock(Block.class),
+            new ItemStack(Material.STONE), player.asPlayer(), true);
     }
 
     @Test
     void pickupAndDropCancelOnlyForStaffModePlayers() {
         this.enterStaffMode(this.player);
-        PlayerPickupItemEvent pickup = mock(PlayerPickupItemEvent.class);
-        when(pickup.getPlayer()).thenReturn(this.player.asPlayer());
+        Item item = mock(Item.class);
+        PlayerPickupItemEvent pickup = new PlayerPickupItemEvent(this.player.asPlayer(), item, 0);
         this.service.onPlayerPickupItem(pickup);
-        verify(pickup).setCancelled(true);
+        assertTrue(pickup.isCancelled());
 
-        PlayerDropItemEvent drop = mock(PlayerDropItemEvent.class);
-        when(drop.getPlayer()).thenReturn(this.player.asPlayer());
+        PlayerDropItemEvent drop = new PlayerDropItemEvent(this.player.asPlayer(), item);
         this.service.onPlayerDropItem(drop);
-        verify(drop).setCancelled(true);
+        assertTrue(drop.isCancelled());
 
-        PlayerPickupItemEvent normalPickup = mock(PlayerPickupItemEvent.class);
-        when(normalPickup.getPlayer()).thenReturn(this.target.asPlayer());
+        PlayerPickupItemEvent normalPickup = new PlayerPickupItemEvent(this.target.asPlayer(), item, 0);
         this.service.onPlayerPickupItem(normalPickup);
-        verify(normalPickup, never()).setCancelled(true);
+        assertFalse(normalPickup.isCancelled());
 
-        PlayerDropItemEvent normalDrop = mock(PlayerDropItemEvent.class);
-        when(normalDrop.getPlayer()).thenReturn(this.target.asPlayer());
+        PlayerDropItemEvent normalDrop = new PlayerDropItemEvent(this.target.asPlayer(), item);
         this.service.onPlayerDropItem(normalDrop);
-        verify(normalDrop, never()).setCancelled(true);
+        assertFalse(normalDrop.isCancelled());
     }
 
     @Test
     void deathClearsDropsOnlyForStaffModePlayers() {
         this.enterStaffMode(this.player);
-        PlayerDeathEvent staffDeath = mock(PlayerDeathEvent.class);
         List<ItemStack> staffDrops = new ArrayList<>(Collections.singletonList(this.vanishOn));
-        when(staffDeath.getEntity()).thenReturn(this.player.asPlayer());
-        when(staffDeath.getDrops()).thenReturn(staffDrops);
+        PlayerDeathEvent staffDeath = new PlayerDeathEvent(this.player.asPlayer(), staffDrops, 0, "");
 
         this.service.onPlayerDeath(staffDeath);
 
-        assertTrue(staffDrops.isEmpty());
+        assertTrue(staffDeath.getDrops().isEmpty());
 
-        PlayerDeathEvent normalDeath = mock(PlayerDeathEvent.class);
         List<ItemStack> normalDrops = new ArrayList<>(Collections.singletonList(this.vanishOn));
-        when(normalDeath.getEntity()).thenReturn(this.target.asPlayer());
-        when(normalDeath.getDrops()).thenReturn(normalDrops);
+        PlayerDeathEvent normalDeath = new PlayerDeathEvent(this.target.asPlayer(), normalDrops, 0, "");
 
         this.service.onPlayerDeath(normalDeath);
 
-        assertEquals(1, normalDrops.size());
+        assertEquals(1, normalDeath.getDrops().size());
     }
 
     @Test
     void entityDamageCancelsForStaffModePlayerAndProjectileShooter() {
         this.enterStaffMode(this.player);
+        this.attackers.map(this.player.asPlayer(), this.player.asPlayer());
         EntityDamageByEntityEvent direct = new EntityDamageByEntityEvent(this.player.asPlayer(),
             this.target.asPlayer(), EntityDamageEvent.DamageCause.ENTITY_ATTACK, 1.0D);
 
@@ -235,19 +230,21 @@ class StaffModeEventsTest {
         assertTrue(direct.isCancelled());
         assertEquals(Collections.singletonList("PSTAFF_MODE_DAMAGE_DENY"), this.player.messages());
 
-        Projectile projectile = mock(Projectile.class);
-        when(projectile.getShooter()).thenReturn(this.player.asPlayer());
+        Entity projectile = mock(Entity.class);
+        this.attackers.map(projectile, this.player.asPlayer());
         EntityDamageByEntityEvent ranged = new EntityDamageByEntityEvent(projectile,
             this.target.asPlayer(), EntityDamageEvent.DamageCause.PROJECTILE, 1.0D);
         this.service.onEntityDamageByEntity(ranged);
         assertTrue(ranged.isCancelled());
 
+        this.attackers.map(this.target.asPlayer(), this.target.asPlayer());
         EntityDamageByEntityEvent normal = new EntityDamageByEntityEvent(this.target.asPlayer(),
             this.player.asPlayer(), EntityDamageEvent.DamageCause.ENTITY_ATTACK, 1.0D);
         this.service.onEntityDamageByEntity(normal);
         assertFalse(normal.isCancelled());
 
         Entity nonPlayer = mock(Entity.class);
+        this.attackers.map(this.player.asPlayer(), this.player.asPlayer());
         EntityDamageByEntityEvent notPlayerTarget = new EntityDamageByEntityEvent(this.player.asPlayer(),
             nonPlayer, EntityDamageEvent.DamageCause.ENTITY_ATTACK, 1.0D);
         this.service.onEntityDamageByEntity(notPlayerTarget);
@@ -342,9 +339,8 @@ class StaffModeEventsTest {
     void playerInteractEntityFiresEntityCommandsWithTargetAndReplacement() {
         this.enterStaffMode(this.player);
         this.player.itemInHand(this.inspect);
-        PlayerInteractEntityEvent inspectEvent = mock(PlayerInteractEntityEvent.class);
-        when(inspectEvent.getPlayer()).thenReturn(this.player.asPlayer());
-        when(inspectEvent.getRightClicked()).thenReturn(this.target.asPlayer());
+        PlayerInteractEntityEvent inspectEvent = new PlayerInteractEntityEvent(this.player.asPlayer(),
+            this.target.asPlayer());
 
         this.service.onPlayerInteractEntity(inspectEvent);
 
@@ -352,32 +348,30 @@ class StaffModeEventsTest {
 
         this.player.chats().clear();
         this.player.itemInHand(this.randomTeleport);
-        PlayerInteractEntityEvent randomEvent = mock(PlayerInteractEntityEvent.class);
-        when(randomEvent.getPlayer()).thenReturn(this.player.asPlayer());
-        when(randomEvent.getRightClicked()).thenReturn(this.target.asPlayer());
+        PlayerInteractEntityEvent randomEvent = new PlayerInteractEntityEvent(this.player.asPlayer(),
+            this.target.asPlayer());
         this.service.onPlayerInteractEntity(randomEvent);
         assertTrue(this.player.chats().isEmpty());
 
         this.player.itemInHand(this.inspect);
-        PlayerInteractEntityEvent nonPlayer = mock(PlayerInteractEntityEvent.class);
-        when(nonPlayer.getPlayer()).thenReturn(this.player.asPlayer());
-        when(nonPlayer.getRightClicked()).thenReturn(mock(Entity.class));
+        PlayerInteractEntityEvent nonPlayer = new PlayerInteractEntityEvent(this.player.asPlayer(),
+            mock(Entity.class));
         this.service.onPlayerInteractEntity(nonPlayer);
         assertTrue(this.player.chats().isEmpty());
 
         this.target.chats().clear();
-        PlayerInteractEntityEvent notStaff = mock(PlayerInteractEntityEvent.class);
-        when(notStaff.getPlayer()).thenReturn(this.target.asPlayer());
-        when(notStaff.getRightClicked()).thenReturn(this.player.asPlayer());
         this.target.itemInHand(this.inspect);
+        PlayerInteractEntityEvent notStaff = new PlayerInteractEntityEvent(this.target.asPlayer(),
+            this.player.asPlayer());
         this.service.onPlayerInteractEntity(notStaff);
         assertTrue(this.target.chats().isEmpty());
     }
 
     private static InventoryView view(Inventory inventory, TestStaffPlayer player) {
         InventoryView view = mock(InventoryView.class);
+        Inventory bottom = TestInventories.create(36, "Player");
         when(view.getTopInventory()).thenReturn(inventory);
-        when(view.getBottomInventory()).thenReturn(TestInventories.create(36, "Player"));
+        when(view.getBottomInventory()).thenReturn(bottom);
         when(view.getPlayer()).thenReturn(player.asPlayer());
         when(view.getItem(anyInt())).thenAnswer(invocation -> inventory.getItem(invocation.getArgument(0)));
         return view;

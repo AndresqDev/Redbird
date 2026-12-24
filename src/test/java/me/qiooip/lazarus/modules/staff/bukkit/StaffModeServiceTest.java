@@ -2,6 +2,7 @@ package me.qiooip.lazarus.modules.staff.bukkit;
 
 import me.qiooip.lazarus.modules.staff.api.StaffItemConfig;
 import me.qiooip.lazarus.modules.staff.api.StaffMessage;
+import me.qiooip.lazarus.modules.staff.support.FakeStaffAttackers;
 import me.qiooip.lazarus.modules.staff.support.FakeStaffBroadcasts;
 import me.qiooip.lazarus.modules.staff.support.FakeStaffCapzones;
 import me.qiooip.lazarus.modules.staff.support.FakeStaffEvents;
@@ -94,7 +95,8 @@ class StaffModeServiceTest {
             .addItem(new StaffItemConfig(8, "randomteleport", "RANDOM_TELEPORT", null, this.randomTeleport))
             .addItem(new StaffItemConfig(7, "ss <player>", "FREEZE", null, this.freeze));
         this.service = new StaffModeService(this.settings, this.messages, this.players, this.vanishApi,
-            this.capzones, this.tabRelations, this.targetStats, this.events, this.scheduler, this.listeners);
+            this.capzones, this.tabRelations, this.targetStats, new FakeStaffAttackers(), this.events,
+            this.scheduler, this.listeners);
     }
 
     @AfterEach
