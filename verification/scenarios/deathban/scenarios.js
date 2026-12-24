@@ -39,6 +39,7 @@ const PLAYER = { name: 'Player', op: false };
 const TARGET = { name: 'Target', op: false };
 const FRIEND = { name: 'Friend', op: false };
 const BYPASS = { name: 'Bypass', op: false };
+const SECOND = { name: 'Second', op: false };
 
 function scenario(id, description, spec) {
   return {
@@ -59,6 +60,7 @@ const rcon = (id, command, options = {}) => Object.assign({ id, action: 'rcon', 
 const grant = (id, player, node) => rcon(id, `rbh perm ${player} grant ${node}`);
 const teleport = (id, player, x, y, z) => rcon(id, `rbh tp ${player} ${x} ${y} ${z}`);
 const kill = (id, player) => rcon(id, `rbh kill ${player}`);
+const respawn = (id, player) => rcon(id, `rbh respawn ${player}`);
 const awaitKick = (id, player) => ({ id, action: 'await-kick', player });
 const loginAttempt = (id, player) => ({ id, action: 'login-attempt', player });
 const banTime = (id, player) => rcon(id, `rbh bantime ${player}`);
@@ -145,10 +147,11 @@ const list = [
     ]
   }),
   scenario('deathban-lifecycle-persistence', 'Deathban on real death, kick, check, JSON persistence across restart, revive and hard reset', {
-    players: [ADMIN, TARGET],
+    players: [ADMIN, TARGET, SECOND],
     steps: [
       connect('join-admin', 'Admin'),
       connect('join-target', 'Target'),
+      connect('join-second', 'Second'),
       teleport('tp-target', 'Target', 1100, 4, 1100),
       kill('kill-target', 'Target'),
       awaitKick('kick-target', 'Target'),
@@ -161,21 +164,21 @@ const list = [
       deathbanState('state-after-restart'),
       loginAttempt('login-attempt-after-restart', 'Target'),
       connect('rejoin-admin', 'Admin'),
+      connect('rejoin-second', 'Second'),
       chat('admin-check-after-restart', 'Admin', '/deathban check Target'),
       chat('admin-revive-target', 'Admin', '/deathban revive Target'),
       wait('wait-revive-save', 300),
       deathbanState('state-after-revive'),
       loginAttempt('login-attempt-after-revive', 'Target'),
-      connect('rejoin-target', 'Target'),
-      teleport('tp-target-second', 'Target', 1100, 4, 1100),
-      kill('kill-target-second', 'Target'),
-      awaitKick('kick-target-second', 'Target'),
-      chat('admin-check-before-hardreset', 'Admin', '/deathban check Target'),
+      teleport('tp-second', 'Second', 1100, 4, 1100),
+      kill('kill-second', 'Second'),
+      awaitKick('kick-second', 'Second'),
+      chat('admin-check-before-hardreset', 'Admin', '/deathban check Second'),
       rcon('hardreset-deathbans', 'hardreset deathbans', { quietMs: 300 }),
       wait('wait-hardreset-save', 300),
-      chat('admin-check-after-hardreset', 'Admin', '/deathban check Target'),
+      chat('admin-check-after-hardreset', 'Admin', '/deathban check Second'),
       deathbanState('state-after-hardreset'),
-      loginAttempt('login-attempt-after-hardreset', 'Target')
+      loginAttempt('login-attempt-after-hardreset', 'Second')
     ]
   }),
   scenario('deathban-lives-confirmation', 'Deathban login confirmation flow, life consumption, zero lives and lives revive', {
@@ -195,6 +198,7 @@ const list = [
       wait('wait-save-after-consume', 300),
       deathbanState('state-after-consume'),
       connect('rejoin-target', 'Target'),
+      respawn('respawn-target', 'Target'),
       chat('target-check-lives', 'Target', '/lives check'),
       chat('admin-check-after-consume', 'Admin', '/deathban check Target'),
       chat('admin-set-target-zero', 'Admin', '/lives set Target 0'),
@@ -213,6 +217,7 @@ const list = [
       chat('admin-check-after-lives-revive', 'Admin', '/deathban check Target'),
       loginAttempt('login-attempt-after-lives-revive', 'Target'),
       connect('rejoin-target-final', 'Target'),
+      respawn('respawn-target-final', 'Target'),
       chat('target-check-lives-final', 'Target', '/lives check')
     ]
   }),
@@ -242,6 +247,7 @@ const list = [
       where('where-bypass', 'Bypass'),
       disconnect('quit-target-respawn', 'Target'),
       connect('rejoin-target-respawn', 'Target'),
+      respawn('respawn-target-respawn', 'Target'),
       teleport('tp-target-wilderness', 'Target', 1100, 4, 1100),
       kill('kill-target-wilderness', 'Target'),
       awaitKick('kick-target-wilderness', 'Target'),

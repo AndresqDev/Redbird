@@ -51,7 +51,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|sign|interact|break|place|hold|openinv|staffstate|cansee|bantime|kill|signlines|holo>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|sign|interact|break|place|hold|openinv|staffstate|cansee|bantime|kill|respawn|signlines|holo>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -96,6 +96,10 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("kill")) {
             handleKill(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("respawn")) {
+            handleRespawn(sender, args);
             return true;
         }
         if (args[0].equalsIgnoreCase("openinv")) {
@@ -546,12 +550,27 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         clearLoginInvulnerability(player);
         player.setNoDamageTicks(0);
-        double before = player.getHealth();
         player.damage(1000.0D);
-        Bukkit.getLogger().info("HARNESS kill " + player.getName() + " before=" + before + " after="
-            + player.getHealth() + " dead=" + player.isDead() + " loc=" + player.getLocation().getBlockX()
-            + "," + player.getLocation().getBlockY() + "," + player.getLocation().getBlockZ());
         sender.sendMessage("killed " + player.getName());
+    }
+
+    private void handleRespawn(CommandSender sender, String[] args) {
+        if (args.length < 2) {
+            sender.sendMessage("Usage: /rbh respawn <player>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        if (player.isDead()) {
+            player.spigot().respawn();
+            sender.sendMessage("respawned " + player.getName());
+            return;
+        }
+        player.setHealth(player.getMaxHealth());
+        sender.sendMessage("healed " + player.getName());
     }
 
     private void clearLoginInvulnerability(Player player) {
