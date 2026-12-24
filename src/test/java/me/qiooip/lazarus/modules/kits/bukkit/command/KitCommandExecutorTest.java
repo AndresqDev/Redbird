@@ -68,6 +68,27 @@ class KitCommandExecutorTest {
     }
 
     @Test
+    void reloadKeepsPrefixSnapshotWhileReadingLiveMessageText() {
+        FakeMessages messages = new FakeMessages();
+        messages.kitPrefix = "old-prefix";
+        messages.put(KitMessage.DOESNT_EXISTS, "missing <kit>");
+        messages.put(KitMessage.COMMANDS_NO_PERMISSION, "denied");
+
+        KitCommandExecutor executor = new KitCommandExecutor(new FakeTarget(), messages);
+        messages.kitPrefix = "new-prefix";
+        messages.put(KitMessage.DOESNT_EXISTS, "absent <kit>");
+        messages.put(KitMessage.COMMANDS_NO_PERMISSION, "forbidden");
+
+        TestConsoleSender sender = new TestConsoleSender();
+        assertTrue(executor.execute(sender, "kit", new String[] {"Nope"}));
+        assertEquals(Collections.singletonList("old-prefixabsent Nope"), sender.getMessages());
+
+        sender.clearMessages();
+        assertTrue(executor.execute(sender, "kit", new String[] {"list"}));
+        assertEquals(Collections.singletonList("old-prefixforbidden"), sender.getMessages());
+    }
+
+    @Test
     void subcommandChecksPlayerOnlyThenPermissionThenDispatchesCaseInsensitively() {
         FakeMessages messages = new FakeMessages();
         messages.kitPrefix = "P";
