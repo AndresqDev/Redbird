@@ -18,6 +18,10 @@ import me.qiooip.lazarus.compat.lazarus.LegacyProfileFactory;
 import me.qiooip.lazarus.compat.lazarus.LegacyProfileJsonCodec;
 import me.qiooip.lazarus.compat.lazarus.LegacyProfileLog;
 import me.qiooip.lazarus.compat.lazarus.LegacyProfileMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacySignShopItems;
+import me.qiooip.lazarus.compat.lazarus.LegacySignShopMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacySignShopScheduler;
+import me.qiooip.lazarus.compat.lazarus.LegacySignShopSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffModeQuery;
 import me.qiooip.lazarus.compat.lazarus.LegacyTerritoryQuery;
 import me.qiooip.lazarus.config.Config;
@@ -28,7 +32,6 @@ import me.qiooip.lazarus.database.MongoManager;
 import me.qiooip.lazarus.database.impl.MongoClaimManager;
 import me.qiooip.lazarus.database.impl.MongoFactionsManager;
 import me.qiooip.lazarus.deathban.DeathbanManager;
-import me.qiooip.lazarus.economy.SignShopManager;
 import me.qiooip.lazarus.factions.FactionsManager;
 import me.qiooip.lazarus.factions.claim.ClaimManager;
 import me.qiooip.lazarus.factions.commands.FactionsCommandExecutor;
@@ -87,6 +90,7 @@ import me.qiooip.lazarus.hologram.command.HologramCommandExecutor;
 import me.qiooip.lazarus.integration.vault.Economy_Lazarus;
 import me.qiooip.lazarus.lunarclient.LunarClientManager;
 import me.qiooip.lazarus.modules.economy.EconomyModule;
+import me.qiooip.lazarus.modules.economy.SignShopModule;
 import me.qiooip.lazarus.modules.economy.api.EconomyApi;
 import me.qiooip.lazarus.modules.kits.KitsModule;
 import me.qiooip.lazarus.modules.kits.api.KitsApi;
@@ -163,7 +167,7 @@ public class Lazarus extends JavaPlugin {
     private LunarClientManager lunarClientManager;
     private PvpClassManager pvpClassManager;
     private SelectionManager selectionManager;
-    private SignShopManager signShopManager;
+    private SignShopModule signShopModule;
     private StaffModeManager staffModeManager;
     private VanishManager vanishManager;
     private AbilitiesManager abilitiesManager;
@@ -316,10 +320,10 @@ public class Lazarus extends JavaPlugin {
         this.handlerManager.disable();
         this.glassManager.disable();
         this.inventoryRestoreManager.disable();
-        this.core.stop();
+        this.core.stop("kits");
         this.pvpClassManager.disable();
         this.selectionManager.disable();
-        this.signShopManager.disable();
+        this.core.stop("sign-shop");
         this.staffModeManager.disable();
         this.vanishManager.disable();
         this.hologramManager.disable();
@@ -328,6 +332,8 @@ public class Lazarus extends JavaPlugin {
         if(this.lunarClientManager != null) {
             this.lunarClientManager.disable();
         }
+
+        this.core.stop();
     }
 
     private void disableGameManagers() {
@@ -431,6 +437,10 @@ public class Lazarus extends JavaPlugin {
                 this.startKitsModule();
                 continue;
             }
+            if(field.getType() == SignShopModule.class) {
+                this.startSignShopModule();
+                continue;
+            }
             if(!ManagerEnabler.class.isAssignableFrom(field.getType()) && field.getType().getSuperclass() != SubCommandExecutor.class) continue;
 
             field.setAccessible(true);
@@ -477,6 +487,19 @@ public class Lazarus extends JavaPlugin {
         this.core.register(this.kitsModule);
         this.core.start();
         this.kitsApi = this.kitsModule;
+    }
+
+    private void startSignShopModule() {
+        this.signShopModule = new SignShopModule(
+            this.economyManager,
+            new LegacySignShopSettings(),
+            new LegacySignShopMessages(),
+            new LegacySignShopItems(),
+            new LegacySignShopScheduler(),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(this.signShopModule);
+        this.core.start();
     }
 
     private void setupHandlers() throws Exception {
