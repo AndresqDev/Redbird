@@ -42,6 +42,7 @@ import static org.mockito.ArgumentMatchers.same;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -782,13 +783,9 @@ class SignShopServiceTest {
     }
 
     private SignChangeEvent signChange(Player player, Location location, String... lines) {
-        SignChangeEvent event = mock(SignChangeEvent.class);
         Block block = mock(Block.class);
         when(block.getLocation()).thenReturn(location);
-        when(event.getPlayer()).thenReturn(player);
-        when(event.getLines()).thenReturn(lines);
-        when(event.getBlock()).thenReturn(block);
-        return event;
+        return spy(new SignChangeEvent(block, player, lines.clone()));
     }
 
     private PlayerInteractEvent interactEvent(Player player, Block block) {
@@ -800,9 +797,7 @@ class SignShopServiceTest {
     }
 
     private BlockBreakEvent breakEvent(Block block) {
-        BlockBreakEvent event = mock(BlockBreakEvent.class);
-        when(event.getBlock()).thenReturn(block);
-        return event;
+        return new BlockBreakEvent(block, mock(Player.class));
     }
 
     private void create(Player player, Location location, String... lines) {

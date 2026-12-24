@@ -33,6 +33,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -126,12 +127,9 @@ class SignShopModuleTest {
         PlayerInventory inventory = mock(PlayerInventory.class);
         when(player.getInventory()).thenReturn(inventory);
 
-        SignChangeEvent event = mock(SignChangeEvent.class);
         Block block = mock(Block.class);
         when(block.getLocation()).thenReturn(new Location(null, 1, 64, 1));
-        when(event.getPlayer()).thenReturn(player);
-        when(event.getLines()).thenReturn(new String[] {"[buy]", "$10", "Diamond", "5"});
-        when(event.getBlock()).thenReturn(block);
+        SignChangeEvent event = spy(new SignChangeEvent(block, player, new String[] {"[buy]", "$10", "Diamond", "5"}));
 
         listener.onSignChange(event);
 
