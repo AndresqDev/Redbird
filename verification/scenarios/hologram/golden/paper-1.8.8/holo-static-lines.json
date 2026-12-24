@@ -1,0 +1,541 @@
+{
+  "scenario": "holo-static-lines",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-hologram-enable",
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "id": "teleport-admin-1",
+      "action": "rcon",
+      "command": "rbh tp Admin 10 70 10",
+      "output": "teleport Admin 10 70 10",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "where-admin-1",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:10.500,70.000,10.500",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "create-normal",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram create normal",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Created new hologram at your §r§clocation§r§7.",
+            "plain": "[Holograms] Created new hologram at your location."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dump-created",
+      "action": "rcon",
+      "command": "rbh holo dump",
+      "output": "holo count=1\nholo id=1 type=StaticHologram location=world:10.500,71.620,10.500 lines=1\n  line[0]=Hologram 1 (edit me)\n  entry[0] message=Hologram 1 (edit me) location=world:10.500,71.370,10.500",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "addline-color",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram addline 1 &cHello World",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Added line to the §r§bhologram 1§r§7.",
+            "plain": "[Holograms] Added line to the hologram 1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dump-addline",
+      "action": "rcon",
+      "command": "rbh holo dump",
+      "output": "holo count=1\nholo id=1 type=StaticHologram location=world:10.500,71.620,10.500 lines=2\n  line[0]=Hologram 1 (edit me)\n  line[1]=\\u00A7cHello World\n  entry[0] message=Hologram 1 (edit me) location=world:10.500,71.370,10.500\n  entry[1] message=\\u00A7cHello World location=world:10.500,71.120,10.500",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "addline-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram addline 1 EMPTY",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Added line to the §r§bhologram 1§r§7.",
+            "plain": "[Holograms] Added line to the hologram 1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "insertline-valid",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram insertline 1 2 &bInserted Line",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Inserted line to the §r§bhologram 1§r§7.",
+            "plain": "[Holograms] Inserted line to the hologram 1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "insertline-too-high",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram insertline 1 99 nope",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Can't insert hologram line at position §r§b99§r§7!",
+            "plain": "[Holograms] Can't insert hologram line at position 99!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "insertline-zero",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram insertline 1 0 nope",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Can't insert hologram line at position §r§b0§r§7!",
+            "plain": "[Holograms] Can't insert hologram line at position 0!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dump-after-insert",
+      "action": "rcon",
+      "command": "rbh holo dump",
+      "output": "holo count=1\nholo id=1 type=StaticHologram location=world:10.500,71.620,10.500 lines=4\n  line[0]=Hologram 1 (edit me)\n  line[1]=\\u00A7bInserted Line\n  line[2]=\\u00A7cHello World\n  line[3]=\n  entry[0] message=Hologram 1 (edit me) location=world:10.500,71.370,10.500\n  entry[1] message=\\u00A7bInserted Line location=world:10.500,70.870,10.500\n  entry[2] message=\\u00A7cHello World location=world:10.500,70.620,10.500\n  entry[3] message= location=world:10.500,70.370,10.500",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "updateline-valid",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram updateline 1 2 &aUpdated",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Updated line for §r§bhologram 1§r§7.",
+            "plain": "[Holograms] Updated line for hologram 1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "updateline-zero",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram updateline 1 0 nope",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Line at position §r§b0 §r§7doesn't exist!",
+            "plain": "[Holograms] Line at position 0 doesn't exist!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "updateline-too-high",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram updateline 1 99 nope",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Line at position §r§b99 §r§7doesn't exist!",
+            "plain": "[Holograms] Line at position 99 doesn't exist!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "updateline-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram updateline 1 2 EMPTY",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Updated line for §r§bhologram 1§r§7.",
+            "plain": "[Holograms] Updated line for hologram 1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dump-after-update",
+      "action": "rcon",
+      "command": "rbh holo dump",
+      "output": "holo count=1\nholo id=1 type=StaticHologram location=world:10.500,71.620,10.500 lines=4\n  line[0]=Hologram 1 (edit me)\n  line[1]=\n  line[2]=\\u00A7cHello World\n  line[3]=\n  entry[0] message=Hologram 1 (edit me) location=world:10.500,71.370,10.500\n  entry[1] message= location=world:10.500,70.870,10.500\n  entry[2] message=\\u00A7cHello World location=world:10.500,70.620,10.500\n  entry[3] message= location=world:10.500,70.370,10.500",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "removeline-valid",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram removeline 1 2",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Removed line from the §r§bhologram 1§r§7.",
+            "plain": "[Holograms] Removed line from the hologram 1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "removeline-zero",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram removeline 1 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Line at position §r§b0 §r§7doesn't exist!",
+            "plain": "[Holograms] Line at position 0 doesn't exist!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "removeline-too-high",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram removeline 1 99",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Line at position §r§b99 §r§7doesn't exist!",
+            "plain": "[Holograms] Line at position 99 doesn't exist!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dump-after-remove",
+      "action": "rcon",
+      "command": "rbh holo dump",
+      "output": "holo count=1\nholo id=1 type=StaticHologram location=world:10.500,71.620,10.500 lines=3\n  line[0]=Hologram 1 (edit me)\n  line[1]=\\u00A7cHello World\n  line[2]=\n  entry[0] message=Hologram 1 (edit me) location=world:10.500,71.370,10.500\n  entry[1] message=\\u00A7cHello World location=world:10.500,71.120,10.500\n  entry[2] message= location=world:10.500,70.870,10.500",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "list-while-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lHologram List",
+            "plain": " Hologram List"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "  §7- Id: §r§31§r§7, location: §r§b10, 71, 10 (World)",
+            "plain": "  - Id: 1, location: 10, 71, 10 (World)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "teleport-admin-2",
+      "action": "rcon",
+      "command": "rbh tp Admin 20 80 30",
+      "output": "teleport Admin 20 80 30",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "where-admin-2",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:20.500,80.000,30.500",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "teleporthere-valid",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram teleporthere 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Hologram teleported to your location.",
+            "plain": "[Holograms] Hologram teleported to your location."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dump-after-teleporthere",
+      "action": "rcon",
+      "command": "rbh holo dump",
+      "output": "holo count=1\nholo id=1 type=StaticHologram location=world:20.500,81.620,30.500 lines=3\n  line[0]=Hologram 1 (edit me)\n  line[1]=\\u00A7cHello World\n  line[2]=\n  entry[0] message=Hologram 1 (edit me) location=world:20.500,81.370,30.500\n  entry[1] message=\\u00A7cHello World location=world:20.500,81.120,30.500\n  entry[2] message= location=world:20.500,80.870,30.500",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "teleport-admin-3",
+      "action": "rcon",
+      "command": "rbh tp Admin 30 80 30",
+      "output": "teleport Admin 30 80 30",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "teleport-to-valid",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram teleport 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7You have been teleported to §r§bhologram 1§r§7.",
+            "plain": "[Holograms] You have been teleported to hologram 1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "where-admin-3",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:20.500,81.620,30.500",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "dump-after-teleport",
+      "action": "rcon",
+      "command": "rbh holo dump",
+      "output": "holo count=1\nholo id=1 type=StaticHologram location=world:20.500,81.620,30.500 lines=3\n  line[0]=Hologram 1 (edit me)\n  line[1]=\\u00A7cHello World\n  line[2]=\n  entry[0] message=Hologram 1 (edit me) location=world:20.500,81.370,30.500\n  entry[1] message=\\u00A7cHello World location=world:20.500,81.120,30.500\n  entry[2] message= location=world:20.500,80.870,30.500",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "addline-missing",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram addline 9 x",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Hologram with id §r§b9 §r§7doesn't exist!",
+            "plain": "[Holograms] Hologram with id 9 doesn't exist!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "delete-missing",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram delete 9",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Hologram with id §r§b9 §r§7doesn't exist!",
+            "plain": "[Holograms] Hologram with id 9 doesn't exist!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "teleport-missing",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram teleport 9",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Hologram with id §r§b9 §r§7doesn't exist!",
+            "plain": "[Holograms] Hologram with id 9 doesn't exist!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "teleporthere-missing",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram teleporthere 9",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Hologram with id §r§b9 §r§7doesn't exist!",
+            "plain": "[Holograms] Hologram with id 9 doesn't exist!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "holo-file-while-running",
+      "action": "state",
+      "path": "plugins/Lazarus/holograms/holograms.json",
+      "kind": "hologram",
+      "exists": true,
+      "empty": true,
+      "entries": [],
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "delete-valid",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram delete 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Hologram with id §r§b1 §r§7deleted.",
+            "plain": "[Holograms] Hologram with id 1 deleted."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dump-after-delete",
+      "action": "rcon",
+      "command": "rbh holo dump",
+      "output": "holo count=0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "list-after-delete",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7There are no §r§bholograms §r§7yet!",
+            "plain": "[Holograms] There are no holograms yet!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "holo-file-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/holograms/holograms.json",
+      "kind": "hologram",
+      "exists": true,
+      "empty": false,
+      "entries": [],
+      "messages": {}
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "scenario": "holo-empty-json-startup",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-hologram-enable",
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "id": "dump-empty-json-startup",
+      "action": "rcon",
+      "command": "rbh holo dump",
+      "output": "holo count=0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "teleport-admin",
+      "action": "rcon",
+      "command": "rbh tp Admin 10 70 10",
+      "output": "teleport Admin 10 70 10",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "create-normal",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram create normal",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Created new hologram at your §r§clocation§r§7.",
+            "plain": "[Holograms] Created new hologram at your location."
+          }
+        ]
+      }
+    },
+    {
+      "id": "list",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §b§lHologram List",
+            "plain": " Hologram List"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "  §7- Id: §r§31§r§7, location: §r§b10, 71, 10 (World)",
+            "plain": "  - Id: 1, location: 10, 71, 10 (World)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "holo-file-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/holograms/holograms.json",
+      "kind": "hologram",
+      "exists": true,
+      "empty": false,
+      "entries": [
+        {
+          "id": 1,
+          "location": "world|10.5|71.62|10.5|0.0|0.0",
+          "type": "static",
+          "lines": [
+            "Hologram 1 (edit me)"
+          ],
+          "leaderboardType": null
+        }
+      ],
+      "messages": {}
+    }
+  ]
+}

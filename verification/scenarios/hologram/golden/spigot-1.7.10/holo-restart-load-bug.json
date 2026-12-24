@@ -1,0 +1,220 @@
+{
+  "scenario": "holo-restart-load-bug",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-hologram-enable",
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "id": "teleport-admin",
+      "action": "rcon",
+      "command": "rbh tp Admin 10 70 10",
+      "output": "teleport Admin 10 70 10",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "create-normal",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram create normal",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Created new hologram at your §r§clocation§r§7.",
+            "plain": "[Holograms] Created new hologram at your location."
+          }
+        ]
+      }
+    },
+    {
+      "id": "addline-color",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram addline 1 &cColor",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Added line to the §r§bhologram 1§r§7.",
+            "plain": "[Holograms] Added line to the hologram 1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-player-kills",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram create playerKills",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Created new hologram at your §r§clocation§r§7.",
+            "plain": "[Holograms] Created new hologram at your location."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dump-before-stop",
+      "action": "rcon",
+      "command": "rbh holo dump",
+      "output": "holo count=2\nholo id=1 type=StaticHologram location=world:10.500,71.620,10.500 lines=2\n  line[0]=Hologram 1 (edit me)\n  line[1]=\\u00A7cColor\n  entry[0] message=Hologram 1 (edit me) location=world:10.500,71.370,10.500\n  entry[1] message=\\u00A7cColor location=world:10.500,71.120,10.500\nholo id=2 type=LeaderboardHologram location=world:10.500,71.620,10.500 lines=null leaderboardType=PLAYER_KILLS\n  entry[0] message=\\u00A7c\\u00A7lTop player kills location=world:10.500,71.370,10.500\n  entry[1] message= location=world:10.500,71.120,10.500\n  entry[2] message=\\u00A771. \\u00A7aAlice \\u00A77- \\u00A7b10 location=world:10.500,70.870,10.500\n  entry[3] message=\\u00A772. \\u00A7aAdmin \\u00A77- \\u00A7b0 location=world:10.500,70.620,10.500\n  entry[4] message=\\u00A773. \\u00A7a* location=world:10.500,70.370,10.500\n  entry[5] message=\\u00A774. \\u00A7a* location=world:10.500,70.120,10.500\n  entry[6] message=\\u00A775. \\u00A7a* location=world:10.500,69.870,10.500\n  entry[7] message=\\u00A776. \\u00A7a* location=world:10.500,69.620,10.500\n  entry[8] message=\\u00A777. \\u00A7a* location=world:10.500,69.370,10.500\n  entry[9] message=\\u00A778. \\u00A7a* location=world:10.500,69.120,10.500\n  entry[10] message=\\u00A779. \\u00A7a* location=world:10.500,68.870,10.500\n  entry[11] message=\\u00A7710. \\u00A7a* location=world:10.500,68.620,10.500\n  entry[12] message= location=world:10.500,68.370,10.500\n  entry[13] message=\\u00A77(( /topkills )) location=world:10.500,68.120,10.500",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "holo-file-while-running",
+      "action": "state",
+      "path": "plugins/Lazarus/holograms/holograms.json",
+      "kind": "hologram",
+      "exists": true,
+      "empty": true,
+      "entries": [],
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "stop-before-restart",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "holo-file-after-first-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/holograms/holograms.json",
+      "kind": "hologram",
+      "exists": true,
+      "empty": false,
+      "entries": [
+        {
+          "id": 1,
+          "location": "world|10.5|71.62|10.5|0.0|0.0",
+          "type": "static",
+          "lines": [
+            "Hologram 1 (edit me)",
+            "§cColor"
+          ],
+          "leaderboardType": null
+        },
+        {
+          "id": 2,
+          "location": "world|10.5|71.62|10.5|0.0|0.0",
+          "type": "leaderboard",
+          "lines": null,
+          "leaderboardType": "PLAYER_KILLS"
+        }
+      ],
+      "messages": {}
+    },
+    {
+      "id": "restart-with-file",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "wait-load-failure",
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "id": "dump-after-restart",
+      "action": "rcon",
+      "command": "rbh holo dump",
+      "output": "holo list=null",
+      "messages": {}
+    },
+    {
+      "id": "stop-after-restart",
+      "action": "stop",
+      "disconnected": [],
+      "exitCode": 0
+    },
+    {
+      "id": "holo-file-after-restart-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/holograms/holograms.json",
+      "kind": "hologram",
+      "exists": true,
+      "empty": false,
+      "entries": [
+        {
+          "id": 1,
+          "location": "world|10.5|71.62|10.5|0.0|0.0",
+          "type": "static",
+          "lines": [
+            "Hologram 1 (edit me)",
+            "§cColor"
+          ],
+          "leaderboardType": null
+        },
+        {
+          "id": 2,
+          "location": "world|10.5|71.62|10.5|0.0|0.0",
+          "type": "leaderboard",
+          "lines": null,
+          "leaderboardType": "PLAYER_KILLS"
+        }
+      ],
+      "messages": {}
+    }
+  ]
+}

@@ -1,0 +1,753 @@
+{
+  "scenario": "holo-usage-permissions",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §3§lHologram Help",
+            "plain": " Hologram Help"
+          },
+          {
+            "formatted": "  §b/hologram create <type>",
+            "plain": "  /hologram create <type>"
+          },
+          {
+            "formatted": "  §b/hologram delete <id>",
+            "plain": "  /hologram delete <id>"
+          },
+          {
+            "formatted": "  §b/hologram addline <id> <text>",
+            "plain": "  /hologram addline <id> <text>"
+          },
+          {
+            "formatted": "  §b/hologram insertline <id> <line> <text>",
+            "plain": "  /hologram insertline <id> <line> <text>"
+          },
+          {
+            "formatted": "  §b/hologram updateline <id> <line> <text>",
+            "plain": "  /hologram updateline <id> <line> <text>"
+          },
+          {
+            "formatted": "  §b/hologram removeline <id> <line>",
+            "plain": "  /hologram removeline <id> <line>"
+          },
+          {
+            "formatted": "  §b/hologram teleport <id>",
+            "plain": "  /hologram teleport <id>"
+          },
+          {
+            "formatted": "  §b/hologram teleporthere <id>",
+            "plain": "  /hologram teleporthere <id>"
+          },
+          {
+            "formatted": "  §b/hologram list",
+            "plain": "  /hologram list"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "  §7Use placeholder §r§b'empty' §r§7for empty hologram line.",
+            "plain": "  Use placeholder 'empty' for empty hologram line."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "  §6Available types§r§f: §r§7Normal, PlayerKills, PlayerDeaths,",
+            "plain": "  Available types: Normal, PlayerKills, PlayerDeaths,"
+          },
+          {
+            "formatted": "    §7PlayerBalance, PlayerKillstreak, FactionKills,",
+            "plain": "    PlayerBalance, PlayerKillstreak, FactionKills,"
+          },
+          {
+            "formatted": "    §7FactionPoints, FactionBalance, FactionKoths",
+            "plain": "    FactionPoints, FactionBalance, FactionKoths"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-usage-no-permission",
+      "action": "chat",
+      "player": "Player",
+      "command": "/hologram",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-alias-usage-no-permission",
+      "action": "chat",
+      "player": "Player",
+      "command": "/holo",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-unknown-subcommand",
+      "action": "chat",
+      "player": "Player",
+      "command": "/hologram bogus",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§eCommand §r§cbogus §r§ecould not be found!",
+            "plain": "[Holograms] Command bogus could not be found!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-list-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/hologram list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Holograms] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-create-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/hologram create normal",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Holograms] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-delete-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/holo delete 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Holograms] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-holograms",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.holograms",
+      "output": "grant lazarus.holograms for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-usage-after-grant",
+      "action": "chat",
+      "player": "Player",
+      "command": "/hologram",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §3§lHologram Help",
+            "plain": " Hologram Help"
+          },
+          {
+            "formatted": "  §b/hologram create <type>",
+            "plain": "  /hologram create <type>"
+          },
+          {
+            "formatted": "  §b/hologram delete <id>",
+            "plain": "  /hologram delete <id>"
+          },
+          {
+            "formatted": "  §b/hologram addline <id> <text>",
+            "plain": "  /hologram addline <id> <text>"
+          },
+          {
+            "formatted": "  §b/hologram insertline <id> <line> <text>",
+            "plain": "  /hologram insertline <id> <line> <text>"
+          },
+          {
+            "formatted": "  §b/hologram updateline <id> <line> <text>",
+            "plain": "  /hologram updateline <id> <line> <text>"
+          },
+          {
+            "formatted": "  §b/hologram removeline <id> <line>",
+            "plain": "  /hologram removeline <id> <line>"
+          },
+          {
+            "formatted": "  §b/hologram teleport <id>",
+            "plain": "  /hologram teleport <id>"
+          },
+          {
+            "formatted": "  §b/hologram teleporthere <id>",
+            "plain": "  /hologram teleporthere <id>"
+          },
+          {
+            "formatted": "  §b/hologram list",
+            "plain": "  /hologram list"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "  §7Use placeholder §r§b'empty' §r§7for empty hologram line.",
+            "plain": "  Use placeholder 'empty' for empty hologram line."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "  §6Available types§r§f: §r§7Normal, PlayerKills, PlayerDeaths,",
+            "plain": "  Available types: Normal, PlayerKills, PlayerDeaths,"
+          },
+          {
+            "formatted": "    §7PlayerBalance, PlayerKillstreak, FactionKills,",
+            "plain": "    PlayerBalance, PlayerKillstreak, FactionKills,"
+          },
+          {
+            "formatted": "    §7FactionPoints, FactionBalance, FactionKoths",
+            "plain": "    FactionPoints, FactionBalance, FactionKoths"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-list-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/hologram list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7There are no §r§bholograms §r§7yet!",
+            "plain": "[Holograms] There are no holograms yet!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-delete-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/hologram delete",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§cUsage: /hologram delete <id>",
+            "plain": "[Holograms] Usage: /hologram delete <id>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-teleport-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/hologram teleport",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§cUsage: /hologram teleporthere <id>",
+            "plain": "[Holograms] Usage: /hologram teleporthere <id>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-teleporthere-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/hologram teleporthere",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§cUsage: /hologram teleporthere <id>",
+            "plain": "[Holograms] Usage: /hologram teleporthere <id>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-create-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/hologram create",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§cUsage: /hologram create <type>",
+            "plain": "[Holograms] Usage: /hologram create <type>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-addline-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/hologram addline 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§cUsage: /hologram addline <id> <text>",
+            "plain": "[Holograms] Usage: /hologram addline <id> <text>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-insertline-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/hologram insertline 1 2",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§cUsage: /hologram insertline <id> <line> <text>",
+            "plain": "[Holograms] Usage: /hologram insertline <id> <line> <text>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-removeline-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/hologram removeline 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§cUsage: /hologram removeline <id> <line>",
+            "plain": "[Holograms] Usage: /hologram removeline <id> <line>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-updateline-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/hologram updateline 1 2",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§cUsage: /hologram updateline <id> <line> <text>",
+            "plain": "[Holograms] Usage: /hologram updateline <id> <line> <text>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-invalid-number-addline",
+      "action": "chat",
+      "player": "Player",
+      "command": "/holo addline abc text",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "[Holograms] Please use a valid integer value."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-invalid-number-delete",
+      "action": "chat",
+      "player": "Player",
+      "command": "/hologram delete abc",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "[Holograms] Please use a valid integer value."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-missing-addline",
+      "action": "chat",
+      "player": "Player",
+      "command": "/hologram addline 1 x",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Hologram with id §r§b1 §r§7doesn't exist!",
+            "plain": "[Holograms] Hologram with id 1 doesn't exist!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-missing-delete-alias",
+      "action": "chat",
+      "player": "Player",
+      "command": "/hologram remove 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Hologram with id §r§b1 §r§7doesn't exist!",
+            "plain": "[Holograms] Hologram with id 1 doesn't exist!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-missing-teleport-alias",
+      "action": "chat",
+      "player": "Player",
+      "command": "/hologram tp 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Hologram with id §r§b1 §r§7doesn't exist!",
+            "plain": "[Holograms] Hologram with id 1 doesn't exist!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-missing-teleporthere-alias",
+      "action": "chat",
+      "player": "Player",
+      "command": "/hologram tphere 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Hologram with id §r§b1 §r§7doesn't exist!",
+            "plain": "[Holograms] Hologram with id 1 doesn't exist!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-list-extra-args",
+      "action": "chat",
+      "player": "Player",
+      "command": "/hologram list ignored",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7There are no §r§bholograms §r§7yet!",
+            "plain": "[Holograms] There are no holograms yet!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-all",
+      "action": "tab",
+      "player": "Player",
+      "text": "/hologram ",
+      "matches": [
+        "addline",
+        "create",
+        "delete",
+        "insertline",
+        "list",
+        "removeline",
+        "teleport",
+        "teleporthere",
+        "updateline"
+      ]
+    },
+    {
+      "id": "tab-t",
+      "action": "tab",
+      "player": "Player",
+      "text": "/hologram t",
+      "matches": [
+        "teleport",
+        "teleporthere"
+      ]
+    },
+    {
+      "id": "tab-delete-case",
+      "action": "tab",
+      "player": "Player",
+      "text": "/hologram DEL",
+      "matches": [
+        "delete"
+      ]
+    },
+    {
+      "id": "tab-alias-prefix",
+      "action": "tab",
+      "player": "Player",
+      "text": "/hologram tp",
+      "matches": []
+    },
+    {
+      "id": "console-usage",
+      "action": "rcon",
+      "command": "hologram",
+      "output": "§7§m                                                                                \n §3§lHologram Help\n  §b/hologram create <type>\n  §b/hologram delete <id>\n  §b/hologram addline <id> <text>\n  §b/hologram insertline <id> <line> <text>\n  §b/hologram updateline <id> <line> <text>\n  §b/hologram removeline <id> <line>\n  §b/hologram teleport <id>\n  §b/hologram teleporthere <id>\n  §b/hologram list\n\n  §7Use placeholder §b'empty' §7for empty hologram line.\n\n  §6Available types§f: §7Normal, PlayerKills, PlayerDeaths,\n    §7PlayerBalance, PlayerKillstreak, FactionKills,\n    §7FactionPoints, FactionBalance, FactionKoths\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-unknown-subcommand",
+      "action": "rcon",
+      "command": "holo bogus",
+      "output": "§8[§b§lHolograms§8] §eCommand §cbogus §ecould not be found!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-create-player-only",
+      "action": "rcon",
+      "command": "hologram create normal",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-teleport-player-only",
+      "action": "rcon",
+      "command": "hologram teleport 1",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-teleporthere-player-only",
+      "action": "rcon",
+      "command": "hologram tphere 1",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-list-empty",
+      "action": "rcon",
+      "command": "hologram list",
+      "output": "§8[§b§lHolograms§8] §7There are no §bholograms §7yet!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-addline-missing",
+      "action": "rcon",
+      "command": "hologram addline 1 text",
+      "output": "§8[§b§lHolograms§8] §7Hologram with id §b1 §7doesn't exist!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-insert-invalid-number",
+      "action": "rcon",
+      "command": "hologram insertline abc 1 text",
+      "output": "§8[§b§lHolograms§8] §ePlease use a valid §cinteger §evalue.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-delete-invalid-number",
+      "action": "rcon",
+      "command": "hologram delete abc",
+      "output": "§8[§b§lHolograms§8] §ePlease use a valid §cinteger §evalue.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-remove-alias-missing",
+      "action": "rcon",
+      "command": "hologram remove 5",
+      "output": "§8[§b§lHolograms§8] §7Hologram with id §b5 §7doesn't exist!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-update-missing",
+      "action": "rcon",
+      "command": "hologram updateline 1 2 text",
+      "output": "§8[§b§lHolograms§8] §7Hologram with id §b1 §7doesn't exist!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    }
+  ]
+}
