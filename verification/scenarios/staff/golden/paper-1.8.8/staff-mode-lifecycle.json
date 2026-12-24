@@ -189,8 +189,8 @@
     {
       "id": "place-staff-denied",
       "action": "rcon",
-      "command": "rbh place Target 20 70 20 STONE",
-      "output": "place player=Target 20 70 20 material=STONE cancelled=true after=AIR",
+      "command": "rbh place Target 1100 70 1100 STONE",
+      "output": "place player=Target 1100 70 1100 material=STONE cancelled=true after=AIR",
       "messages": {
         "Admin": [],
         "Target": [
@@ -204,8 +204,8 @@
     {
       "id": "break-staff-denied",
       "action": "rcon",
-      "command": "rbh break Target 20 70 20",
-      "output": "break Target 20 70 20 block=AIR cancelled=true after=AIR",
+      "command": "rbh break Target 1100 70 1100",
+      "output": "break Target 1100 70 1100 block=AIR cancelled=true after=AIR",
       "messages": {
         "Admin": [],
         "Target": [

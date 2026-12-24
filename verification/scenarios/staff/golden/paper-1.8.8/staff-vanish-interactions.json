@@ -124,8 +124,8 @@
     {
       "id": "place-vanished-denied",
       "action": "rcon",
-      "command": "rbh place Staff 20 70 20 STONE",
-      "output": "place player=Staff 20 70 20 material=STONE cancelled=true after=AIR",
+      "command": "rbh place Staff 1100 70 1100 STONE",
+      "output": "place player=Staff 1100 70 1100 material=STONE cancelled=true after=AIR",
       "messages": {
         "Admin": [],
         "Staff": [
@@ -139,8 +139,8 @@
     {
       "id": "break-vanished-denied",
       "action": "rcon",
-      "command": "rbh break Staff 20 70 20",
-      "output": "break Staff 20 70 20 block=AIR cancelled=true after=AIR",
+      "command": "rbh break Staff 1100 70 1100",
+      "output": "break Staff 1100 70 1100 block=AIR cancelled=true after=AIR",
       "messages": {
         "Admin": [],
         "Staff": [
@@ -169,46 +169,31 @@
     {
       "id": "place-build-allowed",
       "action": "rcon",
-      "command": "rbh place Staff 20 70 20 STONE",
-      "output": "place player=Staff 20 70 20 material=STONE cancelled=true after=AIR",
+      "command": "rbh place Staff 1100 70 1100 STONE",
+      "output": "place player=Staff 1100 70 1100 material=STONE cancelled=false after=STONE",
       "messages": {
         "Admin": [],
-        "Staff": [
-          {
-            "formatted": "§eYou cannot build in the territory of §r§4Warzone§r§e.",
-            "plain": "You cannot build in the territory of Warzone."
-          }
-        ]
+        "Staff": []
       }
     },
     {
       "id": "break-build-allowed",
       "action": "rcon",
-      "command": "rbh break Staff 20 70 20",
-      "output": "break Staff 20 70 20 block=AIR cancelled=true after=AIR",
+      "command": "rbh break Staff 1100 70 1100",
+      "output": "break Staff 1100 70 1100 block=STONE cancelled=false after=AIR",
       "messages": {
         "Admin": [],
-        "Staff": [
-          {
-            "formatted": "§eYou cannot build in the territory of §r§4Warzone§r§e.",
-            "plain": "You cannot build in the territory of Warzone."
-          }
-        ]
+        "Staff": []
       }
     },
     {
       "id": "place-build-again",
       "action": "rcon",
-      "command": "rbh place Staff 20 70 20 STONE",
-      "output": "place player=Staff 20 70 20 material=STONE cancelled=true after=AIR",
+      "command": "rbh place Staff 1100 70 1100 STONE",
+      "output": "place player=Staff 1100 70 1100 material=STONE cancelled=false after=STONE",
       "messages": {
         "Admin": [],
-        "Staff": [
-          {
-            "formatted": "§eYou cannot build in the territory of §r§4Warzone§r§e.",
-            "plain": "You cannot build in the territory of Warzone."
-          }
-        ]
+        "Staff": []
       }
     },
     {
@@ -229,8 +214,8 @@
     {
       "id": "break-vanished-after-build",
       "action": "rcon",
-      "command": "rbh break Staff 20 70 20",
-      "output": "break Staff 20 70 20 block=AIR cancelled=true after=AIR",
+      "command": "rbh break Staff 1100 70 1100",
+      "output": "break Staff 1100 70 1100 block=STONE cancelled=true after=STONE",
       "messages": {
         "Admin": [],
         "Staff": [
@@ -264,8 +249,8 @@
     {
       "id": "interact-vanished-pearl",
       "action": "rcon",
-      "command": "rbh interact Staff 20 70 20",
-      "output": "interact Staff 20 70 20 block=AIR cancelled=true useInteractedBlock=DENY",
+      "command": "rbh interact Staff 1100 70 1100",
+      "output": "interact Staff 1100 70 1100 block=STONE cancelled=true useInteractedBlock=DENY",
       "messages": {
         "Admin": [],
         "Staff": [
@@ -279,29 +264,24 @@
     {
       "id": "place-admin-chest",
       "action": "rcon",
-      "command": "rbh place Admin 21 70 20 CHEST",
-      "output": "place player=Admin 21 70 20 material=CHEST cancelled=true after=AIR",
+      "command": "rbh place Admin 1101 70 1100 CHEST",
+      "output": "place player=Admin 1101 70 1100 material=CHEST cancelled=false after=CHEST",
       "messages": {
-        "Admin": [
-          {
-            "formatted": "§eYou cannot build in the territory of §r§4Warzone§r§e.",
-            "plain": "You cannot build in the territory of Warzone."
-          }
-        ],
+        "Admin": [],
         "Staff": []
       }
     },
     {
       "id": "interact-vanished-chest",
       "action": "rcon",
-      "command": "rbh interact Staff 21 70 20",
-      "output": "interact Staff 21 70 20 block=AIR cancelled=true useInteractedBlock=DENY",
+      "command": "rbh interact Staff 1101 70 1100",
+      "output": "interact Staff 1101 70 1100 block=CHEST cancelled=true useInteractedBlock=DENY",
       "messages": {
         "Admin": [],
         "Staff": [
           {
-            "formatted": "§eYou cannot §r§cuse this §r§ewhen vanished!",
-            "plain": "You cannot use this when vanished!"
+            "formatted": "§4[§r§cSilent§r§4] §r§eOpening silently. Cannot edit.",
+            "plain": "[Silent] Opening silently. Cannot edit."
           }
         ]
       }
@@ -310,7 +290,7 @@
       "id": "openinv-staff-silent-view",
       "action": "rcon",
       "command": "rbh openinv Staff",
-      "output": "openinv player=Staff name=container.crafting size=5",
+      "output": "openinv player=Staff name=Silent View size=27",
       "messages": {
         "Admin": [],
         "Staff": []
@@ -319,23 +299,18 @@
     {
       "id": "place-admin-lever",
       "action": "rcon",
-      "command": "rbh place Admin 22 70 20 LEVER",
-      "output": "place player=Admin 22 70 20 material=LEVER cancelled=true after=AIR",
+      "command": "rbh place Admin 1102 70 1100 LEVER",
+      "output": "place player=Admin 1102 70 1100 material=LEVER cancelled=false after=LEVER",
       "messages": {
-        "Admin": [
-          {
-            "formatted": "§eYou cannot build in the territory of §r§4Warzone§r§e.",
-            "plain": "You cannot build in the territory of Warzone."
-          }
-        ],
+        "Admin": [],
         "Staff": []
       }
     },
     {
       "id": "interact-vanished-lever",
       "action": "rcon",
-      "command": "rbh interact Staff 22 70 20",
-      "output": "interact Staff 22 70 20 block=AIR cancelled=true useInteractedBlock=DENY",
+      "command": "rbh interact Staff 1102 70 1100",
+      "output": "interact Staff 1102 70 1100 block=LEVER cancelled=true useInteractedBlock=DENY",
       "messages": {
         "Admin": [],
         "Staff": [
@@ -369,31 +344,21 @@
     {
       "id": "break-visible-after-vanish",
       "action": "rcon",
-      "command": "rbh break Staff 20 70 20",
-      "output": "break Staff 20 70 20 block=AIR cancelled=true after=AIR",
+      "command": "rbh break Staff 1100 70 1100",
+      "output": "break Staff 1100 70 1100 block=STONE cancelled=false after=AIR",
       "messages": {
         "Admin": [],
-        "Staff": [
-          {
-            "formatted": "§eYou cannot build in the territory of §r§4Warzone§r§e.",
-            "plain": "You cannot build in the territory of Warzone."
-          }
-        ]
+        "Staff": []
       }
     },
     {
       "id": "place-visible-after-vanish",
       "action": "rcon",
-      "command": "rbh place Staff 23 70 20 STONE",
-      "output": "place player=Staff 23 70 20 material=STONE cancelled=true after=AIR",
+      "command": "rbh place Staff 1103 70 1100 STONE",
+      "output": "place player=Staff 1103 70 1100 material=STONE cancelled=false after=STONE",
       "messages": {
         "Admin": [],
-        "Staff": [
-          {
-            "formatted": "§eYou cannot build in the territory of §r§4Warzone§r§e.",
-            "plain": "You cannot build in the territory of Warzone."
-          }
-        ]
+        "Staff": []
       }
     },
     {
