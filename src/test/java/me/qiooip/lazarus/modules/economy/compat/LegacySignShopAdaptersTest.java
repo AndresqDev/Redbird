@@ -18,8 +18,8 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.material.MaterialData;
+import org.bukkit.scheduler.BukkitScheduler;
 import org.bukkit.scheduler.BukkitTask;
-import org.bukkit.scheduler.Scheduler;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Field;
@@ -124,7 +124,7 @@ class LegacySignShopAdaptersTest {
 
     @Test
     void schedulerDelegatesToAsyncBukkitTaskAndCancelsHandle() throws ReflectiveOperationException {
-        Scheduler scheduler = mock(Scheduler.class);
+        BukkitScheduler scheduler = mock(BukkitScheduler.class);
         Server server = mock(Server.class);
         when(server.getScheduler()).thenReturn(scheduler);
         Lazarus plugin = mock(Lazarus.class);
