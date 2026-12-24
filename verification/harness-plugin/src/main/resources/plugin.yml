@@ -1,0 +1,8 @@
+name: RedbirdHarness
+version: 0.1.0
+main: me.qiooip.redbird.harness.HarnessPlugin
+author: Redbird
+commands:
+  rbh:
+    description: Redbird test harness control
+    usage: /rbh <perm|run|online>
