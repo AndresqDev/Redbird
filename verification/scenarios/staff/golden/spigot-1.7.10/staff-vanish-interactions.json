@@ -1,0 +1,409 @@
+{
+  "scenario": "staff-vanish-interactions",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-staff",
+      "action": "connect",
+      "player": "Staff",
+      "messages": {
+        "Admin": [],
+        "Staff": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Staff to §r§6HCF §r§emap 1",
+            "plain": " Welcome Staff to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-vanish",
+      "action": "rcon",
+      "command": "rbh perm Staff grant lazarus.vanish",
+      "output": "grant lazarus.vanish for Staff",
+      "messages": {
+        "Admin": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "staff-vanish-on",
+      "action": "chat",
+      "player": "Staff",
+      "command": "/vanish",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cStaff §r§ehas vanished! :O",
+            "plain": "Player Staff has vanished! :O"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§eYou have §r§aenabled §r§evanish.",
+            "plain": "You have enabled vanish."
+          }
+        ]
+      }
+    },
+    {
+      "id": "place-vanished-denied",
+      "action": "rcon",
+      "command": "rbh place Staff 20 70 20 STONE",
+      "output": "place player=Staff 20 70 20 material=STONE cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Staff": [
+          {
+            "formatted": "§eYou cannot §r§cplace blocks §r§ewhen vanished!",
+            "plain": "You cannot place blocks when vanished!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "break-vanished-denied",
+      "action": "rcon",
+      "command": "rbh break Staff 20 70 20",
+      "output": "break Staff 20 70 20 block=AIR cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Staff": [
+          {
+            "formatted": "§eYou cannot §r§cbreak blocks §r§ewhen vanished!",
+            "plain": "You cannot break blocks when vanished!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "staff-build-on",
+      "action": "chat",
+      "player": "Staff",
+      "command": "/vanish build",
+      "messages": {
+        "Admin": [],
+        "Staff": [
+          {
+            "formatted": "§eYou have §r§aenabled §r§ebuilding while §r§cvanished§r§e.",
+            "plain": "You have enabled building while vanished."
+          }
+        ]
+      }
+    },
+    {
+      "id": "place-build-allowed",
+      "action": "rcon",
+      "command": "rbh place Staff 20 70 20 STONE",
+      "output": "place player=Staff 20 70 20 material=STONE cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Staff": [
+          {
+            "formatted": "§eYou cannot build in the territory of §r§4Warzone§r§e.",
+            "plain": "You cannot build in the territory of Warzone."
+          }
+        ]
+      }
+    },
+    {
+      "id": "break-build-allowed",
+      "action": "rcon",
+      "command": "rbh break Staff 20 70 20",
+      "output": "break Staff 20 70 20 block=AIR cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Staff": [
+          {
+            "formatted": "§eYou cannot build in the territory of §r§4Warzone§r§e.",
+            "plain": "You cannot build in the territory of Warzone."
+          }
+        ]
+      }
+    },
+    {
+      "id": "place-build-again",
+      "action": "rcon",
+      "command": "rbh place Staff 20 70 20 STONE",
+      "output": "place player=Staff 20 70 20 material=STONE cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Staff": [
+          {
+            "formatted": "§eYou cannot build in the territory of §r§4Warzone§r§e.",
+            "plain": "You cannot build in the territory of Warzone."
+          }
+        ]
+      }
+    },
+    {
+      "id": "staff-build-off",
+      "action": "chat",
+      "player": "Staff",
+      "command": "/vanish build",
+      "messages": {
+        "Admin": [],
+        "Staff": [
+          {
+            "formatted": "§eYou have §r§cdisabled §r§ebuilding while §r§cvanished§r§e.",
+            "plain": "You have disabled building while vanished."
+          }
+        ]
+      }
+    },
+    {
+      "id": "break-vanished-after-build",
+      "action": "rcon",
+      "command": "rbh break Staff 20 70 20",
+      "output": "break Staff 20 70 20 block=AIR cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Staff": [
+          {
+            "formatted": "§eYou cannot §r§cbreak blocks §r§ewhen vanished!",
+            "plain": "You cannot break blocks when vanished!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "give-staff-pearl",
+      "action": "rcon",
+      "command": "rbh give Staff ENDER_PEARL 1 0",
+      "output": "gave Staff ENDER_PEARL amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "hold-staff-pearl",
+      "action": "rcon",
+      "command": "rbh hold Staff 0",
+      "output": "hold player=Staff slot=0 type=ENDER_PEARL name=-",
+      "messages": {
+        "Admin": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "interact-vanished-pearl",
+      "action": "rcon",
+      "command": "rbh interact Staff 20 70 20",
+      "output": "interact Staff 20 70 20 block=AIR cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Staff": [
+          {
+            "formatted": "§eYou cannot §r§cuse this §r§ewhen vanished!",
+            "plain": "You cannot use this when vanished!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "place-admin-chest",
+      "action": "rcon",
+      "command": "rbh place Admin 21 70 20 CHEST",
+      "output": "place player=Admin 21 70 20 material=CHEST cancelled=true after=AIR",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou cannot build in the territory of §r§4Warzone§r§e.",
+            "plain": "You cannot build in the territory of Warzone."
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "interact-vanished-chest",
+      "action": "rcon",
+      "command": "rbh interact Staff 21 70 20",
+      "output": "interact Staff 21 70 20 block=AIR cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Staff": [
+          {
+            "formatted": "§eYou cannot §r§cuse this §r§ewhen vanished!",
+            "plain": "You cannot use this when vanished!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "openinv-staff-silent-view",
+      "action": "rcon",
+      "command": "rbh openinv Staff",
+      "output": "openinv player=Staff name=container.crafting size=5",
+      "messages": {
+        "Admin": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "place-admin-lever",
+      "action": "rcon",
+      "command": "rbh place Admin 22 70 20 LEVER",
+      "output": "place player=Admin 22 70 20 material=LEVER cancelled=true after=AIR",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou cannot build in the territory of §r§4Warzone§r§e.",
+            "plain": "You cannot build in the territory of Warzone."
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "interact-vanished-lever",
+      "action": "rcon",
+      "command": "rbh interact Staff 22 70 20",
+      "output": "interact Staff 22 70 20 block=AIR cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Staff": [
+          {
+            "formatted": "§eYou cannot §r§cuse this §r§ewhen vanished!",
+            "plain": "You cannot use this when vanished!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "staff-vanish-off",
+      "action": "chat",
+      "player": "Staff",
+      "command": "/vanish",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cStaff §r§ehas become visible!",
+            "plain": "Player Staff has become visible!"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§eYou have §r§cdisabled §r§evanish.",
+            "plain": "You have disabled vanish."
+          }
+        ]
+      }
+    },
+    {
+      "id": "break-visible-after-vanish",
+      "action": "rcon",
+      "command": "rbh break Staff 20 70 20",
+      "output": "break Staff 20 70 20 block=AIR cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Staff": [
+          {
+            "formatted": "§eYou cannot build in the territory of §r§4Warzone§r§e.",
+            "plain": "You cannot build in the territory of Warzone."
+          }
+        ]
+      }
+    },
+    {
+      "id": "place-visible-after-vanish",
+      "action": "rcon",
+      "command": "rbh place Staff 23 70 20 STONE",
+      "output": "place player=Staff 23 70 20 material=STONE cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Staff": [
+          {
+            "formatted": "§eYou cannot build in the territory of §r§4Warzone§r§e.",
+            "plain": "You cannot build in the territory of Warzone."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Staff"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

@@ -1,0 +1,369 @@
+{
+  "scenario": "staff-mode-lifecycle",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-target",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-target-staffmode",
+      "action": "rcon",
+      "command": "rbh perm Target grant lazarus.staffmode",
+      "output": "grant lazarus.staffmode for Target",
+      "messages": {
+        "Admin": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-target-vanish",
+      "action": "rcon",
+      "command": "rbh perm Target grant lazarus.vanish",
+      "output": "grant lazarus.vanish for Target",
+      "messages": {
+        "Admin": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "tp-target",
+      "action": "rcon",
+      "command": "rbh tp Target 10 70 10",
+      "output": "teleport Target 10 70 10",
+      "messages": {
+        "Admin": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "give-target-diamond",
+      "action": "rcon",
+      "command": "rbh give Target DIAMOND 5 0",
+      "output": "gave Target DIAMOND amount=5 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "inventory-target-initial",
+      "action": "rcon",
+      "command": "rbh inventory Target",
+      "output": "inventory Target count=1\nslot=0;type=DIAMOND;data=0;amount=5;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "target-staffmode-on",
+      "action": "chat",
+      "player": "Target",
+      "command": "/staffmode",
+      "messages": {
+        "Admin": [],
+        "Target": [
+          {
+            "formatted": "§eYou have §r§aenabled §r§estaffmode.",
+            "plain": "You have enabled staffmode."
+          }
+        ]
+      }
+    },
+    {
+      "id": "state-target-staff-on",
+      "action": "rcon",
+      "command": "rbh staffstate Target",
+      "output": "staffstate player=Target staff=true vanished=false vanishedCount=0 gamemode=CREATIVE",
+      "messages": {
+        "Admin": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "inventory-target-staff-on",
+      "action": "rcon",
+      "command": "rbh inventory Target",
+      "output": "inventory Target count=7\nslot=0;type=COMPASS;data=0;amount=1;name=§5Teleporter;enchants=-\nslot=1;type=BOOK;data=0;amount=1;name=§6Inventory Inspect;enchants=-\nslot=2;type=WOOD_AXE;data=0;amount=1;name=§eWorldEdit Wand;enchants=-\nslot=4;type=CARPET;data=3;amount=1;name=§bBetter View;enchants=-\nslot=6;type=INK_SACK;data=10;amount=1;name=§aVanish;enchants=-\nslot=7;type=ICE;data=0;amount=1;name=§3Freeze;enchants=-\nslot=8;type=RECORD_12;data=0;amount=1;name=§cRandom Teleport;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "hold-target-vanish-item",
+      "action": "rcon",
+      "command": "rbh hold Target 6",
+      "output": "hold player=Target slot=6 type=INK_SACK name=\\u00A7aVanish",
+      "messages": {
+        "Admin": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "place-staff-denied",
+      "action": "rcon",
+      "command": "rbh place Target 20 70 20 STONE",
+      "output": "place player=Target 20 70 20 material=STONE cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Target": [
+          {
+            "formatted": "§eYou cannot §r§cplace blocks §r§ewhen in staffmode!",
+            "plain": "You cannot place blocks when in staffmode!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "break-staff-denied",
+      "action": "rcon",
+      "command": "rbh break Target 20 70 20",
+      "output": "break Target 20 70 20 block=AIR cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Target": [
+          {
+            "formatted": "§eYou cannot §r§cbreak blocks §r§ewhen in staffmode!",
+            "plain": "You cannot break blocks when in staffmode!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "interact-staff-vanish-on",
+      "action": "rcon",
+      "command": "rbh interact Target 10 70 10",
+      "output": "interact Target 10 70 10 block=AIR cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cTarget §r§ehas vanished! :O",
+            "plain": "Player Target has vanished! :O"
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§eYou have §r§aenabled §r§evanish.",
+            "plain": "You have enabled vanish."
+          }
+        ]
+      }
+    },
+    {
+      "id": "state-target-vanished-after-item",
+      "action": "rcon",
+      "command": "rbh staffstate Target",
+      "output": "staffstate player=Target staff=true vanished=true vanishedCount=1 gamemode=CREATIVE",
+      "messages": {
+        "Admin": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "inventory-target-after-vanish-item",
+      "action": "rcon",
+      "command": "rbh inventory Target",
+      "output": "inventory Target count=7\nslot=0;type=INK_SACK;data=10;amount=1;name=§aVanish;enchants=-\nslot=1;type=BOOK;data=0;amount=1;name=§6Inventory Inspect;enchants=-\nslot=2;type=WOOD_AXE;data=0;amount=1;name=§eWorldEdit Wand;enchants=-\nslot=4;type=CARPET;data=3;amount=1;name=§bBetter View;enchants=-\nslot=6;type=INK_SACK;data=8;amount=1;name=§aUnvanish;enchants=-\nslot=7;type=ICE;data=0;amount=1;name=§3Freeze;enchants=-\nslot=8;type=RECORD_12;data=0;amount=1;name=§cRandom Teleport;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "interact-staff-vanish-off",
+      "action": "rcon",
+      "command": "rbh interact Target 10 70 10",
+      "output": "interact Target 10 70 10 block=AIR cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cTarget §r§ehas become visible!",
+            "plain": "Player Target has become visible!"
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§eYou have §r§cdisabled §r§evanish.",
+            "plain": "You have disabled vanish."
+          }
+        ]
+      }
+    },
+    {
+      "id": "state-target-visible-after-item",
+      "action": "rcon",
+      "command": "rbh staffstate Target",
+      "output": "staffstate player=Target staff=true vanished=false vanishedCount=0 gamemode=CREATIVE",
+      "messages": {
+        "Admin": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "inventory-target-after-unvanish-item",
+      "action": "rcon",
+      "command": "rbh inventory Target",
+      "output": "inventory Target count=7\nslot=0;type=INK_SACK;data=10;amount=1;name=§aVanish;enchants=-\nslot=1;type=BOOK;data=0;amount=1;name=§6Inventory Inspect;enchants=-\nslot=2;type=WOOD_AXE;data=0;amount=1;name=§eWorldEdit Wand;enchants=-\nslot=4;type=CARPET;data=3;amount=1;name=§bBetter View;enchants=-\nslot=6;type=INK_SACK;data=8;amount=1;name=§aUnvanish;enchants=-\nslot=7;type=ICE;data=0;amount=1;name=§3Freeze;enchants=-\nslot=8;type=RECORD_12;data=0;amount=1;name=§cRandom Teleport;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "target-staffmode-off",
+      "action": "chat",
+      "player": "Target",
+      "command": "/staffmode",
+      "messages": {
+        "Admin": [],
+        "Target": [
+          {
+            "formatted": "§eYou have §r§cdisabled §r§estaffmode.",
+            "plain": "You have disabled staffmode."
+          }
+        ]
+      }
+    },
+    {
+      "id": "state-target-staff-off",
+      "action": "rcon",
+      "command": "rbh staffstate Target",
+      "output": "staffstate player=Target staff=false vanished=false vanishedCount=0 gamemode=SURVIVAL",
+      "messages": {
+        "Admin": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "inventory-target-restored",
+      "action": "rcon",
+      "command": "rbh inventory Target",
+      "output": "inventory Target count=1\nslot=0;type=DIAMOND;data=0;amount=5;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-inventoryinspect-target",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/inventoryinspect Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eOpening inventory of §r§cTarget§r§e. Cannot edit.",
+            "plain": "Opening inventory of Target. Cannot edit."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "openinv-admin-preview",
+      "action": "rcon",
+      "command": "rbh openinv Admin",
+      "output": "openinv player=Admin name=Inventory preview size=54\n  slot=0 type=DIAMOND data=0 amount=5 name=-\n  slot=36 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=37 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=38 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=39 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=40 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=41 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=42 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=43 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=44 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=49 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=50 type=SPECKLED_MELON data=0 amount=20 name=\\u00A7cHealth\n  slot=51 type=GRILLED_PORK data=0 amount=20 name=\\u00A7cHunger\n  slot=52 type=SKULL_ITEM data=3 amount=1 name=\\u00A7aTarget\n  slot=53 type=WOOL data=14 amount=1 name=\\u00A7cClose Preview",
+      "messages": {
+        "Admin": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Target"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

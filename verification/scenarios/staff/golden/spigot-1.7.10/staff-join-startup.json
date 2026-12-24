@@ -1,0 +1,157 @@
+{
+  "scenario": "staff-join-startup",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "STAFF_MODE.STAFF_MODE_ON_JOIN_ENABLED": true,
+    "VANISH.VANISH_ON_JOIN_ENABLED": true
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§aenabled §r§estaffmode.",
+            "plain": "You have enabled staffmode."
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin §r§8(§r§cVanished§r§8)",
+            "plain": "[Join] Admin (Vanished)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "state-admin-join",
+      "action": "rcon",
+      "command": "rbh staffstate Admin",
+      "output": "staffstate player=Admin staff=true vanished=true vanishedCount=1 gamemode=CREATIVE",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "inventory-admin-join",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=7\nslot=0;type=COMPASS;data=0;amount=1;name=§5Teleporter;enchants=-\nslot=1;type=BOOK;data=0;amount=1;name=§6Inventory Inspect;enchants=-\nslot=2;type=WOOD_AXE;data=0;amount=1;name=§eWorldEdit Wand;enchants=-\nslot=4;type=CARPET;data=3;amount=1;name=§bBetter View;enchants=-\nslot=6;type=INK_SACK;data=10;amount=1;name=§aVanish;enchants=-\nslot=7;type=ICE;data=0;amount=1;name=§3Freeze;enchants=-\nslot=8;type=RECORD_12;data=0;amount=1;name=§cRandom Teleport;enchants=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "join-plain",
+      "action": "connect",
+      "player": "Plain",
+      "messages": {
+        "Admin": [],
+        "Plain": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Plain to §r§6HCF §r§emap 1",
+            "plain": " Welcome Plain to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "state-plain-join",
+      "action": "rcon",
+      "command": "rbh staffstate Plain",
+      "output": "staffstate player=Plain staff=false vanished=false vanishedCount=1 gamemode=SURVIVAL",
+      "messages": {
+        "Admin": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "cansee-plain-admin",
+      "action": "rcon",
+      "command": "rbh cansee Plain Admin",
+      "output": "cansee viewer=Plain target=Admin canSee=false",
+      "messages": {
+        "Admin": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "cansee-admin-plain",
+      "action": "rcon",
+      "command": "rbh cansee Admin Plain",
+      "output": "cansee viewer=Admin target=Plain canSee=true",
+      "messages": {
+        "Admin": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "disconnect-admin",
+      "action": "disconnect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [],
+        "Plain": []
+      }
+    }
+  ]
+}

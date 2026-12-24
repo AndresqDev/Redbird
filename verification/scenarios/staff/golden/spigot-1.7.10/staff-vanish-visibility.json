@@ -1,0 +1,453 @@
+{
+  "scenario": "staff-vanish-visibility",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-staff",
+      "action": "connect",
+      "player": "Staff",
+      "messages": {
+        "Admin": [],
+        "Staff": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Staff to §r§6HCF §r§emap 1",
+            "plain": " Welcome Staff to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-plain",
+      "action": "connect",
+      "player": "Plain",
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Plain": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Plain to §r§6HCF §r§emap 1",
+            "plain": " Welcome Plain to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-list-initial",
+      "action": "rcon",
+      "command": "list",
+      "output": "§7§m                                                                                \n §eThere is currently §c§l3§e/§c§l20 §eplayers online.\n\n §eStaff Online:\n §f- §7Admin\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "grant-vanish",
+      "action": "rcon",
+      "command": "rbh perm Staff grant lazarus.vanish",
+      "output": "grant lazarus.vanish for Staff",
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "grant-staff",
+      "action": "rcon",
+      "command": "rbh perm Staff grant lazarus.staff",
+      "output": "grant lazarus.staff for Staff",
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "staff-vanish-on",
+      "action": "chat",
+      "player": "Staff",
+      "command": "/vanish",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cStaff §r§ehas vanished! :O",
+            "plain": "Player Staff has vanished! :O"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§eYou have §r§aenabled §r§evanish.",
+            "plain": "You have enabled vanish."
+          }
+        ],
+        "Plain": []
+      }
+    },
+    {
+      "id": "state-staff-vanished",
+      "action": "rcon",
+      "command": "rbh staffstate Staff",
+      "output": "staffstate player=Staff staff=false vanished=true vanishedCount=1 gamemode=SURVIVAL",
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "cansee-plain-staff-vanished",
+      "action": "rcon",
+      "command": "rbh cansee Plain Staff",
+      "output": "cansee viewer=Plain target=Staff canSee=false",
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "cansee-admin-staff-vanished",
+      "action": "rcon",
+      "command": "rbh cansee Admin Staff",
+      "output": "cansee viewer=Admin target=Staff canSee=true",
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "console-list-with-vanished",
+      "action": "rcon",
+      "command": "list",
+      "output": "§7§m                                                                                \n §eThere is currently §c§l2§e/§c§l20 §eplayers online.\n\n §eStaff Online:\n §f- §7Admin\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "admin-hidestaff-on",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hidestaff",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eVanished §r§cstaff §r§ehas been §r§chidden§r§e!",
+            "plain": "Vanished staff has been hidden!"
+          }
+        ],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "cansee-admin-staff-hidden",
+      "action": "rcon",
+      "command": "rbh cansee Admin Staff",
+      "output": "cansee viewer=Admin target=Staff canSee=false",
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "admin-hidestaff-off",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hidestaff",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eVanished §r§cstaff §r§ehas been §r§ashown§r§e!",
+            "plain": "Vanished staff has been shown!"
+          }
+        ],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "cansee-admin-staff-shown",
+      "action": "rcon",
+      "command": "rbh cansee Admin Staff",
+      "output": "cansee viewer=Admin target=Staff canSee=true",
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "grant-vanish-others",
+      "action": "rcon",
+      "command": "rbh perm Staff grant lazarus.vanish.others",
+      "output": "grant lazarus.vanish.others for Staff",
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "staff-vanish-admin-on",
+      "action": "chat",
+      "player": "Staff",
+      "command": "/vanish Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§aenabled §r§evanish.",
+            "plain": "You have enabled vanish."
+          },
+          {
+            "formatted": "§cAdmin's §r§evanish has been §r§aenabled §r§eby §r§cStaff§r§e.",
+            "plain": "Admin's vanish has been enabled by Staff."
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§ePlayer §r§cAdmin §r§ehas vanished! :O",
+            "plain": "Player Admin has vanished! :O"
+          },
+          {
+            "formatted": "§cAdmin's §r§evanish has been §r§aenabled §r§eby §r§cStaff§r§e.",
+            "plain": "Admin's vanish has been enabled by Staff."
+          }
+        ],
+        "Plain": []
+      }
+    },
+    {
+      "id": "state-admin-vanished",
+      "action": "rcon",
+      "command": "rbh staffstate Admin",
+      "output": "staffstate player=Admin staff=false vanished=true vanishedCount=2 gamemode=SURVIVAL",
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "cansee-plain-admin-vanished",
+      "action": "rcon",
+      "command": "rbh cansee Plain Admin",
+      "output": "cansee viewer=Plain target=Admin canSee=false",
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "staff-vanish-admin-off",
+      "action": "chat",
+      "player": "Staff",
+      "command": "/vanish Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§cdisabled §r§evanish.",
+            "plain": "You have disabled vanish."
+          },
+          {
+            "formatted": "§cAdmin's §r§evanish has been §r§cdisabled §r§eby §r§cStaff§r§e.",
+            "plain": "Admin's vanish has been disabled by Staff."
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§ePlayer §r§cAdmin §r§ehas become visible!",
+            "plain": "Player Admin has become visible!"
+          },
+          {
+            "formatted": "§cAdmin's §r§evanish has been §r§cdisabled §r§eby §r§cStaff§r§e.",
+            "plain": "Admin's vanish has been disabled by Staff."
+          }
+        ],
+        "Plain": []
+      }
+    },
+    {
+      "id": "state-admin-visible",
+      "action": "rcon",
+      "command": "rbh staffstate Admin",
+      "output": "staffstate player=Admin staff=false vanished=false vanishedCount=1 gamemode=SURVIVAL",
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "cansee-plain-admin-visible",
+      "action": "rcon",
+      "command": "rbh cansee Plain Admin",
+      "output": "cansee viewer=Plain target=Admin canSee=true",
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "staff-vanish-off",
+      "action": "chat",
+      "player": "Staff",
+      "command": "/vanish",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cStaff §r§ehas become visible!",
+            "plain": "Player Staff has become visible!"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§eYou have §r§cdisabled §r§evanish.",
+            "plain": "You have disabled vanish."
+          }
+        ],
+        "Plain": []
+      }
+    },
+    {
+      "id": "state-staff-visible",
+      "action": "rcon",
+      "command": "rbh staffstate Staff",
+      "output": "staffstate player=Staff staff=false vanished=false vanishedCount=0 gamemode=SURVIVAL",
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "cansee-plain-staff-visible",
+      "action": "rcon",
+      "command": "rbh cansee Plain Staff",
+      "output": "cansee viewer=Plain target=Staff canSee=true",
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "console-list-visible",
+      "action": "rcon",
+      "command": "list",
+      "output": "§7§m                                                                                \n §eThere is currently §c§l3§e/§c§l20 §eplayers online.\n\n §eStaff Online:\n §f- §7Admin, Staff\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Staff": [],
+        "Plain": []
+      }
+    }
+  ]
+}
