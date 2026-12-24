@@ -1,16 +1,16 @@
 package me.qiooip.lazarus.compat.lazarus;
 
 import me.qiooip.lazarus.modules.profiles.api.PlayerKitDelays;
+import me.qiooip.lazarus.modules.profiles.api.ProfilesApi;
 import me.qiooip.lazarus.userdata.Userdata;
-import me.qiooip.lazarus.userdata.UserdataManager;
 
 import java.util.UUID;
 
 public final class LegacyPlayerKitDelays implements PlayerKitDelays {
 
-    private final UserdataManager userdataManager;
+    private final ProfilesApi userdataManager;
 
-    public LegacyPlayerKitDelays(UserdataManager userdataManager) {
+    public LegacyPlayerKitDelays(ProfilesApi userdataManager) {
         this.userdataManager = userdataManager;
     }
 

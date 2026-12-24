@@ -3,8 +3,8 @@ package me.qiooip.lazarus.handlers.death;
 import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.config.Language;
 import me.qiooip.lazarus.handlers.manager.Handler;
+import me.qiooip.lazarus.modules.profiles.api.ProfilesApi;
 import me.qiooip.lazarus.userdata.Userdata;
-import me.qiooip.lazarus.userdata.UserdataManager;
 import me.qiooip.lazarus.utils.StringUtils;
 import me.qiooip.lazarus.utils.nms.NmsUtils;
 import org.bukkit.Bukkit;
@@ -31,7 +31,7 @@ public class DeathMessageHandler extends Handler implements Listener {
         String deathMessage = this.getDeathMessage(player);
         event.setDeathMessage(deathMessage);
 
-        UserdataManager userdataManager = Lazarus.getInstance().getUserdataManager();
+        ProfilesApi userdataManager = Lazarus.getInstance().getUserdataManager();
 
         Bukkit.getOnlinePlayers().forEach(online -> {
             Userdata userdata = userdataManager.getUserdata(online);

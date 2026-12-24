@@ -11,6 +11,11 @@ import me.qiooip.lazarus.commands.manager.SubCommandExecutor;
 import me.qiooip.lazarus.compat.lazarus.LegacyKitMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyKitSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyPlayerKitDelays;
+import me.qiooip.lazarus.compat.lazarus.LegacyProfileEvents;
+import me.qiooip.lazarus.compat.lazarus.LegacyProfileFactory;
+import me.qiooip.lazarus.compat.lazarus.LegacyProfileJsonCodec;
+import me.qiooip.lazarus.compat.lazarus.LegacyProfileLog;
+import me.qiooip.lazarus.compat.lazarus.LegacyProfileMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffModeQuery;
 import me.qiooip.lazarus.compat.lazarus.LegacyTerritoryQuery;
 import me.qiooip.lazarus.config.Config;
@@ -20,7 +25,6 @@ import me.qiooip.lazarus.core.Core;
 import me.qiooip.lazarus.database.MongoManager;
 import me.qiooip.lazarus.database.impl.MongoClaimManager;
 import me.qiooip.lazarus.database.impl.MongoFactionsManager;
-import me.qiooip.lazarus.database.impl.MongoUserdataManager;
 import me.qiooip.lazarus.deathban.DeathbanManager;
 import me.qiooip.lazarus.economy.EconomyManager;
 import me.qiooip.lazarus.economy.SignShopManager;
@@ -85,6 +89,12 @@ import me.qiooip.lazarus.modules.kits.KitsModule;
 import me.qiooip.lazarus.modules.kits.api.KitsApi;
 import me.qiooip.lazarus.modules.kits.storage.Base64KitItemCodec;
 import me.qiooip.lazarus.modules.kits.storage.YamlKitRepository;
+import me.qiooip.lazarus.modules.profiles.ProfilesModule;
+import me.qiooip.lazarus.modules.profiles.api.ProfilesApi;
+import me.qiooip.lazarus.modules.profiles.storage.JsonProfileStore;
+import me.qiooip.lazarus.modules.profiles.storage.MongoProfileStore;
+import me.qiooip.lazarus.modules.profiles.storage.ProfileStore;
+import me.qiooip.lazarus.modules.profiles.storage.SettingsCodec;
 import me.qiooip.lazarus.platform.bukkit.commands.BukkitCommandRegistrar;
 import me.qiooip.lazarus.platform.bukkit.events.BukkitListenerRegistrar;
 import me.qiooip.lazarus.scoreboard.ScoreboardManager;
@@ -93,7 +103,6 @@ import me.qiooip.lazarus.staffmode.StaffModeManager;
 import me.qiooip.lazarus.staffmode.VanishManager;
 import me.qiooip.lazarus.tab.TabManager;
 import me.qiooip.lazarus.timer.TimerManager;
-import me.qiooip.lazarus.userdata.UserdataManager;
 import me.qiooip.lazarus.userdata.settings.Settings;
 import me.qiooip.lazarus.utils.Color;
 import me.qiooip.lazarus.utils.Datastore;
@@ -139,7 +148,7 @@ public class Lazarus extends JavaPlugin {
     private ConfigFile utilitiesFile;
 
     @Setter private MongoManager mongoManager;
-    @Setter private UserdataManager userdataManager;
+    @Setter private ProfilesApi userdataManager;
     private DeathbanManager deathbanManager;
     private EconomyManager economyManager;
     private GlassManager glassManager;
@@ -212,6 +221,7 @@ public class Lazarus extends JavaPlugin {
     @Override
     public void onEnable() {
         instance = this;
+        this.core = new Core(this.getLogger());
 
         Config.START_TIME = System.currentTimeMillis();
         NmsUtils.init();
@@ -281,7 +291,7 @@ public class Lazarus extends JavaPlugin {
         ClaimManager.getInstance().disable();
         FactionsManager.getInstance().disable();
         TimerManager.getInstance().disable();
-        this.userdataManager.disable();
+        this.core.stop("profiles");
 
         this.disableManagers();
         this.disableGameManagers();
@@ -378,16 +388,33 @@ public class Lazarus extends JavaPlugin {
         if(Datastore.DATASTORE == Datastore.JSON) {
             new FactionsManager();
             new ClaimManager();
-            this.userdataManager = new UserdataManager();
+            this.startProfilesModule(new JsonProfileStore(Config.USERDATA_DIR,
+                new LegacyProfileJsonCodec(this.getGson())));
         } else {
             this.mongoManager = new MongoManager();
 
             new MongoFactionsManager();
             new MongoClaimManager();
-            this.userdataManager = new MongoUserdataManager();
+            this.startProfilesModule(new MongoProfileStore(this.mongoManager.getUserdataRepo(), new SettingsCodec()));
         }
 
         new TimerManager();
+    }
+
+    private void startProfilesModule(ProfileStore store) {
+        ProfilesModule module = new ProfilesModule(
+            store,
+            new LegacyProfileFactory(),
+            new LegacyProfileEvents(),
+            new LegacyProfileMessages(),
+            new LegacyProfileLog(),
+            () -> Bukkit.getOnlinePlayers(),
+            task -> Bukkit.getScheduler().runTaskAsynchronously(this, task),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.userdataManager = module;
     }
 
     private void setupManagers() throws Exception {
@@ -426,7 +453,6 @@ public class Lazarus extends JavaPlugin {
             new BukkitListenerRegistrar(this),
             new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
 
-        this.core = new Core(this.getLogger());
         this.core.register(this.kitsModule);
         this.core.start();
         this.kitsApi = this.kitsModule;

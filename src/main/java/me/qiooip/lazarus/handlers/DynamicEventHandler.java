@@ -12,10 +12,10 @@ import me.qiooip.lazarus.handlers.event.LazarusKickEvent;
 import me.qiooip.lazarus.handlers.manager.Handler;
 import me.qiooip.lazarus.integration.spigot.CustomSpigotListener;
 import me.qiooip.lazarus.integration.spigot.DefaultSpigotListener;
+import me.qiooip.lazarus.modules.profiles.api.ProfilesApi;
 import me.qiooip.lazarus.timer.TimerManager;
 import me.qiooip.lazarus.timer.cooldown.CooldownTimer;
 import me.qiooip.lazarus.userdata.Userdata;
-import me.qiooip.lazarus.userdata.UserdataManager;
 import me.qiooip.lazarus.utils.Color;
 import me.qiooip.lazarus.utils.Messages;
 import me.qiooip.lazarus.utils.PlayerUtils;
@@ -257,7 +257,7 @@ public class DynamicEventHandler extends Handler implements Listener {
 
     @EventHandler
     public void onPlayerDeath(PlayerDeathEvent event) {
-        UserdataManager manager = Lazarus.getInstance().getUserdataManager();
+        ProfilesApi manager = Lazarus.getInstance().getUserdataManager();
 
         Player player = event.getEntity();
         Userdata userdata = manager.getUserdata(player);
