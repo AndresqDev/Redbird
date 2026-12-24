@@ -21,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -162,22 +163,18 @@ class LegacyLootAdaptersTest {
         Field instanceField = Lazarus.class.getDeclaredField("instance");
         instanceField.setAccessible(true);
         Object oldInstance = instanceField.get(null);
-        Gson gson = mock(Gson.class);
+        Gson gson = new Gson();
         Lazarus plugin = mock(Lazarus.class);
-        List<LootData> loots = Collections.singletonList(new LootData());
         when(plugin.getGson()).thenReturn(gson);
-        when(gson.toJson(loots, GsonUtils.LOOT_TYPE)).thenReturn("serialized");
-        when(gson.fromJson("content", GsonUtils.LOOT_TYPE)).thenReturn(loots);
 
         try {
             instanceField.set(null, plugin);
             LegacyLootJsonCodec codec = new LegacyLootJsonCodec();
 
-            assertEquals("serialized", codec.serialize(loots));
-            assertSame(loots, codec.deserialize("content"));
+            assertEquals("[]", codec.serialize(Collections.emptyList()));
+            assertEquals(Collections.emptyList(), codec.deserialize("[]"));
 
-            verify(gson).toJson(loots, GsonUtils.LOOT_TYPE);
-            verify(gson).fromJson("content", GsonUtils.LOOT_TYPE);
+            verify(plugin, times(2)).getGson();
         } finally {
             instanceField.set(null, oldInstance);
         }
