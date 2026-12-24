@@ -12,6 +12,9 @@ import me.qiooip.lazarus.compat.lazarus.LegacyEconomyMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyEconomySettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyKitMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyKitSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyLootJsonCodec;
+import me.qiooip.lazarus.compat.lazarus.LegacyLootMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyLootSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyPlayerKitDelays;
 import me.qiooip.lazarus.compat.lazarus.LegacyProfileEvents;
 import me.qiooip.lazarus.compat.lazarus.LegacyProfileFactory;
@@ -51,8 +54,6 @@ import me.qiooip.lazarus.games.king.KillTheKingManager;
 import me.qiooip.lazarus.games.king.commands.KillTheKingCommandExecutor;
 import me.qiooip.lazarus.games.koth.KothManager;
 import me.qiooip.lazarus.games.koth.commands.KothCommandExecutor;
-import me.qiooip.lazarus.games.loot.LootManager;
-import me.qiooip.lazarus.games.loot.commands.LootCommandExecutor;
 import me.qiooip.lazarus.games.mountain.MountainManager;
 import me.qiooip.lazarus.games.mountain.commands.MountainCommandExecutor;
 import me.qiooip.lazarus.glass.GlassManager;
@@ -100,6 +101,9 @@ import me.qiooip.lazarus.modules.kits.KitsModule;
 import me.qiooip.lazarus.modules.kits.api.KitsApi;
 import me.qiooip.lazarus.modules.kits.storage.Base64KitItemCodec;
 import me.qiooip.lazarus.modules.kits.storage.YamlKitRepository;
+import me.qiooip.lazarus.modules.loot.LootModule;
+import me.qiooip.lazarus.modules.loot.api.LootApi;
+import me.qiooip.lazarus.modules.loot.storage.JsonLootRepository;
 import me.qiooip.lazarus.modules.profiles.ProfilesModule;
 import me.qiooip.lazarus.modules.profiles.api.ProfilesApi;
 import me.qiooip.lazarus.modules.profiles.storage.JsonProfileStore;
@@ -190,7 +194,8 @@ public class Lazarus extends JavaPlugin {
     private KillTheKingManager killTheKingManager;
     private KothManager kothManager;
     private MountainManager mountainManager;
-    private LootManager lootManager;
+    private LootApi lootManager;
+    private LootModule lootModule;
     private ScheduleModule scheduleModule;
 
     private CommandManager commandManager;
@@ -202,7 +207,6 @@ public class Lazarus extends JavaPlugin {
     private KillTheKingCommandExecutor killTheKingCommandExecutor;
     private KothCommandExecutor kothCommandExecutor;
     private MountainCommandExecutor mountainCommandExecutor;
-    private LootCommandExecutor lootCommandExecutor;
 
     private AutoSmeltHandler autoSmeltHandler;
     private BottleHandler bottleHandler;
@@ -349,7 +353,7 @@ public class Lazarus extends JavaPlugin {
         this.killTheKingManager.disable();
         this.kothManager.disable();
         this.mountainManager.disable();
-        this.lootManager.disable();
+        this.core.stop("loot");
         this.core.stop("schedule");
     }
 
@@ -363,7 +367,6 @@ public class Lazarus extends JavaPlugin {
         this.killTheKingCommandExecutor.disable();
         this.kothCommandExecutor.disable();
         this.mountainCommandExecutor.disable();
-        this.lootCommandExecutor.disable();
     }
 
     private void beforeInit() {
@@ -446,6 +449,10 @@ public class Lazarus extends JavaPlugin {
                 this.startSignShopModule();
                 continue;
             }
+            if(field.getType() == LootModule.class) {
+                this.startLootModule();
+                continue;
+            }
             if(field.getType() == ScheduleModule.class) {
                 this.startScheduleModule();
                 continue;
@@ -509,6 +516,20 @@ public class Lazarus extends JavaPlugin {
 
         this.core.register(this.signShopModule);
         this.core.start();
+    }
+
+    private void startLootModule() {
+        this.lootModule = new LootModule(
+            new JsonLootRepository(new File(Config.GAMES_DIR, "loot.json"), new LegacyLootJsonCodec()),
+            new LegacyLootSettings(),
+            new LegacyLootMessages(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS),
+            task -> Bukkit.getScheduler().runTaskAsynchronously(this, task));
+
+        this.core.register(this.lootModule);
+        this.core.start();
+        this.lootManager = this.lootModule;
     }
 
     private void startScheduleModule() {
