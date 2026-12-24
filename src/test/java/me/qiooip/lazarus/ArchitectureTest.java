@@ -5,6 +5,7 @@ import com.tngtech.archunit.junit.AnalyzeClasses;
 import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
 
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.fields;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 
 @AnalyzeClasses(packages = "me.qiooip.lazarus", importOptions = ImportOption.DoNotIncludeTests.class)
@@ -24,4 +25,15 @@ class ArchitectureTest {
     static final ArchRule kitDomainDoesNotDependOnBukkit = noClasses()
         .that().resideInAPackage("..modules.kits.domain..")
         .should().dependOnClassesThat().resideInAPackage("org.bukkit..");
+
+    @ArchTest
+    static final ArchRule newPackagesHaveNoMutableStaticFields = fields()
+        .that().areStatic()
+        .and().areDeclaredInClassesThat().resideInAnyPackage("..core..", "..modules..", "..platform..")
+        .should().beFinal();
+
+    @ArchTest
+    static final ArchRule newPackagesDoNotUseLombok = noClasses()
+        .that().resideInAnyPackage("..core..", "..modules..", "..platform..")
+        .should().dependOnClassesThat().resideInAPackage("lombok..");
 }
