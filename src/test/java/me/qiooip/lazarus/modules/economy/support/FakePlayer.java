@@ -2,7 +2,6 @@ package me.qiooip.lazarus.modules.economy.support;
 
 import org.bukkit.entity.Player;
 
-import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -10,13 +9,18 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
 public final class FakePlayer {
 
     private final UUID uuid;
     private final String name;
     private final Set<String> permissions = new HashSet<>();
     private final List<String> messages = new ArrayList<>();
-    private Player player;
+    private final Player player;
     private boolean online = true;
     private boolean playedBefore = true;
 
@@ -27,32 +31,34 @@ public final class FakePlayer {
     public FakePlayer(UUID uuid, String name) {
         this.uuid = uuid;
         this.name = name;
-        this.player = (Player) Proxy.newProxyInstance(
-            Player.class.getClassLoader(),
-            new Class<?>[] {Player.class},
-            (proxy, method, args) -> {
-                switch (method.getName()) {
-                    case "getUniqueId": return this.uuid;
-                    case "getName": return this.name;
-                    case "isOnline": return this.online;
-                    case "hasPlayedBefore": return this.playedBefore;
-                    case "getPlayer": return this.online ? this.player : null;
-                    case "sendMessage":
-                        if (args[0] instanceof String) {
-                            this.messages.add((String) args[0]);
-                        } else {
-                            this.messages.addAll(Arrays.asList((String[]) args[0]));
-                        }
-                        return null;
-                    case "hasPermission":
-                    case "isPermissionSet":
-                        return this.permissions.contains(args[0]);
-                    case "equals": return proxy == args[0];
-                    case "hashCode": return System.identityHashCode(proxy);
-                    case "toString": return "FakePlayer:" + this.name;
-                    default: return EconomyTestSupport.defaultValue(method.getReturnType());
-                }
-            });
+        this.player = mock(Player.class);
+
+        when(this.player.getUniqueId()).thenReturn(uuid);
+        when(this.player.getName()).thenReturn(name);
+        when(this.player.isOnline()).thenAnswer(invocation -> this.online);
+        when(this.player.hasPlayedBefore()).thenAnswer(invocation -> this.playedBefore);
+        when(this.player.getPlayer()).thenAnswer(invocation -> this.online ? this.player : null);
+        when(this.player.hasPermission(anyString())).thenAnswer(invocation -> this.permissions.contains(invocation.getArgument(0)));
+        when(this.player.isPermissionSet(anyString())).thenAnswer(invocation -> this.permissions.contains(invocation.getArgument(0)));
+        when(this.player.toString()).thenReturn("FakePlayer:" + name);
+
+        doAnswer(invocation -> {
+            this.addMessage(invocation.getArgument(0));
+            return null;
+        }).when(this.player).sendMessage(anyString());
+
+        doAnswer(invocation -> {
+            this.addMessage(invocation.getArgument(0));
+            return null;
+        }).when(this.player).sendMessage(any(String[].class));
+    }
+
+    private void addMessage(Object message) {
+        if (message instanceof String) {
+            this.messages.add((String) message);
+        } else if (message instanceof String[]) {
+            this.messages.addAll(Arrays.asList((String[]) message));
+        }
     }
 
     public UUID getUniqueId() {
