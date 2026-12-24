@@ -31,6 +31,32 @@ function summarizeScheduleJson(text) {
   })).sort((left, right) => left.id - right.id);
 }
 
+function summarizeLootJson(text) {
+  const trimmed = String(text == null ? '' : text).trim();
+  if (trimmed.length === 0) {
+    return [];
+  }
+  const parsed = JSON.parse(trimmed);
+  if (!Array.isArray(parsed)) {
+    throw new Error('loot.json is not an array');
+  }
+  return parsed.map((entry) => ({
+    name: entry.name,
+    amount: entry.amount,
+    itemsBase64Length: typeof entry.items === 'string' ? entry.items.length : 0
+  })).sort((left, right) => {
+    const leftName = String(left.name == null ? '' : left.name);
+    const rightName = String(right.name == null ? '' : right.name);
+    if (leftName < rightName) {
+      return -1;
+    }
+    if (leftName > rightName) {
+      return 1;
+    }
+    return 0;
+  });
+}
+
 function messageList(bot, startIndex) {
   return bot.messages.slice(startIndex).map((entry) => ({
     formatted: normalizeMessageText(entry.formatted),
@@ -351,6 +377,15 @@ class ScenarioEngine {
         result.exists = exists;
         result.empty = exists ? text.trim().length === 0 : true;
         result.schedules = summarizeScheduleJson(text);
+      } else if (step.kind === 'loot') {
+        const fullPath = path.join(this.runtimeDir, step.path);
+        const exists = fs.existsSync(fullPath);
+        const text = exists ? fs.readFileSync(fullPath, 'utf8') : '';
+        result.path = step.path;
+        result.kind = step.kind;
+        result.exists = exists;
+        result.empty = exists ? text.trim().length === 0 : true;
+        result.entries = summarizeLootJson(text);
       } else if (step.kind === 'exists') {
         result.path = step.path;
         result.kind = step.kind;
