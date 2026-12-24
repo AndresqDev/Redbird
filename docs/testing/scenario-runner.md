@@ -14,14 +14,17 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 
 | Archivo | Responsabilidad |
 |---|---|
-| `verification/scenarios/runner.js` | CLI, selección de servidores/escenarios, manejo de señales, generación de plantilla de mundo, escritura de dorados, comparación con `diffValues`, resumen por servidor y código de salida. |
-| `verification/scenarios/lib/engine.js` | `ScenarioEngine`: prepara el fixture, arranca/detiene el servidor, ejecuta pasos `connect`, `disconnect`, `chat`, `rcon`, `tab`, `state`, `stop` y `restart`, y construye la traza. |
+| `verification/scenarios/runner.js` | CLI, selección de suite/servidores/escenarios (`--suite`, por defecto `kits`), manejo de señales, generación de plantilla de mundo, escritura de dorados, comparación con `diffValues`, resumen por servidor y código de salida. |
+| `verification/scenarios/lib/engine.js` | `ScenarioEngine`: prepara el fixture, arranca/detiene el servidor, ejecuta pasos `connect`, `disconnect`, `chat`, `rcon`, `tab`, `state`, `stop`, `restart` y `wait`, y construye la traza. |
 | `verification/scenarios/lib/fixture.js` | Aislamiento por escenario: directorio de ejecución limpio, copia de JARs, `server.properties`, `ops.json`, recursos YAML del plugin, overrides de configuración, archivos del escenario y plantilla de mundo compartida. |
 | `verification/scenarios/lib/yaml.js` | Reemplazo de escalares YAML por ruta punteada y resumen de `kits.yml` (`nombre`, `type`, `delay`). |
+| `verification/scenarios/lib/profile.js` | Resumen determinista de `userdata/<uuid>.json` para `state` con `kind: "profile"`: campos seleccionados sin timestamps y `kitDelays` clasificados como `permanent`, `future` o `expired`. |
 | `verification/scenarios/lib/ports.js` | Asignación de puertos libres por plantilla/escenario y comprobación de disponibilidad mediante bind TCP antes de arrancar. |
 | `verification/scenarios/lib/normalize.js` | Único normalizador explícito de trazas: duración restante en el mensaje de cooldown. |
 | `verification/scenarios/kits/scenarios.js` | Definición de los 28 escenarios de Kits. |
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
+| `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
+| `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (pendientes de generar con el JAR legado en la VPS). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
 | `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `clear`, `has`, `run`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
@@ -72,7 +75,7 @@ Cada dorado es un JSON con esta forma:
   - Los mensajes se recolectan por jugador desde un cursor tomado antes de cada paso: un jugador nuevo parte de 0 y los ya conectados reciben solo lo ocurrido durante el paso (incluidos broadcasts de join/quit o mensajes a otros jugadores).
 - **RCON**: las respuestas de todos los paquetes de una misma petición se concatenan en orden de petición. `normalizeRcon` convierte `\r\n` y `\r` en `\n` y elimina saltos finales, conservando saltos internos y códigos `§` si el emisor los incluye. El cliente soporta respuestas multipaquete (los servidores 1.7/1.8 dividen respuestas de más de 4096 caracteres en tramas con el mismo `requestId`) con una espera de drenaje de 100 ms.
 - **Inventarios por RCON**: `rbh inventory <jugador>` imprime una cabecera `inventory <jugador> count=N` y luego las líneas de slots en orden fijo: slots 0..35 del inventario y después armadura 36..39 desde `getArmorContents()`. Los encantamientos se ordenan con `TreeMap` por nombre y se separan por comas. Este orden es determinista y no depende del orden interno de Bukkit.
-- **Estado de archivos**: `kind: kits-yaml` resume `kits.yml` en un array ordenado según el archivo con `{name, type, delay}` por kit; ignora Base64 de `contents`/`armor`, comentarios y formato YAML. `kind: exists` devuelve solo `exists`.
+- **Estado de archivos**: `kind: kits-yaml` resume `kits.yml` en un array ordenado según el archivo con `{name, type, delay}` por kit; ignora Base64 de `contents`/`armor`, comentarios y formato YAML. `kind: exists` devuelve solo `exists`. `kind: profile` resume `userdata/<uuid>.json` con `{uuid, name, kills, deaths, killstreak, highestKillstreak, balance, lives, spawnCredits, reclaimUsed, settings, ignoring, notes, lastKills, lastDeaths, kitDelays}`; omite `lastLocation` y cualquier campo volátil, y convierte cada valor de `kitDelays` en `permanent` (`-1`), `future` (mayor que ahora) o `expired` (resto), ordenando las claves. Si el archivo no existe devuelve `exists: false` y `profile: null`.
 - **Tab completion**: `matches` es el array de sugerencias devuelto por el paquete `tab_complete`, sin reordenar ni filtrar en Node.
 - **Pasos**:
   - `connect`: `player`, `messages` de todos los jugadores del escenario.
@@ -80,9 +83,10 @@ Cada dorado es un JSON con esta forma:
   - `chat`: `player`, `command`, `messages`.
   - `rcon`: `command`, `output`, `messages`.
   - `tab`: `player`, `text`, `matches`.
-  - `state`: `path`, `kind`, `exists`, `kits` si aplica, `messages`.
+  - `state`: `path`, `kind`, `exists`, `kits` o `profile` si aplica, `messages`.
   - `stop`: `disconnected` (orden de conexión) y `exitCode`.
   - `restart`: `rcon` con el `rbh online` inicial.
+  - `wait`: `ms` transcurridos; espera explícita sin capturar mensajes, usada solo para ventanas de expiración acotadas.
 
 ## Normalizadores
 
@@ -151,7 +155,7 @@ node verification/scenarios/runner.js \
   --server all --scenario all
 ```
 
-Opciones útiles: `--server paper-1.8.8|spigot-1.7.10|all|lista,con,comas`, `--scenario id|id1,id2|all`, `--harness-jar <ruta>`, `--golden-dir <ruta>`, `--out-dir <ruta>`, `--keep-runtime`, `--verbose`, `--startup-timeout-ms 90000`, `--list`.
+Opciones útiles: `--suite kits|profiles`, `--server paper-1.8.8|spigot-1.7.10|all|lista,con,comas`, `--scenario id|id1,id2|all`, `--harness-jar <ruta>`, `--golden-dir <ruta>`, `--out-dir <ruta>`, `--keep-runtime`, `--verbose`, `--startup-timeout-ms 90000`, `--list`. `--suite` es opcional y por defecto usa `kits`, de modo que los comandos existentes y las rutas `verification/scenarios/kits/golden` no cambian; cada suite descubre su `verification/scenarios/<suite>/scenarios.js` y sus dorados por defecto en `verification/scenarios/<suite>/golden`.
 
 El código de salida es `0` solo si todos los escenarios comparados pasan (o todos los dorados se escriben sin error). El modo comparación sale con `1` si falta un dorado, hay diferencias o un paso falla. Las salidas de ejecución (logs, runtime, plantilla, trazas actuales de fallos) quedan en `verification/out/scenarios/`, ignorado por Git.
 
@@ -191,6 +195,35 @@ Todos los escenarios usan `COMMANDS_COOLDOWN=0`, `KITS.FIRST_JOIN_KIT_ENABLED=fa
 | `kit-persistence-userdata-restart` | Permisos se limpian al salir y kit de un solo uso persiste tras reinicio | Player | Grant `list`+`Starter`, uso e inventario 2; quit, `stop` y `restart`; rejoin sin permisos (lista denegada); regrant `list`+`Starter`; `Starter` rojo; segundo uso da mensaje de un solo uso. |
 | `kit-tab-complete` | Tab completion de subcomandos filtrado por permisos | Admin (op), Player | Admin: `/kit ` (6 subcomandos), `cr`, `l`, `St` (vacío por no completar nombres); grant de `list` a Player; Player: `/kit ` (`list`) y `/kit c` (vacío). |
 | `kit-admin-permissions-non-op` | No op carece de permisos de administración | Player | `create`, `delay`, `remove`, `edit` y `give` devuelven permiso denegado; grant de `list` y lista vacía. |
+
+## Suite `profiles`
+
+La suite `verification/scenarios/profiles/scenarios.js` contiene 6 escenarios centrados en userdata/perfiles, ejecutados con el mismo motor, fixture aislado, configuración por defecto (`COMMANDS_COOLDOWN=0`, `KITS.FIRST_JOIN_KIT_ENABLED=false`) y contrato diferencial que Kits:
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `profile-new-player-defaults` | Defaults de jugador nuevo y persistencia en JSON | Player: join, `/balance`, quit, snapshot `profile` tras quit, reconexión, stop/restart, snapshot tras restart y `/spawncredits check`; verifica contadores a 0, `balance=200`, `lives=0`, `spawnCredits=0`, `reclaimUsed=false`, `settings="11111111"`, listas vacías y `kitDelays={}`. |
+| `profile-settings-toggles` | Respuestas exactas y bits de settings | Player: `togglecobble` denegado sin `lazarus.cobble`, grant, los 8 toggles a OFF (`togglecobble`, `togglechat`, `togglefoundore`, `togglelightning`, `togglemsg`, `togglesounds`, `toggledeathmessages`, `togglescoreboard`), snapshot `settings="00000000"`, quit/stop/restart y los 8 toggles a ON tras reconectar. |
+| `profile-ignore-target` | Lista `ignoring` y recarga tras reinicio | Player, Target: uso, auto-ignore, objetivo inexistente, enable/disable/enable de `Target`, snapshot con UUID de `Target`, stop/restart y disable tras rejoin. |
+| `profile-read-commands` | Lecturas de perfil online/offline/desconocido | Admin, Player: `/balance` propio, `/balance Player` online y offline, `/balance Ghost`, permisos de `lastkills`/`lastdeaths`, historiales vacíos, objetivo offline en `lastkills`, `/spawncredits check` y `/lives check`. |
+| `profile-kit-delays-persistence` | `kitDelays` persistentes y purga de caducados al salir | Admin, Player: crea `DelayKit` (3600 s) y `ExpireKit` (1 s), usa `Starter`/`DelayKit`/`ExpireKit`, espera explícita de 1500 ms, quit; snapshot sin `ExpireKit` y con `DelayKit=future`, `Starter=permanent`; stop/restart/rejoin y mensajes de cooldown/one-time. |
+| `profile-hardreset-userdata-quirk` | `/hardreset userdata` por consola y rareza de borrado JSON | Admin, Player: Admin op recibe mensaje de solo consola, Player no op permiso denegado, RCON `hardreset userdata`; snapshots de ambos archivos tras el reset (siguen en disco), tras stop (archivo offline conserva datos; archivo del online se sobrescribe con defaults) y tras restart; toggles posteriores confirman la recarga. |
+
+Notas de la suite `profiles`:
+
+- **Estado `profile`**: los escenarios usan `state` con `kind: "profile"` sobre `plugins/Lazarus/userdata/<offline-uuid>.json` (UUID offline calculado por `lib/fixture.js` con MD5 de `OfflinePlayer:<nombre>`). El resumen excluye `lastLocation` y timestamps; `kitDelays` solo compara claves y categorías `permanent`/`future`/`expired`, no el epoch ms exacto. No se añadió ningún normalizador nuevo a `lib/normalize.js`; el mensaje de cooldown de kit sigue usando el normalizador `<duration>` existente.
+- **Espera de expiración**: `profile-kit-delays-persistence` usa el paso explícito `wait` de 1500 ms para superar la demora de 1 s del kit `ExpireKit` antes del quit; es la única espera fija añadida y queda registrada en la traza (`action: "wait"`).
+- **GUIs excluidas**: `/settings` y `/stats` abren inventarios que el jugador simulado (`minecraft-protocol`) no inspecciona; se excluyen de la suite y se cubren mediante comandos toggle y comandos de lectura de perfil.
+- **Dorados pendientes**: `verification/scenarios/profiles/golden/` todavía no contiene trazas; deben generarse en la VPS con el JAR legado (no ejecutar `--write-golden` con el JAR refactorizado):
+
+```bash
+node verification/scenarios/runner.js --suite profiles --list
+node verification/scenarios/runner.js --suite profiles --write-golden \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+Después, comparar contra esos dorados con `--suite profiles` y el JAR legado o el refactorizado, sin `--write-golden` ni `--golden-dir`.
 
 ## Evidencia y resultados
 

@@ -7,6 +7,7 @@ const { MinecraftServer, sleep, readTail } = require('../../real_server/server')
 const { prepareFixture } = require('./fixture');
 const { normalizeMessageText } = require('./normalize');
 const { waitForPortsFree } = require('./ports');
+const { summarizeProfile } = require('./profile');
 const { summarizeKitsYaml } = require('./yaml');
 
 function normalizeRcon(text) {
@@ -316,6 +317,14 @@ class ScenarioEngine {
         result.kind = step.kind;
         result.exists = fs.existsSync(fullPath);
         result.kits = result.exists ? summarizeKitsYaml(fs.readFileSync(fullPath, 'utf8')) : [];
+      } else if (step.kind === 'profile') {
+        const fullPath = path.join(this.runtimeDir, step.path);
+        result.path = step.path;
+        result.kind = step.kind;
+        result.exists = fs.existsSync(fullPath);
+        result.profile = result.exists
+          ? summarizeProfile(JSON.parse(fs.readFileSync(fullPath, 'utf8')))
+          : null;
       } else if (step.kind === 'exists') {
         result.path = step.path;
         result.kind = step.kind;
@@ -351,6 +360,18 @@ class ScenarioEngine {
         id: step.id,
         action: 'restart',
         rcon: online
+      };
+    }
+    if (step.action === 'wait') {
+      const milliseconds = Number(step.ms);
+      if (!Number.isFinite(milliseconds) || milliseconds < 0) {
+        throw new Error(`invalid wait duration: ${step.ms}`);
+      }
+      await sleep(milliseconds);
+      return {
+        id: step.id,
+        action: 'wait',
+        ms: milliseconds
       };
     }
     throw new Error(`unknown step action: ${step.action}`);

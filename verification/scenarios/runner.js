@@ -5,13 +5,12 @@ const path = require('path');
 const { ScenarioEngine } = require('./lib/engine');
 const { ensureWorldTemplate } = require('./lib/fixture');
 const { findFreePort } = require('./lib/ports');
-const scenarios = require('./kits/scenarios');
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 const SERVERS_CONFIG_PATH = path.join(REPO_ROOT, 'verification', 'real_server', 'servers.json');
 const DEFAULT_HARNESS_JAR = path.join(REPO_ROOT, 'verification', 'harness-plugin', 'target', 'RedbirdHarness.jar');
 const DEFAULT_OUT_ROOT = path.join(REPO_ROOT, 'verification', 'out', 'scenarios');
-const DEFAULT_GOLDEN_ROOT = path.join(REPO_ROOT, 'verification', 'scenarios', 'kits', 'golden');
+const DEFAULT_SUITE = 'kits';
 
 let activeEngine = null;
 let activeTemplateServer = null;
@@ -40,6 +39,7 @@ function installSignalHandlers() {
 
 function parseArgs(argv) {
   const options = {
+    suite: DEFAULT_SUITE,
     pluginJar: null,
     server: 'all',
     scenario: 'all',
@@ -49,7 +49,7 @@ function parseArgs(argv) {
     list: false,
     harnessJar: DEFAULT_HARNESS_JAR,
     outRoot: DEFAULT_OUT_ROOT,
-    goldenRoot: DEFAULT_GOLDEN_ROOT,
+    goldenRoot: null,
     startupTimeoutMs: 90000
   };
   const args = argv.slice();
@@ -62,6 +62,9 @@ function parseArgs(argv) {
       return args.shift();
     };
     switch (key) {
+      case '--suite':
+        options.suite = value();
+        break;
       case '--plugin-jar':
         options.pluginJar = path.resolve(value());
         break;
@@ -106,7 +109,40 @@ function loadServers() {
   return JSON.parse(fs.readFileSync(SERVERS_CONFIG_PATH, 'utf8'));
 }
 
-function selectScenarios(requested) {
+function discoverSuites() {
+  const suites = new Map();
+  for (const entry of fs.readdirSync(__dirname, { withFileTypes: true })) {
+    if (!entry.isDirectory()) {
+      continue;
+    }
+    const scenariosPath = path.join(__dirname, entry.name, 'scenarios.js');
+    if (!fs.existsSync(scenariosPath)) {
+      continue;
+    }
+    suites.set(entry.name, {
+      name: entry.name,
+      scenariosPath,
+      goldenRoot: path.join(__dirname, entry.name, 'golden')
+    });
+  }
+  return suites;
+}
+
+function loadSuite(requestedSuite) {
+  const suites = discoverSuites();
+  const suite = suites.get(requestedSuite);
+  if (!suite) {
+    const available = Array.from(suites.keys()).sort().join(', ');
+    throw new Error(`unknown suite: ${requestedSuite} (available: ${available})`);
+  }
+  const suiteScenarios = require(suite.scenariosPath);
+  if (!Array.isArray(suiteScenarios)) {
+    throw new Error(`suite scenarios must export an array: ${requestedSuite}`);
+  }
+  return { suite, scenarios: suiteScenarios };
+}
+
+function selectScenarios(scenarios, requested) {
   const byId = new Map();
   for (const scenario of scenarios) {
     if (byId.has(scenario.id)) {
@@ -203,7 +239,11 @@ function writeJson(filePath, value) {
 async function main() {
   installSignalHandlers();
   const options = parseArgs(process.argv.slice(2));
-  const selectedScenarios = selectScenarios(options.scenario);
+  const { suite, scenarios } = loadSuite(options.suite);
+  if (!options.goldenRoot) {
+    options.goldenRoot = suite.goldenRoot;
+  }
+  const selectedScenarios = selectScenarios(scenarios, options.scenario);
   if (options.list) {
     for (const scenario of selectedScenarios) {
       console.log(`${scenario.id}\t${scenario.description || ''}`);
