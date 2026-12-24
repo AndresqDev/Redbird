@@ -142,6 +142,14 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         return true;
     }
 
+    @EventHandler(priority = org.bukkit.event.EventPriority.MONITOR)
+    public void onDebugDamage(org.bukkit.event.entity.EntityDamageEvent event) {
+        if (event.getEntity() instanceof Player) {
+            Bukkit.getLogger().info("HARNESS damage " + event.getEntity().getName() + " cause=" + event.getCause()
+                + " cancelled=" + event.isCancelled() + " final=" + event.getFinalDamage());
+        }
+    }
+
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent event) {
         List<PermissionAttachment> playerAttachments = this.attachments.remove(event.getPlayer().getUniqueId());
@@ -545,8 +553,10 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             return;
         }
         player.setNoDamageTicks(0);
+        double before = player.getHealth();
         player.damage(1000.0D);
-        sender.sendMessage("killed " + player.getName());
+        sender.sendMessage("killed " + player.getName() + " before=" + before + " after=" + player.getHealth()
+            + " dead=" + player.isDead() + " ticks=" + player.getNoDamageTicks());
     }
 
     private void handleCanSee(CommandSender sender, String[] args) {
