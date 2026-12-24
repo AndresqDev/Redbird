@@ -2,22 +2,17 @@ package me.qiooip.lazarus.core;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.Iterator;
 import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public final class Core {
 
-    private enum State {
-        NEW,
-        STARTED,
-        STOPPED
-    }
-
     private final Logger logger;
     private final Deque<Module> pending = new ArrayDeque<>();
     private final Deque<Module> active = new ArrayDeque<>();
-    private State state = State.NEW;
+    private boolean stopped;
 
     public Core(Logger logger) {
         this.logger = Objects.requireNonNull(logger, "logger");
@@ -25,17 +20,19 @@ public final class Core {
 
     public void register(Module module) {
         Objects.requireNonNull(module, "module");
-        if (this.state != State.NEW) {
-            throw new IllegalStateException("Modules can only be registered before start");
+        if (this.stopped) {
+            throw new IllegalStateException("Core has been stopped");
+        }
+        if (this.pending.contains(module) || this.active.contains(module)) {
+            throw new IllegalArgumentException("Module already registered: " + module.name());
         }
         this.pending.addLast(module);
     }
 
     public void start() {
-        if (this.state != State.NEW) {
-            throw new IllegalStateException("Core has already been started");
+        if (this.stopped) {
+            throw new IllegalStateException("Core has been stopped");
         }
-        this.state = State.STARTED;
         try {
             while (!this.pending.isEmpty()) {
                 Module module = this.pending.removeFirst();
@@ -43,34 +40,53 @@ public final class Core {
                 module.start();
             }
         } catch (RuntimeException | LinkageError error) {
+            this.stopped = true;
             this.stopActiveModules();
-            this.state = State.STOPPED;
             throw error;
         }
     }
 
-    public void stop() {
-        if (this.state == State.NEW) {
-            this.pending.clear();
-            this.state = State.STOPPED;
+    public void stop(String moduleName) {
+        if (this.stopped) {
             return;
         }
-        if (this.state == State.STOPPED) {
+        Module target = null;
+        Iterator<Module> iterator = this.active.iterator();
+        while (iterator.hasNext()) {
+            Module module = iterator.next();
+            if (Objects.equals(module.name(), moduleName)) {
+                target = module;
+                iterator.remove();
+                break;
+            }
+        }
+        if (target != null) {
+            this.stopModule(target);
+        }
+    }
+
+    public void stop() {
+        if (this.stopped && this.active.isEmpty()) {
+            this.pending.clear();
             return;
         }
         this.stopActiveModules();
-        this.state = State.STOPPED;
+        this.pending.clear();
+        this.stopped = true;
     }
 
     private void stopActiveModules() {
         while (!this.active.isEmpty()) {
-            Module module = this.active.pop();
-            try {
-                module.stop();
-            } catch (RuntimeException | LinkageError error) {
-                this.logger.log(Level.SEVERE, "Failed to stop module " + module.name(), error);
-            }
+            this.stopModule(this.active.pop());
         }
         this.pending.clear();
+    }
+
+    private void stopModule(Module module) {
+        try {
+            module.stop();
+        } catch (RuntimeException | LinkageError error) {
+            this.logger.log(Level.SEVERE, "Failed to stop module " + module.name(), error);
+        }
     }
 }
