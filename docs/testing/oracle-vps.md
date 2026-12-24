@@ -77,6 +77,16 @@ node verification/scenarios/runner.js --suite signshops \
 
 El arnés `RedbirdHarness` debe recompilarse en la VPS (`mvn -q -B -f verification/harness-plugin/pom.xml package`) antes de correr la suite. Dorados del legado: 22/22 GOLDEN (249,7 s); control del legado 22/22 PASS (249,5 s). Con el JAR de Redbird del corte SignShop (`sha256 11af12f61472fcea0bec369651f4cde70d1a1f343e923c4dc8b8d79c24a5d0be`): 22/22 PASS en 224,1 s. Regresiones: Economy 18/18 PASS (244,1 s), Profiles 12/12 PASS (198,3 s), Kits 56/56 PASS (460,5 s). `mvn test` en la VPS: 223/223.
 
+## Suite `schedule`
+
+```bash
+node verification/scenarios/runner.js --suite schedule \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+Dorados del legado: 20/20 GOLDEN (Paper 150,4 s, Spigot 105,6 s, total 256,0 s); control del legado 20/20 PASS (232,6 s). Con el JAR de Redbird del corte Schedule (`sha256 8d9c3a32eef7dfc9822100dbdd07f61d31542f4b3cc89edaeb7300451088d295`): 20/20 PASS en 206,2 s. `mvn test` en la VPS: 277/277.
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).
