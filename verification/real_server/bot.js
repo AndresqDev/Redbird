@@ -316,6 +316,9 @@ class PlayerBot extends EventEmitter {
         finish();
       });
       client.on('packet', (data, meta) => {
+        if (process.env.REDBIRD_DEBUG_PACKETS) {
+          console.error('DEBUG_PACKET', meta && meta.state, meta && meta.name, JSON.stringify(data).slice(0, 200));
+        }
         if (meta && (meta.name === 'disconnect' || meta.name === 'kick_disconnect') && data && data.reason !== undefined) {
           const reason = formatMessage(data.reason);
           this.kick = reason;
