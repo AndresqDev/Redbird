@@ -225,6 +225,44 @@ node verification/scenarios/runner.js --suite profiles \
 
 La opción `--write-golden` debe usarse solo con el JAR legado cuando se agreguen escenarios nuevos; en comparación normal se omite.
 
+## Suite `economy`
+
+La suite `verification/scenarios/economy/scenarios.js` contiene 9 escenarios centrados en los comandos y la persistencia de la economía legacy (`/balance`, `/pay` y `/economy`), ejecutados con el mismo motor, fixture aislado, configuración por defecto (`MAX_BALANCE=1000000`, `DEFAULT_BALANCE.PLAYER=200`, `KITS.FIRST_JOIN_KIT_ENABLED=false` y `COMMANDS_COOLDOWN=0` forzado por el fixture) y contrato diferencial que las suites Kits y Profiles. El runner descubre la suite automáticamente por la presencia de `verification/scenarios/economy/scenarios.js` y lee sus dorados por defecto en `verification/scenarios/economy/golden/<servidor>/<escenario>.json`.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `economy-balance-read` | Lecturas de `/balance`, alias y consola | Admin (op), Player, Target: saldo propio inicial 200 con `/balance`, `/bal` y `/money`; `/balance <jugador>` online, offline tras quit, con argumento extra y objetivo nunca jugado; RCON `balance` sin args, con objetivo online y con objetivo offline. |
+| `economy-pay-basic` | Uso, objetivos y notificaciones de `/pay` | Payer, Receiver, OfflineTarget: intento por RCON de consola; uso sin args y con args faltantes; objetivo nunca jugado; pago exitoso a jugador online y a jugador offline tras quit; argumento extra; saldos y notificaciones al emisor y al objetivo online. |
+| `economy-pay-values` | Validaciones y `all` en `/pay` | Payer, Receiver: pago `0`, negativo, texto inválido, decimal, entero desbordado, fondos insuficientes; pago `all` que deja al emisor en 0 y suma al receptor; `all` con saldo 0; pago de 1 con saldo 0; saldos finales. |
+| `economy-pay-self` | Auto-pago e identidad de `Bukkit.getOfflinePlayer` | Player: `/pay Player 10` con el nombre exacto y variantes de mayúsculas (`player`, `PLAYER`); saldo y snapshot de perfil tras quit. |
+| `economy-pay-limit` | Límite `MAX_BALANCE` en `/pay` | Admin (op), Payer, Target: `/economy set Target 999950`; pago de 100 rechazado sin cambiar saldos; pago de 50 lleva al límite exacto 1000000; pago de 1 al límite falla y conserva saldos. |
+| `economy-pay-persistence` | Persistencia de pagos online/offline entre reinicios | Payer, Receiver, OfflineTarget: pago online y pago a objetivo offline; snapshots `profile` tras quit, antes de stop, tras stop y tras restart; el archivo del objetivo offline conserva el saldo anterior hasta `disable()`; reconexión de los tres jugadores y `/balance`. |
+| `economy-admin-access-usage` | Permiso, alias, consola y errores de `/economy` | Admin (op), Player: denegación a no op por `/economy`, `/eco` y `/econ`; grant de `lazarus.economy`; uso sin args y con args insuficientes; número inválido, decimal y objetivo inexistente; acción desconocida; RCON de consola con `economy`, `eco` y `econ` y verificación de saldo; notificaciones al objetivo online. |
+| `economy-admin-online-target` | Operaciones administrativas sobre objetivo online | Admin (op), Player: `give`, `add`, `remove` y `set`; valores negativos con `Math.abs`; clamp a `MAX_BALANCE` en `give`/`add`/`set`; clamp a 0 en `remove`; rareza de `Integer.MIN_VALUE`; mensajes de staff y notificaciones al objetivo online; snapshots `profile` tras quit, stop y restart; reconexión y `/balance`. |
+| `economy-admin-offline-target` | Operaciones administrativas sobre objetivo offline | Admin (op), OfflineTarget: `give`, `add`, `remove` y `set` con negativos sobre objetivo offline sin notificación al objetivo; `/balance` lee el saldo en caché; el archivo en disco conserva el saldo previo antes de stop; snapshots tras stop y restart; reconexión y `/balance`. |
+
+Notas de la suite `economy`:
+
+- **Consola por RCON y comandos asíncronos**: los comandos de economía marcan `setExecuteAsync(true)`. Además, el emisor de RCON en Bukkit 1.7/1.8 es `RemoteConsoleCommandSender`, que no implementa `ConsoleCommandSender`. En el legado esto hace que la salida de consola de `/balance` y `/economy` se emita después de la respuesta RCON (y que `/balance` sin argumentos o `/pay` desde RCON fallen en la tarea async al castear a `Player`). La suite incluye esos pasos para fijar el comportamiento observable real del legado; las trazas doradas de la VPS deben revisarse para confirmar la salida exacta. No se añadió ningún normalizador nuevo.
+- **`DISABLED_LAZARUS_COMMANDS` no cubierto**: `verification/scenarios/lib/yaml.js` (`overrideScalar`) solo reemplaza escalares YAML y no listas, por lo que no se añadió un escenario que desactive comandos de economía mediante configuración.
+- **Persistencia offline**: las modificaciones a un objetivo offline quedan en la caché de `Userdata` y no se escriben hasta `UserdataManager.disable()` en el `stop`; los snapshots antes y después de stop fijan esa rareza. Los snapshots `profile` excluyen timestamps y `lastLocation`, y comparan el saldo exacto.
+- **Auto-pago**: el escenario `economy-pay-self` no asume el resultado de la comparación `player == target`; fija en la traza el comportamiento real del legado para el nombre exacto y para variantes de mayúsculas.
+- **Dorados pendientes**: aún no existe `verification/scenarios/economy/golden/`; las trazas doradas deben generarse en la VPS con el JAR legado y revisarse antes de ejecutar comparaciones. No se declaran resultados de ejecución para esta suite.
+
+```bash
+node verification/scenarios/runner.js --suite economy --list
+
+node verification/scenarios/runner.js --suite economy \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --write-golden --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite economy \
+  --plugin-jar /ruta/al/lazarus-refactorizado.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+Al igual que en el resto de suites, `--write-golden` debe usarse solo con el JAR legado; en comparación normal se omite.
+
 ## Evidencia y resultados
 
 Entorno: 2026-12-24, JDK 8 Temurin `1.8.0_512` en `/home/andresq/.local/toolchains/jdk8`, `Lazarus-1.4.6-baseline.jar` con SHA-256 `bd6e48c9722989191051fb248b6278748e9f72658a04e474da7fce782a090039`, Paper 1.8.8 y Spigot 1.7.10 en `/home/andresq/IdeaProjects/redbird-test-servers/`.
