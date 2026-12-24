@@ -1,0 +1,1310 @@
+{
+  "scenario": "deathban-commands-permissions",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-target",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-deathban-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/deathban",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-deathban",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.deathban",
+      "output": "grant lazarus.deathban for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-deathban-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/deathban",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lDeathban management",
+            "plain": " Deathban management"
+          },
+          {
+            "formatted": "  §e/deathban check <player>",
+            "plain": "  /deathban check <player>"
+          },
+          {
+            "formatted": "  §e/deathban revive <player>",
+            "plain": "  /deathban revive <player>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-deathban-check-missing",
+      "action": "chat",
+      "player": "Player",
+      "command": "/deathban check",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lDeathban management",
+            "plain": " Deathban management"
+          },
+          {
+            "formatted": "  §e/deathban check <player>",
+            "plain": "  /deathban check <player>"
+          },
+          {
+            "formatted": "  §e/deathban revive <player>",
+            "plain": "  /deathban revive <player>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-deathban-check-target",
+      "action": "chat",
+      "player": "Player",
+      "command": "/deathban check Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cTarget §r§eis not §r§cdeathbanned§r§e!",
+            "plain": "Player Target is not deathbanned!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-deathban-revive-ghost",
+      "action": "chat",
+      "player": "Player",
+      "command": "/deathban revive Ghost",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§ehas never played before!",
+            "plain": "Player Ghost has never played before!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-deathban-unknown",
+      "action": "chat",
+      "player": "Player",
+      "command": "/deathban other Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lDeathban management",
+            "plain": " Deathban management"
+          },
+          {
+            "formatted": "  §e/deathban check <player>",
+            "plain": "  /deathban check <player>"
+          },
+          {
+            "formatted": "  §e/deathban revive <player>",
+            "plain": "  /deathban revive <player>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-deathban-check-extra",
+      "action": "chat",
+      "player": "Player",
+      "command": "/deathban check Target extra",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cTarget §r§eis not §r§cdeathbanned§r§e!",
+            "plain": "Player Target is not deathbanned!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-deathban-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/deathban",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lDeathban management",
+            "plain": " Deathban management"
+          },
+          {
+            "formatted": "  §e/deathban check <player>",
+            "plain": "  /deathban check <player>"
+          },
+          {
+            "formatted": "  §e/deathban revive <player>",
+            "plain": "  /deathban revive <player>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-deathban-check-target",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/deathban check Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cTarget §r§eis not §r§cdeathbanned§r§e!",
+            "plain": "Player Target is not deathbanned!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-deathban-revive-target",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/deathban revive Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cTarget §r§eis not §r§cdeathbanned§r§e!",
+            "plain": "Player Target is not deathbanned!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-lives-check-self",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lives check",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§c0 §r§elives.",
+            "plain": "You have 0 lives."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-lives-check-target",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lives check Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cTarget §r§ehave §r§c0 §r§elives.",
+            "plain": "Player Target have 0 lives."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-check-self",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives check",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§c0 §r§elives.",
+            "plain": "You have 0 lives."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-check-target",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives check Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cTarget §r§ehave §r§c0 §r§elives.",
+            "plain": "Player Target have 0 lives."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-add-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives add Target 2",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-lives-add",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.lives.add",
+      "output": "grant lazarus.lives.add for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-add-usage-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives add",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /lives add <player> <amount>",
+            "plain": "Usage: /lives add <player> <amount>"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-add-usage-name",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives add Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /lives add <player> <amount>",
+            "plain": "Usage: /lives add <player> <amount>"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-add-target",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives add Target 2",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou added §r§c2 §r§elives to §r§cTarget's §r§eaccount.",
+            "plain": "You added 2 lives to Target's account."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§cPlayer §r§eadded §r§c2 §r§elives to you account.",
+            "plain": "Player added 2 lives to you account."
+          }
+        ]
+      }
+    },
+    {
+      "id": "target-lives-check-after-add",
+      "action": "chat",
+      "player": "Target",
+      "command": "/lives check",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§eYou have §r§c2 §r§elives.",
+            "plain": "You have 2 lives."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-lives-set-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives set Target 3",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-lives-set",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.lives.set",
+      "output": "grant lazarus.lives.set for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-set-usage-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives set",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /lives set <player> <amount>",
+            "plain": "Usage: /lives set <player> <amount>"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-set-usage-name",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives set Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /lives set <player> <amount>",
+            "plain": "Usage: /lives set <player> <amount>"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-set-target",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives set Target -3",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou set §r§cTarget's §r§elives to §r§c-3§r§e.",
+            "plain": "You set Target's lives to -3."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§eYour lives were set to §r§c-3 §r§eby §r§cPlayer§r§e.",
+            "plain": "Your lives were set to -3 by Player."
+          }
+        ]
+      }
+    },
+    {
+      "id": "target-lives-check-after-set",
+      "action": "chat",
+      "player": "Target",
+      "command": "/lives check",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§eYou have §r§c3 §r§elives.",
+            "plain": "You have 3 lives."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-lives-add-negative",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives add Target -2",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou added §r§c-2 §r§elives to §r§cTarget's §r§eaccount.",
+            "plain": "You added -2 lives to Target's account."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§cPlayer §r§eadded §r§c-2 §r§elives to you account.",
+            "plain": "Player added -2 lives to you account."
+          }
+        ]
+      }
+    },
+    {
+      "id": "target-lives-check-after-negative-add",
+      "action": "chat",
+      "player": "Target",
+      "command": "/lives check",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§eYou have §r§c5 §r§elives.",
+            "plain": "You have 5 lives."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-lives-set-player",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lives set Player 2",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cPlayer's §r§elives to §r§c2§r§e.",
+            "plain": "You set Player's lives to 2."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour lives were set to §r§c2 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your lives were set to 2 by Admin."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-check-initial",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives check",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§c2 §r§elives.",
+            "plain": "You have 2 lives."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-send-invalid",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives send Target abc",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-send-self",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives send Player 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou cannot send lives to §r§cyourself§r§e!",
+            "plain": "You cannot send lives to yourself!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-send-not-enough",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives send Target 10",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou do not have §r§c10 §r§elives.",
+            "plain": "You do not have 10 lives."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-send-target",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives send Target 2",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou sent §r§c2 §r§elives to §r§cTarget§r§e.",
+            "plain": "You sent 2 lives to Target."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§eYou received §r§c2 §r§elife(s) from §r§cPlayer§r§e.",
+            "plain": "You received 2 life(s) from Player."
+          }
+        ]
+      }
+    },
+    {
+      "id": "target-lives-check-after-send",
+      "action": "chat",
+      "player": "Target",
+      "command": "/lives check",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§eYou have §r§c7 §r§elives.",
+            "plain": "You have 7 lives."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-lives-check-after-send",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives check",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§c0 §r§elives.",
+            "plain": "You have 0 lives."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-send-zero",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives send Target 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§c0 §r§elives!",
+            "plain": "You have 0 lives!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-lives-add-player",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lives add Player 4",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou added §r§c4 §r§elives to §r§cPlayer's §r§eaccount.",
+            "plain": "You added 4 lives to Player's account."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cAdmin §r§eadded §r§c4 §r§elives to you account.",
+            "plain": "Admin added 4 lives to you account."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-check-after-add",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives check",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§c4 §r§elives.",
+            "plain": "You have 4 lives."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-send-negative",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives send Target -2",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou sent §r§c2 §r§elives to §r§cTarget§r§e.",
+            "plain": "You sent 2 lives to Target."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§eYou received §r§c2 §r§elife(s) from §r§cPlayer§r§e.",
+            "plain": "You received 2 life(s) from Player."
+          }
+        ]
+      }
+    },
+    {
+      "id": "target-lives-check-after-negative-send",
+      "action": "chat",
+      "player": "Target",
+      "command": "/lives check",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§eYou have §r§c9 §r§elives.",
+            "plain": "You have 9 lives."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-lives-revive-target",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives revive Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cTarget §r§eis not deathbanned!",
+            "plain": "Player Target is not deathbanned!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-check-ghost",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives check Ghost",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§ehas never played before!",
+            "plain": "Player Ghost has never played before!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-revive-ghost",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives revive Ghost",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§ehas never played before!",
+            "plain": "Player Ghost has never played before!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-send-ghost",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives send Ghost 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§ehas never played before!",
+            "plain": "Player Ghost has never played before!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-add-ghost",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives add Ghost 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§ehas never played before!",
+            "plain": "Player Ghost has never played before!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-set-ghost",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives set Ghost 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§ehas never played before!",
+            "plain": "Player Ghost has never played before!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-usage-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §c/lives check <player>",
+            "plain": " /lives check <player>"
+          },
+          {
+            "formatted": " §c/lives revive <player>",
+            "plain": " /lives revive <player>"
+          },
+          {
+            "formatted": " §c/lives send <player> <amount>",
+            "plain": " /lives send <player> <amount>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-usage-bad-one",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives bad",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §c/lives check <player>",
+            "plain": " /lives check <player>"
+          },
+          {
+            "formatted": " §c/lives revive <player>",
+            "plain": " /lives revive <player>"
+          },
+          {
+            "formatted": " §c/lives send <player> <amount>",
+            "plain": " /lives send <player> <amount>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-usage-bad-two",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives bad Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §c/lives check <player>",
+            "plain": " /lives check <player>"
+          },
+          {
+            "formatted": " §c/lives revive <player>",
+            "plain": " /lives revive <player>"
+          },
+          {
+            "formatted": " §c/lives send <player> <amount>",
+            "plain": " /lives send <player> <amount>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-usage-bad-three",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives bad Target 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §c/lives check <player>",
+            "plain": " /lives check <player>"
+          },
+          {
+            "formatted": " §c/lives revive <player>",
+            "plain": " /lives revive <player>"
+          },
+          {
+            "formatted": " §c/lives send <player> <amount>",
+            "plain": " /lives send <player> <amount>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lives-usage-extra-args",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives check Target extra",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §c/lives check <player>",
+            "plain": " /lives check <player>"
+          },
+          {
+            "formatted": " §c/lives revive <player>",
+            "plain": " /lives revive <player>"
+          },
+          {
+            "formatted": " §c/lives send <player> <amount>",
+            "plain": " /lives send <player> <amount>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "quit-target",
+      "action": "disconnect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "profile-target-after-quit",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/db958d5e-bde2-36ef-8ccd-8577d5387953.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "db958d5e-bde2-36ef-8ccd-8577d5387953",
+        "name": "Target",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 9,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-lives-check-offline",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lives check Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cTarget §r§ehave §r§c9 §r§elives.",
+            "plain": "Player Target have 9 lives."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-lives-add-offline",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lives add Target 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou added §r§c1 §r§elives to §r§cTarget's §r§eaccount.",
+            "plain": "You added 1 lives to Target's account."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-lives-check-after-offline-add",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lives check Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cTarget §r§ehave §r§c10 §r§elives.",
+            "plain": "Player Target have 10 lives."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-lives-send-offline",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives send Target 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou sent §r§c1 §r§elives to §r§cTarget§r§e.",
+            "plain": "You sent 1 lives to Target."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-lives-check-after-offline-send",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lives check Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cTarget §r§ehave §r§c11 §r§elives.",
+            "plain": "Player Target have 11 lives."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-lives-check-after-offline-send",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lives check",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§c1 §r§elives.",
+            "plain": "You have 1 lives."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "profile-target-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/db958d5e-bde2-36ef-8ccd-8577d5387953.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "db958d5e-bde2-36ef-8ccd-8577d5387953",
+        "name": "Target",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 11,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {}
+    }
+  ]
+}

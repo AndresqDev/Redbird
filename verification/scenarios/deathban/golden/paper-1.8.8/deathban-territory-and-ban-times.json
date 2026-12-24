@@ -1,0 +1,553 @@
+{
+  "scenario": "deathban-territory-and-ban-times",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-target",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-bypass",
+      "action": "connect",
+      "player": "Bypass",
+      "messages": {
+        "Admin": [],
+        "Target": [],
+        "Bypass": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Bypass to §r§6HCF §r§emap 1",
+            "plain": " Welcome Bypass to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "bantime-admin-op-first-rule",
+      "action": "rcon",
+      "command": "rbh bantime Admin",
+      "output": "bantime player=Admin millis=1800000",
+      "messages": {
+        "Admin": [],
+        "Target": [],
+        "Bypass": []
+      }
+    },
+    {
+      "id": "bantime-bypass-default",
+      "action": "rcon",
+      "command": "rbh bantime Bypass",
+      "output": "bantime player=Bypass millis=10800000",
+      "messages": {
+        "Admin": [],
+        "Target": [],
+        "Bypass": []
+      }
+    },
+    {
+      "id": "grant-target-45",
+      "action": "rcon",
+      "command": "rbh perm Target grant lazarus.deathban.45",
+      "output": "grant lazarus.deathban.45 for Target",
+      "messages": {
+        "Admin": [],
+        "Target": [],
+        "Bypass": []
+      }
+    },
+    {
+      "id": "bantime-target-45",
+      "action": "rcon",
+      "command": "rbh bantime Target",
+      "output": "bantime player=Target millis=2700000",
+      "messages": {
+        "Admin": [],
+        "Target": [],
+        "Bypass": []
+      }
+    },
+    {
+      "id": "grant-target-90",
+      "action": "rcon",
+      "command": "rbh perm Target grant lazarus.deathban.90",
+      "output": "grant lazarus.deathban.90 for Target",
+      "messages": {
+        "Admin": [],
+        "Target": [],
+        "Bypass": []
+      }
+    },
+    {
+      "id": "bantime-target-first-rule",
+      "action": "rcon",
+      "command": "rbh bantime Target",
+      "output": "bantime player=Target millis=2700000",
+      "messages": {
+        "Admin": [],
+        "Target": [],
+        "Bypass": []
+      }
+    },
+    {
+      "id": "grant-bypass",
+      "action": "rcon",
+      "command": "rbh perm Bypass grant lazarus.deathban.bypass",
+      "output": "grant lazarus.deathban.bypass for Bypass",
+      "messages": {
+        "Admin": [],
+        "Target": [],
+        "Bypass": []
+      }
+    },
+    {
+      "id": "tp-target-safezone",
+      "action": "rcon",
+      "command": "rbh tp Target 10 4 10",
+      "output": "teleport Target 10 4 10",
+      "messages": {
+        "Admin": [],
+        "Target": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§aSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering Spawn (Non-Deathban)"
+          }
+        ],
+        "Bypass": []
+      }
+    },
+    {
+      "id": "kill-target-safezone",
+      "action": "rcon",
+      "command": "rbh kill Target",
+      "output": "killed Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ],
+        "Bypass": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-safezone-kick",
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "id": "admin-check-safezone",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/deathban check Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cTarget §r§eis not §r§cdeathbanned§r§e!",
+            "plain": "Player Target is not deathbanned!"
+          }
+        ],
+        "Target": [],
+        "Bypass": []
+      }
+    },
+    {
+      "id": "state-after-safezone",
+      "action": "state",
+      "path": "plugins/Lazarus/deathbans/deathbans.json",
+      "kind": "deathban",
+      "exists": true,
+      "empty": true,
+      "entries": [],
+      "messages": {
+        "Admin": [],
+        "Target": [],
+        "Bypass": []
+      }
+    },
+    {
+      "id": "where-target-safezone",
+      "action": "rcon",
+      "command": "rbh where Target",
+      "output": "where Target world:10.500,4.000,10.500",
+      "messages": {
+        "Admin": [],
+        "Target": [],
+        "Bypass": []
+      }
+    },
+    {
+      "id": "tp-bypass-wilderness",
+      "action": "rcon",
+      "command": "rbh tp Bypass 1100 4 1100",
+      "output": "teleport Bypass 1100 4 1100",
+      "messages": {
+        "Admin": [],
+        "Target": [],
+        "Bypass": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kill-bypass-wilderness",
+      "action": "rcon",
+      "command": "rbh kill Bypass",
+      "output": "killed Bypass",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cBypass§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Bypass[0] died."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§cBypass§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Bypass[0] died."
+          }
+        ],
+        "Bypass": [
+          {
+            "formatted": "§cBypass§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Bypass[0] died."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-bypass-kick",
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "id": "admin-check-bypass",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/deathban check Bypass",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cBypass §r§eis not §r§cdeathbanned§r§e!",
+            "plain": "Player Bypass is not deathbanned!"
+          }
+        ],
+        "Target": [],
+        "Bypass": []
+      }
+    },
+    {
+      "id": "where-bypass",
+      "action": "rcon",
+      "command": "rbh where Bypass",
+      "output": "where Bypass world:1100.500,4.000,1100.500",
+      "messages": {
+        "Admin": [],
+        "Target": [],
+        "Bypass": []
+      }
+    },
+    {
+      "id": "quit-target-respawn",
+      "action": "disconnect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Target": [],
+        "Bypass": []
+      }
+    },
+    {
+      "id": "rejoin-target-respawn",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Bypass": []
+      }
+    },
+    {
+      "id": "respawn-target-respawn",
+      "action": "rcon",
+      "command": "rbh respawn Target",
+      "output": "respawned Target",
+      "messages": {
+        "Admin": [],
+        "Target": [],
+        "Bypass": []
+      }
+    },
+    {
+      "id": "tp-target-wilderness",
+      "action": "rcon",
+      "command": "rbh tp Target 1100 4 1100",
+      "output": "teleport Target 1100 4 1100",
+      "messages": {
+        "Admin": [],
+        "Target": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ],
+        "Bypass": []
+      }
+    },
+    {
+      "id": "kill-target-wilderness",
+      "action": "rcon",
+      "command": "rbh kill Target",
+      "output": "killed Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ],
+        "Bypass": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kick-target-wilderness",
+      "action": "await-kick",
+      "player": "Target",
+      "reason": {
+        "formatted": "§eYou are §cdeathbanned §efor: §c<duration>§7. \n\n §eReason: §cTarget§8[§40§8] §7died.§e",
+        "plain": "You are deathbanned for: <duration>. \n\n Reason: Target[0] died."
+      },
+      "messages": {
+        "Admin": [],
+        "Target": [],
+        "Bypass": []
+      }
+    },
+    {
+      "id": "admin-check-wilderness",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/deathban check Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §c§lDeathban info",
+            "plain": " Deathban info"
+          },
+          {
+            "formatted": "  §ePlayer: §r§7Target",
+            "plain": "  Player: Target"
+          },
+          {
+            "formatted": "  §eDuration: §r§7<duration>",
+            "plain": "  Duration: <duration>"
+          },
+          {
+            "formatted": "  §eReason: §r§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "  Reason: Target[0] died."
+          },
+          {
+            "formatted": "  §eLocation: §r§71100, 4, 1100 (World)",
+            "plain": "  Location: 1100, 4, 1100 (World)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Bypass": []
+      }
+    },
+    {
+      "id": "state-after-wilderness",
+      "action": "state",
+      "path": "plugins/Lazarus/deathbans/deathbans.json",
+      "kind": "deathban",
+      "exists": true,
+      "empty": true,
+      "entries": [],
+      "messages": {
+        "Admin": [],
+        "Bypass": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "scenario": "deathban-disabled-config",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-target",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "tp-target",
+      "action": "rcon",
+      "command": "rbh tp Target 1100 4 1100",
+      "output": "teleport Target 1100 4 1100",
+      "messages": {
+        "Admin": [],
+        "Target": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kill-target",
+      "action": "rcon",
+      "command": "rbh kill Target",
+      "output": "killed Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-kick-window",
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "id": "admin-check-target",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/deathban check Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cTarget §r§eis not §r§cdeathbanned§r§e!",
+            "plain": "Player Target is not deathbanned!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "where-target",
+      "action": "rcon",
+      "command": "rbh where Target",
+      "output": "where Target world:1100.500,4.000,1100.500",
+      "messages": {
+        "Admin": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "state-after-kill",
+      "action": "state",
+      "path": "plugins/Lazarus/deathbans/deathbans.json",
+      "kind": "deathban",
+      "exists": true,
+      "empty": true,
+      "entries": [],
+      "messages": {
+        "Admin": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Target"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "state-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/deathbans/deathbans.json",
+      "kind": "deathban",
+      "exists": true,
+      "empty": false,
+      "entries": [],
+      "messages": {}
+    }
+  ]
+}
