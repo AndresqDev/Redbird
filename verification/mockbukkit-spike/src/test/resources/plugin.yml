@@ -1,0 +1,10 @@
+name: ProbePlugin
+version: 1.0.0
+main: me.qiooip.verification.mockbukkit.ProbePlugin
+author: Redbird
+commands:
+  probe:
+    description: Probe command
+    usage: /probe
+    aliases:
+      - prb
