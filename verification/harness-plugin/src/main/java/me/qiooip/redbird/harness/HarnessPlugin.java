@@ -545,8 +545,8 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             return;
         }
         double before = player.getHealth();
-        boolean damaged = player.damage(1000.0D);
-        sender.sendMessage("killed " + player.getName() + " before=" + before + " damage=" + damaged
+        player.damage(1000.0D);
+        sender.sendMessage("killed " + player.getName() + " before=" + before
             + " after=" + player.getHealth() + " dead=" + player.isDead());
     }
 
