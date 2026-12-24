@@ -231,6 +231,10 @@ public final class TestStaffPlayer {
         return this;
     }
 
+    public ItemStack itemInHand() {
+        return this.itemInHand;
+    }
+
     public TestStaffPlayer sneaking(boolean sneaking) {
         this.sneaking = sneaking;
         return this;
