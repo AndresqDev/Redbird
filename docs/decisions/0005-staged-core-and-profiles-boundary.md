@@ -1,6 +1,6 @@
 # ADR 0005: ciclo de vida por etapas y frontera de Profiles
 
-- Estado: aceptada, implementación en curso
+- Estado: aceptada e implementada
 - Fecha: 2026-12-24
 
 ## Contexto

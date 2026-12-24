@@ -47,6 +47,16 @@ La ejecución completa tarda alrededor de 8–9 minutos. El resultado debe ser `
 
 Resultado verificado el 2026-12-24 con el JAR de Redbird (`sha256 8a596dab...`): Paper 1.8.8 28/28, Spigot 1.7.10 28/28, total 56/56 en 512,0 s.
 
+## Suite `profiles`
+
+```bash
+node verification/scenarios/runner.js --suite profiles \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+Dorados del legado generados en la VPS (12/12 GOLDEN, 171,6 s); control del legado 12/12 PASS (198,3 s). Con el JAR de Redbird del corte de Profiles (`sha256 d5e29f8b...`): Paper 1.8.8 6/6, Spigot 1.7.10 6/6, total 12/12 PASS en 173,2 s. La regresión posterior de Kits dio 56/56 PASS en 435,9 s. `mvn test` en la VPS: 148/148.
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).

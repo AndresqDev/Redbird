@@ -24,7 +24,7 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | `verification/scenarios/kits/scenarios.js` | Definición de los 28 escenarios de Kits. |
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
 | `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
-| `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (pendientes de generar con el JAR legado en la VPS). |
+| `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
 | `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `clear`, `has`, `run`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
@@ -214,16 +214,16 @@ Notas de la suite `profiles`:
 - **Estado `profile`**: los escenarios usan `state` con `kind: "profile"` sobre `plugins/Lazarus/userdata/<offline-uuid>.json` (UUID offline calculado por `lib/fixture.js` con MD5 de `OfflinePlayer:<nombre>`). El resumen excluye `lastLocation` y timestamps; `kitDelays` solo compara claves y categorías `permanent`/`future`/`expired`, no el epoch ms exacto. No se añadió ningún normalizador nuevo a `lib/normalize.js`; el mensaje de cooldown de kit sigue usando el normalizador `<duration>` existente.
 - **Espera de expiración**: `profile-kit-delays-persistence` usa el paso explícito `wait` de 1500 ms para superar la demora de 1 s del kit `ExpireKit` antes del quit; es la única espera fija añadida y queda registrada en la traza (`action: "wait"`).
 - **GUIs excluidas**: `/settings` y `/stats` abren inventarios que el jugador simulado (`minecraft-protocol`) no inspecciona; se excluyen de la suite y se cubren mediante comandos toggle y comandos de lectura de perfil.
-- **Dorados pendientes**: `verification/scenarios/profiles/golden/` todavía no contiene trazas; deben generarse en la VPS con el JAR legado (no ejecutar `--write-golden` con el JAR refactorizado):
+- **Dorados generados**: `verification/scenarios/profiles/golden/` contiene 6 trazas por servidor (12 en total), generadas en la VPS con el JAR legado el 2026-12-24 (Paper 1.8.8 83,4 s; Spigot 1.7.10 88,2 s). La comparación de control del legado contra esos dorados dio 12/12 PASS en 198,3 s; la comparación posterior del JAR de Redbird dio 12/12 PASS en 173,2 s (Paper 84,6 s; Spigot 88,5 s). No se ejecutó `--write-golden` con el JAR refactorizado.
 
 ```bash
 node verification/scenarios/runner.js --suite profiles --list
-node verification/scenarios/runner.js --suite profiles --write-golden \
-  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+node verification/scenarios/runner.js --suite profiles \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
   --server all --scenario all --startup-timeout-ms 20000
 ```
 
-Después, comparar contra esos dorados con `--suite profiles` y el JAR legado o el refactorizado, sin `--write-golden` ni `--golden-dir`.
+La opción `--write-golden` debe usarse solo con el JAR legado cuando se agreguen escenarios nuevos; en comparación normal se omite.
 
 ## Evidencia y resultados
 
