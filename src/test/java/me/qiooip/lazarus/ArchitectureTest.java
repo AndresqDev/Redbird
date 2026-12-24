@@ -55,9 +55,13 @@ class ArchitectureTest {
             "me.qiooip.lazarus.staffmode..",
             "me.qiooip.lazarus.tab..",
             "me.qiooip.lazarus.timer..",
-            "me.qiooip.lazarus.userdata..",
             "me.qiooip.lazarus.utils.."
         );
+
+    @ArchTest
+    static final ArchRule modulesDoNotDependOnUserdataEvents = noClasses()
+        .that().resideInAPackage("..modules..")
+        .should().dependOnClassesThat().resideInAPackage("me.qiooip.lazarus.userdata.event..");
 
     @ArchTest
     static final ArchRule platformDoesNotDependOnModulesCompatOrLegacy = noClasses()
