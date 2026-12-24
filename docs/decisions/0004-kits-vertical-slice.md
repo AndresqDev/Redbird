@@ -1,6 +1,6 @@
 # ADR 0004: corte vertical de Kits
 
-- Estado: aceptada, pendiente de comparación diferencial en servidor real
+- Estado: aceptada, verificada en servidor real 1.7.10 y 1.8.8
 - Fecha: 2026-12-24
 
 ## Contexto
@@ -35,7 +35,14 @@ Todas las rarezas enumeradas en `docs/systems/kits.md` se mantienen, incluidas:
 
 ## Verificación
 
-- `mvn test`: 97 pruebas verdes, incluidas las de dominio, repositorio, comandos, módulo y arquitectura.
+- `mvn test`: 98 pruebas verdes, incluidas las de dominio, repositorio, comandos, módulo y arquitectura.
 - Reglas ArchUnit: `core` no depende de módulos/plataforma/Bukkit; dominios de módulos sin Bukkit; módulos sin `compat` ni paquetes legados; plataforma sin módulos, `compat` ni legados; paquetes nuevos sin campos estáticos mutables ni Lombok.
-- El JAR shades solo Gson y MongoDB; no incluye Bukkit, NMS, stubs ni `compat` de más allá de las clases propias del plugin.
-- La comparación diferencial en servidor real 1.7.10 y 1.8.8 se registra en `docs/testing/scenario-runner.md` y en la actualización de este ADR.
+- El JAR shades solo Gson y MongoDB; no incluye Bukkit, NMS, stubs, el paquete legado `kits` ni `compat` de más allá de las clases propias del plugin.
+- Golden master del legado: 56 trazas (28 por servidor) generadas con `Lazarus-1.4.6-baseline.jar` (`bd6e48c9...`) y dos pasadas consecutivas de comparación en verde (`56/56 PASS`) sobre el legado.
+- Comparación diferencial en la VPS Oracle con el JAR de Redbird construido desde la fuente de este corte (`sha256 8a596dabc6cb70c5a3e06089b48a2da4c89ba76b231140d6664835ccb0bf55a2`):
+  - Paper 1.8.8: 28/28 PASS, 287,4 s.
+  - PaperSpigot 1.7.10: 28/28 PASS, 224,7 s.
+  - Total: 56/56 PASS, 512,0 s, sin diferencias de traza.
+- La pasada final usó puertos libres únicos por escenario, `server-ip=127.0.0.1` y reintento acotado ante la carrera de arranque RCON de Paper 1.8.8. El escenario `kit-persistence-userdata-restart` tardó 39,4 s por un reintento de arranque; el resto se mantuvo entre 5,9 y 14,4 s.
+- Detalle del arnés, normalizador y matriz de escenarios en `docs/testing/scenario-runner.md`; ejecución pesada en `docs/testing/oracle-vps.md`.
+- Límite conocido de este corte: los escenarios cubren comandos, permisos, cooldowns, listas, kitmap, primer ingreso, persistencia, tab completion e inventarios por RCON; la edición GUI, carteles y eventos de bloque/entidad quedan pendientes de escenarios específicos.

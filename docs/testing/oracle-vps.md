@@ -15,14 +15,9 @@ Las compilaciones completas, los servidores de prueba y las pasadas de escenario
 
 ## Puertos
 
-La VPS ya usa `127.0.0.1:25575`, por lo que el checkout remoto de `verification/real_server/servers.json` usa:
+La VPS ya usa `127.0.0.1:25575`, por lo que el checkout remoto de `verification/real_server/servers.json` usa `25580` (juego) y `25585` (RCON) para `smoke.js` y `player_cli.js`. El runner de escenarios no reutiliza esos puertos: elige puertos libres únicos por plantilla y por escenario, y el fixture fija `server-ip=127.0.0.1` para que juego y RCON escuchen sólo en loopback. Las trazas doradas no incluyen puertos.
 
-- Juego: `25580`
-- RCON: `25585`
-
-Las trazas doradas no incluyen puertos, así que la comparación es independiente de este cambio local del remoto. No se debe confirmar ese cambio en Git para el entorno local.
-
-El fixture escribe `server-ip=127.0.0.1` en `server.properties` para que tanto el puerto de juego como RCON escuchen solo en loopback y no queden expuestos a escaneos de Internet durante las pruebas.
+No se debe confirmar el cambio de puertos de `servers.json` en Git para el entorno local.
 
 ## Preparación remota
 
@@ -43,12 +38,14 @@ El build remoto usa los JARs de servidor copiados desde local en `/home/andresq/
 
 ```bash
 cd ~/IdeaProjects/Redbird
-nohup node verification/scenarios/runner.js \
+node verification/scenarios/runner.js \
   --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
-  --server all --scenario all > /tmp/redbird-kits-redbird.log 2>&1 &
+  --server all --scenario all --startup-timeout-ms 20000
 ```
 
-La ejecución completa tarda alrededor de 8–9 minutos. El resultado debe ser `56/56 PASS` (28 escenarios en Paper 1.8.8 y 28 en PaperSpigot 1.7.10).
+La ejecución completa tarda alrededor de 8–9 minutos. El resultado debe ser `56/56 PASS` (28 escenarios en Paper 1.8.8 y 28 en PaperSpigot 1.7.10). El timeout de 20 s acota el costo de la carrera de arranque RCON de Paper 1.8.8, que el runner reintenta hasta tres veces.
+
+Resultado verificado el 2026-12-24 con el JAR de Redbird (`sha256 8a596dab...`): Paper 1.8.8 28/28, Spigot 1.7.10 28/28, total 56/56 en 512,0 s.
 
 ## Limpieza
 

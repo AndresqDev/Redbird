@@ -12,8 +12,9 @@ Fork of Lazarus HCF Core under a behavior-preserving architectural refactor.
 ## Status
 
 - Phase 0 complete: reproducible legacy build and real-server smoke on 1.7.10 and 1.8.8.
-- Phase 1 in progress: command, configuration and persistence inventories complete.
-- Phase 3 started: instance-scoped `Core`, pure Kits domain policies and ArchUnit rules.
+- Phase 1 complete: command, event, task, configuration, persistence and per-system inventories.
+- Phase 3 complete: instance-scoped `Core`, Kits module skeleton and ArchUnit boundary rules.
+- Phase 4 complete: Kits migrated end to end. 98 unit/architecture tests green; 28 differential scenarios pass on both Paper 1.8.8 and PaperSpigot 1.7.10 (56/56, no trace differences).
 
 ## Build and tests
 
@@ -31,8 +32,10 @@ The reproducible build needs `PEX_JAR` or the local PermissionsEx 1.23.4 path do
 - `docs/decisions/0001-refactor-rules.md`: scope, naming, no-comment rule and module rules.
 - `docs/decisions/0002-testing-stack.md` and `0003-mockbukkit-spike-result.md`: testing decisions.
 - `docs/baseline/`: toolchain, artifacts, compile repairs and verified baseline.
+- `docs/decisions/0004-kits-vertical-slice.md`: Kits migration and real-server verification evidence.
 - `docs/inventory/`: commands, configuration keys, persistence formats, events and tasks.
-- `docs/systems/`: per-system sheets, starting with `kits.md`.
+- `docs/systems/`: system sheets for kits, factions, claims, profiles, timers, economy and games.
+- `docs/testing/`: real-server harness, 28-scenario differential runner and Oracle VPS workflow.
 
 ## Refactor rules
 
