@@ -84,7 +84,6 @@ public class EnderDragon_1_7 extends EntityEnderDragon implements EnderDragon {
         this.getAttributeInstance(GenericAttributes.maxHealth).setValue(value);
     }
 
-    @Override
     protected void b(int i, int j) { }
 
     @Override
