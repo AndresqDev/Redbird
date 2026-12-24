@@ -22,6 +22,8 @@ La VPS ya usa `127.0.0.1:25575`, por lo que el checkout remoto de `verification/
 
 Las trazas doradas no incluyen puertos, así que la comparación es independiente de este cambio local del remoto. No se debe confirmar ese cambio en Git para el entorno local.
 
+El fixture escribe `server-ip=127.0.0.1` en `server.properties` para que tanto el puerto de juego como RCON escuchen solo en loopback y no queden expuestos a escaneos de Internet durante las pruebas.
+
 ## Preparación remota
 
 ```bash
