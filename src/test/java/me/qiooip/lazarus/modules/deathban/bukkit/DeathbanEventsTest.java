@@ -253,6 +253,8 @@ class DeathbanEventsTest {
         assertEquals(1, this.lives.stored(banned));
         assertFalse(this.service.isDeathBanned(banned));
         assertNull(this.service.getDeathban(banned));
+        assertTrue(this.server.asyncTasks.isEmpty());
+        assertTrue(this.repository.saved.isEmpty());
 
         AsyncPlayerPreLoginEvent third = this.loginEvent(banned);
         this.service.onAsyncPlayerPreLoginEvent(third);

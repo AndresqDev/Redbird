@@ -115,13 +115,16 @@ class DeathbanServiceTest {
 
     @Test
     void ruleParsingFailureLeavesNoListenerAndNoSave() {
+        UUID active = UUID.randomUUID();
+        this.repository.loaded.put(active, this.deathban(1, 1_500_000L, "active", "world:1,2,3"));
         this.settings.banTimesFailure = new IllegalArgumentException("bad rule");
 
         assertThrows(IllegalArgumentException.class, this::start);
         this.service.stop();
 
+        assertEquals(Collections.singletonList(1), this.server.loadedLogs);
         assertTrue(this.repository.saved.isEmpty());
-        assertTrue(this.server.loadedLogs.isEmpty() || this.repository.loaded.isEmpty());
+        assertFalse(this.service.isDeathBanned(active));
         assertTrue(this.listeners.registered.isEmpty());
         assertTrue(this.listeners.unregistered.isEmpty());
     }
