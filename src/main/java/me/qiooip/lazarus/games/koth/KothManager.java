@@ -132,7 +132,7 @@ public class KothManager implements Listener, ManagerEnabler {
         FactionsManager.getInstance().disbandFaction(koth.getFactionId(), sender);
 
         Lazarus.getInstance().getLootManager().removeLoot(koth.getName());
-        Lazarus.getInstance().getScheduleManager().removeScheduleByName(koth.getName());
+        Lazarus.getInstance().getScheduleApi().removeScheduleByName(koth.getName());
 
         this.koths.remove(koth);
 

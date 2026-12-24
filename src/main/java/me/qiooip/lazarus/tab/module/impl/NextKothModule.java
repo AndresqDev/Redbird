@@ -3,7 +3,7 @@ package me.qiooip.lazarus.tab.module.impl;
 import lombok.AllArgsConstructor;
 import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.games.koth.RunningKoth;
-import me.qiooip.lazarus.games.schedule.NextEventSchedule;
+import me.qiooip.lazarus.modules.schedule.api.ScheduledEvent;
 import me.qiooip.lazarus.tab.PlayerTab;
 import me.qiooip.lazarus.tab.module.TabModule;
 import me.qiooip.lazarus.utils.ServerUtils;
@@ -18,7 +18,7 @@ import java.util.function.Supplier;
 public class NextKothModule extends TabModule {
 
     private List<Supplier<String>> noneScheduled;
-    private List<NextKothApplyFunction<NextEventSchedule>> scheduled;
+    private List<NextKothApplyFunction<ScheduledEvent>> scheduled;
     private List<NextKothApplyFunction<RunningKoth>> runningKoth;
 
     private int oldLinesCount;
@@ -45,9 +45,9 @@ public class NextKothModule extends TabModule {
         return functions;
     }
 
-    private List<NextKothApplyFunction<NextEventSchedule>> loadScheduledFunctions(ConfigurationSection section) {
+    private List<NextKothApplyFunction<ScheduledEvent>> loadScheduledFunctions(ConfigurationSection section) {
         List<String> lines = section.getStringList("SCHEDULED");
-        List<NextKothApplyFunction<NextEventSchedule>> functions = new ArrayList<>();
+        List<NextKothApplyFunction<ScheduledEvent>> functions = new ArrayList<>();
 
         for(String line : lines) {
             if(line.contains("<startTime>")) {
@@ -113,8 +113,8 @@ public class NextKothModule extends TabModule {
                 tab.set(this.startSlot + i, this.runningKoth.get(i).applyLine(koth));
             }
         } else {
-            NextEventSchedule nextEvent = Lazarus.getInstance()
-                .getScheduleManager().getNextEventSchedule();
+            ScheduledEvent nextEvent = Lazarus.getInstance()
+                .getScheduleApi().getNextEventSchedule();
 
             if(nextEvent == null) {
                 linesCount = this.noneScheduled.size();

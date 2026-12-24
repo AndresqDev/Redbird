@@ -18,6 +18,12 @@ import me.qiooip.lazarus.compat.lazarus.LegacyProfileFactory;
 import me.qiooip.lazarus.compat.lazarus.LegacyProfileJsonCodec;
 import me.qiooip.lazarus.compat.lazarus.LegacyProfileLog;
 import me.qiooip.lazarus.compat.lazarus.LegacyProfileMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyScheduleEvents;
+import me.qiooip.lazarus.compat.lazarus.LegacyScheduleLog;
+import me.qiooip.lazarus.compat.lazarus.LegacyScheduleMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyScheduleScheduler;
+import me.qiooip.lazarus.compat.lazarus.LegacyScheduleSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyScheduledEventStarter;
 import me.qiooip.lazarus.compat.lazarus.LegacySignShopItems;
 import me.qiooip.lazarus.compat.lazarus.LegacySignShopMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacySignShopScheduler;
@@ -49,8 +55,6 @@ import me.qiooip.lazarus.games.loot.LootManager;
 import me.qiooip.lazarus.games.loot.commands.LootCommandExecutor;
 import me.qiooip.lazarus.games.mountain.MountainManager;
 import me.qiooip.lazarus.games.mountain.commands.MountainCommandExecutor;
-import me.qiooip.lazarus.games.schedule.ScheduleManager;
-import me.qiooip.lazarus.games.schedule.commands.ScheduleCommandExecutor;
 import me.qiooip.lazarus.glass.GlassManager;
 import me.qiooip.lazarus.handlers.BottleHandler;
 import me.qiooip.lazarus.handlers.InventoryHandler;
@@ -102,6 +106,9 @@ import me.qiooip.lazarus.modules.profiles.storage.JsonProfileStore;
 import me.qiooip.lazarus.modules.profiles.storage.MongoProfileStore;
 import me.qiooip.lazarus.modules.profiles.storage.ProfileStore;
 import me.qiooip.lazarus.modules.profiles.storage.SettingsCodec;
+import me.qiooip.lazarus.modules.schedule.ScheduleModule;
+import me.qiooip.lazarus.modules.schedule.api.ScheduleApi;
+import me.qiooip.lazarus.modules.schedule.storage.JsonScheduleRepository;
 import me.qiooip.lazarus.platform.bukkit.commands.BukkitCommandRegistrar;
 import me.qiooip.lazarus.platform.bukkit.events.BukkitListenerRegistrar;
 import me.qiooip.lazarus.scoreboard.ScoreboardManager;
@@ -135,6 +142,7 @@ import java.io.File;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
+import java.time.Clock;
 
 @Getter
 public class Lazarus extends JavaPlugin {
@@ -183,7 +191,7 @@ public class Lazarus extends JavaPlugin {
     private KothManager kothManager;
     private MountainManager mountainManager;
     private LootManager lootManager;
-    private ScheduleManager scheduleManager;
+    private ScheduleModule scheduleModule;
 
     private CommandManager commandManager;
     private HologramCommandExecutor hologramCommandExecutor;
@@ -195,7 +203,6 @@ public class Lazarus extends JavaPlugin {
     private KothCommandExecutor kothCommandExecutor;
     private MountainCommandExecutor mountainCommandExecutor;
     private LootCommandExecutor lootCommandExecutor;
-    private ScheduleCommandExecutor scheduleCommandExecutor;
 
     private AutoSmeltHandler autoSmeltHandler;
     private BottleHandler bottleHandler;
@@ -304,6 +311,7 @@ public class Lazarus extends JavaPlugin {
         this.disableManagers();
         this.disableGameManagers();
         this.disableCommandManagers();
+        this.core.stop();
 
         if(Datastore.DATASTORE == Datastore.MONGO) {
             this.mongoManager.disable();
@@ -332,8 +340,6 @@ public class Lazarus extends JavaPlugin {
         if(this.lunarClientManager != null) {
             this.lunarClientManager.disable();
         }
-
-        this.core.stop();
     }
 
     private void disableGameManagers() {
@@ -344,7 +350,7 @@ public class Lazarus extends JavaPlugin {
         this.kothManager.disable();
         this.mountainManager.disable();
         this.lootManager.disable();
-        this.scheduleManager.disable();
+        this.core.stop("schedule");
     }
 
     private void disableCommandManagers() {
@@ -358,7 +364,6 @@ public class Lazarus extends JavaPlugin {
         this.kothCommandExecutor.disable();
         this.mountainCommandExecutor.disable();
         this.lootCommandExecutor.disable();
-        this.scheduleCommandExecutor.disable();
     }
 
     private void beforeInit() {
@@ -441,6 +446,10 @@ public class Lazarus extends JavaPlugin {
                 this.startSignShopModule();
                 continue;
             }
+            if(field.getType() == ScheduleModule.class) {
+                this.startScheduleModule();
+                continue;
+            }
             if(!ManagerEnabler.class.isAssignableFrom(field.getType()) && field.getType().getSuperclass() != SubCommandExecutor.class) continue;
 
             field.setAccessible(true);
@@ -500,6 +509,26 @@ public class Lazarus extends JavaPlugin {
 
         this.core.register(this.signShopModule);
         this.core.start();
+    }
+
+    private void startScheduleModule() {
+        this.scheduleModule = new ScheduleModule(
+            new JsonScheduleRepository(Config.GAMES_DIR),
+            new LegacyScheduleSettings(),
+            new LegacyScheduleMessages(),
+            new LegacyScheduleEvents(new BukkitListenerRegistrar(this)),
+            new LegacyScheduledEventStarter(),
+            new LegacyScheduleScheduler(this),
+            new LegacyScheduleLog(),
+            Clock.systemUTC(),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(this.scheduleModule);
+        this.core.start();
+    }
+
+    public ScheduleApi getScheduleApi() {
+        return this.scheduleModule;
     }
 
     private void setupHandlers() throws Exception {

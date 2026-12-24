@@ -16,7 +16,6 @@ import me.qiooip.lazarus.factions.type.SystemFaction;
 import me.qiooip.lazarus.games.koth.KothData;
 import me.qiooip.lazarus.games.loot.LootData;
 import me.qiooip.lazarus.games.mountain.MountainData;
-import me.qiooip.lazarus.games.schedule.ScheduleData;
 import me.qiooip.lazarus.hologram.Hologram;
 
 import java.lang.reflect.Type;
@@ -35,8 +34,6 @@ public class GsonUtils {
     public static final Type KOTH_TYPE = new TypeToken<List<KothData>>(){}.getType();
 
     public static final Type LOOT_TYPE = new TypeToken<List<LootData>>(){}.getType();
-
-    public static final Type SCHEDULE_TYPE = new TypeToken<List<ScheduleData>>(){}.getType();
 
     public static final Type MOUNTAIN_TYPE = new TypeToken<List<MountainData>>(){}.getType();
 
