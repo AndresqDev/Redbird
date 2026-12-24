@@ -544,8 +544,10 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             sender.sendMessage("Player not online: " + args[1]);
             return;
         }
-        player.damage(1000.0D);
-        sender.sendMessage("killed " + player.getName());
+        double before = player.getHealth();
+        boolean damaged = player.damage(1000.0D);
+        sender.sendMessage("killed " + player.getName() + " before=" + before + " damage=" + damaged
+            + " after=" + player.getHealth() + " dead=" + player.isDead());
     }
 
     private void handleCanSee(CommandSender sender, String[] args) {
