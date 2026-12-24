@@ -142,14 +142,6 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         return true;
     }
 
-    @EventHandler(priority = org.bukkit.event.EventPriority.MONITOR)
-    public void onDebugDamage(org.bukkit.event.entity.EntityDamageEvent event) {
-        if (event.getEntity() instanceof Player) {
-            Bukkit.getLogger().info("HARNESS damage " + event.getEntity().getName() + " cause=" + event.getCause()
-                + " cancelled=" + event.isCancelled() + " final=" + event.getFinalDamage());
-        }
-    }
-
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent event) {
         List<PermissionAttachment> playerAttachments = this.attachments.remove(event.getPlayer().getUniqueId());
@@ -552,11 +544,29 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             sender.sendMessage("Player not online: " + args[1]);
             return;
         }
+        clearLoginInvulnerability(player);
         player.setNoDamageTicks(0);
-        double before = player.getHealth();
         player.damage(1000.0D);
-        sender.sendMessage("killed " + player.getName() + " before=" + before + " after=" + player.getHealth()
-            + " dead=" + player.isDead() + " ticks=" + player.getNoDamageTicks());
+        sender.sendMessage("killed " + player.getName());
+    }
+
+    private void clearLoginInvulnerability(Player player) {
+        try {
+            Object handle = player.getClass().getMethod("getHandle").invoke(player);
+            Class<?> type = handle.getClass();
+            while(type != null) {
+                try {
+                    java.lang.reflect.Field field = type.getDeclaredField("invulnerableTicks");
+                    field.setAccessible(true);
+                    field.setInt(handle, 0);
+                    return;
+                } catch(NoSuchFieldException error) {
+                    type = type.getSuperclass();
+                }
+            }
+        } catch(ReflectiveOperationException error) {
+            throw new IllegalStateException(error);
+        }
     }
 
     private void handleCanSee(CommandSender sender, String[] args) {
