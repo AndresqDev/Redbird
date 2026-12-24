@@ -1,0 +1,14 @@
+{
+  "name": "redbird-real-server-harness",
+  "private": true,
+  "version": "0.1.0",
+  "type": "commonjs",
+  "description": "Real-server player and RCON harness for Spigot 1.7.10 and Paper 1.8.8",
+  "scripts": {
+    "smoke": "node smoke.js",
+    "player": "node player_cli.js"
+  },
+  "dependencies": {
+    "minecraft-protocol": "1.68.0"
+  }
+}

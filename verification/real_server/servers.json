@@ -1,0 +1,24 @@
+{
+  "host": "127.0.0.1",
+  "port": 25570,
+  "rconPort": 25575,
+  "rconPassword": "redbird",
+  "javaHome": "/home/andresq/.local/toolchains/jdk8",
+  "pluginJar": "/home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar",
+  "servers": {
+    "paper-1.8.8": {
+      "dir": "/home/andresq/IdeaProjects/redbird-test-servers/paper-1.8.8",
+      "minecraftVersion": "1.8.8",
+      "protocolVersion": "1.8.8",
+      "classpathExtra": ["shims.jar"],
+      "mainClass": "org.bukkit.craftbukkit.Main"
+    },
+    "spigot-1.7.10": {
+      "dir": "/home/andresq/IdeaProjects/redbird-test-servers/spigot-1.7.10",
+      "minecraftVersion": "1.7.10",
+      "protocolVersion": "1.7",
+      "classpathExtra": [],
+      "mainClass": null
+    }
+  }
+}
