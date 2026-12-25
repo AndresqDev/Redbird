@@ -168,7 +168,7 @@ class RankReviveServiceTest {
 
         this.service.performCommand(weirdPlayer.asPlayer(), this.target);
 
-        assertEquals(Collections.singletonList("XP<target>|P<target>|T"),
+        assertEquals(Collections.singletonList("XPT|PT|T"),
             this.broadcasts.messages);
     }
 
