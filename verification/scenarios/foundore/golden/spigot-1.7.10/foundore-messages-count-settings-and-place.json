@@ -1,0 +1,597 @@
+{
+  "scenario": "foundore-messages-count-settings-and-place",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-receive",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.foundore.receive",
+      "output": "grant lazarus.foundore.receive for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "ore-1a",
+      "action": "rcon",
+      "command": "rbh setblock 1100 70 1100 DIAMOND_ORE",
+      "output": "setblock 1100 70 1100 type=DIAMOND_ORE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "ore-1b",
+      "action": "rcon",
+      "command": "rbh setblock 1101 70 1100 DIAMOND_ORE",
+      "output": "setblock 1101 70 1100 type=DIAMOND_ORE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "ore-1c",
+      "action": "rcon",
+      "command": "rbh setblock 1101 70 1101 DIAMOND_ORE",
+      "output": "setblock 1101 70 1101 type=DIAMOND_ORE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-cluster-three",
+      "action": "rcon",
+      "command": "rbh break Admin 1100 70 1100",
+      "output": "break Admin 1100 70 1100 block=DIAMOND_ORE cancelled=false after=AIR",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eAdmin §r§7has found §r§bdiamonds§r§7. [§r§c3§r§7]",
+            "plain": "[*] Admin has found diamonds. [3]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eAdmin §r§7has found §r§bdiamonds§r§7. [§r§c3§r§7]",
+            "plain": "[*] Admin has found diamonds. [3]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-foundore-off",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglefoundore",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§coff found ore §r§emessages.",
+            "plain": "You have toggled off found ore messages."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ore-2a",
+      "action": "rcon",
+      "command": "rbh setblock 1200 70 1200 DIAMOND_ORE",
+      "output": "setblock 1200 70 1200 type=DIAMOND_ORE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "ore-2b",
+      "action": "rcon",
+      "command": "rbh setblock 1201 70 1200 DIAMOND_ORE",
+      "output": "setblock 1201 70 1200 type=DIAMOND_ORE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-cluster-suppressed",
+      "action": "rcon",
+      "command": "rbh break Admin 1200 70 1200",
+      "output": "break Admin 1200 70 1200 block=DIAMOND_ORE cancelled=false after=AIR",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eAdmin §r§7has found §r§bdiamonds§r§7. [§r§c2§r§7]",
+            "plain": "[*] Admin has found diamonds. [2]"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-foundore-on",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglefoundore",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§aon §r§cfound ore §r§emessages.",
+            "plain": "You have toggled on found ore messages."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ore-3a",
+      "action": "rcon",
+      "command": "rbh setblock 1300 70 1300 DIAMOND_ORE",
+      "output": "setblock 1300 70 1300 type=DIAMOND_ORE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "ore-3b",
+      "action": "rcon",
+      "command": "rbh setblock 1301 70 1300 DIAMOND_ORE",
+      "output": "setblock 1301 70 1300 type=DIAMOND_ORE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-cluster-visible",
+      "action": "rcon",
+      "command": "rbh break Admin 1300 70 1300",
+      "output": "break Admin 1300 70 1300 block=DIAMOND_ORE cancelled=false after=AIR",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eAdmin §r§7has found §r§bdiamonds§r§7. [§r§c2§r§7]",
+            "plain": "[*] Admin has found diamonds. [2]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eAdmin §r§7has found §r§bdiamonds§r§7. [§r§c2§r§7]",
+            "plain": "[*] Admin has found diamonds. [2]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-foundore-off-for-breaker",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglefoundore",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§coff found ore §r§emessages.",
+            "plain": "You have toggled off found ore messages."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ore-4a",
+      "action": "rcon",
+      "command": "rbh setblock 1400 70 1400 DIAMOND_ORE",
+      "output": "setblock 1400 70 1400 type=DIAMOND_ORE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "ore-4b",
+      "action": "rcon",
+      "command": "rbh setblock 1401 70 1400 DIAMOND_ORE",
+      "output": "setblock 1401 70 1400 type=DIAMOND_ORE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-cluster-by-suppressed-player",
+      "action": "rcon",
+      "command": "rbh break Player 1400 70 1400",
+      "output": "break Player 1400 70 1400 block=DIAMOND_ORE cancelled=false after=AIR",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§ePlayer §r§7has found §r§bdiamonds§r§7. [§r§c2§r§7]",
+            "plain": "[*] Player has found diamonds. [2]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§ePlayer §r§7has found §r§bdiamonds§r§7. [§r§c2§r§7]",
+            "plain": "[*] Player has found diamonds. [2]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-foundore-on-final",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglefoundore",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§aon §r§cfound ore §r§emessages.",
+            "plain": "You have toggled on found ore messages."
+          }
+        ]
+      }
+    },
+    {
+      "id": "chat-toggle-foundore-off",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/chat toggle foundore",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cFound ore §r§enotifications have been §r§cdisabled§r§e!",
+            "plain": "Found ore notifications have been disabled!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "ore-5a",
+      "action": "rcon",
+      "command": "rbh setblock 1500 70 1500 DIAMOND_ORE",
+      "output": "setblock 1500 70 1500 type=DIAMOND_ORE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-single-chat-disabled",
+      "action": "rcon",
+      "command": "rbh break Admin 1500 70 1500",
+      "output": "break Admin 1500 70 1500 block=DIAMOND_ORE cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "chat-toggle-foundore-on",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/chat toggle foundore",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cFound ore §r§enotifications have been §r§aenabled§r§e!",
+            "plain": "Found ore notifications have been enabled!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "ore-6a",
+      "action": "rcon",
+      "command": "rbh setblock 1600 70 1600 DIAMOND_ORE",
+      "output": "setblock 1600 70 1600 type=DIAMOND_ORE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-single-chat-enabled",
+      "action": "rcon",
+      "command": "rbh break Admin 1600 70 1600",
+      "output": "break Admin 1600 70 1600 block=DIAMOND_ORE cancelled=false after=AIR",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eAdmin §r§7has found §r§bdiamonds§r§7. [§r§c1§r§7]",
+            "plain": "[*] Admin has found diamonds. [1]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eAdmin §r§7has found §r§bdiamonds§r§7. [§r§c1§r§7]",
+            "plain": "[*] Admin has found diamonds. [1]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "place-marked-ore",
+      "action": "rcon",
+      "command": "rbh place Admin 1700 70 1700 DIAMOND_ORE",
+      "output": "place player=Admin 1700 70 1700 material=DIAMOND_ORE cancelled=false after=DIAMOND_ORE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-placed-ore",
+      "action": "rcon",
+      "command": "rbh break Admin 1700 70 1700",
+      "output": "break Admin 1700 70 1700 block=DIAMOND_ORE cancelled=false after=AIR",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eAdmin §r§7has found §r§bdiamonds§r§7. [§r§c1§r§7]",
+            "plain": "[*] Admin has found diamonds. [1]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eAdmin §r§7has found §r§bdiamonds§r§7. [§r§c1§r§7]",
+            "plain": "[*] Admin has found diamonds. [1]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-gamemode-creative",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/gamemode 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYour gamemode has been updated to §r§ccreative§r§e.",
+            "plain": "Your gamemode has been updated to creative."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "ore-7a",
+      "action": "rcon",
+      "command": "rbh setblock 1800 70 1800 DIAMOND_ORE",
+      "output": "setblock 1800 70 1800 type=DIAMOND_ORE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-single-creative",
+      "action": "rcon",
+      "command": "rbh break Admin 1800 70 1800",
+      "output": "break Admin 1800 70 1800 block=DIAMOND_ORE cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-gamemode-survival",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/gamemode 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYour gamemode has been updated to §r§csurvival§r§e.",
+            "plain": "Your gamemode has been updated to survival."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-freeze-player",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/freeze Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer §r§ehas been frozen by §r§cAdmin§r§e.",
+            "plain": "Player has been frozen by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "                          §4§lWARNING! WARNING!                        ",
+            "plain": "                          WARNING! WARNING!                        "
+          },
+          {
+            "formatted": "                         §bYou have been §r§cFROZEN§r§b.                    ",
+            "plain": "                         You have been FROZEN.                    "
+          },
+          {
+            "formatted": "                 §bJoin our teamspeak at: §r§cts.example.com             ",
+            "plain": "                 Join our teamspeak at: ts.example.com             "
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "ore-8a",
+      "action": "rcon",
+      "command": "rbh setblock 1900 70 1900 DIAMOND_ORE",
+      "output": "setblock 1900 70 1900 type=DIAMOND_ORE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "ore-8b",
+      "action": "rcon",
+      "command": "rbh setblock 1901 70 1900 DIAMOND_ORE",
+      "output": "setblock 1901 70 1900 type=DIAMOND_ORE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-cluster-frozen-player",
+      "action": "rcon",
+      "command": "rbh break Player 1900 70 1900",
+      "output": "break Player 1900 70 1900 block=DIAMOND_ORE cancelled=true after=DIAMOND_ORE",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§ePlayer §r§7has found §r§bdiamonds§r§7. [§r§c2§r§7]",
+            "plain": "[*] Player has found diamonds. [2]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§ePlayer §r§7has found §r§bdiamonds§r§7. [§r§c2§r§7]",
+            "plain": "[*] Player has found diamonds. [2]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-unfreeze-player",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/freeze Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer §r§ehas been unfrozen by §r§cAdmin§r§e.",
+            "plain": "Player has been unfrozen by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYou have been unfrozen by §r§cAdmin§r§e.",
+            "plain": "You have been unfrozen by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
