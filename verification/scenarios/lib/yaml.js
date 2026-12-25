@@ -40,6 +40,20 @@ function overrideScalar(text, dottedPath, value) {
     const matches = fullPath.length === parts.length && parts.every((part, pathIndex) => fullPath[pathIndex] === part);
     if (matches) {
       lines[index] = `${' '.repeat(indent)}${key}: ${formatScalar(value)}`;
+      if (Array.isArray(value)) {
+        while (index + 1 < lines.length) {
+          const next = lines[index + 1];
+          const nextTrim = next.trim();
+          if (!nextTrim.startsWith('-')) {
+            break;
+          }
+          const nextIndent = next.match(/^(\s*)/)[1].length;
+          if (nextIndent < indent) {
+            break;
+          }
+          lines.splice(index + 1, 1);
+        }
+      }
       found = true;
       continue;
     }
