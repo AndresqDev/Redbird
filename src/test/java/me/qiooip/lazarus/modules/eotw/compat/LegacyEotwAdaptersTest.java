@@ -196,13 +196,12 @@ class LegacyEotwAdaptersTest {
     @Test
     void broadcastsUseConsoleAndAllPlayersAndStaffPermissionWithEmptyGuard() {
         try(TestBukkitServer server = TestBukkitServer.install()) {
-            ConsoleCommandSender console = mock(ConsoleCommandSender.class);
+            ConsoleCommandSender console = server.console();
             Player all = mock(Player.class);
             Player staff = mock(Player.class);
             Player normal = mock(Player.class);
             when(staff.hasPermission("lazarus.staff")).thenReturn(true);
             when(normal.hasPermission("lazarus.staff")).thenReturn(false);
-            when(server.server().getConsoleSender()).thenReturn(console);
             server.setOnlinePlayers(Arrays.asList(all, staff, normal));
             LegacyEotwBroadcasts broadcasts = new LegacyEotwBroadcasts();
 
