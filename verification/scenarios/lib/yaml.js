@@ -1,6 +1,9 @@
 'use strict';
 
 function formatScalar(value) {
+  if (Array.isArray(value)) {
+    return `[${value.map((entry) => formatScalar(entry)).join(', ')}]`;
+  }
   if (typeof value === 'boolean') {
     return value ? 'true' : 'false';
   }
