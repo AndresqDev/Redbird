@@ -1,0 +1,355 @@
+{
+  "scenario": "potionlimiter-default-limits-consume-and-hand-clearing",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "clear-initial",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "give-slow-one",
+      "action": "rcon",
+      "command": "rbh give Player POTION 1 8202",
+      "output": "gave Player POTION amount=1 data=8202 leftover=0",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "inventory-slow-one",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=POTION;data=8202;amount=1;name=-;enchants=-",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-slow-one",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=POTION name=-",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "consume-slow-one-allowed",
+      "action": "rcon",
+      "command": "rbh consume Player POTION 8202",
+      "output": "consume player=Player material=POTION data=8202 cancelled=false",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "inventory-after-slow-one",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=POTION;data=8202;amount=1;name=-;enchants=-",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "consume-slow-extended-denied",
+      "action": "rcon",
+      "command": "rbh consume Player POTION 8266",
+      "output": "consume player=Player material=POTION data=8266 cancelled=true",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eThis §r§cpotion effect §r§eis disabled!",
+            "plain": "This potion effect is disabled!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-extended-denied",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=0",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "clear-after-extended",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "give-slow-two",
+      "action": "rcon",
+      "command": "rbh give Player POTION 1 8234",
+      "output": "gave Player POTION amount=1 data=8234 leftover=0",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-slow-two",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=POTION name=-",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "consume-slow-two-legacy-allowed",
+      "action": "rcon",
+      "command": "rbh consume Player POTION 8234",
+      "output": "consume player=Player material=POTION data=8234 cancelled=false",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "inventory-after-slow-two",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=POTION;data=8234;amount=1;name=-;enchants=-",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "clear-after-slow-two",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "give-strength-one",
+      "action": "rcon",
+      "command": "rbh give Player POTION 1 8201",
+      "output": "gave Player POTION amount=1 data=8201 leftover=0",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-strength-one",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=POTION name=-",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "consume-strength-level-zero-denied",
+      "action": "rcon",
+      "command": "rbh consume Player POTION 8201",
+      "output": "consume player=Player material=POTION data=8201 cancelled=true",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eThis §r§cpotion effect §r§eis disabled!",
+            "plain": "This potion effect is disabled!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-strength-denied",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=0",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "clear-after-strength",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "give-water",
+      "action": "rcon",
+      "command": "rbh give Player POTION 1 0",
+      "output": "gave Player POTION amount=1 data=0 leftover=0",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-water",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=POTION name=-",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "consume-water-allowed",
+      "action": "rcon",
+      "command": "rbh consume Player POTION 0",
+      "output": "consume player=Player material=POTION data=0 cancelled=false",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "inventory-after-water",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=POTION;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "clear-after-water",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "give-poison-one",
+      "action": "rcon",
+      "command": "rbh give Player POTION 1 8196",
+      "output": "gave Player POTION amount=1 data=8196 leftover=0",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-poison-one",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=POTION name=-",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "consume-poison-one-allowed",
+      "action": "rcon",
+      "command": "rbh consume Player POTION 8196",
+      "output": "consume player=Player material=POTION data=8196 cancelled=false",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "inventory-after-poison-one",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=POTION;data=8196;amount=1;name=-;enchants=-",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "consume-poison-extended-denied",
+      "action": "rcon",
+      "command": "rbh consume Player POTION 8260",
+      "output": "consume player=Player material=POTION data=8260 cancelled=true",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eThis §r§cpotion effect §r§eis disabled!",
+            "plain": "This potion effect is disabled!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-poison-extended",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=0",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "settle",
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
