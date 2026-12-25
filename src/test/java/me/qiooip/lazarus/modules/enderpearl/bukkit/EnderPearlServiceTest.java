@@ -42,6 +42,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -78,7 +79,12 @@ class EnderPearlServiceTest {
     private Projectile pearl(Object shooter) {
         Projectile projectile = mock(Projectile.class);
         when(projectile.getType()).thenReturn(EntityType.ENDER_PEARL);
-        when(projectile.getShooter()).thenReturn(shooter);
+        if(shooter instanceof Player) {
+            when(projectile.getShooter()).thenReturn((Player) shooter);
+        } else {
+            when(projectile.getShooter()).thenReturn(
+                (org.bukkit.projectiles.ProjectileSource) shooter);
+        }
         return projectile;
     }
 
@@ -116,7 +122,7 @@ class EnderPearlServiceTest {
         this.settings.cooldownEnabled = true;
         Projectile arrow = mock(Projectile.class);
         when(arrow.getType()).thenReturn(EntityType.ARROW);
-        when(arrow.getShooter()).thenReturn(this.player);
+        doReturn(this.player).when(arrow).getShooter();
         this.service.onProjectileLaunch(new ProjectileLaunchEvent(arrow));
         assertEquals(0, this.abilities.prepareCalls);
 
@@ -298,7 +304,7 @@ class EnderPearlServiceTest {
     void hitSkipsWrongProjectileTypeAndNonPlayerShooter() {
         Projectile arrow = mock(Projectile.class);
         when(arrow.getType()).thenReturn(EntityType.ARROW);
-        when(arrow.getShooter()).thenReturn(this.player);
+        doReturn(this.player).when(arrow).getShooter();
         this.service.onProjectileHit(new ProjectileHitEvent(arrow));
 
         this.service.onProjectileHit(new ProjectileHitEvent(this.pearl("other")));
