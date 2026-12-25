@@ -1176,6 +1176,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         Skull skull = (Skull) state;
         boolean applied = skull.setOwner(owner);
         boolean persisted = false;
+        String debug = "";
         try {
             java.lang.reflect.Field profileField = skull.getClass().getDeclaredField("profile");
             profileField.setAccessible(true);
@@ -1183,12 +1184,17 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             Object tileEntity = block.getWorld().getClass()
                 .getMethod("getTileEntityAt", int.class, int.class, int.class)
                 .invoke(block.getWorld(), coordinates[0], coordinates[1], coordinates[2]);
+            debug = "profile=" + (profile == null ? "null" : profile) + " te="
+                + (tileEntity == null ? "null" : tileEntity.getClass().getName());
             if (profile != null && tileEntity != null) {
                 invokeMethod(tileEntity.getClass(), tileEntity, "setGameProfile", profile);
                 invokeMethod(tileEntity.getClass(), tileEntity, "update");
+                Object readBack = invokeMethod(tileEntity.getClass(), tileEntity, "getGameProfile");
+                debug += " readBack=" + readBack;
                 persisted = true;
             }
         } catch(ReflectiveOperationException error) {
+            debug = "error=" + error;
             persisted = false;
         }
         if (!persisted) {
@@ -1198,7 +1204,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         String refreshedOwner = refreshed instanceof Skull ? ((Skull) refreshed).getOwner() : "-";
         sender.sendMessage("skull " + coordinates[0] + " " + coordinates[1] + " " + coordinates[2]
             + " owner=" + skull.getOwner() + " applied=" + applied + " persisted=" + persisted
-            + " refreshedOwner=" + refreshedOwner);
+            + " refreshedOwner=" + refreshedOwner + " debug=" + debug);
     }
 
     private Object invokeMethod(Class<?> type, Object target, String name, Object... arguments)
