@@ -1,0 +1,429 @@
+{
+  "scenario": "rankannouncer-default-permissions-order-and-op-exclusion",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-ruby",
+      "action": "connect",
+      "player": "Ruby",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Ruby": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Ruby to §r§6HCF §r§emap 1",
+            "plain": " Welcome Ruby to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-stranger",
+      "action": "connect",
+      "player": "Stranger",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Ruby": [],
+        "Stranger": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Stranger to §r§6HCF §r§emap 1",
+            "plain": " Welcome Stranger to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-admin-supreme",
+      "action": "rcon",
+      "command": "rbh perm Admin grant lazarus.rank.announce.supreme",
+      "output": "grant lazarus.rank.announce.supreme for Admin",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Ruby": [],
+        "Stranger": []
+      }
+    },
+    {
+      "id": "grant-player-supreme",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.rank.announce.supreme",
+      "output": "grant lazarus.rank.announce.supreme for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Ruby": [],
+        "Stranger": []
+      }
+    },
+    {
+      "id": "grant-ruby-ruby",
+      "action": "rcon",
+      "command": "rbh perm Ruby grant lazarus.rank.announce.ruby",
+      "output": "grant lazarus.rank.announce.ruby for Ruby",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Ruby": [],
+        "Stranger": []
+      }
+    },
+    {
+      "id": "announce-default-ranks",
+      "action": "rcon",
+      "command": "rbh rankannounce",
+      "output": "rankannounce active=true result=sent",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§5Online donators§r§7: §r§8(§r§5Supreme§r§8) §r§dPlayer§r§7, §r§8(§r§4Ruby§r§8) §r§cRuby",
+            "plain": "Online donators: (Supreme) Player, (Ruby) Ruby"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7Want to be featured? Purchase ranks at our store and receive awesome perks.",
+            "plain": "Want to be featured? Purchase ranks at our store and receive awesome perks."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§5Online donators§r§7: §r§8(§r§5Supreme§r§8) §r§dPlayer§r§7, §r§8(§r§4Ruby§r§8) §r§cRuby",
+            "plain": "Online donators: (Supreme) Player, (Ruby) Ruby"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7Want to be featured? Purchase ranks at our store and receive awesome perks.",
+            "plain": "Want to be featured? Purchase ranks at our store and receive awesome perks."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Ruby": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§5Online donators§r§7: §r§8(§r§5Supreme§r§8) §r§dPlayer§r§7, §r§8(§r§4Ruby§r§8) §r§cRuby",
+            "plain": "Online donators: (Supreme) Player, (Ruby) Ruby"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7Want to be featured? Purchase ranks at our store and receive awesome perks.",
+            "plain": "Want to be featured? Purchase ranks at our store and receive awesome perks."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Stranger": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§5Online donators§r§7: §r§8(§r§5Supreme§r§8) §r§dPlayer§r§7, §r§8(§r§4Ruby§r§8) §r§cRuby",
+            "plain": "Online donators: (Supreme) Player, (Ruby) Ruby"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7Want to be featured? Purchase ranks at our store and receive awesome perks.",
+            "plain": "Want to be featured? Purchase ranks at our store and receive awesome perks."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "revoke-player-supreme",
+      "action": "rcon",
+      "command": "rbh perm Player revoke lazarus.rank.announce.supreme",
+      "output": "revoke lazarus.rank.announce.supreme for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Ruby": [],
+        "Stranger": []
+      }
+    },
+    {
+      "id": "announce-ruby-only-after-revoke",
+      "action": "rcon",
+      "command": "rbh rankannounce",
+      "output": "rankannounce active=true result=sent",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§5Online donators§r§7: §r§8(§r§4Ruby§r§8) §r§cRuby",
+            "plain": "Online donators: (Ruby) Ruby"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7Want to be featured? Purchase ranks at our store and receive awesome perks.",
+            "plain": "Want to be featured? Purchase ranks at our store and receive awesome perks."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§5Online donators§r§7: §r§8(§r§4Ruby§r§8) §r§cRuby",
+            "plain": "Online donators: (Ruby) Ruby"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7Want to be featured? Purchase ranks at our store and receive awesome perks.",
+            "plain": "Want to be featured? Purchase ranks at our store and receive awesome perks."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Ruby": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§5Online donators§r§7: §r§8(§r§4Ruby§r§8) §r§cRuby",
+            "plain": "Online donators: (Ruby) Ruby"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7Want to be featured? Purchase ranks at our store and receive awesome perks.",
+            "plain": "Want to be featured? Purchase ranks at our store and receive awesome perks."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Stranger": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§5Online donators§r§7: §r§8(§r§4Ruby§r§8) §r§cRuby",
+            "plain": "Online donators: (Ruby) Ruby"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7Want to be featured? Purchase ranks at our store and receive awesome perks.",
+            "plain": "Want to be featured? Purchase ranks at our store and receive awesome perks."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player",
+        "Ruby",
+        "Stranger"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
