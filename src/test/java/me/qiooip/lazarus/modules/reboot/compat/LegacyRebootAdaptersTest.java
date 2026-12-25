@@ -32,7 +32,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doAnswer;
-import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -126,7 +125,7 @@ class LegacyRebootAdaptersTest {
         field.setAccessible(true);
         Object old = field.get(null);
         try(TestBukkitServer server = TestBukkitServer.install()) {
-            Plugin plugin = mock(Plugin.class);
+            Lazarus plugin = mock(Lazarus.class);
             field.set(null, plugin);
             LegacyRebootScheduler scheduler = new LegacyRebootScheduler(plugin);
             boolean[] ran = { false, false };
@@ -154,7 +153,7 @@ class LegacyRebootAdaptersTest {
             Player first = mock(Player.class);
             Player second = mock(Player.class);
             when(server.server().getConsoleSender()).thenReturn(console);
-            doReturn(Arrays.asList(first, second)).when(server.server()).getOnlinePlayers();
+            server.setOnlinePlayers(Arrays.asList(first, second));
             LegacyRebootBroadcasts broadcasts = new LegacyRebootBroadcasts();
 
             broadcasts.send("hello");
@@ -173,7 +172,7 @@ class LegacyRebootAdaptersTest {
         try(TestBukkitServer server = TestBukkitServer.install()) {
             Player first = mock(Player.class);
             Player second = mock(Player.class);
-            doReturn(Arrays.asList(first, second)).when(server.server()).getOnlinePlayers();
+            server.setOnlinePlayers(Arrays.asList(first, second));
             LegacyRebootServer rebootServer = new LegacyRebootServer();
 
             List<Player> players = rebootServer.onlinePlayers();
@@ -195,7 +194,7 @@ class LegacyRebootAdaptersTest {
     void serverRespectsCancelledKickEventAndShutdownDelegates() {
         try(TestBukkitServer server = TestBukkitServer.install()) {
             Player player = mock(Player.class);
-            doReturn(Collections.singletonList(player)).when(server.server()).getOnlinePlayers();
+            server.setOnlinePlayers(Collections.singletonList(player));
             doAnswer(invocation -> {
                 LazarusKickEvent event = invocation.getArgument(0);
                 event.setCancelled(true);
