@@ -6,7 +6,6 @@ import me.qiooip.lazarus.handlers.DynamicEventHandler;
 import me.qiooip.lazarus.handlers.MapkitHandler;
 import me.qiooip.lazarus.handlers.MobStackHandler;
 import me.qiooip.lazarus.handlers.SpawnTeleportHandler;
-import me.qiooip.lazarus.handlers.block.AutoSmeltHandler;
 import me.qiooip.lazarus.handlers.block.CrowbarHandler;
 import me.qiooip.lazarus.handlers.block.SubclaimHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
@@ -47,7 +46,6 @@ public class HandlerManager implements ManagerEnabler {
     public HandlerManager() {
         this.handlers = new ArrayList<>();
 
-        this.handlers.add(new AutoSmeltHandler());
         this.handlers.add(new ChatHandler());
         this.handlers.add(new CombatLoggerHandler());
         this.handlers.add(new CombatTagHandler());

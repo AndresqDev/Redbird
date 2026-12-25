@@ -52,6 +52,12 @@ import me.qiooip.lazarus.compat.lazarus.LegacyLogoutMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyLogoutServer;
 import me.qiooip.lazarus.compat.lazarus.LegacyLogoutSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyLogoutTimers;
+import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltDrops;
+import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltExperience;
+import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltItems;
+import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltRandom;
+import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltSotw;
+import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltStatistics;
 import me.qiooip.lazarus.compat.lazarus.LegacyReclaimBroadcasts;
 import me.qiooip.lazarus.compat.lazarus.LegacyReclaimChatPrefix;
 import me.qiooip.lazarus.compat.lazarus.LegacyReclaimDispatcher;
@@ -230,6 +236,8 @@ import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
 import me.qiooip.lazarus.modules.leaderboard.storage.JsonLeaderboardRepository;
 import me.qiooip.lazarus.modules.stats.StatsModule;
 import me.qiooip.lazarus.modules.logout.LogoutModule;
+import me.qiooip.lazarus.modules.autosmelt.AutoSmeltModule;
+import me.qiooip.lazarus.modules.autosmelt.api.AutoSmeltApi;
 import me.qiooip.lazarus.modules.reclaim.ReclaimModule;
 import me.qiooip.lazarus.modules.reclaim.api.ReclaimApi;
 import me.qiooip.lazarus.modules.purge.PurgeModule;
@@ -279,7 +287,6 @@ import me.qiooip.lazarus.modules.mountain.storage.JsonMountainRepository;
 import me.qiooip.lazarus.glass.GlassManager;
 import me.qiooip.lazarus.handlers.MapkitHandler;
 import me.qiooip.lazarus.handlers.SpawnTeleportHandler;
-import me.qiooip.lazarus.handlers.block.AutoSmeltHandler;
 import me.qiooip.lazarus.handlers.block.CrowbarHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
@@ -414,6 +421,7 @@ public class Lazarus extends JavaPlugin {
     private CobwebRemoverModule cobwebRemoverModule;
     private PurgeModule purgeModule;
     private ReclaimModule reclaimModule;
+    private AutoSmeltModule autoSmeltModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -439,7 +447,7 @@ public class Lazarus extends JavaPlugin {
     private CommandManager commandManager;
     private FactionsCommandExecutor factionsCommandExecutor;
 
-    private AutoSmeltHandler autoSmeltHandler;
+    private AutoSmeltApi autoSmeltHandler;
     private BottleApi bottleHandler;
     private BottleModule bottleModule;
     private CombatLoggerHandler combatLoggerHandler;
@@ -589,6 +597,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("cobwebremover");
         this.core.stop("purge");
         this.core.stop("reclaim");
+        this.core.stop("autosmelt");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -744,6 +753,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == ReclaimModule.class) {
                 this.startReclaimModule();
+                continue;
+            }
+            if(field.getType() == AutoSmeltModule.class) {
+                this.startAutoSmeltModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1084,6 +1097,22 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.filterModule = module;
         this.filterHandler = module;
+    }
+
+    private void startAutoSmeltModule() {
+        AutoSmeltModule module = new AutoSmeltModule(
+            new LegacyAutoSmeltRandom(),
+            new LegacyAutoSmeltItems(),
+            new LegacyAutoSmeltDrops(),
+            new LegacyAutoSmeltStatistics(),
+            new LegacyAutoSmeltExperience(),
+            new LegacyAutoSmeltSotw(),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.autoSmeltModule = module;
+        this.autoSmeltHandler = module;
     }
 
     private void startReclaimModule() {
