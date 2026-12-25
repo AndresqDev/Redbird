@@ -71,7 +71,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit|portal|spawn|entitycount|vehicle>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit|portal|spawn|entitycount|vehicle|stack|living|killliving>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -124,6 +124,18 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("vehicle")) {
             handleVehicle(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("stack")) {
+            handleStack(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("living")) {
+            handleLiving(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("killliving")) {
+            handleKillLiving(sender, args);
             return true;
         }
         if (args[0].equalsIgnoreCase("staffstate")) {
@@ -1718,6 +1730,130 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         sender.sendMessage("entitycount player=" + player.getName() + " type=" + type.name()
             + " count=" + count);
+    }
+
+    private void handleStack(CommandSender sender, String[] args) {
+        if (args.length < 5) {
+            sender.sendMessage("Usage: /rbh stack <type> <x> <y> <z>");
+            return;
+        }
+        EntityType type;
+        try {
+            type = EntityType.valueOf(args[1].toUpperCase(java.util.Locale.ROOT));
+        } catch (IllegalArgumentException error) {
+            sender.sendMessage("Unknown entity type: " + args[1]);
+            return;
+        }
+        int[] coordinates = new int[3];
+        try {
+            coordinates[0] = Integer.parseInt(args[2]);
+            coordinates[1] = Integer.parseInt(args[3]);
+            coordinates[2] = Integer.parseInt(args[4]);
+        } catch (NumberFormatException error) {
+            sender.sendMessage("Invalid coordinates");
+            return;
+        }
+        World world = Bukkit.getWorld("world");
+        if (world == null) {
+            sender.sendMessage("World not found: world");
+            return;
+        }
+        Location location = new Location(world, coordinates[0] + 0.5D, coordinates[1],
+            coordinates[2] + 0.5D);
+        Entity spawned = world.spawnEntity(location, type);
+        if (!(spawned instanceof org.bukkit.entity.LivingEntity)) {
+            if (spawned != null) {
+                spawned.remove();
+            }
+            sender.sendMessage("stack type=" + type.name() + " living=false");
+            return;
+        }
+        org.bukkit.event.entity.CreatureSpawnEvent event =
+            new org.bukkit.event.entity.CreatureSpawnEvent(
+                (org.bukkit.entity.LivingEntity) spawned,
+                org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.NATURAL);
+        Bukkit.getPluginManager().callEvent(event);
+        sender.sendMessage("stack type=" + type.name() + " cancelled=" + event.isCancelled()
+            + " spawnedAlive=" + !spawned.isDead());
+    }
+
+    private void handleLiving(CommandSender sender, String[] args) {
+        if (args.length < 3) {
+            sender.sendMessage("Usage: /rbh living <player> <radius>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        double radius;
+        try {
+            radius = Double.parseDouble(args[2]);
+        } catch (NumberFormatException error) {
+            sender.sendMessage("Invalid radius: " + args[2]);
+            return;
+        }
+        List<String> lines = new ArrayList<>();
+        for (Entity entity : player.getNearbyEntities(radius, radius, radius)) {
+            if (!(entity instanceof org.bukkit.entity.LivingEntity)) {
+                continue;
+            }
+            String name = entity.getCustomName() == null ? "-" : escapeText(entity.getCustomName());
+            lines.add("living type=" + entity.getType().name() + ";name=" + name
+                + ";visible=" + entity.isCustomNameVisible() + ";dead=" + entity.isDead());
+        }
+        Collections.sort(lines);
+        sender.sendMessage("living player=" + player.getName() + " count=" + lines.size());
+        for (String line : lines) {
+            sender.sendMessage(line);
+        }
+    }
+
+    private void handleKillLiving(CommandSender sender, String[] args) {
+        if (args.length < 4) {
+            sender.sendMessage("Usage: /rbh killliving <player> <radius> <type>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        double radius;
+        try {
+            radius = Double.parseDouble(args[2]);
+        } catch (NumberFormatException error) {
+            sender.sendMessage("Invalid radius: " + args[2]);
+            return;
+        }
+        EntityType type;
+        try {
+            type = EntityType.valueOf(args[3].toUpperCase(java.util.Locale.ROOT));
+        } catch (IllegalArgumentException error) {
+            sender.sendMessage("Unknown entity type: " + args[3]);
+            return;
+        }
+        org.bukkit.entity.LivingEntity target = null;
+        for (Entity entity : player.getNearbyEntities(radius, radius, radius)) {
+            if (!(entity instanceof org.bukkit.entity.LivingEntity)) {
+                continue;
+            }
+            if (entity.getType() != type || entity.isDead()) {
+                continue;
+            }
+            if (target == null || entity.getEntityId() < target.getEntityId()) {
+                target = (org.bukkit.entity.LivingEntity) entity;
+            }
+        }
+        if (target == null) {
+            sender.sendMessage("killliving type=" + type.name() + " found=false");
+            return;
+        }
+        int id = target.getEntityId();
+        target.damage(1000.0D);
+        sender.sendMessage("killliving type=" + type.name() + " found=true id=" + id
+            + " dead=" + target.isDead());
     }
 
     private void handleVehicle(CommandSender sender, String[] args) {

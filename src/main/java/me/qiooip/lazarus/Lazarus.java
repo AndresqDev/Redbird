@@ -190,6 +190,9 @@ import me.qiooip.lazarus.compat.lazarus.LegacyMinecartElevatorMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyMinecartElevatorScheduler;
 import me.qiooip.lazarus.compat.lazarus.LegacyMinecartElevatorSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyMinecartElevatorTimers;
+import me.qiooip.lazarus.compat.lazarus.LegacyMobStackLoggers;
+import me.qiooip.lazarus.compat.lazarus.LegacyMobStackSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyMobStackWorlds;
 import me.qiooip.lazarus.compat.lazarus.LegacyFilterMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyBlockedCommandsMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyBlockedCommandsSettings;
@@ -357,6 +360,7 @@ import me.qiooip.lazarus.modules.messaging.api.MessagingApi;
 import me.qiooip.lazarus.modules.endportal.EndPortalModule;
 import me.qiooip.lazarus.modules.entitylimiter.EntityLimiterModule;
 import me.qiooip.lazarus.modules.minecartelevator.MinecartElevatorModule;
+import me.qiooip.lazarus.modules.mobstack.MobStackModule;
 import me.qiooip.lazarus.modules.filter.FilterModule;
 import me.qiooip.lazarus.modules.filter.api.FilterApi;
 import me.qiooip.lazarus.modules.blockedcommands.BlockedCommandsModule;
@@ -536,6 +540,7 @@ public class Lazarus extends JavaPlugin {
     private MinecartElevatorModule minecartElevatorModule;
     private HandlerManager handlerManager;
     private KitmapModule kitmapModule;
+    private MobStackModule mobStackModule;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
     private HologramApi hologramManager;
@@ -726,6 +731,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("entitylimiter");
         this.core.stop("minecartelevator");
         this.core.stop("kitmap");
+        this.core.stop("mobstack");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -957,6 +963,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == KitmapModule.class) {
                 this.startKitmapModule();
+                continue;
+            }
+            if(field.getType() == MobStackModule.class) {
+                this.startMobStackModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1313,6 +1323,18 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.autoSmeltModule = module;
         this.autoSmeltHandler = module;
+    }
+
+    private void startMobStackModule() {
+        MobStackModule module = new MobStackModule(
+            new LegacyMobStackSettings(),
+            new LegacyMobStackLoggers(),
+            new LegacyMobStackWorlds(),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.mobStackModule = module;
     }
 
     private void startKitmapModule() {

@@ -3,7 +3,6 @@ package me.qiooip.lazarus.handlers.manager;
 import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.handlers.DynamicEventHandler;
-import me.qiooip.lazarus.handlers.MobStackHandler;
 import me.qiooip.lazarus.handlers.block.SubclaimHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
@@ -39,7 +38,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new SotwHandler());
         this.handlers.add(new SubclaimHandler());
 
-        if(Config.MOB_STACK_ENABLED) this.handlers.add(new MobStackHandler());
         if(Config.ONLINE_RANK_ANNOUNCER_ENABLED) this.handlers.add(new RankAnnouncerHandler());
 
         this.handlers.stream().filter(handler -> handler instanceof Listener).forEach(handler ->
