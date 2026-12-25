@@ -48,6 +48,9 @@ import me.qiooip.lazarus.compat.lazarus.LegacyStatsInventories;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffChatBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffChatFormatter;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffChatMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyFreezeAttackers;
 import me.qiooip.lazarus.compat.lazarus.LegacyFreezeBroadcasts;
 import me.qiooip.lazarus.compat.lazarus.LegacyFreezeEffects;
@@ -157,6 +160,8 @@ import me.qiooip.lazarus.modules.leaderboard.LeaderboardModule;
 import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
 import me.qiooip.lazarus.modules.leaderboard.storage.JsonLeaderboardRepository;
 import me.qiooip.lazarus.modules.stats.StatsModule;
+import me.qiooip.lazarus.modules.staffchat.StaffChatModule;
+import me.qiooip.lazarus.modules.staffchat.api.StaffChatApi;
 import me.qiooip.lazarus.modules.freeze.FreezeModule;
 import me.qiooip.lazarus.modules.freeze.api.FreezeApi;
 import me.qiooip.lazarus.modules.notes.NotesModule;
@@ -198,7 +203,6 @@ import me.qiooip.lazarus.handlers.rank.ReclaimHandler;
 import me.qiooip.lazarus.handlers.salvage.SalvageHandler;
 import me.qiooip.lazarus.handlers.settings.SettingsHandler;
 import me.qiooip.lazarus.handlers.staff.RebootHandler;
-import me.qiooip.lazarus.handlers.staff.StaffChatHandler;
 import me.qiooip.lazarus.handlers.timer.EotwHandler;
 import me.qiooip.lazarus.handlers.timer.PurgeHandler;
 import me.qiooip.lazarus.handlers.timer.SotwHandler;
@@ -359,7 +363,8 @@ public class Lazarus extends JavaPlugin {
     private SettingsHandler settingsHandler;
     private SotwHandler sotwHandler;
     private SpawnTeleportHandler spawnTeleportHandler;
-    private StaffChatHandler staffChatHandler;
+    private StaffChatApi staffChatHandler;
+    private StaffChatModule staffChatModule;
     private StatsApi statsHandler;
     private StatsModule statsModule;
     private WarpsApi warpsHandler;
@@ -463,6 +468,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("warps");
         this.core.stop("notes");
         this.core.stop("freeze");
+        this.core.stop("staffchat");
         this.glassManager.disable();
         this.core.stop("restore");
         this.core.stop("kits");
@@ -626,6 +632,10 @@ public class Lazarus extends JavaPlugin {
                 this.startFreezeModule();
                 continue;
             }
+            if(field.getType() == StaffChatModule.class) {
+                this.startStaffChatModule();
+                continue;
+            }
             if(field.getType() == DtcModule.class) {
                 this.startDtcModule();
                 continue;
@@ -779,6 +789,20 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.freezeModule = module;
         this.freezeHandler = module;
+    }
+
+    private void startStaffChatModule() {
+        StaffChatModule module = new StaffChatModule(
+            new LegacyStaffChatMessages(),
+            new LegacyStaffChatBroadcasts(),
+            new LegacyStaffChatFormatter(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.staffChatModule = module;
+        this.staffChatHandler = module;
     }
 
     private void startDeathbanModule() {

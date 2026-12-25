@@ -46,7 +46,6 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new SetReclaimCommand());
         this.commands.add(new SetSlotsCommand());
         this.commands.add(new SetSpawnCommand());
-        this.commands.add(new StaffChatCommand());
         this.commands.add(new StaffScoreboardCommand());
         this.commands.add(new TimerCommand());
         this.commands.add(new ViewDistanceCommand());
