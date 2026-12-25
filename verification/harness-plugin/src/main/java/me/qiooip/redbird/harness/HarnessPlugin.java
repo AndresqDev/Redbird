@@ -21,11 +21,17 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.block.SignChangeEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
+import org.bukkit.event.inventory.ClickType;
+import org.bukkit.event.inventory.InventoryAction;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.InventoryView;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.permissions.PermissionAttachment;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -54,7 +60,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|sign|interact|break|place|hold|openinv|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|attack|block|setblock|signlines|holo>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|place|hold|openinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|attack|block|setblock|signlines|holo>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -151,6 +157,14 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("give")) {
             handleGive(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("armor")) {
+            handleArmor(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("click")) {
+            handleClick(sender, args);
             return true;
         }
         if (args[0].equalsIgnoreCase("sign")) {
@@ -390,6 +404,84 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         player.updateInventory();
         sender.sendMessage("gave " + player.getName() + " " + material.name() + " amount=" + amount
             + " data=" + data + " leftover=" + leftoverAmount);
+    }
+
+    private void handleArmor(CommandSender sender, String[] args) {
+        if (args.length < 4) {
+            sender.sendMessage("Usage: /rbh armor <player> <slot> <material>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        int slot;
+        try {
+            slot = Integer.parseInt(args[2]);
+        } catch (NumberFormatException error) {
+            sender.sendMessage("Invalid armor slot: " + args[2]);
+            return;
+        }
+        if (slot < 0 || slot > 3) {
+            sender.sendMessage("Invalid armor slot: " + args[2]);
+            return;
+        }
+        Material material = parseMaterial(args[3]);
+        if (material == null) {
+            sender.sendMessage("Unknown material: " + args[3]);
+            return;
+        }
+        PlayerInventory inventory = player.getInventory();
+        ItemStack[] armor = inventory.getArmorContents();
+        ItemStack[] updated = new ItemStack[4];
+        if (armor != null) {
+            System.arraycopy(armor, 0, updated, 0, Math.min(armor.length, updated.length));
+        }
+        updated[slot] = material == Material.AIR ? null : new ItemStack(material);
+        inventory.setArmorContents(updated);
+        player.updateInventory();
+        sender.sendMessage("armor " + player.getName() + " slot=" + slot + " type=" + material.name());
+    }
+
+    private void handleClick(CommandSender sender, String[] args) {
+        if (args.length < 3) {
+            sender.sendMessage("Usage: /rbh click <player> <slot|outside>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        if (args[2].equalsIgnoreCase("outside")) {
+            InventoryView view = player.getOpenInventory();
+            InventoryClickEvent event = new InventoryClickEvent(view, InventoryType.SlotType.OUTSIDE,
+                InventoryView.OUTSIDE, ClickType.LEFT, InventoryAction.PICKUP_ALL);
+            Bukkit.getPluginManager().callEvent(event);
+            sender.sendMessage("click " + player.getName() + " slot=outside slotType=OUTSIDE cancelled="
+                + event.isCancelled() + " item=- name=-");
+            return;
+        }
+        int slot;
+        try {
+            slot = Integer.parseInt(args[2]);
+        } catch (NumberFormatException error) {
+            sender.sendMessage("Invalid slot: " + args[2]);
+            return;
+        }
+        InventoryView view = player.getOpenInventory();
+        InventoryClickEvent event = new InventoryClickEvent(view, InventoryType.SlotType.CONTAINER,
+            slot, ClickType.LEFT, InventoryAction.PICKUP_ALL);
+        Bukkit.getPluginManager().callEvent(event);
+        ItemStack item = event.getCurrentItem();
+        String material = item == null ? "-" : item.getType().name();
+        String displayName = "-";
+        if (item != null && item.getItemMeta() != null && item.getItemMeta().hasDisplayName()) {
+            displayName = escapeText(item.getItemMeta().getDisplayName());
+        }
+        sender.sendMessage("click " + player.getName() + " slot=" + slot + " slotType=CONTAINER cancelled="
+            + event.isCancelled() + " item=" + material + " name=" + displayName);
     }
 
     private void handleSign(CommandSender sender, String[] args) {

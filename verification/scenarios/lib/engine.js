@@ -134,6 +134,21 @@ function summarizeMountainJson(text) {
   }).sort((left, right) => Number(left.id) - Number(right.id));
 }
 
+function summarizeRestoreJson(text) {
+  const trimmed = String(text == null ? '' : text).trim();
+  if (trimmed.length === 0) {
+    return null;
+  }
+  const parsed = JSON.parse(trimmed);
+  if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error('restore file is not an object');
+  }
+  return {
+    contentsLength: typeof parsed.contents === 'string' ? parsed.contents.length : -1,
+    armorLength: typeof parsed.armor === 'string' ? parsed.armor.length : -1
+  };
+}
+
 function summarizeDtcJson(text) {
   const trimmed = String(text == null ? '' : text).trim();
   if (trimmed.length === 0) {
@@ -604,6 +619,15 @@ class ScenarioEngine {
         result.exists = exists;
         result.empty = exists ? text.trim().length === 0 : true;
         result.entries = summarizeMountainJson(text);
+      } else if (step.kind === 'restore') {
+        const fullPath = path.join(this.runtimeDir, step.path);
+        const exists = fs.existsSync(fullPath);
+        const text = exists ? fs.readFileSync(fullPath, 'utf8') : '';
+        result.path = step.path;
+        result.kind = step.kind;
+        result.exists = exists;
+        result.empty = exists ? text.trim().length === 0 : true;
+        result.restore = exists && text.trim().length > 0 ? summarizeRestoreJson(text) : null;
       } else if (step.kind === 'dtc') {
         const fullPath = path.join(this.runtimeDir, step.path);
         const exists = fs.existsSync(fullPath);
