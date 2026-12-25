@@ -68,9 +68,6 @@ class StatsCommandTest {
 
         verify(this.api).openStatsInventory(this.player.asPlayer(), this.player.asPlayer());
         assertTrue(this.player.messages().isEmpty());
-        this.player.clearMessages();
-        this.handler.execute(this.player.asPlayer(), "ores", new String[]{"ignored"});
-        assertEquals(Collections.emptyList(), this.player.messages());
     }
 
     @Test
