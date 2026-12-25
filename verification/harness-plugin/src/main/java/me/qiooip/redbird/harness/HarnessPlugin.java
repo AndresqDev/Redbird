@@ -1071,17 +1071,15 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         LivingEntity target = null;
         double bestDistance = Double.MAX_VALUE;
-        for (World world : Bukkit.getWorlds()) {
-            for (Entity entity : world.getEntities()) {
-                if (entity.getType() != EntityType.ENDER_DRAGON) continue;
-                if (!(entity instanceof LivingEntity)) continue;
-                if (entity.isDead()) continue;
-                double distance = entity.getLocation().distanceSquared(attacker.getLocation());
-                if (target == null || distance < bestDistance
-                    || (distance == bestDistance && entity.getEntityId() < target.getEntityId())) {
-                    target = (LivingEntity) entity;
-                    bestDistance = distance;
-                }
+        for (Entity entity : attacker.getWorld().getEntities()) {
+            if (entity.getType() != EntityType.ENDER_DRAGON) continue;
+            if (!(entity instanceof LivingEntity)) continue;
+            if (entity.isDead()) continue;
+            double distance = entity.getLocation().distanceSquared(attacker.getLocation());
+            if (target == null || distance < bestDistance
+                || (distance == bestDistance && entity.getEntityId() < target.getEntityId())) {
+                target = (LivingEntity) entity;
+                bestDistance = distance;
             }
         }
         if (target == null) {
