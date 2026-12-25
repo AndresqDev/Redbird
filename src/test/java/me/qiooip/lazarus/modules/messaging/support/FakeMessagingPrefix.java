@@ -17,6 +17,6 @@ public final class FakeMessagingPrefix implements MessagingPrefix {
     public String prefix(Player player) {
         String name = player.getName();
         this.calls.add(name);
-        return this.prefixes.getOrDefault(name, "R:" + name);
+        return this.prefixes.getOrDefault(name, "");
     }
 }

@@ -116,7 +116,7 @@ class MessagingModuleTest {
         assertEquals(ToggleSoundsCommandHandler.class, this.commands.registrations.get(4).handler.getClass());
 
         module.sendMessage(sender.asPlayer(), target.asPlayer(), "hello");
-        assertEquals("TO R:Target: hello", sender.messages().get(0));
+        assertEquals("TO Target: hello", sender.messages().get(0));
         module.toggleSocialSpy(target.asPlayer());
         assertTrue(module.isSocialSpying(target.asPlayer()));
         module.toggleSocialSpy(target.asPlayer());

@@ -193,7 +193,7 @@ class MessagingServiceTest {
 
         this.service.sendMessage(this.sender.asPlayer(), this.target.asPlayer(), "hello");
 
-        assertEquals(Collections.singletonList("TO R:Target: hello"), this.sender.messages());
+        assertEquals(Collections.singletonList("TO Target: hello"), this.sender.messages());
         assertTrue(this.target.messages().isEmpty());
         assertTrue(this.target.sounds().isEmpty());
 
@@ -208,13 +208,13 @@ class MessagingServiceTest {
 
         this.service.sendMessage(this.sender.asPlayer(), this.target.asPlayer(), "quiet");
 
-        assertEquals(Collections.singletonList("TO R:Target: quiet"), this.sender.messages());
-        assertEquals(Collections.singletonList("FROM R:Player: quiet"), this.target.messages());
+        assertEquals(Collections.singletonList("TO Target: quiet"), this.sender.messages());
+        assertEquals(Collections.singletonList("FROM Player: quiet"), this.target.messages());
         assertTrue(this.target.sounds().isEmpty());
 
         this.service.sendReplyMessage(this.target.asPlayer(), "reply");
-        assertEquals("TO R:Player: reply", this.target.messages().get(1));
-        assertEquals("FROM R:Target: reply", this.sender.messages().get(1));
+        assertEquals("TO Player: reply", this.target.messages().get(1));
+        assertEquals("FROM Target: reply", this.sender.messages().get(1));
     }
 
     @Test
