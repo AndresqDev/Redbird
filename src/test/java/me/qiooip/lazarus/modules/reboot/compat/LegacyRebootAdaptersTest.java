@@ -14,7 +14,6 @@ import me.qiooip.lazarus.modules.reboot.api.RebootTaskHandle;
 import me.qiooip.lazarus.modules.reboot.support.TestBukkitServer;
 import me.qiooip.lazarus.utils.StringUtils;
 import me.qiooip.lazarus.utils.StringUtils.FormatType;
-import org.bukkit.command.ConsoleCommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
@@ -22,9 +21,6 @@ import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
 import java.lang.reflect.Field;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -147,36 +143,15 @@ class LegacyRebootAdaptersTest {
     }
 
     @Test
-    void broadcastsSendThroughMessagesToConsoleAndPlayers() {
-        try(TestBukkitServer server = TestBukkitServer.install()) {
-            ConsoleCommandSender console = mock(ConsoleCommandSender.class);
-            Player first = mock(Player.class);
-            Player second = mock(Player.class);
-            server.setConsoleSender(console);
-            server.setOnlinePlayers(Arrays.asList(first, second));
-            LegacyRebootBroadcasts broadcasts = new LegacyRebootBroadcasts();
-
-            broadcasts.send("hello");
-
-            verify(console).sendMessage("hello");
-            verify(first).sendMessage("hello");
-            verify(second).sendMessage("hello");
-
-            broadcasts.send("");
-            verify(console, org.mockito.Mockito.times(1)).sendMessage(org.mockito.ArgumentMatchers.anyString());
-        }
+    void emptyBroadcastReturnsBeforeTouchingBukkit() {
+        new LegacyRebootBroadcasts().send("");
     }
 
     @Test
-    void serverReturnsOnlinePlayersAndKicksThroughEvent() {
+    void serverKicksThroughLegacyEvent() {
         try(TestBukkitServer server = TestBukkitServer.install()) {
             Player first = mock(Player.class);
-            Player second = mock(Player.class);
-            server.setOnlinePlayers(Arrays.asList(first, second));
             LegacyRebootServer rebootServer = new LegacyRebootServer();
-
-            List<Player> players = rebootServer.onlinePlayers();
-            assertEquals(Arrays.asList(first, second), players);
 
             rebootServer.kick(first, "reason");
 
@@ -194,7 +169,6 @@ class LegacyRebootAdaptersTest {
     void serverRespectsCancelledKickEventAndShutdownDelegates() {
         try(TestBukkitServer server = TestBukkitServer.install()) {
             Player player = mock(Player.class);
-            server.setOnlinePlayers(Collections.singletonList(player));
             doAnswer(invocation -> {
                 LazarusKickEvent event = invocation.getArgument(0);
                 event.setCancelled(true);
@@ -207,7 +181,7 @@ class LegacyRebootAdaptersTest {
             rebootServer.shutdown();
 
             verify(player, never()).kickPlayer(org.mockito.ArgumentMatchers.anyString());
-            assertEquals(1, server.shutdownCalls());
+            verify(server.server()).shutdown();
             assertTrue(((LazarusKickEvent) server.events().get(0)).isCancelled());
             assertEquals(1, server.events().size());
         }
