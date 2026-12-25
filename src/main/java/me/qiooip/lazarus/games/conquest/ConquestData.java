@@ -17,7 +17,7 @@ public class ConquestData {
 
     private Map<ZoneType, Cuboid> cuboids;
 
-    ConquestData() {
+    public ConquestData() {
         this.cuboids = new EnumMap<>(ZoneType.class);
         Stream.of(ZoneType.values()).forEach(type -> this.cuboids.put(type, null));
     }

@@ -44,7 +44,6 @@ class ArchitectureTest {
             "me.qiooip.lazarus.deathban.event..",
             "me.qiooip.lazarus.economy..",
             "me.qiooip.lazarus.factions..",
-            "me.qiooip.lazarus.games.conquest..",
             "me.qiooip.lazarus.games.dragon..",
             "me.qiooip.lazarus.games.dtc.event..",
             "me.qiooip.lazarus.games.king.event..",
@@ -69,6 +68,14 @@ class ArchitectureTest {
         .should().dependOnClassesThat().resideInAnyPackage(
             "me.qiooip.lazarus.games.koth.commands..",
             "me.qiooip.lazarus.games.koth.listener.."
+        );
+
+    @ArchTest
+    static final ArchRule modulesDoNotDependOnConquestLegacyImplementation = noClasses()
+        .that().resideInAPackage("..modules..")
+        .should().dependOnClassesThat().resideInAnyPackage(
+            "me.qiooip.lazarus.games.conquest.commands..",
+            "me.qiooip.lazarus.games.conquest.listener.."
         );
 
     @ArchTest

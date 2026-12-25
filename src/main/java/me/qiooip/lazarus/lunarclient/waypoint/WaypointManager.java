@@ -17,10 +17,10 @@ import me.qiooip.lazarus.factions.event.FactionUnfocusedEvent;
 import me.qiooip.lazarus.factions.event.PlayerJoinFactionEvent;
 import me.qiooip.lazarus.factions.event.PlayerLeaveFactionEvent;
 import me.qiooip.lazarus.factions.type.PlayerFaction;
-import me.qiooip.lazarus.games.conquest.ConquestManager;
 import me.qiooip.lazarus.games.conquest.RunningConquest;
 import me.qiooip.lazarus.games.conquest.event.ConquestStartEvent;
 import me.qiooip.lazarus.games.conquest.event.ConquestStopEvent;
+import me.qiooip.lazarus.modules.conquest.api.ConquestApi;
 import me.qiooip.lazarus.modules.dtc.api.DtcApi;
 import me.qiooip.lazarus.games.dtc.event.DtcStartEvent;
 import me.qiooip.lazarus.games.dtc.event.DtcStopEvent;
@@ -303,7 +303,7 @@ public class WaypointManager implements Listener {
             case CONQUEST_BLUE:
             case CONQUEST_GREEN:
             case CONQUEST_YELLOW: {
-                ConquestManager conquestManager = Lazarus.getInstance().getConquestManager();
+                ConquestApi conquestManager = Lazarus.getInstance().getConquestManager();
 
                 if(conquestManager.isActive()) {
                     RunningConquest runningConquest = conquestManager.getRunningConquest();

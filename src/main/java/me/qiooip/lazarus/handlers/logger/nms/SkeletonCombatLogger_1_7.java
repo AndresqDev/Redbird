@@ -6,7 +6,7 @@ import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.config.Language;
 import me.qiooip.lazarus.factions.FactionsManager;
 import me.qiooip.lazarus.factions.type.PlayerFaction;
-import me.qiooip.lazarus.games.conquest.ConquestManager;
+import me.qiooip.lazarus.modules.conquest.api.ConquestApi;
 import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
 import me.qiooip.lazarus.handlers.logger.CombatLogger;
 import me.qiooip.lazarus.timer.TimerManager;
@@ -269,10 +269,10 @@ public class SkeletonCombatLogger_1_7 extends EntitySkeleton implements CombatLo
         if(faction != null) {
             faction.onDeath(this.player);
 
-            ConquestManager conquestManager = Lazarus.getInstance().getConquestManager();
+            ConquestApi conquestManager = Lazarus.getInstance().getConquestManager();
 
             if(conquestManager.isActive()) {
-                conquestManager.onDeath(this.player, faction);
+                conquestManager.onDeath(this.player);
             }
         }
 

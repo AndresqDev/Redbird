@@ -37,7 +37,7 @@ public class RunningConquest extends BukkitRunnable {
 
     private final AtomicBoolean running;
 
-    RunningConquest(ConquestData conquest, LootData loot, int time) {
+    public RunningConquest(ConquestData conquest, LootData loot, int time) {
         this.conquest = conquest;
         this.loot = loot;
 
@@ -80,7 +80,7 @@ public class RunningConquest extends BukkitRunnable {
         return this.setPoints(faction, this.getPoints(faction) + amount);
     }
 
-    void removePoints(PlayerFaction faction, int amount) {
+    public void removePoints(PlayerFaction faction, int amount) {
         this.setPoints(faction, this.getPoints(faction) - amount);
     }
 
@@ -102,7 +102,7 @@ public class RunningConquest extends BukkitRunnable {
         .CONQUEST_STARTED_CAPPING.replace("<zone>", type.getName()));
     }
 
-    void onPlayerEnterCapzone(Player player, ZoneType type) {
+    public void onPlayerEnterCapzone(Player player, ZoneType type) {
         if(Lazarus.getInstance().getStaffModeManager().isInStaffModeOrVanished(player)) return;
 
         PlayerFaction faction = FactionsManager.getInstance().getPlayerFaction(player);
@@ -117,7 +117,7 @@ public class RunningConquest extends BukkitRunnable {
         capzone.addPlayer(player);
     }
 
-    void onPlayerLeaveCapzone(Player player, ZoneType type) {
+    public void onPlayerLeaveCapzone(Player player, ZoneType type) {
         if(FactionsManager.getInstance().getPlayerFaction(player) == null) return;
 
         Capzone capzone = this.capzones.get(type);

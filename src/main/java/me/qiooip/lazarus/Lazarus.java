@@ -22,6 +22,15 @@ import me.qiooip.lazarus.compat.lazarus.LegacyDtcMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyDtcRewards;
 import me.qiooip.lazarus.compat.lazarus.LegacyDtcSelection;
 import me.qiooip.lazarus.compat.lazarus.LegacyDtcSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyConquestBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyConquestEvents;
+import me.qiooip.lazarus.compat.lazarus.LegacyConquestFactions;
+import me.qiooip.lazarus.compat.lazarus.LegacyConquestFormatter;
+import me.qiooip.lazarus.compat.lazarus.LegacyConquestJsonCodec;
+import me.qiooip.lazarus.compat.lazarus.LegacyConquestMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyConquestSelection;
+import me.qiooip.lazarus.compat.lazarus.LegacyConquestSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyConquestSigns;
 import me.qiooip.lazarus.compat.lazarus.LegacyMountainBroadcasts;
 import me.qiooip.lazarus.compat.lazarus.LegacyMountainClaims;
 import me.qiooip.lazarus.compat.lazarus.LegacyMountainFormatter;
@@ -107,10 +116,11 @@ import me.qiooip.lazarus.database.impl.MongoFactionsManager;
 import me.qiooip.lazarus.factions.FactionsManager;
 import me.qiooip.lazarus.factions.claim.ClaimManager;
 import me.qiooip.lazarus.factions.commands.FactionsCommandExecutor;
-import me.qiooip.lazarus.games.conquest.ConquestManager;
-import me.qiooip.lazarus.games.conquest.commands.ConquestCommandExecutor;
 import me.qiooip.lazarus.games.dragon.EnderDragonManager;
 import me.qiooip.lazarus.games.dragon.commands.EnderDragonCommandExecutor;
+import me.qiooip.lazarus.modules.conquest.ConquestModule;
+import me.qiooip.lazarus.modules.conquest.api.ConquestApi;
+import me.qiooip.lazarus.modules.conquest.storage.JsonConquestRepository;
 import me.qiooip.lazarus.modules.dtc.DtcModule;
 import me.qiooip.lazarus.modules.dtc.api.DtcApi;
 import me.qiooip.lazarus.modules.dtc.storage.JsonDtcRepository;
@@ -264,7 +274,8 @@ public class Lazarus extends JavaPlugin {
     private HologramApi hologramManager;
     private HologramModule hologramModule;
 
-    private ConquestManager conquestManager;
+    private ConquestApi conquestManager;
+    private ConquestModule conquestModule;
     private EnderDragonManager enderDragonManager;
     private DtcApi dtcManager;
     private DtcModule dtcModule;
@@ -279,7 +290,6 @@ public class Lazarus extends JavaPlugin {
     private ScheduleModule scheduleModule;
 
     private CommandManager commandManager;
-    private ConquestCommandExecutor conquestCommandExecutor;
     private EnderDragonCommandExecutor enderDragonCommandExecutor;
     private FactionsCommandExecutor factionsCommandExecutor;
 
@@ -421,7 +431,7 @@ public class Lazarus extends JavaPlugin {
     }
 
     private void disableGameManagers() {
-        this.conquestManager.disable();
+        this.core.stop("conquest");
         this.enderDragonManager.disable();
         this.core.stop("dtc");
         this.core.stop("king");
@@ -433,7 +443,6 @@ public class Lazarus extends JavaPlugin {
 
     private void disableCommandManagers() {
         this.commandManager.disable();
-        this.conquestCommandExecutor.disable();
         this.enderDragonCommandExecutor.disable();
         this.factionsCommandExecutor.disable();
     }
@@ -542,6 +551,10 @@ public class Lazarus extends JavaPlugin {
                 this.startScheduleModule();
                 continue;
             }
+            if(field.getType() == ConquestModule.class) {
+                this.startConquestModule();
+                continue;
+            }
             if(field.getType() == DtcModule.class) {
                 this.startDtcModule();
                 continue;
@@ -573,6 +586,28 @@ public class Lazarus extends JavaPlugin {
         if(Config.LUNAR_CLIENT_API_ENABLED && Bukkit.getPluginManager().isPluginEnabled("LunarClient-API")) {
             this.lunarClientManager = new LunarClientManager();
         }
+    }
+
+    private void startConquestModule() {
+        BukkitListenerRegistrar listenerRegistrar = new BukkitListenerRegistrar(this);
+        ConquestModule module = new ConquestModule(
+            new JsonConquestRepository(new File(Config.GAMES_DIR, "conquest.json"), new LegacyConquestJsonCodec()),
+            new LegacyConquestSettings(),
+            new LegacyConquestMessages(),
+            new LegacyConquestBroadcasts(),
+            new LegacyConquestFormatter(),
+            new LegacyConquestFactions(),
+            new LegacyConquestEvents(listenerRegistrar),
+            new LegacyConquestSelection(),
+            new LegacyConquestSigns(),
+            () -> this.lootManager,
+            listenerRegistrar,
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.conquestModule = module;
+        this.conquestManager = module;
     }
 
     private void startDeathbanModule() {
