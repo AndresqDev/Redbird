@@ -235,7 +235,7 @@ node verification/scenarios/runner.js --suite notes \
   --server all --scenario all --startup-timeout-ms 20000
 ```
 
-El arnés `RedbirdHarness` debe recompilarse en la VPS (`mvn -q -B -f verification/harness-plugin/pom.xml package`) antes de correr la suite. Dorados, control legado, Redbird y `mvn test`: pendientes de la pasada en curso.
+El arnés `RedbirdHarness` debe recompilarse en la VPS (`mvn -q -B -f verification/harness-plugin/pom.xml package`) antes de correr la suite. Dorados del legado: 4/4 GOLDEN (Paper 42,1 s, Spigot 44,9 s, total 86,9 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 85,8 s (Paper 42,3 s, Spigot 43,6 s). Redbird con el JAR del corte (`sha256 e46a3880dd3d06f1b29ca779d5937cb1b1a354767803be9468d69e97d124d8b3`): 4/4 PASS en 85,5 s (Paper 41,9 s, Spigot 43,7 s). `mvn test` en la VPS: 990/990 (24 nuevas de Notes).
 
 ## Limpieza
 

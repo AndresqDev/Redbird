@@ -854,8 +854,8 @@ La suite `verification/scenarios/notes/scenarios.js` contiene 2 escenarios centr
 Notas de la suite `notes`:
 
 - **Arnés y motor**: sin cambios; se usan chats, `rbh perm` y RCON existentes. La difusión al entrar se captura en los mensajes de Admin (op con `lazarus.staff`) y los comandos RCON ejercitan `add/check/remove`.
-- **Resultados VPS y formato confirmado**: pendiente de la pasada en curso.
-- **Estado de dorados**: pendiente de cierre en la VPS. Comandos:
+- **Resultados VPS y formato confirmado**: 4 dorados del legado generados sin diferencias entre servidores (Paper 42,1 s; Spigot 44,9 s; total 86,9 s; `cross-server-diffs: []`). Control del legado: 4/4 PASS (Paper 42,3 s; Spigot 43,6 s; total 85,8 s). Redbird: 4/4 PASS (Paper 41,9 s; Spigot 43,7 s; total 85,5 s).
+- **Estado de dorados**: 4 dorados versionados en `verification/scenarios/notes/golden/` (2 por servidor). Comandos:
 
 ```bash
 node verification/scenarios/runner.js --suite notes --list
