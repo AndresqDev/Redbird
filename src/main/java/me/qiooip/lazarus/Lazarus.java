@@ -27,6 +27,11 @@ import me.qiooip.lazarus.compat.lazarus.LegacyCombatLoggerMetadata;
 import me.qiooip.lazarus.compat.lazarus.LegacyCombatLoggerProtections;
 import me.qiooip.lazarus.compat.lazarus.LegacyCombatLoggers;
 import me.qiooip.lazarus.compat.lazarus.LegacyConquestBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyEnderPearlAbilities;
+import me.qiooip.lazarus.compat.lazarus.LegacyEnderPearlMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyEnderPearlSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyEnderPearlTags;
+import me.qiooip.lazarus.compat.lazarus.LegacyEnderPearlTimers;
 import me.qiooip.lazarus.compat.lazarus.LegacyConquestEvents;
 import me.qiooip.lazarus.compat.lazarus.LegacyConquestFactions;
 import me.qiooip.lazarus.compat.lazarus.LegacyConquestFormatter;
@@ -400,6 +405,7 @@ import me.qiooip.lazarus.modules.warps.api.WarpsApi;
 import me.qiooip.lazarus.modules.combatlogger.CombatLoggerModule;
 import me.qiooip.lazarus.modules.combatlogger.api.CombatLoggerApi;
 import me.qiooip.lazarus.modules.dtc.DtcModule;
+import me.qiooip.lazarus.modules.enderpearl.EnderPearlModule;
 import me.qiooip.lazarus.modules.eotw.EotwModule;
 import me.qiooip.lazarus.modules.eotw.api.EotwApi;
 import me.qiooip.lazarus.modules.dtc.api.DtcApi;
@@ -562,6 +568,7 @@ public class Lazarus extends JavaPlugin {
     private EntityLimiterModule entityLimiterModule;
     private MinecartElevatorModule minecartElevatorModule;
     private CombatLoggerModule combatLoggerModule;
+    private EnderPearlModule enderPearlModule;
     private HandlerManager handlerManager;
     private KitmapModule kitmapModule;
     private MobStackModule mobStackModule;
@@ -719,6 +726,7 @@ public class Lazarus extends JavaPlugin {
     private void disableManagers() {
         this.core.stop("deathban");
         this.core.stop("combatlogger");
+        this.core.stop("enderpearl");
         this.handlerManager.disable();
         this.core.stop("leaderboard");
         this.core.stop("stats");
@@ -1004,6 +1012,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == CombatLoggerModule.class) {
                 this.startCombatLoggerModule();
+                continue;
+            }
+            if(field.getType() == EnderPearlModule.class) {
+                this.startEnderPearlModule();
                 continue;
             }
             if(field.getType() == EotwModule.class) {
@@ -1413,6 +1425,20 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.eotwModule = module;
         this.eotwHandler = module;
+    }
+
+    private void startEnderPearlModule() {
+        EnderPearlModule module = new EnderPearlModule(
+            new LegacyEnderPearlSettings(),
+            new LegacyEnderPearlTimers(),
+            new LegacyEnderPearlAbilities(),
+            new LegacyEnderPearlTags(),
+            new LegacyEnderPearlMessages(),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.enderPearlModule = module;
     }
 
     private void startMobStackModule() {

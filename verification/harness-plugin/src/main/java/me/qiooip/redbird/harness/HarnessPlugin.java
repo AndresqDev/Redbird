@@ -73,7 +73,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|console|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit|portal|spawn|entitycount|vehicle|stack|living|killliving|rankannounce|eotw|eotwstart|health>");
+            sender.sendMessage("Usage: /rbh <perm|run|console|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit|portal|spawn|entitycount|vehicle|stack|living|killliving|rankannounce|eotw|eotwstart|health|pearl>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -158,6 +158,10 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("health")) {
             handleHealth(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("pearl")) {
+            handlePearl(sender, args);
             return true;
         }
         if (args[0].equalsIgnoreCase("staffstate")) {
@@ -1185,6 +1189,87 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         target.setNoDamageTicks(0);
         target.damage(1000.0D, attacker);
         sender.sendMessage("attack attacker=" + attacker.getName() + " target=" + target.getName());
+    }
+
+    private void handlePearl(CommandSender sender, String[] args) {
+        if (args.length < 3) {
+            sender.sendMessage("Usage: /rbh pearl <player> <launch|hit|state> [normal|fake|fast] [refund]");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        String mode = args[2].toLowerCase(Locale.ROOT);
+        if (mode.equals("state")) {
+            try {
+                Object timerManager = Class.forName("me.qiooip.lazarus.timer.TimerManager")
+                    .getMethod("getInstance").invoke(null);
+                Object timer = invokeNoArg(timerManager, "getEnderPearlTimer");
+                boolean active = (Boolean) timer.getClass()
+                    .getMethod("isActive", Player.class).invoke(timer, player);
+                int pearls = 0;
+                for (ItemStack item : player.getInventory().getContents()) {
+                    if (item != null && item.getType() == Material.ENDER_PEARL) {
+                        pearls += item.getAmount();
+                    }
+                }
+                sender.sendMessage("pearl state timer=" + active
+                    + " refundTag=" + player.hasMetadata("enderpearlRefund")
+                    + " pearls=" + pearls);
+            } catch(Exception error) {
+                sender.sendMessage("pearl error=" + error.getClass().getSimpleName());
+            }
+            return;
+        }
+        if (!mode.equals("launch") && !mode.equals("hit")) {
+            sender.sendMessage("Unknown pearl mode: " + mode);
+            return;
+        }
+        Location location = player.getLocation().clone().add(0.0D, 1.5D, 0.0D);
+        Entity entity = player.getWorld().spawnEntity(location, EntityType.ENDER_PEARL);
+        if (!(entity instanceof org.bukkit.entity.Projectile)) {
+            entity.remove();
+            sender.sendMessage("pearl error=not-projectile");
+            return;
+        }
+        org.bukkit.entity.Projectile pearl = (org.bukkit.entity.Projectile) entity;
+        pearl.setShooter((LivingEntity) player);
+        if (mode.equals("launch")) {
+            org.bukkit.event.entity.ProjectileLaunchEvent event =
+                new org.bukkit.event.entity.ProjectileLaunchEvent(pearl);
+            Bukkit.getPluginManager().callEvent(event);
+            pearl.remove();
+            sender.sendMessage("pearl launch cancelled=" + event.isCancelled());
+            return;
+        }
+        String type = args.length >= 4 ? args[3].toLowerCase(Locale.ROOT) : "normal";
+        boolean refund = args.length >= 5 && args[4].equalsIgnoreCase("refund");
+        if (refund) {
+            try {
+                Object plugin = lazarusInstance();
+                player.setMetadata("enderpearlRefund",
+                    new org.bukkit.metadata.FixedMetadataValue(
+                        (org.bukkit.plugin.Plugin) plugin, Boolean.TRUE));
+            } catch(ReflectiveOperationException error) {
+                pearl.remove();
+                sender.sendMessage("pearl error=" + error.getClass().getSimpleName());
+                return;
+            }
+        }
+        if (type.equals("fake")) {
+            pearl.setMetadata("fakePearl",
+                new org.bukkit.metadata.FixedMetadataValue(this, Boolean.TRUE));
+        } else if (type.equals("fast")) {
+            pearl.setMetadata("fastPearl",
+                new org.bukkit.metadata.FixedMetadataValue(this, Boolean.TRUE));
+        }
+        org.bukkit.event.entity.ProjectileHitEvent hit =
+            new org.bukkit.event.entity.ProjectileHitEvent(pearl);
+        Bukkit.getPluginManager().callEvent(hit);
+        pearl.remove();
+        sender.sendMessage("pearl hit type=" + type + " refund=" + refund);
     }
 
     private void handleHealth(CommandSender sender, String[] args) {
