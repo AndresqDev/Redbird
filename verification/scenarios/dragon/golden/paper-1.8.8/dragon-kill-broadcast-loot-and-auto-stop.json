@@ -1,0 +1,422 @@
+{
+  "scenario": "dragon-kill-broadcast-loot-and-auto-stop",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "ENDER_DRAGON.HEALTH": 10,
+    "ENDER_DRAGON.NAME": "&5&lArena Dragon",
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "LOOT.DEFAULT_REWARD_AMOUNT": 1,
+    "LOOT.RANDOMIZE_REWARDS": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "load-spawn-chunk",
+      "action": "rcon",
+      "command": "rbh tp Admin 1100 4 1100",
+      "output": "teleport Admin 1100 4 1100",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "move-admin-away",
+      "action": "rcon",
+      "command": "rbh tp Admin 900 4 900",
+      "output": "teleport Admin 900 4 900",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eLeaving §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Wilderness (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Warzone (Deathban)"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-start",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dragon start",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          },
+          {
+            "formatted": "§0█████████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§0█████████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§0█████████   §r§5§lEnder Dragon",
+            "plain": "█████████   Ender Dragon"
+          },
+          {
+            "formatted": "§d█§r§5█§r§d█§r§0███§r§d█§r§5█§r§d█   §r§7has been started",
+            "plain": "█████████   has been started"
+          },
+          {
+            "formatted": "§0█████████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§0█████████   §r§eLocation:",
+            "plain": "█████████   Location:"
+          },
+          {
+            "formatted": "§0█████████   §r§7* World 1100, 1100",
+            "plain": "█████████   * World 1100, 1100"
+          },
+          {
+            "formatted": "§0██§r§d████§r§5█§r§0██",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§0█████████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          },
+          {
+            "formatted": "§0█████████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§0█████████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§0█████████   §r§5§lEnder Dragon",
+            "plain": "█████████   Ender Dragon"
+          },
+          {
+            "formatted": "§d█§r§5█§r§d█§r§0███§r§d█§r§5█§r§d█   §r§7has been started",
+            "plain": "█████████   has been started"
+          },
+          {
+            "formatted": "§0█████████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§0█████████   §r§eLocation:",
+            "plain": "█████████   Location:"
+          },
+          {
+            "formatted": "§0█████████   §r§7* World 1100, 1100",
+            "plain": "█████████   * World 1100, 1100"
+          },
+          {
+            "formatted": "§0██§r§d████§r§5█§r§0██",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§0█████████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-entity-spawn",
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "id": "dragon-hit",
+      "action": "rcon",
+      "command": "rbh dragonhit Player 1000",
+      "output": "dragonhit target=ENDER_DRAGON",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          },
+          {
+            "formatted": "§0█████████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§0█████████   §r§5§lEnder Dragon §r§7has been killed by:",
+            "plain": "█████████   Ender Dragon has been killed by:"
+          },
+          {
+            "formatted": "§0█████████   §r§7* §r§aPlayer",
+            "plain": "█████████   * Player"
+          },
+          {
+            "formatted": "§d█§r§5█§r§d█§r§0███§r§d█§r§5█§r§d█",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§0█████████   §r§eTop damagers:",
+            "plain": "█████████   Top damagers:"
+          },
+          {
+            "formatted": "§0█████████   §r§7§l* §r§bPlayer§r§7: §r§c1000 damage dealt",
+            "plain": "█████████   * Player: 1000 damage dealt"
+          },
+          {
+            "formatted": "§0█████████   ",
+            "plain": "█████████   "
+          },
+          {
+            "formatted": "§0██§r§d████§r§5█§r§0██   ",
+            "plain": "█████████   "
+          },
+          {
+            "formatted": "§0█████████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          },
+          {
+            "formatted": "§0█████████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§0█████████   §r§5§lEnder Dragon §r§7has been killed by:",
+            "plain": "█████████   Ender Dragon has been killed by:"
+          },
+          {
+            "formatted": "§0█████████   §r§7* §r§aPlayer",
+            "plain": "█████████   * Player"
+          },
+          {
+            "formatted": "§d█§r§5█§r§d█§r§0███§r§d█§r§5█§r§d█",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§0█████████   §r§eTop damagers:",
+            "plain": "█████████   Top damagers:"
+          },
+          {
+            "formatted": "§0█████████   §r§7§l* §r§bPlayer§r§7: §r§c1000 damage dealt",
+            "plain": "█████████   * Player: 1000 damage dealt"
+          },
+          {
+            "formatted": "§0█████████   ",
+            "plain": "█████████   "
+          },
+          {
+            "formatted": "§0██§r§d████§r§5█§r§0██   ",
+            "plain": "█████████   "
+          },
+          {
+            "formatted": "§0█████████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-loot-reward",
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "id": "inventory-player-after-kill",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=COOKIE;data=0;amount=1;name=§cDefault loot (Please change);enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-stop-not-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dragon stop",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§5EnderDragon §r§devent is not running!",
+            "plain": "[Dragon] EnderDragon event is not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-info-after-kill",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dragon info",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§3§m  §r§8§m                                             §r§3§m  ",
+            "plain": "                                                 "
+          },
+          {
+            "formatted": " §5§lEnderDragon info:",
+            "plain": " EnderDragon info:"
+          },
+          {
+            "formatted": " §7* §r§dDragon max health§r§7: 10",
+            "plain": " * Dragon max health: 10"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7* §r§dDragon spawn location§r§7:",
+            "plain": " * Dragon spawn location:"
+          },
+          {
+            "formatted": "     §71100, 10, 1100 (World)",
+            "plain": "     1100, 10, 1100 (World)"
+          },
+          {
+            "formatted": "§3§m  §r§8§m                                             §r§3§m  ",
+            "plain": "                                                 "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

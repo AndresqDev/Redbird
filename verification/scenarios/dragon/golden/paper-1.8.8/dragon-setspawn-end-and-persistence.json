@@ -1,0 +1,340 @@
+{
+  "scenario": "dragon-setspawn-end-and-persistence",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-info-before-setspawn",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dragon info",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§3§m  §r§8§m                                             §r§3§m  ",
+            "plain": "                                                 "
+          },
+          {
+            "formatted": " §5§lEnderDragon info:",
+            "plain": " EnderDragon info:"
+          },
+          {
+            "formatted": " §7* §r§dDragon max health§r§7: 600",
+            "plain": " * Dragon max health: 600"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7* §r§dDragon spawn location§r§7:",
+            "plain": " * Dragon spawn location:"
+          },
+          {
+            "formatted": "     §7Not set",
+            "plain": "     Not set"
+          },
+          {
+            "formatted": "§3§m  §r§8§m                                             §r§3§m  ",
+            "plain": "                                                 "
+          }
+        ]
+      }
+    },
+    {
+      "id": "teleport-to-end",
+      "action": "rcon",
+      "command": "rbh world Admin world_the_end 0 100 0",
+      "output": "world Admin world_the_end 0.5 100.0 0.5",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "admin-setspawn",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dragon setspawn",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§5EnderDragon §r§dspawn point set to §r§b0, 100, 0§r§e.",
+            "plain": "[Dragon] EnderDragon spawn point set to 0, 100, 0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-info-after-setspawn",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dragon info",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§3§m  §r§8§m                                             §r§3§m  ",
+            "plain": "                                                 "
+          },
+          {
+            "formatted": " §5§lEnderDragon info:",
+            "plain": " EnderDragon info:"
+          },
+          {
+            "formatted": " §7* §r§dDragon max health§r§7: 600",
+            "plain": " * Dragon max health: 600"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7* §r§dDragon spawn location§r§7:",
+            "plain": " * Dragon spawn location:"
+          },
+          {
+            "formatted": "     §70, 100, 0 (End)",
+            "plain": "     0, 100, 0 (End)"
+          },
+          {
+            "formatted": "§3§m  §r§8§m                                             §r§3§m  ",
+            "plain": "                                                 "
+          }
+        ]
+      }
+    },
+    {
+      "id": "move-admin-away",
+      "action": "rcon",
+      "command": "rbh world Admin world_the_end 100 100 100",
+      "output": "world Admin world_the_end 100.5 100.0 100.5",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "admin-start",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dragon start",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          },
+          {
+            "formatted": "§0█████████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§0█████████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§0█████████   §r§5§lEnder Dragon",
+            "plain": "█████████   Ender Dragon"
+          },
+          {
+            "formatted": "§d█§r§5█§r§d█§r§0███§r§d█§r§5█§r§d█   §r§7has been started",
+            "plain": "█████████   has been started"
+          },
+          {
+            "formatted": "§0█████████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§0█████████   §r§eLocation:",
+            "plain": "█████████   Location:"
+          },
+          {
+            "formatted": "§0█████████   §r§7* End 0, 0",
+            "plain": "█████████   * End 0, 0"
+          },
+          {
+            "formatted": "§0██§r§d████§r§5█§r§0██",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§0█████████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-start",
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "id": "admin-stop",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dragon stop",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§5EnderDragon §r§devent has been stopped!",
+            "plain": "[Dragon] EnderDragon event has been stopped!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "rejoin-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-info-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dragon info",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§3§m  §r§8§m                                             §r§3§m  ",
+            "plain": "                                                 "
+          },
+          {
+            "formatted": " §5§lEnderDragon info:",
+            "plain": " EnderDragon info:"
+          },
+          {
+            "formatted": " §7* §r§dDragon max health§r§7: 600",
+            "plain": " * Dragon max health: 600"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7* §r§dDragon spawn location§r§7:",
+            "plain": " * Dragon spawn location:"
+          },
+          {
+            "formatted": "     §70, 100, 0 (End)",
+            "plain": "     0, 100, 0 (End)"
+          },
+          {
+            "formatted": "§3§m  §r§8§m                                             §r§3§m  ",
+            "plain": "                                                 "
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

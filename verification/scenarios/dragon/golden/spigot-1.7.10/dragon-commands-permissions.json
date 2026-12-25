@@ -1,0 +1,867 @@
+{
+  "scenario": "dragon-commands-permissions",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dragon",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §5§lEnderDragon Help",
+            "plain": " EnderDragon Help"
+          },
+          {
+            "formatted": "  §d/dragon info §r§f- §r§7Print ender dragon info",
+            "plain": "  /dragon info - Print ender dragon info"
+          },
+          {
+            "formatted": "  §d/dragon loot §r§f- §r§7View ender dragon loot",
+            "plain": "  /dragon loot - View ender dragon loot"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dragon",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §5§lEnderDragon Help",
+            "plain": " EnderDragon Help"
+          },
+          {
+            "formatted": "  §d/dragon start §r§f- §r§7Start ender dragon event",
+            "plain": "  /dragon start - Start ender dragon event"
+          },
+          {
+            "formatted": "  §d/dragon stop §r§f- §r§7Stop ender dragon event",
+            "plain": "  /dragon stop - Stop ender dragon event"
+          },
+          {
+            "formatted": "  §d/dragon tp §r§f- §r§7Teleport to ender dragon",
+            "plain": "  /dragon tp - Teleport to ender dragon"
+          },
+          {
+            "formatted": "  §d/dragon info §r§f- §r§7Print ender dragon info",
+            "plain": "  /dragon info - Print ender dragon info"
+          },
+          {
+            "formatted": "  §d/dragon loot §r§f- §r§7View ender dragon loot",
+            "plain": "  /dragon loot - View ender dragon loot"
+          },
+          {
+            "formatted": "  §d/dragon setspawn §r§f- §r§7Set ender dragon spawn point",
+            "plain": "  /dragon setspawn - Set ender dragon spawn point"
+          },
+          {
+            "formatted": "  §d/dragon sethealth <amount> §r§f- §r§7Set dragon's health",
+            "plain": "  /dragon sethealth <amount> - Set dragon's health"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-usage-alias",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/enderdragon",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §5§lEnderDragon Help",
+            "plain": " EnderDragon Help"
+          },
+          {
+            "formatted": "  §d/dragon start §r§f- §r§7Start ender dragon event",
+            "plain": "  /dragon start - Start ender dragon event"
+          },
+          {
+            "formatted": "  §d/dragon stop §r§f- §r§7Stop ender dragon event",
+            "plain": "  /dragon stop - Stop ender dragon event"
+          },
+          {
+            "formatted": "  §d/dragon tp §r§f- §r§7Teleport to ender dragon",
+            "plain": "  /dragon tp - Teleport to ender dragon"
+          },
+          {
+            "formatted": "  §d/dragon info §r§f- §r§7Print ender dragon info",
+            "plain": "  /dragon info - Print ender dragon info"
+          },
+          {
+            "formatted": "  §d/dragon loot §r§f- §r§7View ender dragon loot",
+            "plain": "  /dragon loot - View ender dragon loot"
+          },
+          {
+            "formatted": "  §d/dragon setspawn §r§f- §r§7Set ender dragon spawn point",
+            "plain": "  /dragon setspawn - Set ender dragon spawn point"
+          },
+          {
+            "formatted": "  §d/dragon sethealth <amount> §r§f- §r§7Set dragon's health",
+            "plain": "  /dragon sethealth <amount> - Set dragon's health"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-unknown",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dragon bogus extra",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§eCommand §r§cbogus §r§ecould not be found!",
+            "plain": "[Dragon] Command bogus could not be found!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-info",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dragon info",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§3§m  §r§8§m                                             §r§3§m  ",
+            "plain": "                                                 "
+          },
+          {
+            "formatted": " §5§lEnderDragon info:",
+            "plain": " EnderDragon info:"
+          },
+          {
+            "formatted": " §7* §r§dDragon max health§r§7: 600",
+            "plain": " * Dragon max health: 600"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7* §r§dDragon spawn location§r§7:",
+            "plain": " * Dragon spawn location:"
+          },
+          {
+            "formatted": "     §7Not set",
+            "plain": "     Not set"
+          },
+          {
+            "formatted": "§3§m  §r§8§m                                             §r§3§m  ",
+            "plain": "                                                 "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-info",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dragon info extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§3§m  §r§8§m                                             §r§3§m  ",
+            "plain": "                                                 "
+          },
+          {
+            "formatted": " §5§lEnderDragon info:",
+            "plain": " EnderDragon info:"
+          },
+          {
+            "formatted": " §7* §r§dDragon max health§r§7: 600",
+            "plain": " * Dragon max health: 600"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7* §r§dDragon spawn location§r§7:",
+            "plain": " * Dragon spawn location:"
+          },
+          {
+            "formatted": "     §7Not set",
+            "plain": "     Not set"
+          },
+          {
+            "formatted": "§3§m  §r§8§m                                             §r§3§m  ",
+            "plain": "                                                 "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "tab-player-unprivileged",
+      "action": "tab",
+      "player": "Player",
+      "text": "/dragon ",
+      "matches": [
+        "info",
+        "loot"
+      ]
+    },
+    {
+      "id": "tab-admin-all",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/dragon ",
+      "matches": [
+        "info",
+        "loot",
+        "sethealth",
+        "setspawn",
+        "start",
+        "stop",
+        "teleport"
+      ]
+    },
+    {
+      "id": "tab-admin-prefix-s",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/dragon s",
+      "matches": [
+        "sethealth",
+        "setspawn",
+        "start",
+        "stop"
+      ]
+    },
+    {
+      "id": "tab-admin-prefix-t",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/dragon t",
+      "matches": [
+        "teleport"
+      ]
+    },
+    {
+      "id": "player-sethealth-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dragon sethealth 5",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Dragon] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-setspawn-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dragon setspawn",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Dragon] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-start-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dragon start",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Dragon] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-stop-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dragon stop",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Dragon] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-teleport-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dragon teleport",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Dragon] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-tp-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dragon tp",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Dragon] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-loot",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dragon loot",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "openinv-player-loot",
+      "action": "rcon",
+      "command": "rbh openinv Player",
+      "output": "openinv player=Player name=§3§lEnderDragon's §4§lloot size=9\n  slot=4 type=COOKIE data=0 amount=1 name=\\u00A7cDefault loot (Please change)",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-loot",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dragon loot",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "openinv-admin-loot",
+      "action": "rcon",
+      "command": "rbh openinv Admin",
+      "output": "openinv player=Admin name=§3§lEnderDragon's §4§lloot size=9\n  slot=4 type=COOKIE data=0 amount=1 name=\\u00A7cDefault loot (Please change)",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-sethealth-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dragon sethealth",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§dUsage: §r§5/§r§denderdragon sethealth §r§5<§r§damount§r§5>",
+            "plain": "[Dragon] Usage: /enderdragon sethealth <amount>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-sethealth-not-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dragon sethealth 5",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§5EnderDragon §r§devent is not running!",
+            "plain": "[Dragon] EnderDragon event is not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-setspawn-not-in-end",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dragon setspawn",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§5EnderDragon §r§dspawn point must be in §r§bend world§r§d!",
+            "plain": "[Dragon] EnderDragon spawn point must be in end world!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-start-spawn-not-set",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dragon start",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§5EnderDragon §r§dspawn point is not set! Use §r§c/enderdragon setspawn §r§dto set it.",
+            "plain": "[Dragon] EnderDragon spawn point is not set! Use /enderdragon setspawn to set it."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-stop-not-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dragon stop",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§5EnderDragon §r§devent is not running!",
+            "plain": "[Dragon] EnderDragon event is not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-teleport-not-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dragon teleport",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§5EnderDragon §r§devent is not running!",
+            "plain": "[Dragon] EnderDragon event is not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-tp-not-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dragon tp",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§5EnderDragon §r§devent is not running!",
+            "plain": "[Dragon] EnderDragon event is not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-usage",
+      "action": "rcon",
+      "command": "dragon",
+      "output": "§7§m                                                                                \n §5§lEnderDragon Help\n  §d/dragon start §f- §7Start ender dragon event\n  §d/dragon stop §f- §7Stop ender dragon event\n  §d/dragon tp §f- §7Teleport to ender dragon\n  §d/dragon info §f- §7Print ender dragon info\n  §d/dragon loot §f- §7View ender dragon loot\n  §d/dragon setspawn §f- §7Set ender dragon spawn point\n  §d/dragon sethealth <amount> §f- §7Set dragon's health\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-alias-usage",
+      "action": "rcon",
+      "command": "enderdragon",
+      "output": "§7§m                                                                                \n §5§lEnderDragon Help\n  §d/dragon start §f- §7Start ender dragon event\n  §d/dragon stop §f- §7Stop ender dragon event\n  §d/dragon tp §f- §7Teleport to ender dragon\n  §d/dragon info §f- §7Print ender dragon info\n  §d/dragon loot §f- §7View ender dragon loot\n  §d/dragon setspawn §f- §7Set ender dragon spawn point\n  §d/dragon sethealth <amount> §f- §7Set dragon's health\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-unknown",
+      "action": "rcon",
+      "command": "dragon bogus",
+      "output": "§8[§5§lDragon§8] §eCommand §cbogus §ecould not be found!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-info",
+      "action": "rcon",
+      "command": "dragon info",
+      "output": "§3§m  §8§m                                             §3§m  \n §5§lEnderDragon info:\n §7* §dDragon max health§7: 600\n\n §7* §dDragon spawn location§7:\n     §7§7Not set\n§3§m  §8§m                                             §3§m  ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-start-spawn-not-set",
+      "action": "rcon",
+      "command": "dragon start",
+      "output": "§8[§5§lDragon§8] §5EnderDragon §dspawn point is not set! Use §c/enderdragon setspawn §dto set it.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-stop-not-running",
+      "action": "rcon",
+      "command": "dragon stop",
+      "output": "§8[§5§lDragon§8] §5EnderDragon §devent is not running!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-sethealth-usage",
+      "action": "rcon",
+      "command": "dragon sethealth",
+      "output": "§8[§5§lDragon§8] §dUsage: §5/§denderdragon sethealth §5<§damount§5>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-sethealth-not-running",
+      "action": "rcon",
+      "command": "dragon sethealth 5",
+      "output": "§8[§5§lDragon§8] §5EnderDragon §devent is not running!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-tp-not-running",
+      "action": "rcon",
+      "command": "dragon tp",
+      "output": "§8[§5§lDragon§8] §5EnderDragon §devent is not running!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-sethealth",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.enderdragon.sethealth",
+      "output": "grant lazarus.enderdragon.sethealth for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-setspawn",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.enderdragon.setspawn",
+      "output": "grant lazarus.enderdragon.setspawn for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-start",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.enderdragon.start",
+      "output": "grant lazarus.enderdragon.start for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-stop",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.enderdragon.stop",
+      "output": "grant lazarus.enderdragon.stop for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-tp",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.enderdragon.tp",
+      "output": "grant lazarus.enderdragon.tp for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-sethealth-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dragon sethealth",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§dUsage: §r§5/§r§denderdragon sethealth §r§5<§r§damount§r§5>",
+            "plain": "[Dragon] Usage: /enderdragon sethealth <amount>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-sethealth-not-running",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dragon sethealth abc",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§5EnderDragon §r§devent is not running!",
+            "plain": "[Dragon] EnderDragon event is not running!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-setspawn-not-in-end",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dragon setspawn",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§5EnderDragon §r§dspawn point must be in §r§bend world§r§d!",
+            "plain": "[Dragon] EnderDragon spawn point must be in end world!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-start-spawn-not-set",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dragon start",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§5EnderDragon §r§dspawn point is not set! Use §r§c/enderdragon setspawn §r§dto set it.",
+            "plain": "[Dragon] EnderDragon spawn point is not set! Use /enderdragon setspawn to set it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-stop-not-running",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dragon stop",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§5EnderDragon §r§devent is not running!",
+            "plain": "[Dragon] EnderDragon event is not running!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-tp-not-running",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dragon tp",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lDragon§r§8] §r§5EnderDragon §r§devent is not running!",
+            "plain": "[Dragon] EnderDragon event is not running!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-player-granted",
+      "action": "tab",
+      "player": "Player",
+      "text": "/dragon ",
+      "matches": [
+        "info",
+        "loot",
+        "sethealth",
+        "setspawn",
+        "start",
+        "stop",
+        "teleport"
+      ]
+    },
+    {
+      "id": "tab-player-granted-prefix-t",
+      "action": "tab",
+      "player": "Player",
+      "text": "/dragon t",
+      "matches": [
+        "teleport"
+      ]
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
