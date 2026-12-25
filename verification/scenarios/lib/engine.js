@@ -134,6 +134,25 @@ function summarizeMountainJson(text) {
   }).sort((left, right) => Number(left.id) - Number(right.id));
 }
 
+function summarizeLeaderboardJson(text) {
+  const parsed = JSON.parse(text);
+  if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error('leaderboard cache is not an object');
+  }
+  const summary = {};
+  for (const key of ['topKills', 'topDeaths', 'topBalance', 'topHighestKillstreak',
+    'topPoints', 'topKothsCapped']) {
+    if (!Object.prototype.hasOwnProperty.call(parsed, key)) continue;
+    const list = parsed[key];
+    summary[key] = Array.isArray(list) ? list.map((entry) => ({
+      key: entry.key,
+      name: entry.name,
+      value: entry.value
+    })) : list;
+  }
+  return summary;
+}
+
 function summarizeConquestJson(text) {
   const parsed = JSON.parse(text);
   if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
@@ -683,6 +702,15 @@ class ScenarioEngine {
         result.exists = exists;
         result.empty = exists ? text.trim().length === 0 : true;
         result.entries = summarizeMountainJson(text);
+      } else if (step.kind === 'leaderboard') {
+        const fullPath = path.join(this.runtimeDir, step.path);
+        const exists = fs.existsSync(fullPath);
+        const text = exists ? fs.readFileSync(fullPath, 'utf8') : '';
+        result.path = step.path;
+        result.kind = step.kind;
+        result.exists = exists;
+        result.empty = exists ? text.trim().length === 0 : true;
+        result.leaderboard = exists && text.trim().length > 0 ? summarizeLeaderboardJson(text) : null;
       } else if (step.kind === 'conquest') {
         const fullPath = path.join(this.runtimeDir, step.path);
         const exists = fs.existsSync(fullPath);
