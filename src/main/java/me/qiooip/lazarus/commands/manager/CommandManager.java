@@ -40,7 +40,6 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new LagCommand());
         this.commands.add(new LastDeathsCommand());
         this.commands.add(new LastKillsCommand());
-        this.commands.add(new NotesCommand());
         this.commands.add(new PlaytimeCommand());
         this.commands.add(new PurgeCommand());
         this.commands.add(new RebootCommand());

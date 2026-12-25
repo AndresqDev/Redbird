@@ -45,7 +45,6 @@ import me.qiooip.lazarus.handlers.rank.ReclaimHandler;
 import me.qiooip.lazarus.handlers.salvage.SalvageHandler;
 import me.qiooip.lazarus.handlers.settings.SettingsHandler;
 import me.qiooip.lazarus.handlers.staff.FreezeHandler;
-import me.qiooip.lazarus.handlers.staff.NotesHandler;
 import me.qiooip.lazarus.handlers.staff.RebootHandler;
 import me.qiooip.lazarus.handlers.staff.StaffChatHandler;
 import me.qiooip.lazarus.handlers.timer.CombatTagHandler;
@@ -104,7 +103,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new MessagingHandler());
         this.handlers.add(new MinecartElevatorHandler());
         this.handlers.add(new NetherPortalTrapHandler());
-        this.handlers.add(new NotesHandler());
         this.handlers.add(new PortalHandler());
         this.handlers.add(new PotionLimiterHandler());
         this.handlers.add(new PurgeHandler());

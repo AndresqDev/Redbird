@@ -48,6 +48,9 @@ import me.qiooip.lazarus.compat.lazarus.LegacyStatsInventories;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyNotesBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyNotesFormatter;
+import me.qiooip.lazarus.compat.lazarus.LegacyNotesMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsStatistics;
 import me.qiooip.lazarus.compat.lazarus.LegacyWarpFormatter;
 import me.qiooip.lazarus.compat.lazarus.LegacyWarpMessages;
@@ -146,6 +149,8 @@ import me.qiooip.lazarus.modules.leaderboard.LeaderboardModule;
 import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
 import me.qiooip.lazarus.modules.leaderboard.storage.JsonLeaderboardRepository;
 import me.qiooip.lazarus.modules.stats.StatsModule;
+import me.qiooip.lazarus.modules.notes.NotesModule;
+import me.qiooip.lazarus.modules.notes.api.NotesApi;
 import me.qiooip.lazarus.modules.stats.api.StatsApi;
 import me.qiooip.lazarus.modules.warps.WarpModule;
 import me.qiooip.lazarus.modules.warps.api.WarpsApi;
@@ -183,7 +188,6 @@ import me.qiooip.lazarus.handlers.rank.ReclaimHandler;
 import me.qiooip.lazarus.handlers.salvage.SalvageHandler;
 import me.qiooip.lazarus.handlers.settings.SettingsHandler;
 import me.qiooip.lazarus.handlers.staff.FreezeHandler;
-import me.qiooip.lazarus.handlers.staff.NotesHandler;
 import me.qiooip.lazarus.handlers.staff.RebootHandler;
 import me.qiooip.lazarus.handlers.staff.StaffChatHandler;
 import me.qiooip.lazarus.handlers.timer.EotwHandler;
@@ -334,7 +338,8 @@ public class Lazarus extends JavaPlugin {
     private KillstreakHandler killstreakHandler;
     private MapkitHandler mapkitHandler;
     private MessagingHandler messagingHandler;
-    private NotesHandler notesHandler;
+    private NotesApi notesHandler;
+    private NotesModule notesModule;
     private PotionLimiterHandler potionLimiterHandler;
     private PurgeHandler purgeHandler;
     private RankReviveHandler rankReviveHandler;
@@ -446,6 +451,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("leaderboard");
         this.core.stop("stats");
         this.core.stop("warps");
+        this.core.stop("notes");
         this.glassManager.disable();
         this.core.stop("restore");
         this.core.stop("kits");
@@ -601,6 +607,10 @@ public class Lazarus extends JavaPlugin {
                 this.startWarpsModule();
                 continue;
             }
+            if(field.getType() == NotesModule.class) {
+                this.startNotesModule();
+                continue;
+            }
             if(field.getType() == DtcModule.class) {
                 this.startDtcModule();
                 continue;
@@ -720,6 +730,21 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.warpsModule = module;
         this.warpsHandler = module;
+    }
+
+    private void startNotesModule() {
+        NotesModule module = new NotesModule(
+            this.userdataManager,
+            new LegacyNotesMessages(),
+            new LegacyNotesFormatter(),
+            new LegacyNotesBroadcasts(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.notesModule = module;
+        this.notesHandler = module;
     }
 
     private void startDeathbanModule() {
