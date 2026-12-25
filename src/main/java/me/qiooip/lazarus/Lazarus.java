@@ -58,6 +58,13 @@ import me.qiooip.lazarus.compat.lazarus.LegacyProfileFactory;
 import me.qiooip.lazarus.compat.lazarus.LegacyProfileJsonCodec;
 import me.qiooip.lazarus.compat.lazarus.LegacyProfileLog;
 import me.qiooip.lazarus.compat.lazarus.LegacyProfileMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyRestoreBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyRestoreJsonCodec;
+import me.qiooip.lazarus.compat.lazarus.LegacyRestoreMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyRestorePlayers;
+import me.qiooip.lazarus.compat.lazarus.LegacyRestoreScheduler;
+import me.qiooip.lazarus.compat.lazarus.LegacyRestoreSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyRestoreTypeAdapter;
 import me.qiooip.lazarus.compat.lazarus.LegacyScheduleEvents;
 import me.qiooip.lazarus.compat.lazarus.LegacyScheduleLog;
 import me.qiooip.lazarus.compat.lazarus.LegacyScheduleMessages;
@@ -127,8 +134,6 @@ import me.qiooip.lazarus.handlers.manager.HandlerManager;
 import me.qiooip.lazarus.handlers.portal.EndPortalHandler;
 import me.qiooip.lazarus.handlers.rank.RankReviveHandler;
 import me.qiooip.lazarus.handlers.rank.ReclaimHandler;
-import me.qiooip.lazarus.handlers.restore.InventoryData;
-import me.qiooip.lazarus.handlers.restore.InventoryRestoreManager;
 import me.qiooip.lazarus.handlers.salvage.SalvageHandler;
 import me.qiooip.lazarus.handlers.settings.SettingsHandler;
 import me.qiooip.lazarus.handlers.staff.FreezeHandler;
@@ -163,6 +168,10 @@ import me.qiooip.lazarus.modules.profiles.storage.JsonProfileStore;
 import me.qiooip.lazarus.modules.profiles.storage.MongoProfileStore;
 import me.qiooip.lazarus.modules.profiles.storage.ProfileStore;
 import me.qiooip.lazarus.modules.profiles.storage.SettingsCodec;
+import me.qiooip.lazarus.modules.restore.RestoreModule;
+import me.qiooip.lazarus.modules.restore.api.InventoryData;
+import me.qiooip.lazarus.modules.restore.api.RestoreApi;
+import me.qiooip.lazarus.modules.restore.storage.JsonRestoreRepository;
 import me.qiooip.lazarus.modules.schedule.ScheduleModule;
 import me.qiooip.lazarus.modules.schedule.api.ScheduleApi;
 import me.qiooip.lazarus.modules.schedule.storage.JsonScheduleRepository;
@@ -185,7 +194,6 @@ import me.qiooip.lazarus.utils.gson.FactionTypeAdapter;
 import me.qiooip.lazarus.utils.gson.LocationTypeAdapter;
 import me.qiooip.lazarus.utils.gson.LootTypeAdapter;
 import me.qiooip.lazarus.utils.gson.PlayerTypeAdapter;
-import me.qiooip.lazarus.utils.gson.RestoreTypeAdapter;
 import me.qiooip.lazarus.utils.gson.SettingsTypeAdapter;
 import me.qiooip.lazarus.utils.item.ItemUtils;
 import me.qiooip.lazarus.utils.nms.NmsUtils;
@@ -227,7 +235,8 @@ public class Lazarus extends JavaPlugin {
     private EconomyApi economyManager;
     private EconomyModule economyModule;
     private GlassManager glassManager;
-    private InventoryRestoreManager inventoryRestoreManager;
+    private RestoreApi inventoryRestoreManager;
+    private RestoreModule restoreModule;
     private KitsModule kitsModule;
     private Core core;
     private KitsApi kitsApi;
@@ -387,7 +396,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("deathban");
         this.handlerManager.disable();
         this.glassManager.disable();
-        this.inventoryRestoreManager.disable();
+        this.core.stop("restore");
         this.core.stop("kits");
         this.pvpClassManager.disable();
         this.selectionManager.disable();
@@ -496,6 +505,10 @@ public class Lazarus extends JavaPlugin {
                 this.startEconomyModule();
                 continue;
             }
+            if(field.getType() == RestoreModule.class) {
+                this.startRestoreModule();
+                continue;
+            }
             if(field.getType() == KitsModule.class) {
                 this.startKitsModule();
                 continue;
@@ -578,6 +591,23 @@ public class Lazarus extends JavaPlugin {
         this.core.register(this.economyModule);
         this.core.start();
         this.economyManager = this.economyModule;
+    }
+
+    private void startRestoreModule() {
+        RestoreModule module = new RestoreModule(
+            new JsonRestoreRepository(Config.RESTORE_DIR, new LegacyRestoreJsonCodec(), Clock.systemUTC()),
+            new LegacyRestoreSettings(),
+            new LegacyRestoreMessages(),
+            new LegacyRestoreBroadcasts(),
+            new LegacyRestorePlayers(),
+            new LegacyRestoreScheduler(this),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.restoreModule = module;
+        this.inventoryRestoreManager = module;
     }
 
     private void startKitsModule() {
@@ -771,7 +801,7 @@ public class Lazarus extends JavaPlugin {
             .registerTypeAdapter(GsonUtils.FACTION_TYPE, new FactionTypeAdapter())
             .registerTypeAdapter(GsonUtils.LOOT_TYPE, new LootTypeAdapter())
             .registerTypeAdapter(Location.class, new LocationTypeAdapter())
-            .registerTypeAdapter(InventoryData.class, new RestoreTypeAdapter())
+            .registerTypeAdapter(InventoryData.class, new LegacyRestoreTypeAdapter())
             .registerTypeAdapter(Settings.class, new SettingsTypeAdapter())
         .create();
     }

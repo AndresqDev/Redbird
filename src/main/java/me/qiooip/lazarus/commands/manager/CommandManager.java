@@ -37,7 +37,6 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new FreezeAllCommand());
         this.commands.add(new FreezeCommand());
         this.commands.add(new HardResetCommand());
-        this.commands.add(new InventoryRestoreCommand());
         this.commands.add(new LagCommand());
         this.commands.add(new LastDeathsCommand());
         this.commands.add(new LastKillsCommand());

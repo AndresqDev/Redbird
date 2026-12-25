@@ -1,4 +1,4 @@
-package me.qiooip.lazarus.utils.gson;
+package me.qiooip.lazarus.compat.lazarus;
 
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
@@ -7,13 +7,13 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonSerializationContext;
 import com.google.gson.JsonSerializer;
-import me.qiooip.lazarus.handlers.restore.InventoryData;
+import me.qiooip.lazarus.modules.restore.api.InventoryData;
 import me.qiooip.lazarus.utils.InventoryUtils;
 import org.bukkit.inventory.ItemStack;
 
 import java.lang.reflect.Type;
 
-public class RestoreTypeAdapter implements JsonSerializer<InventoryData>, JsonDeserializer<InventoryData> {
+public final class LegacyRestoreTypeAdapter implements JsonSerializer<InventoryData>, JsonDeserializer<InventoryData> {
 
     @Override
     public JsonElement serialize(InventoryData data, Type type, JsonSerializationContext context) {
