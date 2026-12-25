@@ -305,7 +305,7 @@ class EnderPearlServiceTest {
         this.service.onProjectileHit(new ProjectileHitEvent(this.pearl(mock(org.bukkit.entity.LivingEntity.class))));
 
         assertTrue(this.abilities.refundRequests.isEmpty());
-        verifyNoInteractions(this.tags);
+        assertEquals(0, this.tags.removeCalls);
     }
 
     @Test
