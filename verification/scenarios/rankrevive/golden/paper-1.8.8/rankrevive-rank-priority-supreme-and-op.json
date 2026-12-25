@@ -1,0 +1,748 @@
+{
+  "scenario": "rankrevive-rank-priority-supreme-and-op",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-both",
+      "action": "connect",
+      "player": "Both",
+      "messages": {
+        "Admin": [],
+        "Both": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Both to §r§6HCF §r§emap 1",
+            "plain": " Welcome Both to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-supreme",
+      "action": "connect",
+      "player": "Supreme",
+      "messages": {
+        "Admin": [],
+        "Both": [],
+        "Supreme": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Supreme to §r§6HCF §r§emap 1",
+            "plain": " Welcome Supreme to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-target",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Both": [],
+        "Supreme": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-both-ruby",
+      "action": "rcon",
+      "command": "rbh perm Both grant lazarus.rankrevive.ruby",
+      "output": "grant lazarus.rankrevive.ruby for Both",
+      "messages": {
+        "Admin": [],
+        "Both": [],
+        "Supreme": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-both-supreme",
+      "action": "rcon",
+      "command": "rbh perm Both grant lazarus.rankrevive.supreme",
+      "output": "grant lazarus.rankrevive.supreme for Both",
+      "messages": {
+        "Admin": [],
+        "Both": [],
+        "Supreme": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-supreme-supreme",
+      "action": "rcon",
+      "command": "rbh perm Supreme grant lazarus.rankrevive.supreme",
+      "output": "grant lazarus.rankrevive.supreme for Supreme",
+      "messages": {
+        "Admin": [],
+        "Both": [],
+        "Supreme": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "tp-target-wilderness",
+      "action": "rcon",
+      "command": "rbh tp Target 1100 4 1100",
+      "output": "teleport Target 1100 4 1100",
+      "messages": {
+        "Admin": [],
+        "Both": [],
+        "Supreme": [],
+        "Target": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kill-target",
+      "action": "rcon",
+      "command": "rbh kill Target",
+      "output": "killed Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ],
+        "Both": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ],
+        "Supreme": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kick-target",
+      "action": "await-kick",
+      "player": "Target",
+      "reason": {
+        "formatted": "§eYou are §cdeathbanned §efor: §c<duration>§7. \n\n §eReason: §cTarget§8[§40§8] §7died.§e",
+        "plain": "You are deathbanned for: <duration>. \n\n Reason: Target[0] died."
+      },
+      "messages": {
+        "Admin": [],
+        "Both": [],
+        "Supreme": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "both-rankrevive-ruby-priority",
+      "action": "chat",
+      "player": "Both",
+      "command": "/rankrevive Target extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§cBoth §r§ehas used their §r§4Ruby §r§crank §r§eto revive §r§cTarget§r§e.",
+            "plain": "[*] Both has used their Ruby rank to revive Target."
+          }
+        ],
+        "Both": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§cBoth §r§ehas used their §r§4Ruby §r§crank §r§eto revive §r§cTarget§r§e.",
+            "plain": "[*] Both has used their Ruby rank to revive Target."
+          }
+        ],
+        "Supreme": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§cBoth §r§ehas used their §r§4Ruby §r§crank §r§eto revive §r§cTarget§r§e.",
+            "plain": "[*] Both has used their Ruby rank to revive Target."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-save-both",
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "id": "login-after-both",
+      "action": "login-attempt",
+      "player": "Target",
+      "result": "allowed",
+      "reason": null,
+      "messages": {
+        "Admin": [],
+        "Both": [],
+        "Supreme": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "rejoin-target-supreme",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Both": [],
+        "Supreme": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "respawn-target-supreme",
+      "action": "rcon",
+      "command": "rbh respawn Target",
+      "output": "respawned Target",
+      "messages": {
+        "Admin": [],
+        "Both": [],
+        "Supreme": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "tp-target-wilderness-supreme",
+      "action": "rcon",
+      "command": "rbh tp Target 1100 4 1100",
+      "output": "teleport Target 1100 4 1100",
+      "messages": {
+        "Admin": [],
+        "Both": [],
+        "Supreme": [],
+        "Target": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kill-target-supreme",
+      "action": "rcon",
+      "command": "rbh kill Target",
+      "output": "killed Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ],
+        "Both": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ],
+        "Supreme": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kick-target-supreme",
+      "action": "await-kick",
+      "player": "Target",
+      "reason": {
+        "formatted": "§eYou are §cdeathbanned §efor: §c<duration>§7. \n\n §eReason: §cTarget§8[§40§8] §7died.§e",
+        "plain": "You are deathbanned for: <duration>. \n\n Reason: Target[0] died."
+      },
+      "messages": {
+        "Admin": [],
+        "Both": [],
+        "Supreme": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "supreme-rankrevive-supreme",
+      "action": "chat",
+      "player": "Supreme",
+      "command": "/rankrevive Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§cSupreme §r§ehas used their §r§5Supreme §r§crank §r§eto revive §r§cTarget§r§e.",
+            "plain": "[*] Supreme has used their Supreme rank to revive Target."
+          }
+        ],
+        "Both": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§cSupreme §r§ehas used their §r§5Supreme §r§crank §r§eto revive §r§cTarget§r§e.",
+            "plain": "[*] Supreme has used their Supreme rank to revive Target."
+          }
+        ],
+        "Supreme": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§cSupreme §r§ehas used their §r§5Supreme §r§crank §r§eto revive §r§cTarget§r§e.",
+            "plain": "[*] Supreme has used their Supreme rank to revive Target."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-save-supreme",
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "id": "login-after-supreme",
+      "action": "login-attempt",
+      "player": "Target",
+      "result": "allowed",
+      "reason": null,
+      "messages": {
+        "Admin": [],
+        "Both": [],
+        "Supreme": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "rejoin-target-admin",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Both": [],
+        "Supreme": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "respawn-target-admin",
+      "action": "rcon",
+      "command": "rbh respawn Target",
+      "output": "respawned Target",
+      "messages": {
+        "Admin": [],
+        "Both": [],
+        "Supreme": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "tp-target-wilderness-admin",
+      "action": "rcon",
+      "command": "rbh tp Target 1100 4 1100",
+      "output": "teleport Target 1100 4 1100",
+      "messages": {
+        "Admin": [],
+        "Both": [],
+        "Supreme": [],
+        "Target": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kill-target-admin",
+      "action": "rcon",
+      "command": "rbh kill Target",
+      "output": "killed Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ],
+        "Both": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ],
+        "Supreme": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kick-target-admin",
+      "action": "await-kick",
+      "player": "Target",
+      "reason": {
+        "formatted": "§eYou are §cdeathbanned §efor: §c<duration>§7. \n\n §eReason: §cTarget§8[§40§8] §7died.§e",
+        "plain": "You are deathbanned for: <duration>. \n\n Reason: Target[0] died."
+      },
+      "messages": {
+        "Admin": [],
+        "Both": [],
+        "Supreme": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-rankrevive-ruby-priority",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/rankrevive Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§cAdmin §r§ehas used their §r§4Ruby §r§crank §r§eto revive §r§cTarget§r§e.",
+            "plain": "[*] Admin has used their Ruby rank to revive Target."
+          }
+        ],
+        "Both": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§cAdmin §r§ehas used their §r§4Ruby §r§crank §r§eto revive §r§cTarget§r§e.",
+            "plain": "[*] Admin has used their Ruby rank to revive Target."
+          }
+        ],
+        "Supreme": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§cAdmin §r§ehas used their §r§4Ruby §r§crank §r§eto revive §r§cTarget§r§e.",
+            "plain": "[*] Admin has used their Ruby rank to revive Target."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-save-admin",
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "id": "login-after-admin",
+      "action": "login-attempt",
+      "player": "Target",
+      "result": "allowed",
+      "reason": null,
+      "messages": {
+        "Admin": [],
+        "Both": [],
+        "Supreme": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Both",
+        "Supreme"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

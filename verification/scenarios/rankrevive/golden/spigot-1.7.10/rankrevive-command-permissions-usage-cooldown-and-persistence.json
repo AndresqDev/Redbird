@@ -1,0 +1,429 @@
+{
+  "scenario": "rankrevive-command-permissions-usage-cooldown-and-persistence",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-target",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-rankrevive-usage-no-args",
+      "action": "chat",
+      "player": "Player",
+      "command": "/rankrevive",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /rankrevive <player>",
+            "plain": "Usage: /rankrevive <player>"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-rankrevive-unknown-target",
+      "action": "chat",
+      "player": "Player",
+      "command": "/rankrevive Ghost",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§ehas never played before!",
+            "plain": "Player Ghost has never played before!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-rankrevive-denied-alive",
+      "action": "chat",
+      "player": "Player",
+      "command": "/rankrevive Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou do not have §r§crank revive §r§eability!",
+            "plain": "You do not have rank revive ability!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "tab-player-rankrevive-all",
+      "action": "tab",
+      "player": "Player",
+      "text": "/rankrevive ",
+      "matches": [
+        "Admin",
+        "Player",
+        "Target"
+      ]
+    },
+    {
+      "id": "tab-player-rankrevive-prefix",
+      "action": "tab",
+      "player": "Player",
+      "text": "/rankrevive T",
+      "matches": [
+        "Target"
+      ]
+    },
+    {
+      "id": "grant-player-ruby-before-death",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.rankrevive.ruby",
+      "output": "grant lazarus.rankrevive.ruby for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-rankrevive-not-deathbanned",
+      "action": "chat",
+      "player": "Player",
+      "command": "/rankrevive Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cTarget §r§eis not §r§cdeathbanned§r§e!",
+            "plain": "Player Target is not deathbanned!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "revoke-player-ruby",
+      "action": "rcon",
+      "command": "rbh perm Player revoke lazarus.rankrevive.ruby",
+      "output": "revoke lazarus.rankrevive.ruby for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "tp-target-wilderness",
+      "action": "rcon",
+      "command": "rbh tp Target 1100 4 1100",
+      "output": "teleport Target 1100 4 1100",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kill-target",
+      "action": "rcon",
+      "command": "rbh kill Target",
+      "output": "killed Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§cTarget§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Target[0] died."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kick-target",
+      "action": "await-kick",
+      "player": "Target",
+      "reason": {
+        "formatted": "§eYou are §cdeathbanned §efor: §c<duration>§7. \n\n §eReason: §cTarget§8[§40§8] §7died.§e",
+        "plain": "You are deathbanned for: <duration>. \n\n Reason: Target[0] died."
+      },
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-rankrevive-denied-deathbanned",
+      "action": "chat",
+      "player": "Player",
+      "command": "/rankrevive Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou do not have §r§crank revive §r§eability!",
+            "plain": "You do not have rank revive ability!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-ruby",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.rankrevive.ruby",
+      "output": "grant lazarus.rankrevive.ruby for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-rankrevive-target",
+      "action": "chat",
+      "player": "Player",
+      "command": "/rankrevive Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§cPlayer §r§ehas used their §r§4Ruby §r§crank §r§eto revive §r§cTarget§r§e.",
+            "plain": "[*] Player has used their Ruby rank to revive Target."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§cPlayer §r§ehas used their §r§4Ruby §r§crank §r§eto revive §r§cTarget§r§e.",
+            "plain": "[*] Player has used their Ruby rank to revive Target."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-revive-save",
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "id": "state-after-revive",
+      "action": "state",
+      "path": "plugins/Lazarus/deathbans/deathbans.json",
+      "kind": "deathban",
+      "exists": true,
+      "empty": false,
+      "entries": [],
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-rankrevive-cooldown",
+      "action": "chat",
+      "player": "Player",
+      "command": "/rankrevive Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou cannot use §r§crank revive §r§efor §r§c<duration> §r§emore seconds!",
+            "plain": "You cannot use rank revive for <duration> more seconds!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "login-attempt-after-revive",
+      "action": "login-attempt",
+      "player": "Target",
+      "result": "allowed",
+      "reason": null,
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
