@@ -20,7 +20,6 @@ import me.qiooip.lazarus.handlers.block.DisabledBlocksHandler;
 import me.qiooip.lazarus.handlers.block.FoundOreHandler;
 import me.qiooip.lazarus.handlers.block.SubclaimHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
-import me.qiooip.lazarus.handlers.chat.MessagingHandler;
 import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
 import me.qiooip.lazarus.handlers.death.DeathSignHandler;
 import me.qiooip.lazarus.handlers.death.HeadDropHandler;
@@ -91,7 +90,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new KillstreakHandler());
         this.handlers.add(new LogoutHandler());
         this.handlers.add(new MapkitHandler());
-        this.handlers.add(new MessagingHandler());
         this.handlers.add(new MinecartElevatorHandler());
         this.handlers.add(new NetherPortalTrapHandler());
         this.handlers.add(new PortalHandler());

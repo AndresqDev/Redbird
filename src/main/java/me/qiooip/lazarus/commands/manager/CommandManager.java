@@ -104,15 +104,12 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new KickallCommand());
         this.commands.add(new KillallCommand());
         this.commands.add(new KillCommand());
-        this.commands.add(new MessageCommand());
         this.commands.add(new MoreCommand());
         this.commands.add(new NightCommand());
         this.commands.add(new PingCommand());
         this.commands.add(new RenameCommand());
         this.commands.add(new RepairCommand());
-        this.commands.add(new ReplyCommand());
         this.commands.add(new SeenCommand());
-        this.commands.add(new SocialSpyCommand());
         this.commands.add(new SpawnerCommand());
         this.commands.add(new SpeedCommand());
         this.commands.add(new SurvivalCommand());
@@ -120,8 +117,6 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new TeleportCommand());
         this.commands.add(new TeleportHereCommand());
         this.commands.add(new TeleportPositionCommand());
-        this.commands.add(new ToggleMsgCommand());
-        this.commands.add(new ToggleSoundsCommand());
         this.commands.add(new TopCommand());
         this.commands.add(new WorldCommand());
 

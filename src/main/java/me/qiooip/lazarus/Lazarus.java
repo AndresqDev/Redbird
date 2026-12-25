@@ -48,6 +48,11 @@ import me.qiooip.lazarus.compat.lazarus.LegacyStatsInventories;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyMessagingFormatter;
+import me.qiooip.lazarus.compat.lazarus.LegacyMessagingMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyMessagingPrefix;
+import me.qiooip.lazarus.compat.lazarus.LegacyMessagingServer;
+import me.qiooip.lazarus.compat.lazarus.LegacyMessagingVanish;
 import me.qiooip.lazarus.compat.lazarus.LegacyFilterFormatter;
 import me.qiooip.lazarus.compat.lazarus.LegacyFilterMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyBlockedCommandsMessages;
@@ -170,6 +175,8 @@ import me.qiooip.lazarus.modules.leaderboard.LeaderboardModule;
 import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
 import me.qiooip.lazarus.modules.leaderboard.storage.JsonLeaderboardRepository;
 import me.qiooip.lazarus.modules.stats.StatsModule;
+import me.qiooip.lazarus.modules.messaging.MessagingModule;
+import me.qiooip.lazarus.modules.messaging.api.MessagingApi;
 import me.qiooip.lazarus.modules.filter.FilterModule;
 import me.qiooip.lazarus.modules.filter.api.FilterApi;
 import me.qiooip.lazarus.modules.blockedcommands.BlockedCommandsModule;
@@ -203,7 +210,6 @@ import me.qiooip.lazarus.handlers.SpawnTeleportHandler;
 import me.qiooip.lazarus.handlers.block.AutoSmeltHandler;
 import me.qiooip.lazarus.handlers.block.CrowbarHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
-import me.qiooip.lazarus.handlers.chat.MessagingHandler;
 import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
 import me.qiooip.lazarus.handlers.kitmap.KillstreakHandler;
 import me.qiooip.lazarus.handlers.limiter.PotionLimiterHandler;
@@ -367,7 +373,8 @@ public class Lazarus extends JavaPlugin {
     private InventoryHandler inventoryHandler;
     private KillstreakHandler killstreakHandler;
     private MapkitHandler mapkitHandler;
-    private MessagingHandler messagingHandler;
+    private MessagingApi messagingHandler;
+    private MessagingModule messagingModule;
     private NotesApi notesHandler;
     private NotesModule notesModule;
     private PotionLimiterHandler potionLimiterHandler;
@@ -488,6 +495,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("chatcontrol");
         this.core.stop("blockedcommands");
         this.core.stop("filter");
+        this.core.stop("messaging");
         this.glassManager.disable();
         this.core.stop("restore");
         this.core.stop("kits");
@@ -597,6 +605,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == FilterModule.class) {
                 this.startFilterModule();
+                continue;
+            }
+            if(field.getType() == MessagingModule.class) {
+                this.startMessagingModule();
                 continue;
             }
             if(field.getType() == DeathbanModule.class) {
@@ -820,6 +832,23 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.freezeModule = module;
         this.freezeHandler = module;
+    }
+
+    private void startMessagingModule() {
+        MessagingModule module = new MessagingModule(
+            this.userdataManager,
+            new LegacyMessagingMessages(),
+            new LegacyMessagingPrefix(),
+            new LegacyMessagingFormatter(),
+            new LegacyMessagingServer(),
+            new LegacyMessagingVanish(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.messagingModule = module;
+        this.messagingHandler = module;
     }
 
     private void startFilterModule() {
