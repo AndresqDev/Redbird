@@ -61,13 +61,13 @@ class CombatLoggerServiceTest {
         this.listeners = new FakeListenerRegistrar();
         this.service = new CombatLoggerService(this.loggers, this.events, this.protections,
             this.metadata, this.listeners);
-        this.player = mock(Player.class);
         this.world = mock(World.class);
         this.uuid = UUID.randomUUID();
+        this.player = mock(Player.class);
+        when(this.player.getUniqueId()).thenReturn(this.uuid);
     }
 
     private void configureHealthyQuit(Player target) {
-        when(target.getUniqueId()).thenReturn(this.uuid);
         when(target.hasPermission(BYPASS)).thenReturn(false);
         when(target.getWorld()).thenReturn(this.world);
     }
