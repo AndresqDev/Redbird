@@ -59,8 +59,9 @@ class NotesCommandTest {
         try(TestBukkitServer server = TestBukkitServer.install()) {
             when(server.server().getPlayer("Player")).thenReturn(target.asPlayer());
             this.sender.clearMessages();
-            this.handler.execute(this.sender, "notes", new String[]{"add", "Player", "x", "y", "z", "w"});
-            verify(this.api).addNote(this.sender, target.asPlayer(), new String[]{"add", "Player", "x", "y", "z", "w"});
+            String[] addArgs = {"add", "Player", "x", "y", "z", "w"};
+            this.handler.execute(this.sender, "notes", addArgs);
+            verify(this.api).addNote(this.sender, target.asPlayer(), addArgs);
         }
     }
 
