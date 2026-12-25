@@ -11,7 +11,7 @@ const DEFAULT_CONFIG = {
 const ADMIN = { name: 'Admin', op: true };
 const PLAYER = { name: 'Player', op: false };
 const VICTIM_ONE = { name: 'VictimOne', op: false };
-const VICTIM_TWO = { name: 'VictimTwo', op: false };
+const VICTIM_TWO = { name: 'victimtwo', op: false };
 
 function scenario(id, description, spec) {
   return {
@@ -47,7 +47,7 @@ const list = [
       connect('join-admin', 'Admin'),
       connect('join-player', 'Player'),
       connect('join-victim-one', 'VictimOne'),
-      connect('join-victim-two', 'VictimTwo'),
+      connect('join-victim-two', 'victimtwo'),
       skull('skull-owned', 'Admin', 1150, 70, 1100, 'Owner'),
       interact('interact-right-click-owned-skull', 'Player', 1150, 70, 1100),
       interact('interact-left-click-owned-skull', 'Player', 1150, 70, 1100, 'left'),
@@ -62,10 +62,10 @@ const list = [
       nearby('nearby-victim-one-no-drop', 'VictimOne', 5),
       grant('grant-player-headdrop', 'Player', 'lazarus.headdrop'),
       rcon('has-player-headdrop', 'rbh has Player lazarus.headdrop'),
-      tp('tp-victim-two', 'VictimTwo', 1200, 4, 1100),
+      tp('tp-victim-two', 'victimtwo', 1200, 4, 1100),
       block('load-victim-two-chunk', 1200, 4, 1100),
-      attack('attack-with-head-drop-permission', 'Player', 'VictimTwo'),
-      nearby('nearby-victim-two-skull-drop', 'VictimTwo', 5),
+      attack('attack-with-head-drop-permission', 'Player', 'victimtwo'),
+      nearby('nearby-victim-two-skull-drop', 'victimtwo', 5),
       rcon('where-victim-two-dead', 'rbh where VictimTwo'),
       stop()
     ]
