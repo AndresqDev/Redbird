@@ -9,6 +9,7 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.BlockState;
 import org.bukkit.block.Sign;
+import org.bukkit.block.Skull;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.enchantments.Enchantment;
@@ -40,6 +41,7 @@ import org.bukkit.inventory.Recipe;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.inventory.ShapelessRecipe;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.permissions.PermissionAttachment;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -48,6 +50,7 @@ import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -67,7 +70,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|block|setblock|recipes|signlines|holo|world|dragonhit>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|block|setblock|recipes|signlines|skull|nearby|holo|world|dragonhit>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -216,6 +219,14 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("signlines")) {
             handleSignLines(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("skull")) {
+            handleSkull(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("nearby")) {
+            handleNearby(sender, args);
             return true;
         }
         sender.sendMessage("Unknown harness command: " + args[0]);
@@ -1131,6 +1142,80 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             sender.sendMessage("  slot=" + slot + " type=" + item.getType().name()
                 + " data=" + item.getDurability() + " amount=" + item.getAmount()
                 + " name=" + escapeText(displayName));
+        }
+    }
+
+    private void handleSkull(CommandSender sender, String[] args) {
+        if (args.length < 6) {
+            sender.sendMessage("Usage: /rbh skull <player> <x> <y> <z> <owner>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        int[] coordinates = parseCoordinates(args, 2);
+        if (coordinates == null) {
+            sender.sendMessage("Invalid coordinates");
+            return;
+        }
+        String owner = args[5];
+        Block block = player.getWorld().getBlockAt(coordinates[0], coordinates[1], coordinates[2]);
+        block.setType(Material.SKULL);
+        BlockState state = block.getState();
+        if (!(state instanceof Skull)) {
+            sender.sendMessage("Not a skull block at " + coordinates[0] + " " + coordinates[1] + " " + coordinates[2]);
+            return;
+        }
+        Skull skull = (Skull) state;
+        boolean applied = skull.setOwner(owner);
+        skull.update();
+        sender.sendMessage("skull " + coordinates[0] + " " + coordinates[1] + " " + coordinates[2]
+            + " owner=" + skull.getOwner() + " hasOwner=" + skull.hasOwner() + " applied=" + applied);
+    }
+
+    private void handleNearby(CommandSender sender, String[] args) {
+        if (args.length < 3) {
+            sender.sendMessage("Usage: /rbh nearby <player> <radius>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        double radius;
+        try {
+            radius = Double.parseDouble(args[2]);
+        } catch (NumberFormatException error) {
+            sender.sendMessage("Invalid radius: " + args[2]);
+            return;
+        }
+        List<String> lines = new ArrayList<>();
+        for (Entity entity : player.getNearbyEntities(radius, radius, radius)) {
+            if (!(entity instanceof Item)) {
+                continue;
+            }
+            ItemStack item = ((Item) entity).getItemStack();
+            String displayName = "-";
+            String owner = "-";
+            ItemMeta meta = item.getItemMeta();
+            if (meta != null) {
+                if (meta.hasDisplayName()) {
+                    displayName = escapeText(meta.getDisplayName());
+                }
+                if (meta instanceof SkullMeta && ((SkullMeta) meta).hasOwner()) {
+                    owner = ((SkullMeta) meta).getOwner();
+                }
+            }
+            lines.add("type=" + item.getType().name() + ";data=" + item.getDurability()
+                + ";amount=" + item.getAmount() + ";name=" + displayName + ";owner=" + owner);
+        }
+        Collections.sort(lines);
+        sender.sendMessage("nearby " + player.getName() + " count=" + lines.size());
+        for (String line : lines) {
+            sender.sendMessage("item " + line);
         }
     }
 
