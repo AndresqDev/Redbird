@@ -248,9 +248,22 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     public void onDebugPlayerDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();
         int count = player.getWorld().getEntitiesByClass(Item.class).size();
+        String flags = "?";
+        try {
+            Class<?> config = Bukkit.getPluginManager().getPlugin("Lazarus").getClass().getClassLoader()
+                .loadClass("me.qiooip.lazarus.config.Config");
+            java.lang.reflect.Field enabled = config.getDeclaredField("HEAD_DROP_ENABLED");
+            enabled.setAccessible(true);
+            java.lang.reflect.Field format = config.getDeclaredField("HEAD_DROP_NAME_FORMAT");
+            format.setAccessible(true);
+            flags = "enabled=" + enabled.get(null) + " format=" + format.get(null);
+        } catch (ReflectiveOperationException error) {
+            flags = "reflection=" + error;
+        }
         this.lastDeath.put(player.getName(), "killer="
             + (player.getKiller() == null ? "-" : player.getKiller().getName())
-            + " items=" + count + " dead=" + player.isDead());
+            + " perm=" + (player.getKiller() == null ? "-" : player.getKiller().hasPermission("lazarus.headdrop"))
+            + " items=" + count + " dead=" + player.isDead() + " " + flags);
     }
 
     @EventHandler
