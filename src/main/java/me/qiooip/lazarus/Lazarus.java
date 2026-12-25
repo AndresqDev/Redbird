@@ -52,6 +52,9 @@ import me.qiooip.lazarus.compat.lazarus.LegacyLogoutMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyLogoutServer;
 import me.qiooip.lazarus.compat.lazarus.LegacyLogoutSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyLogoutTimers;
+import me.qiooip.lazarus.compat.lazarus.LegacyRecipesRegistrar;
+import me.qiooip.lazarus.compat.lazarus.LegacyRecipesSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyRecipesUpdater;
 import me.qiooip.lazarus.compat.lazarus.LegacyNetherPortalTrapMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyNetherPortalTrapScheduler;
 import me.qiooip.lazarus.compat.lazarus.LegacyGoldenAppleFormatter;
@@ -212,6 +215,7 @@ import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
 import me.qiooip.lazarus.modules.leaderboard.storage.JsonLeaderboardRepository;
 import me.qiooip.lazarus.modules.stats.StatsModule;
 import me.qiooip.lazarus.modules.logout.LogoutModule;
+import me.qiooip.lazarus.modules.recipes.RecipesModule;
 import me.qiooip.lazarus.modules.netherportaltrap.NetherPortalTrapModule;
 import me.qiooip.lazarus.modules.goldenapple.GoldenAppleModule;
 import me.qiooip.lazarus.modules.expamplifier.ExpAmplifierModule;
@@ -388,6 +392,7 @@ public class Lazarus extends JavaPlugin {
     private ExpAmplifierModule expAmplifierModule;
     private GoldenAppleModule goldenAppleModule;
     private NetherPortalTrapModule netherPortalTrapModule;
+    private RecipesModule recipesModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -559,6 +564,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("expamplifier");
         this.core.stop("goldenapple");
         this.core.stop("netherportaltrap");
+        this.core.stop("recipes");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -698,6 +704,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == NetherPortalTrapModule.class) {
                 this.startNetherPortalTrapModule();
+                continue;
+            }
+            if(field.getType() == RecipesModule.class) {
+                this.startRecipesModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1038,6 +1048,18 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.filterModule = module;
         this.filterHandler = module;
+    }
+
+    private void startRecipesModule() {
+        RecipesModule module = new RecipesModule(
+            new LegacyRecipesSettings(),
+            new LegacyRecipesRegistrar(),
+            new LegacyRecipesUpdater(),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.recipesModule = module;
     }
 
     private void startNetherPortalTrapModule() {

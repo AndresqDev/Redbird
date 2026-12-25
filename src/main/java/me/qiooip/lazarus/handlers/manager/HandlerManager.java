@@ -2,9 +2,7 @@ package me.qiooip.lazarus.handlers.manager;
 
 import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.config.Config;
-import me.qiooip.lazarus.handlers.CustomRecipeHandler;
 import me.qiooip.lazarus.handlers.DynamicEventHandler;
-import me.qiooip.lazarus.handlers.GlisteringMelonHandler;
 import me.qiooip.lazarus.handlers.MapkitHandler;
 import me.qiooip.lazarus.handlers.MobStackHandler;
 import me.qiooip.lazarus.handlers.SpawnTeleportHandler;
@@ -57,7 +55,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new CombatLoggerHandler());
         this.handlers.add(new CombatTagHandler());
         this.handlers.add(new CrowbarHandler());
-        this.handlers.add(new CustomRecipeHandler());
         this.handlers.add(new DeathMessageHandler());
         this.handlers.add(new DeathSignHandler());
         this.handlers.add(new DynamicEventHandler());
@@ -66,7 +63,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new EndPortalHandler());
         this.handlers.add(new EntityLimiterHandler());
         this.handlers.add(new EotwHandler());
-        this.handlers.add(new GlisteringMelonHandler());
         this.handlers.add(new HeadDropHandler());
         this.handlers.add(new KillstreakHandler());
         this.handlers.add(new MapkitHandler());
