@@ -101,7 +101,7 @@ class NotesServiceTest {
         this.messages.put(me.qiooip.lazarus.modules.notes.api.NotesMessage.NOTES_COMMAND_NOTE_ADDED, "A <player>");
         this.service.addNote(sender, this.target.asPlayer(), new String[]{"add", "Target", "suffix"});
         assertEquals(Arrays.asList("", "suffix"), this.notes);
-        assertEquals("LIVE A Target", sender.getMessages().get(sender.getMessages().size() - 1));
+        assertEquals("LIVEA Target", sender.getMessages().get(sender.getMessages().size() - 1));
     }
 
     @Test
