@@ -37,6 +37,17 @@ import me.qiooip.lazarus.compat.lazarus.LegacyDragonFormatter;
 import me.qiooip.lazarus.compat.lazarus.LegacyDragonMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyDragonPlayers;
 import me.qiooip.lazarus.compat.lazarus.LegacyDragonSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyEotwBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyEotwDeathbans;
+import me.qiooip.lazarus.compat.lazarus.LegacyEotwEvents;
+import me.qiooip.lazarus.compat.lazarus.LegacyEotwFactions;
+import me.qiooip.lazarus.compat.lazarus.LegacyEotwKoths;
+import me.qiooip.lazarus.compat.lazarus.LegacyEotwMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyEotwPlayers;
+import me.qiooip.lazarus.compat.lazarus.LegacyEotwScheduler;
+import me.qiooip.lazarus.compat.lazarus.LegacyEotwSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyEotwTime;
+import me.qiooip.lazarus.compat.lazarus.LegacyEotwTimers;
 import me.qiooip.lazarus.compat.lazarus.LegacyDragonSpawnStorage;
 import me.qiooip.lazarus.compat.lazarus.LegacyLeaderboardEvents;
 import me.qiooip.lazarus.compat.lazarus.LegacyLeaderboardFactions;
@@ -383,6 +394,8 @@ import me.qiooip.lazarus.modules.stats.api.StatsApi;
 import me.qiooip.lazarus.modules.warps.WarpModule;
 import me.qiooip.lazarus.modules.warps.api.WarpsApi;
 import me.qiooip.lazarus.modules.dtc.DtcModule;
+import me.qiooip.lazarus.modules.eotw.EotwModule;
+import me.qiooip.lazarus.modules.eotw.api.EotwApi;
 import me.qiooip.lazarus.modules.dtc.api.DtcApi;
 import me.qiooip.lazarus.modules.dtc.storage.JsonDtcRepository;
 import me.qiooip.lazarus.modules.king.KingModule;
@@ -399,7 +412,6 @@ import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
 import me.qiooip.lazarus.handlers.logger.CombatLoggerHandler;
 import me.qiooip.lazarus.handlers.manager.Handler;
 import me.qiooip.lazarus.handlers.manager.HandlerManager;
-import me.qiooip.lazarus.handlers.timer.EotwHandler;
 import me.qiooip.lazarus.handlers.timer.SotwHandler;
 import me.qiooip.lazarus.integration.vault.Economy_Lazarus;
 import me.qiooip.lazarus.lunarclient.LunarClientManager;
@@ -548,6 +560,7 @@ public class Lazarus extends JavaPlugin {
     private KitmapModule kitmapModule;
     private MobStackModule mobStackModule;
     private RankAnnouncerModule rankAnnouncerModule;
+    private EotwModule eotwModule;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
     private HologramApi hologramManager;
@@ -578,7 +591,7 @@ public class Lazarus extends JavaPlugin {
     private CombatLoggerHandler combatLoggerHandler;
     private CrowbarApi crowbarHandler;
     private DeathMessageHandler deathMessageHandler;
-    private EotwHandler eotwHandler;
+    private EotwApi eotwHandler;
     private FilterApi filterHandler;
     private FilterModule filterModule;
     private FoundOreModule foundOreModule;
@@ -740,6 +753,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("kitmap");
         this.core.stop("mobstack");
         this.core.stop("rankannouncer");
+        this.core.stop("eotw");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -979,6 +993,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == RankAnnouncerModule.class) {
                 this.startRankAnnouncerModule();
+                continue;
+            }
+            if(field.getType() == EotwModule.class) {
+                this.startEotwModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1348,6 +1366,28 @@ public class Lazarus extends JavaPlugin {
         this.core.register(module);
         this.core.start();
         this.rankAnnouncerModule = module;
+    }
+
+    private void startEotwModule() {
+        EotwModule module = new EotwModule(
+            new LegacyEotwSettings(),
+            new LegacyEotwKoths(),
+            new LegacyEotwFactions(),
+            new LegacyEotwDeathbans(),
+            new LegacyEotwBroadcasts(),
+            new LegacyEotwTimers(),
+            new LegacyEotwPlayers(),
+            new LegacyEotwScheduler(),
+            new LegacyEotwEvents(new BukkitListenerRegistrar(this)),
+            new LegacyEotwMessages(),
+            new LegacyEotwTime(),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(),
+                () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.eotwModule = module;
+        this.eotwHandler = module;
     }
 
     private void startMobStackModule() {

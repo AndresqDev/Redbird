@@ -9,7 +9,6 @@ import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
 import me.qiooip.lazarus.handlers.limiter.EnchantLimiterHandler;
 import me.qiooip.lazarus.handlers.logger.CombatLoggerHandler;
 import me.qiooip.lazarus.handlers.timer.EnderPearlHandler;
-import me.qiooip.lazarus.handlers.timer.EotwHandler;
 import me.qiooip.lazarus.handlers.timer.PvpProtHandler;
 import me.qiooip.lazarus.handlers.timer.SotwHandler;
 import me.qiooip.lazarus.utils.ManagerEnabler;
@@ -32,7 +31,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new DynamicEventHandler());
         this.handlers.add(new EnchantLimiterHandler());
         this.handlers.add(new EnderPearlHandler());
-        this.handlers.add(new EotwHandler());
         this.handlers.add(new PvpProtHandler());
         this.handlers.add(new SotwHandler());
         this.handlers.add(new SubclaimHandler());

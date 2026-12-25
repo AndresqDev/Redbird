@@ -8,8 +8,8 @@ import me.qiooip.lazarus.deathban.event.PlayerDeathbanEvent;
 import me.qiooip.lazarus.factions.Faction;
 import me.qiooip.lazarus.factions.claim.ClaimManager;
 import me.qiooip.lazarus.handlers.event.LazarusKickEvent;
-import me.qiooip.lazarus.handlers.timer.EotwHandler;
 import me.qiooip.lazarus.modules.deathban.support.TestBukkitServer;
+import me.qiooip.lazarus.modules.eotw.api.EotwApi;
 import me.qiooip.lazarus.modules.deathban.support.TestDeathbanPlayer;
 import me.qiooip.lazarus.modules.profiles.api.ProfilesApi;
 import me.qiooip.lazarus.modules.restore.api.RestoreApi;
@@ -113,7 +113,7 @@ class LegacyDeathbanAdaptersTest {
             Object oldClaim = claimField.get(null);
             Lazarus plugin = mock(Lazarus.class);
             RestoreApi restore = mock(RestoreApi.class);
-            EotwHandler eotw = mock(EotwHandler.class);
+            EotwApi eotw = mock(EotwApi.class);
             when(plugin.getInventoryRestoreManager()).thenReturn(restore);
             when(plugin.getEotwHandler()).thenReturn(eotw);
             ClaimManager claims = mock(ClaimManager.class);
