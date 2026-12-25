@@ -397,6 +397,16 @@ node verification/scenarios/runner.js --suite goldenapple \
 
 El arnés `RedbirdHarness` debe recompilarse en la VPS (`mvn -q -B -f verification/harness-plugin/pom.xml package`) antes de correr la suite. Dorados del legado: 4/4 GOLDEN (Paper 19,6 s, Spigot 19,9 s, total 39,6 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 64,8 s (Paper 44,5 s por reintento de arranque RCON, Spigot 20,3 s). Redbird con el JAR del corte (`sha256 9271ebe2c6da789c7a07f3e3737cc157c9114d05c69ac09c5ee1d8e6bb62e948`): 4/4 PASS en 40,7 s (Paper 20,2 s, Spigot 20,5 s). `mvn test` en la VPS: 1345/1345 (29 nuevas de GoldenApple).
 
+## Suite `netherportaltrap`
+
+```bash
+node verification/scenarios/runner.js --suite netherportaltrap \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+El arnés `RedbirdHarness` debe recompilarse en la VPS (`mvn -q -B -f verification/harness-plugin/pom.xml package`) antes de correr la suite. Dorados del legado: 4/4 GOLDEN (Paper 17,5 s, Spigot 18,4 s, total 35,9 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 36,6 s (Paper 17,5 s, Spigot 19,1 s). Redbird con el JAR del corte (`sha256 0aab9cfaac9d6328a64cb3b6a06a1ee261b9d09cc998c828c242b4b64f6be5ba`): 4/4 PASS en 36,4 s (Paper 18,0 s, Spigot 18,4 s). `mvn test` en la VPS: 1359/1359 (14 nuevas de NetherPortalTrap).
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).
