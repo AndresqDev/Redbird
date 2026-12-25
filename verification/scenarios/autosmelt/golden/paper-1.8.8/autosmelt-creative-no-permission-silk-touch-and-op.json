@@ -1,0 +1,286 @@
+{
+  "scenario": "autosmelt-creative-no-permission-silk-touch-and-op",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "give-player-pickaxe",
+      "action": "rcon",
+      "command": "rbh give Player DIAMOND_PICKAXE 1",
+      "output": "gave Player DIAMOND_PICKAXE amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-player-pickaxe",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=DIAMOND_PICKAXE name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "setblock-iron-no-permission",
+      "action": "rcon",
+      "command": "rbh setblock 1110 70 1100 IRON_ORE",
+      "output": "setblock 1110 70 1100 type=IRON_ORE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-iron-no-permission",
+      "action": "rcon",
+      "command": "rbh break Player 1110 70 1100",
+      "output": "break Player 1110 70 1100 block=IRON_ORE cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "give-admin-silk-pickaxe",
+      "action": "rcon",
+      "command": "rbh give Admin DIAMOND_PICKAXE 1",
+      "output": "gave Admin DIAMOND_PICKAXE amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-admin-silk-pickaxe",
+      "action": "rcon",
+      "command": "rbh hold Admin 0",
+      "output": "hold player=Admin slot=0 type=DIAMOND_PICKAXE name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "enchant-admin-silk-touch",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/enchant silk_touch 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have enchanted §r§cDiamondPickaxe§r§e.",
+            "plain": "You have enchanted DiamondPickaxe."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "setblock-iron-silk",
+      "action": "rcon",
+      "command": "rbh setblock 1111 70 1100 IRON_ORE",
+      "output": "setblock 1111 70 1100 type=IRON_ORE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-iron-silk-touch",
+      "action": "rcon",
+      "command": "rbh break Admin 1111 70 1100",
+      "output": "break Admin 1111 70 1100 block=IRON_ORE cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "clear-admin-silk",
+      "action": "rcon",
+      "command": "rbh clear Admin",
+      "output": "cleared Admin",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "give-admin-normal-pickaxe",
+      "action": "rcon",
+      "command": "rbh give Admin DIAMOND_PICKAXE 1",
+      "output": "gave Admin DIAMOND_PICKAXE amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-admin-normal-pickaxe",
+      "action": "rcon",
+      "command": "rbh hold Admin 0",
+      "output": "hold player=Admin slot=0 type=DIAMOND_PICKAXE name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "setblock-iron-op",
+      "action": "rcon",
+      "command": "rbh setblock 1112 70 1100 IRON_ORE",
+      "output": "setblock 1112 70 1100 type=IRON_ORE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-iron-op-smelted",
+      "action": "rcon",
+      "command": "rbh break Admin 1112 70 1100",
+      "output": "break Admin 1112 70 1100 block=IRON_ORE cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-gamemode-creative",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/gamemode 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYour gamemode has been updated to §r§ccreative§r§e.",
+            "plain": "Your gamemode has been updated to creative."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "setblock-iron-creative",
+      "action": "rcon",
+      "command": "rbh setblock 1113 70 1100 IRON_ORE",
+      "output": "setblock 1113 70 1100 type=IRON_ORE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-iron-creative",
+      "action": "rcon",
+      "command": "rbh break Admin 1113 70 1100",
+      "output": "break Admin 1113 70 1100 block=IRON_ORE cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
