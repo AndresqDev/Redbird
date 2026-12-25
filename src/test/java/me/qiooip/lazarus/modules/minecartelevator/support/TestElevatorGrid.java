@@ -32,6 +32,15 @@ public final class TestElevatorGrid {
             }
             return block;
         });
+        when(this.world.getBlockAt(any(Location.class))).thenAnswer(invocation -> {
+            Location location = invocation.getArgument(0);
+            Block block = this.blocks.get(key(location.getBlockX(),
+                location.getBlockY(), location.getBlockZ()));
+            if(block == null) {
+                throw new AssertionError("Unprepared block");
+            }
+            return block;
+        });
         this.prepareAll();
     }
 
