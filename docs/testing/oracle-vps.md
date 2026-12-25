@@ -597,6 +597,16 @@ node verification/scenarios/runner.js --suite potionlimiter \
 
 El arnés `RedbirdHarness` debe recompilarse en la VPS (`mvn -q -B -f verification/harness-plugin/pom.xml package`) antes de correr la suite; no requiere cambios funcionales en este corte. Dorados del legado: 4/4 GOLDEN (Paper 27,3 s, Spigot 27,6 s, total 54,9 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 55,4 s (Paper 27,6 s, Spigot 27,8 s). Redbird con el JAR del corte (`sha256 13b62ef5caf976e1e66036088613d65239ecde32d8859d18e1096b6c2b3923dc`): 4/4 PASS en 55,7 s (Paper 27,7 s, Spigot 28,0 s). `mvn test` en la VPS: 1772/1772 (19 nuevas de PotionLimiter).
 
+## Suite `kitmap`
+
+```bash
+node verification/scenarios/runner.js --suite kitmap \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+El arnés `RedbirdHarness` debe recompilarse en la VPS (`mvn -q -B -f verification/harness-plugin/pom.xml package`) antes de correr la suite; no requiere cambios funcionales en este corte. Dorados del legado: 4/4 GOLDEN (Paper 17,4 s, Spigot 18,5 s, total 35,9 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 35,9 s (Paper 17,9 s, Spigot 18,0 s). Redbird con el JAR del corte (`sha256 4b674444b06579cfce911570466e86b9889a1c6a0d961b7258cf8f91c7dab8e6`): 4/4 PASS en 36,4 s (Paper 17,9 s, Spigot 18,5 s). Regresión `spawnteleport-kitmap-mode-and-staff-immediate-teleports` con Redbird: 2/2 PASS (Paper 12,9 s, Spigot 13,1 s). `mvn test` en la VPS: 1794/1794 (22 nuevas de Kitmap).
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).
