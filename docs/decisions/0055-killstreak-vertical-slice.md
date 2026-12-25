@@ -1,0 +1,33 @@
+# ADR 0055: corte de Killstreak
+
+- Estado: aceptada, verificada en servidor real
+- Fecha: 2026-12-25
+
+## Contexto
+
+`KillstreakHandler` (en `handlers/kitmap`, registrado por `HandlerManager`) cargaba en su constructor `Lazarus.getInstance().getConfig().getSection("KITMAP_KILLSTREAK.KILLS")`, recorría `getKeys(false)`, ignoraba claves no enteras (`StringUtils.isInteger`/`Integer.parseInt`) y guardaba `section.getStringList(killCount)` en un `HashMap<Integer, List<String>>`; `disable()` vaciaba el mapa. `checkKillerKillstreak(Player killer)` retornaba si `!Config.KITMAP_MODE_ENABLED || !Config.KITMAP_KILLSTREAK_ENABLED`; obtenía `Userdata` del killer, llamaba a `addKillstreak()` y buscaba los comandos para `getKillstreak()`; si había, despachaba cada comando en consola con `Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command.replace("<player>", killer.getName()))` y difundía `Messages.sendMessage(Language.KITMAP_KILLSTREAK_MESSAGE.replace("<player>", ...).replace("<amount>", ...))`. `onPlayerDeath` (`@EventHandler` sin `ignoreCancelled`) retornaba si las mismas dos banderas estaban desactivadas; tomaba la víctima, hacía `getUserdata(victim).resetKillstreak()`, si el valor era `>0` enviaba a la víctima `Language.PREFIX + Language.KITMAP_KILLSTREAK_ON_DEATH.replace("<amount>", ...)`, y si `victim.getKiller()` no era nulo ni la propia víctima llamaba a `checkKillerKillstreak(killer)`. Los loggers de combate NMS llaman a `Lazarus.getInstance().getKillstreakHandler().checkKillerKillstreak(killer)`.
+
+## Decisión
+
+- `modules/killstreak` contiene `KillstreakApi` (`checkKillerKillstreak`), `KillstreakSettings`, `KillstreakRewards`, `KillstreakProfiles`, `KillstreakCommands`, `KillstreakBroadcasts`, `KillstreakMessage`/`KillstreakMessages`; `KillstreakService` (implementa `KillstreakApi` y `Listener`); y `KillstreakModule`.
+- `KillstreakService` carga las recompensas en `start()` y las limpia en `stop()`; conserva el orden de comprobaciones/efectos (banderas -> perfil/add -> búsqueda por killstreak -> comandos -> broadcast; en muerte banderas -> reset -> mensaje de pérdida -> killer distinto -> `checkKillerKillstreak`), los reemplazos en cascada `player`/`amount`, el despacho en consola y los mensajes/ajustes en vivo.
+- Adaptadores: `LegacyKillstreakSettings` lee `Config.KITMAP_MODE_ENABLED` y `KITMAP_KILLSTREAK_ENABLED`; `LegacyKillstreakRewards` lee `KITMAP_KILLSTREAK.KILLS` de `utilities`/config de `Lazarus` y omite claves no enteras; `LegacyKillstreakProfiles` usa `Lazarus.getUserdataManager().getUserdata(player)` (`addKillstreak`/`getKillstreak` y `resetKillstreak`); `LegacyKillstreakCommands` usa `Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command)`; `LegacyKillstreakBroadcasts` delega en `Messages.sendMessage`; `LegacyKillstreakMessages` lee `Language.PREFIX`, `KITMAP_KILLSTREAK_ON_DEATH` y `KITMAP_KILLSTREAK_MESSAGE`.
+- `KillstreakModule` arranca/parada el servicio; no registra comandos. En `Lazarus`, el campo existente `killstreakHandler` pasa de `KillstreakHandler` a `KillstreakApi` (se asigna al módulo para los loggers NMS y para conservar `getKillstreakHandler()`) y se añade `killstreakModule` después de `crowbarModule` y antes de `handlerManager`; `startKillstreakModule()` construye el módulo con los adaptadores y `BukkitListenerRegistrar`, y `disableManagers` ejecuta `core.stop("killstreak")` tras `crowbar`. Se elimina `KillstreakHandler` de `HandlerManager` y se borra la clase legada.
+
+## Rarezas preservadas
+
+- `KITMAP_MODE_ENABLED` y `KITMAP_KILLSTREAK_ENABLED` deben estar ambos activos para incrementar killstreaks, resetearlos, despachar recompensas o enviar mensajes; con cualquiera en falso el manejador no toca perfiles. El reinicio de killstreak de la víctima y el mensaje `KITMAP_KILLSTREAK_ON_DEATH` (con prefijo) sólo ocurren si el valor previo era `> 0`; sin killer o con auto-killer no se acredita killstreak al killer.
+- Las recompensas se cargan una vez al arrancar desde las claves enteras de `KITMAP_KILLSTREAK.KILLS` (claves no enteras ignoradas) y se indexan por número exacto de killstreak del killer; no hay recarga en caliente. Para el killstreak 3 con la lista `give <player> 1 2` se despachan los comandos en consola en orden, sustituyendo `<player>` por el nombre del killer, y luego se difunde `KITMAP_KILLSTREAK_MESSAGE` con `Messages.sendMessage` (consola y todos los jugadores en línea, sin filtro de permiso); los reemplazos son `player` y después `amount`. El mensaje del comando `give` también llega al killer (`You have been given 2x Stone...`) antes del broadcast.
+- El perfil del killer persiste `killstreak` y `highestKillstreak`; la muerte de un jugador con racha la resetea a 0 y conserva el máximo histórico; el perfil de la víctima se guarda con `lastKills`/`lastDeaths` (timestamps normalizados en dorados mediante `normalizeLogEntries` de `profile.js`). Sin estado persistente propio del módulo, sin timers ni configuraciones adicionales.
+
+## Verificación
+
+- `mvn test` en la VPS: **1671/1671** pruebas verdes (19 nuevas de Killstreak sobre las 1652 previas).
+- JAR de Redbird probado: `sha256 4c4375897b0a4c2c37dd15ca440209b86a77c61deb81300f45f1d3fc49a7cf57`.
+- Suite `killstreak` (2 escenarios): dorados del legado 4/4 GOLDEN en 41,7 s (Paper 20,1 s, Spigot 21,6 s), con trazas idénticas entre servidores (`cross-server-diffs: []`).
+- Control legado en la VPS: 4/4 PASS en 67,8 s (Paper 46,5 s, Spigot 21,3 s; Paper con arranque lento).
+- Redbird en la VPS: 4/4 PASS en 43,8 s (Paper 21,4 s, Spigot 22,4 s), sin diferencias frente a los dorados. Los escenarios confirman tres kills con recompensa `STONE` 2, broadcast de racha 3, mensaje de pérdida y reset al morir, perfiles persistidos y modo deshabilitado sin recompensa ni killstreak.
+
+## Límites conocidos
+
+- Los escenarios reales cubren kitmap activo con tres kills del mismo killer (perfil 1/2/3), ausencia de recompensa antes de 3, comando consola `give <player> 1 2`, inventario con `STONE` 2, broadcast de recompensa, muerte del killer con racha (mensaje de pérdida, reset a 0, `highestKillstreak` 3, perfil del victimario con 1) y configuración `KITMAP_KILLSTREAK.ENABLED: false` (tres kills sin inventario ni cambio de killstreak). Los loggers de combate NMS, consola sin permiso, carga de claves inválidas, recompensas ausentes, mensajes en vivo, auto-killer y adaptadores se cubren en unitarias con dobles. El arnés no requiere cambios funcionales; se usan `rbh attack`, `rbh inventory` y `state profile` existentes. El normalizador de perfiles reemplaza prefijos `dd.MM HH:mm:ss - ` por `<date> - ` en `lastKills`/`lastDeaths` para dorados deterministas.
