@@ -8,7 +8,7 @@ import me.qiooip.lazarus.compat.lazarus.LegacyStaffPlayers;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffScheduler;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffTabRelations;
 import me.qiooip.lazarus.games.conquest.ConquestManager;
-import me.qiooip.lazarus.games.koth.KothManager;
+import me.qiooip.lazarus.modules.koth.api.KothApi;
 import me.qiooip.lazarus.modules.staff.support.TestBukkitServer;
 import me.qiooip.lazarus.scoreboard.ScoreboardManager;
 import me.qiooip.lazarus.staffmode.event.StaffModeToggleEvent;
@@ -72,7 +72,7 @@ class LegacyStaffAdaptersTest {
         instanceField.setAccessible(true);
         Object oldInstance = instanceField.get(null);
         Lazarus plugin = mock(Lazarus.class);
-        KothManager koth = mock(KothManager.class);
+        KothApi koth = mock(KothApi.class);
         ConquestManager conquest = mock(ConquestManager.class);
         when(plugin.getKothManager()).thenReturn(koth);
         when(plugin.getConquestManager()).thenReturn(conquest);

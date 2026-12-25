@@ -37,6 +37,15 @@ import me.qiooip.lazarus.compat.lazarus.LegacyKingMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyKingPlayers;
 import me.qiooip.lazarus.compat.lazarus.LegacyKingRewards;
 import me.qiooip.lazarus.compat.lazarus.LegacyKingSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyKothBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyKothFactions;
+import me.qiooip.lazarus.compat.lazarus.LegacyKothFormatter;
+import me.qiooip.lazarus.compat.lazarus.LegacyKothJsonCodec;
+import me.qiooip.lazarus.compat.lazarus.LegacyKothMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyKothScheduler;
+import me.qiooip.lazarus.compat.lazarus.LegacyKothSelection;
+import me.qiooip.lazarus.compat.lazarus.LegacyKothSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyKothSigns;
 import me.qiooip.lazarus.compat.lazarus.LegacyEconomyMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyEconomySettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyHologramEvents;
@@ -107,8 +116,9 @@ import me.qiooip.lazarus.modules.dtc.api.DtcApi;
 import me.qiooip.lazarus.modules.dtc.storage.JsonDtcRepository;
 import me.qiooip.lazarus.modules.king.KingModule;
 import me.qiooip.lazarus.modules.king.api.KingApi;
-import me.qiooip.lazarus.games.koth.KothManager;
-import me.qiooip.lazarus.games.koth.commands.KothCommandExecutor;
+import me.qiooip.lazarus.modules.koth.KothModule;
+import me.qiooip.lazarus.modules.koth.api.KothApi;
+import me.qiooip.lazarus.modules.koth.storage.JsonKothRepository;
 import me.qiooip.lazarus.modules.mountain.MountainModule;
 import me.qiooip.lazarus.modules.mountain.api.MountainApi;
 import me.qiooip.lazarus.modules.mountain.storage.JsonMountainRepository;
@@ -260,7 +270,8 @@ public class Lazarus extends JavaPlugin {
     private DtcModule dtcModule;
     private KingApi killTheKingManager;
     private KingModule killTheKingModule;
-    private KothManager kothManager;
+    private KothApi kothManager;
+    private KothModule kothModule;
     private MountainApi mountainManager;
     private MountainModule mountainModule;
     private LootApi lootManager;
@@ -271,7 +282,6 @@ public class Lazarus extends JavaPlugin {
     private ConquestCommandExecutor conquestCommandExecutor;
     private EnderDragonCommandExecutor enderDragonCommandExecutor;
     private FactionsCommandExecutor factionsCommandExecutor;
-    private KothCommandExecutor kothCommandExecutor;
 
     private AutoSmeltHandler autoSmeltHandler;
     private BottleHandler bottleHandler;
@@ -415,7 +425,7 @@ public class Lazarus extends JavaPlugin {
         this.enderDragonManager.disable();
         this.core.stop("dtc");
         this.core.stop("king");
-        this.kothManager.disable();
+        this.core.stop("koth");
         this.core.stop("mountain");
         this.core.stop("loot");
         this.core.stop("schedule");
@@ -426,7 +436,6 @@ public class Lazarus extends JavaPlugin {
         this.conquestCommandExecutor.disable();
         this.enderDragonCommandExecutor.disable();
         this.factionsCommandExecutor.disable();
-        this.kothCommandExecutor.disable();
     }
 
     private void beforeInit() {
@@ -539,6 +548,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == KingModule.class) {
                 this.startKingModule();
+                continue;
+            }
+            if(field.getType() == KothModule.class) {
+                this.startKothModule();
                 continue;
             }
             if(field.getType() == MountainModule.class) {
@@ -722,6 +735,28 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.killTheKingModule = module;
         this.killTheKingManager = module;
+    }
+
+    private void startKothModule() {
+        KothModule module = new KothModule(
+            new JsonKothRepository(new File(Config.GAMES_DIR, "koths.json"), new LegacyKothJsonCodec()),
+            new LegacyKothSettings(),
+            new LegacyKothMessages(),
+            new LegacyKothBroadcasts(),
+            new LegacyKothFormatter(),
+            new LegacyKothFactions(),
+            new LegacyKothSelection(),
+            new LegacyKothSigns(),
+            () -> this.lootManager,
+            () -> this.scheduleModule,
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS),
+            new LegacyKothScheduler(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.kothModule = module;
+        this.kothManager = module;
     }
 
     private void startMountainModule() {

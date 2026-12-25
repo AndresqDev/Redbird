@@ -2,7 +2,7 @@ package me.qiooip.lazarus.compat.lazarus;
 
 import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.games.koth.KothData;
-import me.qiooip.lazarus.games.koth.KothManager;
+import me.qiooip.lazarus.modules.koth.api.KothApi;
 import me.qiooip.lazarus.modules.schedule.api.ScheduledEventOutcome;
 import me.qiooip.lazarus.modules.schedule.api.ScheduledEventStarter;
 import org.bukkit.Bukkit;
@@ -31,7 +31,7 @@ public final class LegacyScheduledEventStarter implements ScheduledEventStarter 
             return ScheduledEventOutcome.STARTED;
         }
 
-        KothManager manager = Lazarus.getInstance().getKothManager();
+        KothApi manager = Lazarus.getInstance().getKothManager();
 
         if(manager.isMaxRunningKothsReached()) {
             return ScheduledEventOutcome.KOTH_MAX_REACHED;

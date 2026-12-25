@@ -28,7 +28,7 @@ public class RunningKoth {
 
     private long antiSpamDelay;
 
-    RunningKoth(KothData kothData, int time) {
+    public RunningKoth(KothData kothData, int time) {
         this.kothData = kothData;
         this.capzone = new Capzone(kothData.getCuboid(), time);
 
@@ -97,7 +97,7 @@ public class RunningKoth {
         new KothKnockedEvent(this, player, capTimeMillis);
     }
 
-    void onPlayerEnterCapzone(Player player) {
+    public void onPlayerEnterCapzone(Player player) {
         if(Lazarus.getInstance().getStaffModeManager().isInStaffModeOrVanished(player)) return;
 
         if(this.capzone.hasNoPlayers()) {
@@ -107,7 +107,7 @@ public class RunningKoth {
         this.capzone.addPlayer(player);
     }
 
-    void onPlayerLeaveCapzone(Player player) {
+    public void onPlayerLeaveCapzone(Player player) {
         if(!this.capzone.getPlayers().contains(player.getName())) return;
 
         if(this.capzone.isCapper(player)) {
@@ -121,7 +121,7 @@ public class RunningKoth {
         this.capzone.removePlayer(player);
     }
 
-    void tick() {
+    public void tick() {
         if(this.capzone.hasNoPlayers()) {
             int timePassed = (int) ((System.currentTimeMillis() - this.capperChange) / 1000);
             int nobodyCappingInterval = Config.KOTH_NOBODY_CAPPING_MESSAGE_INTERVAL;

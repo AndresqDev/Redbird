@@ -48,7 +48,6 @@ class ArchitectureTest {
             "me.qiooip.lazarus.games.dragon..",
             "me.qiooip.lazarus.games.dtc.event..",
             "me.qiooip.lazarus.games.king.event..",
-            "me.qiooip.lazarus.games.koth..",
             "me.qiooip.lazarus.games.loot.commands..",
             "me.qiooip.lazarus.games.schedule..",
             "me.qiooip.lazarus.glass..",
@@ -62,6 +61,14 @@ class ArchitectureTest {
             "me.qiooip.lazarus.tab..",
             "me.qiooip.lazarus.timer..",
             "me.qiooip.lazarus.utils.."
+        );
+
+    @ArchTest
+    static final ArchRule modulesDoNotDependOnKothLegacyImplementation = noClasses()
+        .that().resideInAPackage("..modules..")
+        .should().dependOnClassesThat().resideInAnyPackage(
+            "me.qiooip.lazarus.games.koth.commands..",
+            "me.qiooip.lazarus.games.koth.listener.."
         );
 
     @ArchTest
