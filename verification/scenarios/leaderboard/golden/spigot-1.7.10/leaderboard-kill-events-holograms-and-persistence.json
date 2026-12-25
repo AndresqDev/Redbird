@@ -1,0 +1,806 @@
+{
+  "scenario": "leaderboard-kill-events-holograms-and-persistence",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITMAP_MODE.ENABLED": true,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-hologram-enable",
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "id": "teleport-admin",
+      "action": "rcon",
+      "command": "rbh tp Admin 10 70 10",
+      "output": "teleport Admin 10 70 10",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "create-player-kills-holo",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram create playerKills",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Created new hologram at your §r§clocation§r§7.",
+            "plain": "[Holograms] Created new hologram at your location."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "create-player-deaths-holo",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hologram create playerDeaths",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lHolograms§r§8] §r§7Created new hologram at your §r§clocation§r§7.",
+            "plain": "[Holograms] Created new hologram at your location."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "dump-before-kill",
+      "action": "rcon",
+      "command": "rbh holo dump",
+      "output": "holo count=2\nholo id=1 type=LeaderboardHologram location=world:10.500,71.620,10.500 lines=null leaderboardType=PLAYER_KILLS\n  entry[0] message=\\u00A7c\\u00A7lTop player kills location=world:10.500,71.370,10.500\n  entry[1] message= location=world:10.500,71.120,10.500\n  entry[2] message=\\u00A771. \\u00A7aAdmin \\u00A77- \\u00A7b0 location=world:10.500,70.870,10.500\n  entry[3] message=\\u00A772. \\u00A7aPlayer \\u00A77- \\u00A7b0 location=world:10.500,70.620,10.500\n  entry[4] message=\\u00A773. \\u00A7a* location=world:10.500,70.370,10.500\n  entry[5] message=\\u00A774. \\u00A7a* location=world:10.500,70.120,10.500\n  entry[6] message=\\u00A775. \\u00A7a* location=world:10.500,69.870,10.500\n  entry[7] message=\\u00A776. \\u00A7a* location=world:10.500,69.620,10.500\n  entry[8] message=\\u00A777. \\u00A7a* location=world:10.500,69.370,10.500\n  entry[9] message=\\u00A778. \\u00A7a* location=world:10.500,69.120,10.500\n  entry[10] message=\\u00A779. \\u00A7a* location=world:10.500,68.870,10.500\n  entry[11] message=\\u00A7710. \\u00A7a* location=world:10.500,68.620,10.500\n  entry[12] message= location=world:10.500,68.370,10.500\n  entry[13] message=\\u00A77(( /topkills )) location=world:10.500,68.120,10.500\nholo id=2 type=LeaderboardHologram location=world:10.500,71.620,10.500 lines=null leaderboardType=PLAYER_DEATHS\n  entry[0] message=\\u00A7c\\u00A7lTop player deaths location=world:10.500,71.370,10.500\n  entry[1] message= location=world:10.500,71.120,10.500\n  entry[2] message=\\u00A771. \\u00A7aAdmin \\u00A77- \\u00A7b0 location=world:10.500,70.870,10.500\n  entry[3] message=\\u00A772. \\u00A7aPlayer \\u00A77- \\u00A7b0 location=world:10.500,70.620,10.500\n  entry[4] message=\\u00A773. \\u00A7a* location=world:10.500,70.370,10.500\n  entry[5] message=\\u00A774. \\u00A7a* location=world:10.500,70.120,10.500\n  entry[6] message=\\u00A775. \\u00A7a* location=world:10.500,69.870,10.500\n  entry[7] message=\\u00A776. \\u00A7a* location=world:10.500,69.620,10.500\n  entry[8] message=\\u00A777. \\u00A7a* location=world:10.500,69.370,10.500\n  entry[9] message=\\u00A778. \\u00A7a* location=world:10.500,69.120,10.500\n  entry[10] message=\\u00A779. \\u00A7a* location=world:10.500,68.870,10.500\n  entry[11] message=\\u00A7710. \\u00A7a* location=world:10.500,68.620,10.500\n  entry[12] message= location=world:10.500,68.370,10.500\n  entry[13] message=\\u00A77(( /topdeaths )) location=world:10.500,68.120,10.500",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-kills-before",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard kills",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop kills",
+            "plain": "Top kills"
+          },
+          {
+            "formatted": "§71. §r§aAdmin §r§7- §r§b0",
+            "plain": "1. Admin - 0"
+          },
+          {
+            "formatted": "§72. §r§aPlayer §r§7- §r§b0",
+            "plain": "2. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-deaths-before",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard deaths",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop deaths",
+            "plain": "Top deaths"
+          },
+          {
+            "formatted": "§71. §r§aAdmin §r§7- §r§b0",
+            "plain": "1. Admin - 0"
+          },
+          {
+            "formatted": "§72. §r§aPlayer §r§7- §r§b0",
+            "plain": "2. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-killstreak-before",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard killstreak",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop killstreak",
+            "plain": "Top killstreak"
+          },
+          {
+            "formatted": "§71. §r§aAdmin §r§7- §r§b0",
+            "plain": "1. Admin - 0"
+          },
+          {
+            "formatted": "§72. §r§aPlayer §r§7- §r§b0",
+            "plain": "2. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "attack-first",
+      "action": "rcon",
+      "command": "rbh attack Admin Player",
+      "output": "attack attacker=Admin target=Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer§r§8[§r§40§r§8] §r§7was slain by §r§cAdmin§r§8[§r§41§r§8]§r§7.",
+            "plain": "Player[0] was slain by Admin[1]."
+          },
+          {
+            "formatted": "§eYour balance has been changed by §r§cCONSOLE§r§e. New balance: §r§a$§r§c350§r§e.",
+            "plain": "Your balance has been changed by CONSOLE. New balance: $350."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cPlayer§r§8[§r§40§r§8] §r§7was slain by §r§cAdmin§r§8[§r§41§r§8]§r§7.",
+            "plain": "Player[0] was slain by Admin[1]."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-kill-events",
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "id": "dump-after-first-kill",
+      "action": "rcon",
+      "command": "rbh holo dump",
+      "output": "holo count=2\nholo id=1 type=LeaderboardHologram location=world:10.500,71.620,10.500 lines=null leaderboardType=PLAYER_KILLS\n  entry[0] message=\\u00A7c\\u00A7lTop player kills location=world:10.500,71.370,10.500\n  entry[1] message= location=world:10.500,71.120,10.500\n  entry[2] message=\\u00A771. \\u00A7aAdmin \\u00A77- \\u00A7b1 location=world:10.500,70.870,10.500\n  entry[3] message=\\u00A772. \\u00A7aPlayer \\u00A77- \\u00A7b0 location=world:10.500,70.620,10.500\n  entry[4] message=\\u00A773. \\u00A7a* location=world:10.500,70.370,10.500\n  entry[5] message=\\u00A774. \\u00A7a* location=world:10.500,70.120,10.500\n  entry[6] message=\\u00A775. \\u00A7a* location=world:10.500,69.870,10.500\n  entry[7] message=\\u00A776. \\u00A7a* location=world:10.500,69.620,10.500\n  entry[8] message=\\u00A777. \\u00A7a* location=world:10.500,69.370,10.500\n  entry[9] message=\\u00A778. \\u00A7a* location=world:10.500,69.120,10.500\n  entry[10] message=\\u00A779. \\u00A7a* location=world:10.500,68.870,10.500\n  entry[11] message=\\u00A7710. \\u00A7a* location=world:10.500,68.620,10.500\n  entry[12] message= location=world:10.500,68.370,10.500\n  entry[13] message=\\u00A77(( /topkills )) location=world:10.500,68.120,10.500\nholo id=2 type=LeaderboardHologram location=world:10.500,71.620,10.500 lines=null leaderboardType=PLAYER_DEATHS\n  entry[0] message=\\u00A7c\\u00A7lTop player deaths location=world:10.500,71.370,10.500\n  entry[1] message= location=world:10.500,71.120,10.500\n  entry[2] message=\\u00A771. \\u00A7aPlayer \\u00A77- \\u00A7b1 location=world:10.500,70.870,10.500\n  entry[3] message=\\u00A772. \\u00A7aAdmin \\u00A77- \\u00A7b0 location=world:10.500,70.620,10.500\n  entry[4] message=\\u00A773. \\u00A7a* location=world:10.500,70.370,10.500\n  entry[5] message=\\u00A774. \\u00A7a* location=world:10.500,70.120,10.500\n  entry[6] message=\\u00A775. \\u00A7a* location=world:10.500,69.870,10.500\n  entry[7] message=\\u00A776. \\u00A7a* location=world:10.500,69.620,10.500\n  entry[8] message=\\u00A777. \\u00A7a* location=world:10.500,69.370,10.500\n  entry[9] message=\\u00A778. \\u00A7a* location=world:10.500,69.120,10.500\n  entry[10] message=\\u00A779. \\u00A7a* location=world:10.500,68.870,10.500\n  entry[11] message=\\u00A7710. \\u00A7a* location=world:10.500,68.620,10.500\n  entry[12] message= location=world:10.500,68.370,10.500\n  entry[13] message=\\u00A77(( /topdeaths )) location=world:10.500,68.120,10.500",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-kills-after-first",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard kills",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop kills",
+            "plain": "Top kills"
+          },
+          {
+            "formatted": "§71. §r§aAdmin §r§7- §r§b1",
+            "plain": "1. Admin - 1"
+          },
+          {
+            "formatted": "§72. §r§aPlayer §r§7- §r§b0",
+            "plain": "2. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-deaths-after-first",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard deaths",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop deaths",
+            "plain": "Top deaths"
+          },
+          {
+            "formatted": "§71. §r§aPlayer §r§7- §r§b1",
+            "plain": "1. Player - 1"
+          },
+          {
+            "formatted": "§72. §r§aAdmin §r§7- §r§b0",
+            "plain": "2. Admin - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-killstreak-after-first",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard killstreak",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop killstreak",
+            "plain": "Top killstreak"
+          },
+          {
+            "formatted": "§71. §r§aAdmin §r§7- §r§b1",
+            "plain": "1. Admin - 1"
+          },
+          {
+            "formatted": "§72. §r§aPlayer §r§7- §r§b0",
+            "plain": "2. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "respawn-player",
+      "action": "rcon",
+      "command": "rbh respawn Player",
+      "output": "respawned Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "attack-second",
+      "action": "rcon",
+      "command": "rbh attack Admin Player",
+      "output": "attack attacker=Admin target=Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer§r§8[§r§40§r§8] §r§7was slain by §r§cAdmin§r§8[§r§42§r§8]§r§7.",
+            "plain": "Player[0] was slain by Admin[2]."
+          },
+          {
+            "formatted": "§eYour balance has been changed by §r§cCONSOLE§r§e. New balance: §r§a$§r§c500§r§e.",
+            "plain": "Your balance has been changed by CONSOLE. New balance: $500."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cPlayer§r§8[§r§40§r§8] §r§7was slain by §r§cAdmin§r§8[§r§42§r§8]§r§7.",
+            "plain": "Player[0] was slain by Admin[2]."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-second-kill-events",
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "id": "admin-kills-after-second",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard kills",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop kills",
+            "plain": "Top kills"
+          },
+          {
+            "formatted": "§71. §r§aAdmin §r§7- §r§b2",
+            "plain": "1. Admin - 2"
+          },
+          {
+            "formatted": "§72. §r§aPlayer §r§7- §r§b0",
+            "plain": "2. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-deaths-after-second",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard deaths",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop deaths",
+            "plain": "Top deaths"
+          },
+          {
+            "formatted": "§71. §r§aPlayer §r§7- §r§b2",
+            "plain": "1. Player - 2"
+          },
+          {
+            "formatted": "§72. §r§aAdmin §r§7- §r§b0",
+            "plain": "2. Admin - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-killstreak-after-second",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard killstreak",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop killstreak",
+            "plain": "Top killstreak"
+          },
+          {
+            "formatted": "§71. §r§aAdmin §r§7- §r§b2",
+            "plain": "1. Admin - 2"
+          },
+          {
+            "formatted": "§72. §r§aPlayer §r§7- §r§b0",
+            "plain": "2. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "dump-after-second-kill",
+      "action": "rcon",
+      "command": "rbh holo dump",
+      "output": "holo count=2\nholo id=1 type=LeaderboardHologram location=world:10.500,71.620,10.500 lines=null leaderboardType=PLAYER_KILLS\n  entry[0] message=\\u00A7c\\u00A7lTop player kills location=world:10.500,71.370,10.500\n  entry[1] message= location=world:10.500,71.120,10.500\n  entry[2] message=\\u00A771. \\u00A7aAdmin \\u00A77- \\u00A7b2 location=world:10.500,70.870,10.500\n  entry[3] message=\\u00A772. \\u00A7aPlayer \\u00A77- \\u00A7b0 location=world:10.500,70.620,10.500\n  entry[4] message=\\u00A773. \\u00A7a* location=world:10.500,70.370,10.500\n  entry[5] message=\\u00A774. \\u00A7a* location=world:10.500,70.120,10.500\n  entry[6] message=\\u00A775. \\u00A7a* location=world:10.500,69.870,10.500\n  entry[7] message=\\u00A776. \\u00A7a* location=world:10.500,69.620,10.500\n  entry[8] message=\\u00A777. \\u00A7a* location=world:10.500,69.370,10.500\n  entry[9] message=\\u00A778. \\u00A7a* location=world:10.500,69.120,10.500\n  entry[10] message=\\u00A779. \\u00A7a* location=world:10.500,68.870,10.500\n  entry[11] message=\\u00A7710. \\u00A7a* location=world:10.500,68.620,10.500\n  entry[12] message= location=world:10.500,68.370,10.500\n  entry[13] message=\\u00A77(( /topkills )) location=world:10.500,68.120,10.500\nholo id=2 type=LeaderboardHologram location=world:10.500,71.620,10.500 lines=null leaderboardType=PLAYER_DEATHS\n  entry[0] message=\\u00A7c\\u00A7lTop player deaths location=world:10.500,71.370,10.500\n  entry[1] message= location=world:10.500,71.120,10.500\n  entry[2] message=\\u00A771. \\u00A7aPlayer \\u00A77- \\u00A7b2 location=world:10.500,70.870,10.500\n  entry[3] message=\\u00A772. \\u00A7aAdmin \\u00A77- \\u00A7b0 location=world:10.500,70.620,10.500\n  entry[4] message=\\u00A773. \\u00A7a* location=world:10.500,70.370,10.500\n  entry[5] message=\\u00A774. \\u00A7a* location=world:10.500,70.120,10.500\n  entry[6] message=\\u00A775. \\u00A7a* location=world:10.500,69.870,10.500\n  entry[7] message=\\u00A776. \\u00A7a* location=world:10.500,69.620,10.500\n  entry[8] message=\\u00A777. \\u00A7a* location=world:10.500,69.370,10.500\n  entry[9] message=\\u00A778. \\u00A7a* location=world:10.500,69.120,10.500\n  entry[10] message=\\u00A779. \\u00A7a* location=world:10.500,68.870,10.500\n  entry[11] message=\\u00A7710. \\u00A7a* location=world:10.500,68.620,10.500\n  entry[12] message= location=world:10.500,68.370,10.500\n  entry[13] message=\\u00A77(( /topdeaths )) location=world:10.500,68.120,10.500",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "players-cache-after-kills",
+      "action": "state",
+      "path": "plugins/Lazarus/leaderboards/players.json",
+      "kind": "leaderboard",
+      "exists": true,
+      "empty": true,
+      "leaderboard": null,
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "players-cache-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/leaderboards/players.json",
+      "kind": "leaderboard",
+      "exists": true,
+      "empty": false,
+      "leaderboard": {
+        "topKills": [
+          {
+            "key": "40c73079-eb42-3445-9f3c-c31a5964a44a",
+            "name": "Admin",
+            "value": 2
+          },
+          {
+            "key": "a01e3843-e521-3998-958a-f459800e4d11",
+            "name": "Player",
+            "value": 0
+          }
+        ],
+        "topDeaths": [
+          {
+            "key": "a01e3843-e521-3998-958a-f459800e4d11",
+            "name": "Player",
+            "value": 2
+          },
+          {
+            "key": "40c73079-eb42-3445-9f3c-c31a5964a44a",
+            "name": "Admin",
+            "value": 0
+          }
+        ],
+        "topBalance": [
+          {
+            "key": "40c73079-eb42-3445-9f3c-c31a5964a44a",
+            "name": "Admin",
+            "value": 500
+          },
+          {
+            "key": "a01e3843-e521-3998-958a-f459800e4d11",
+            "name": "Player",
+            "value": 200
+          }
+        ],
+        "topHighestKillstreak": [
+          {
+            "key": "40c73079-eb42-3445-9f3c-c31a5964a44a",
+            "name": "Admin",
+            "value": 2
+          },
+          {
+            "key": "a01e3843-e521-3998-958a-f459800e4d11",
+            "name": "Player",
+            "value": 0
+          }
+        ]
+      },
+      "messages": {}
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "rejoin-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "players-cache-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/leaderboards/players.json",
+      "kind": "leaderboard",
+      "exists": true,
+      "empty": false,
+      "leaderboard": {
+        "topKills": [
+          {
+            "key": "40c73079-eb42-3445-9f3c-c31a5964a44a",
+            "name": "Admin",
+            "value": 2
+          },
+          {
+            "key": "a01e3843-e521-3998-958a-f459800e4d11",
+            "name": "Player",
+            "value": 0
+          }
+        ],
+        "topDeaths": [
+          {
+            "key": "a01e3843-e521-3998-958a-f459800e4d11",
+            "name": "Player",
+            "value": 2
+          },
+          {
+            "key": "40c73079-eb42-3445-9f3c-c31a5964a44a",
+            "name": "Admin",
+            "value": 0
+          }
+        ],
+        "topBalance": [
+          {
+            "key": "40c73079-eb42-3445-9f3c-c31a5964a44a",
+            "name": "Admin",
+            "value": 500
+          },
+          {
+            "key": "a01e3843-e521-3998-958a-f459800e4d11",
+            "name": "Player",
+            "value": 200
+          }
+        ],
+        "topHighestKillstreak": [
+          {
+            "key": "40c73079-eb42-3445-9f3c-c31a5964a44a",
+            "name": "Admin",
+            "value": 2
+          },
+          {
+            "key": "a01e3843-e521-3998-958a-f459800e4d11",
+            "name": "Player",
+            "value": 0
+          }
+        ]
+      },
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "admin-kills-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard kills",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop kills",
+            "plain": "Top kills"
+          },
+          {
+            "formatted": "§71. §r§aAdmin §r§7- §r§b2",
+            "plain": "1. Admin - 2"
+          },
+          {
+            "formatted": "§72. §r§aPlayer §r§7- §r§b0",
+            "plain": "2. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-deaths-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard deaths",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop deaths",
+            "plain": "Top deaths"
+          },
+          {
+            "formatted": "§71. §r§aPlayer §r§7- §r§b2",
+            "plain": "1. Player - 2"
+          },
+          {
+            "formatted": "§72. §r§aAdmin §r§7- §r§b0",
+            "plain": "2. Admin - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-killstreak-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard killstreak",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop killstreak",
+            "plain": "Top killstreak"
+          },
+          {
+            "formatted": "§71. §r§aAdmin §r§7- §r§b2",
+            "plain": "1. Admin - 2"
+          },
+          {
+            "formatted": "§72. §r§aPlayer §r§7- §r§b0",
+            "plain": "2. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

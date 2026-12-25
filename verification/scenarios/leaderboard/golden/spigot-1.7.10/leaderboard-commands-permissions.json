@@ -1,0 +1,931 @@
+{
+  "scenario": "leaderboard-commands-permissions",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITMAP_MODE.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-leaderboard-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/leaderboard",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-lb-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lb kills",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-topbalance-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/topbalance",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-topdeaths-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/topdeaths",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-topkills-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/topkills",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-topkillstreak-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/topkillstreak",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-leaderboard-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /leaderboard <kills|deaths|balance|killstreak>",
+            "plain": "Usage: /leaderboard <kills|deaths|balance|killstreak>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-lb-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lb",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /leaderboard <kills|deaths|balance|killstreak>",
+            "plain": "Usage: /leaderboard <kills|deaths|balance|killstreak>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-unknown-type",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard unknown extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cLeaderboard type §r§eunknown §r§cdoesn't exist!",
+            "plain": "Leaderboard type unknown doesn't exist!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-kills-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard kills",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop kills",
+            "plain": "Top kills"
+          },
+          {
+            "formatted": "§71. §r§aAdmin §r§7- §r§b0",
+            "plain": "1. Admin - 0"
+          },
+          {
+            "formatted": "§72. §r§aPlayer §r§7- §r§b0",
+            "plain": "2. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-deaths-empty-extra",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard deaths ignored",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop deaths",
+            "plain": "Top deaths"
+          },
+          {
+            "formatted": "§71. §r§aAdmin §r§7- §r§b0",
+            "plain": "1. Admin - 0"
+          },
+          {
+            "formatted": "§72. §r§aPlayer §r§7- §r§b0",
+            "plain": "2. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-balance-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lb balance",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop balance",
+            "plain": "Top balance"
+          },
+          {
+            "formatted": "§71. §r§aAdmin §r§7- §r§b$200",
+            "plain": "1. Admin - $200"
+          },
+          {
+            "formatted": "§72. §r§aPlayer §r§7- §r§b$200",
+            "plain": "2. Player - $200"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-killstreak-kitmap-only",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard killstreak",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cThis leaderboard type is only available in §r§ekitmap mode§r§c.",
+            "plain": "This leaderboard type is only available in kitmap mode."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-topbalance-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/topbalance",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop balance",
+            "plain": "Top balance"
+          },
+          {
+            "formatted": "§71. §r§aAdmin §r§7- §r§b$200",
+            "plain": "1. Admin - $200"
+          },
+          {
+            "formatted": "§72. §r§aPlayer §r§7- §r§b$200",
+            "plain": "2. Player - $200"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-topdeaths-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/topdeaths extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop deaths",
+            "plain": "Top deaths"
+          },
+          {
+            "formatted": "§71. §r§aAdmin §r§7- §r§b0",
+            "plain": "1. Admin - 0"
+          },
+          {
+            "formatted": "§72. §r§aPlayer §r§7- §r§b0",
+            "plain": "2. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-topkills-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/topkills",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop kills",
+            "plain": "Top kills"
+          },
+          {
+            "formatted": "§71. §r§aAdmin §r§7- §r§b0",
+            "plain": "1. Admin - 0"
+          },
+          {
+            "formatted": "§72. §r§aPlayer §r§7- §r§b0",
+            "plain": "2. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-topkillstreak-kitmap-only",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/topkillstreak",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cThis leaderboard type is only available in §r§ekitmap mode§r§c.",
+            "plain": "This leaderboard type is only available in kitmap mode."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-topkillstreaks-alias-kitmap-only",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/topkillstreaks",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cThis leaderboard type is only available in §r§ekitmap mode§r§c.",
+            "plain": "This leaderboard type is only available in kitmap mode."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "tab-player-unprivileged",
+      "action": "tab",
+      "player": "Player",
+      "text": "/lb ",
+      "matches": []
+    },
+    {
+      "id": "tab-admin-all",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/lb ",
+      "matches": [
+        "kills",
+        "deaths",
+        "balance",
+        "killstreak"
+      ]
+    },
+    {
+      "id": "tab-admin-k",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/lb k",
+      "matches": []
+    },
+    {
+      "id": "tab-admin-K",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/lb K",
+      "matches": []
+    },
+    {
+      "id": "tab-admin-extra-arg",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/lb kills ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-admin-extra-prefix",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/lb kills A",
+      "matches": [
+        "Admin"
+      ]
+    },
+    {
+      "id": "tab-admin-extra-nomatch",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/lb kills z",
+      "matches": []
+    },
+    {
+      "id": "tab-admin-topkills-all",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/topkills ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-admin-topkills-prefix",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/topkills A",
+      "matches": [
+        "Admin"
+      ]
+    },
+    {
+      "id": "tab-admin-topkills-empty-prefix",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/topkills z",
+      "matches": []
+    },
+    {
+      "id": "tab-player-topkills-denied",
+      "action": "tab",
+      "player": "Player",
+      "text": "/topkills ",
+      "matches": []
+    },
+    {
+      "id": "console-leaderboard-usage",
+      "action": "rcon",
+      "command": "leaderboard",
+      "output": "§cUsage: /leaderboard <kills|deaths|balance|killstreak>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-lb-alias-usage",
+      "action": "rcon",
+      "command": "lb",
+      "output": "§cUsage: /leaderboard <kills|deaths|balance|killstreak>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-unknown-type",
+      "action": "rcon",
+      "command": "leaderboard unknown",
+      "output": "§cLeaderboard type §eunknown §cdoesn't exist!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-kills-empty",
+      "action": "rcon",
+      "command": "leaderboard kills",
+      "output": "§7§m                                                                                \n§c§lTop kills\n§71. §aAdmin §7- §b0\n§72. §aPlayer §7- §b0\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-killstreak-kitmap-only",
+      "action": "rcon",
+      "command": "leaderboard killstreak",
+      "output": "§cThis leaderboard type is only available in §ekitmap mode§c.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-topbalance-empty",
+      "action": "rcon",
+      "command": "topbalance",
+      "output": "§7§m                                                                                \n§c§lTop balance\n§71. §aAdmin §7- §b$200\n§72. §aPlayer §7- §b$200\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-topdeaths-empty",
+      "action": "rcon",
+      "command": "topdeaths",
+      "output": "§7§m                                                                                \n§c§lTop deaths\n§71. §aAdmin §7- §b0\n§72. §aPlayer §7- §b0\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-topkills-empty",
+      "action": "rcon",
+      "command": "topkills",
+      "output": "§7§m                                                                                \n§c§lTop kills\n§71. §aAdmin §7- §b0\n§72. §aPlayer §7- §b0\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-topkillstreak-kitmap-only",
+      "action": "rcon",
+      "command": "topkillstreak",
+      "output": "§cThis leaderboard type is only available in §ekitmap mode§c.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-topkillstreaks-alias-kitmap-only",
+      "action": "rcon",
+      "command": "topkillstreaks",
+      "output": "§cThis leaderboard type is only available in §ekitmap mode§c.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-leaderboard",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.leaderboard",
+      "output": "grant lazarus.leaderboard for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-leaderboard-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/leaderboard",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /leaderboard <kills|deaths|balance|killstreak>",
+            "plain": "Usage: /leaderboard <kills|deaths|balance|killstreak>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-kills-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/leaderboard kills",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop kills",
+            "plain": "Top kills"
+          },
+          {
+            "formatted": "§71. §r§aAdmin §r§7- §r§b0",
+            "plain": "1. Admin - 0"
+          },
+          {
+            "formatted": "§72. §r§aPlayer §r§7- §r§b0",
+            "plain": "2. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-unknown-type",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lb missing",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cLeaderboard type §r§emissing §r§cdoesn't exist!",
+            "plain": "Leaderboard type missing doesn't exist!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-killstreak-kitmap-only",
+      "action": "chat",
+      "player": "Player",
+      "command": "/leaderboard killstreak",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cThis leaderboard type is only available in §r§ekitmap mode§r§c.",
+            "plain": "This leaderboard type is only available in kitmap mode."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-player-leaderboard-granted",
+      "action": "tab",
+      "player": "Player",
+      "text": "/lb ",
+      "matches": [
+        "kills",
+        "deaths",
+        "balance",
+        "killstreak"
+      ]
+    },
+    {
+      "id": "grant-topbalance",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.topbalance",
+      "output": "grant lazarus.topbalance for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-topdeaths",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.topdeaths",
+      "output": "grant lazarus.topdeaths for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-topkills",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.topkills",
+      "output": "grant lazarus.topkills for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-topkillstreak",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.topkillstreak",
+      "output": "grant lazarus.topkillstreak for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-topbalance-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/topbalance",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop balance",
+            "plain": "Top balance"
+          },
+          {
+            "formatted": "§71. §r§aAdmin §r§7- §r§b$200",
+            "plain": "1. Admin - $200"
+          },
+          {
+            "formatted": "§72. §r§aPlayer §r§7- §r§b$200",
+            "plain": "2. Player - $200"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-topdeaths-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/topdeaths",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop deaths",
+            "plain": "Top deaths"
+          },
+          {
+            "formatted": "§71. §r§aAdmin §r§7- §r§b0",
+            "plain": "1. Admin - 0"
+          },
+          {
+            "formatted": "§72. §r§aPlayer §r§7- §r§b0",
+            "plain": "2. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-topkills-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/topkills",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop kills",
+            "plain": "Top kills"
+          },
+          {
+            "formatted": "§71. §r§aAdmin §r§7- §r§b0",
+            "plain": "1. Admin - 0"
+          },
+          {
+            "formatted": "§72. §r§aPlayer §r§7- §r§b0",
+            "plain": "2. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-topkillstreak-kitmap-only",
+      "action": "chat",
+      "player": "Player",
+      "command": "/topkillstreak",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cThis leaderboard type is only available in §r§ekitmap mode§r§c.",
+            "plain": "This leaderboard type is only available in kitmap mode."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-player-topkills-granted",
+      "action": "tab",
+      "player": "Player",
+      "text": "/topkills ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-player-leaderboard-extra-granted",
+      "action": "tab",
+      "player": "Player",
+      "text": "/leaderboard kills ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

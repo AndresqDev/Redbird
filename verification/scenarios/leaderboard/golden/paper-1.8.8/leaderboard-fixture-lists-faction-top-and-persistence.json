@@ -1,0 +1,1272 @@
+{
+  "scenario": "leaderboard-fixture-lists-faction-top-and-persistence",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITMAP_MODE.ENABLED": true,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "players-cache-initial",
+      "action": "state",
+      "path": "plugins/Lazarus/leaderboards/players.json",
+      "kind": "leaderboard",
+      "exists": true,
+      "empty": false,
+      "leaderboard": {
+        "topKills": [
+          {
+            "key": "00000000-0000-0000-0000-000000000101",
+            "name": "Alice",
+            "value": 100
+          },
+          {
+            "key": "00000000-0000-0000-0000-000000000102",
+            "name": "Bob",
+            "value": 50
+          },
+          {
+            "key": "00000000-0000-0000-0000-000000000103",
+            "name": "Carol",
+            "value": 50
+          }
+        ],
+        "topDeaths": [],
+        "topBalance": [
+          {
+            "key": "00000000-0000-0000-0000-000000000104",
+            "name": "Rich",
+            "value": 250
+          },
+          {
+            "key": "00000000-0000-0000-0000-000000000105",
+            "name": "Poor",
+            "value": -5
+          }
+        ],
+        "topHighestKillstreak": [
+          {
+            "key": "00000000-0000-0000-0000-000000000106",
+            "name": "Streaker",
+            "value": 7
+          }
+        ]
+      },
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "factions-cache-initial",
+      "action": "state",
+      "path": "plugins/Lazarus/leaderboards/factions.json",
+      "kind": "leaderboard",
+      "exists": true,
+      "empty": false,
+      "leaderboard": {
+        "topKills": [],
+        "topBalance": [],
+        "topPoints": [
+          {
+            "key": "00000000-0000-0000-0000-000000000202",
+            "name": "FactionTwo",
+            "value": 42
+          },
+          {
+            "key": "00000000-0000-0000-0000-000000000201",
+            "name": "FactionOne",
+            "value": 42
+          }
+        ],
+        "topKothsCapped": []
+      },
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-kills",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard kills",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop kills",
+            "plain": "Top kills"
+          },
+          {
+            "formatted": "§71. §r§aAlice §r§7- §r§b100",
+            "plain": "1. Alice - 100"
+          },
+          {
+            "formatted": "§72. §r§aBob §r§7- §r§b50",
+            "plain": "2. Bob - 50"
+          },
+          {
+            "formatted": "§73. §r§aCarol §r§7- §r§b50",
+            "plain": "3. Carol - 50"
+          },
+          {
+            "formatted": "§74. §r§aAdmin §r§7- §r§b0",
+            "plain": "4. Admin - 0"
+          },
+          {
+            "formatted": "§75. §r§aPlayer §r§7- §r§b0",
+            "plain": "5. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-deaths-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard deaths",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop deaths",
+            "plain": "Top deaths"
+          },
+          {
+            "formatted": "§71. §r§aAdmin §r§7- §r§b0",
+            "plain": "1. Admin - 0"
+          },
+          {
+            "formatted": "§72. §r§aPlayer §r§7- §r§b0",
+            "plain": "2. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-balance",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard balance",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop balance",
+            "plain": "Top balance"
+          },
+          {
+            "formatted": "§71. §r§aRich §r§7- §r§b$250",
+            "plain": "1. Rich - $250"
+          },
+          {
+            "formatted": "§72. §r§aAdmin §r§7- §r§b$200",
+            "plain": "2. Admin - $200"
+          },
+          {
+            "formatted": "§73. §r§aPlayer §r§7- §r§b$200",
+            "plain": "3. Player - $200"
+          },
+          {
+            "formatted": "§74. §r§aPoor §r§7- §r§b$-5",
+            "plain": "4. Poor - $-5"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-killstreak",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard killstreak",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop killstreak",
+            "plain": "Top killstreak"
+          },
+          {
+            "formatted": "§71. §r§aStreaker §r§7- §r§b7",
+            "plain": "1. Streaker - 7"
+          },
+          {
+            "formatted": "§72. §r§aAdmin §r§7- §r§b0",
+            "plain": "2. Admin - 0"
+          },
+          {
+            "formatted": "§73. §r§aPlayer §r§7- §r§b0",
+            "plain": "3. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-topkills",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/topkills",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop kills",
+            "plain": "Top kills"
+          },
+          {
+            "formatted": "§71. §r§aAlice §r§7- §r§b100",
+            "plain": "1. Alice - 100"
+          },
+          {
+            "formatted": "§72. §r§aBob §r§7- §r§b50",
+            "plain": "2. Bob - 50"
+          },
+          {
+            "formatted": "§73. §r§aCarol §r§7- §r§b50",
+            "plain": "3. Carol - 50"
+          },
+          {
+            "formatted": "§74. §r§aAdmin §r§7- §r§b0",
+            "plain": "4. Admin - 0"
+          },
+          {
+            "formatted": "§75. §r§aPlayer §r§7- §r§b0",
+            "plain": "5. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-topdeaths-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/topdeaths",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop deaths",
+            "plain": "Top deaths"
+          },
+          {
+            "formatted": "§71. §r§aAdmin §r§7- §r§b0",
+            "plain": "1. Admin - 0"
+          },
+          {
+            "formatted": "§72. §r§aPlayer §r§7- §r§b0",
+            "plain": "2. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-topbalance",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/topbalance",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop balance",
+            "plain": "Top balance"
+          },
+          {
+            "formatted": "§71. §r§aRich §r§7- §r§b$250",
+            "plain": "1. Rich - $250"
+          },
+          {
+            "formatted": "§72. §r§aAdmin §r§7- §r§b$200",
+            "plain": "2. Admin - $200"
+          },
+          {
+            "formatted": "§73. §r§aPlayer §r§7- §r§b$200",
+            "plain": "3. Player - $200"
+          },
+          {
+            "formatted": "§74. §r§aPoor §r§7- §r§b$-5",
+            "plain": "4. Poor - $-5"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-topkillstreak",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/topkillstreak",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop killstreak",
+            "plain": "Top killstreak"
+          },
+          {
+            "formatted": "§71. §r§aStreaker §r§7- §r§b7",
+            "plain": "1. Streaker - 7"
+          },
+          {
+            "formatted": "§72. §r§aAdmin §r§7- §r§b0",
+            "plain": "2. Admin - 0"
+          },
+          {
+            "formatted": "§73. §r§aPlayer §r§7- §r§b0",
+            "plain": "3. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-topkillstreaks-alias",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/topkillstreaks",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop killstreak",
+            "plain": "Top killstreak"
+          },
+          {
+            "formatted": "§71. §r§aStreaker §r§7- §r§b7",
+            "plain": "1. Streaker - 7"
+          },
+          {
+            "formatted": "§72. §r§aAdmin §r§7- §r§b0",
+            "plain": "2. Admin - 0"
+          },
+          {
+            "formatted": "§73. §r§aPlayer §r§7- §r§b0",
+            "plain": "3. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-faction-top-points",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/f top points",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop faction points",
+            "plain": "Top faction points"
+          },
+          {
+            "formatted": "§71. §a§cFactionOne §7- §b42",
+            "plain": "1. FactionOne - 42"
+          },
+          {
+            "formatted": "§72. §a§cFactionTwo §7- §b42",
+            "plain": "2. FactionTwo - 42"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-faction-top-kills-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/f top kills",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eThere are no leaderboards for this type.",
+            "plain": "There are no leaderboards for this type."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-faction-top-balance-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/f top balance",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eThere are no leaderboards for this type.",
+            "plain": "There are no leaderboards for this type."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-faction-top-koths-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/f top koths",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eThere are no leaderboards for this type.",
+            "plain": "There are no leaderboards for this type."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-faction-top-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/f top unknown",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cLeaderboard type §r§eunknown §r§cdoesn't exist!",
+            "plain": "Leaderboard type unknown doesn't exist!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-faction-top-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/f top",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /f top <kills|points|balance|koths>",
+            "plain": "Usage: /f top <kills|points|balance|koths>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-leaderboard",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.leaderboard",
+      "output": "grant lazarus.leaderboard for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-topbalance",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.topbalance",
+      "output": "grant lazarus.topbalance for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-topdeaths",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.topdeaths",
+      "output": "grant lazarus.topdeaths for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-topkills",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.topkills",
+      "output": "grant lazarus.topkills for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-topkillstreak",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.topkillstreak",
+      "output": "grant lazarus.topkillstreak for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-kills",
+      "action": "chat",
+      "player": "Player",
+      "command": "/leaderboard kills",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop kills",
+            "plain": "Top kills"
+          },
+          {
+            "formatted": "§71. §r§aAlice §r§7- §r§b100",
+            "plain": "1. Alice - 100"
+          },
+          {
+            "formatted": "§72. §r§aBob §r§7- §r§b50",
+            "plain": "2. Bob - 50"
+          },
+          {
+            "formatted": "§73. §r§aCarol §r§7- §r§b50",
+            "plain": "3. Carol - 50"
+          },
+          {
+            "formatted": "§74. §r§aAdmin §r§7- §r§b0",
+            "plain": "4. Admin - 0"
+          },
+          {
+            "formatted": "§75. §r§aPlayer §r§7- §r§b0",
+            "plain": "5. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-balance",
+      "action": "chat",
+      "player": "Player",
+      "command": "/leaderboard balance",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop balance",
+            "plain": "Top balance"
+          },
+          {
+            "formatted": "§71. §r§aRich §r§7- §r§b$250",
+            "plain": "1. Rich - $250"
+          },
+          {
+            "formatted": "§72. §r§aAdmin §r§7- §r§b$200",
+            "plain": "2. Admin - $200"
+          },
+          {
+            "formatted": "§73. §r§aPlayer §r§7- §r§b$200",
+            "plain": "3. Player - $200"
+          },
+          {
+            "formatted": "§74. §r§aPoor §r§7- §r§b$-5",
+            "plain": "4. Poor - $-5"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-topkills",
+      "action": "chat",
+      "player": "Player",
+      "command": "/topkills",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop kills",
+            "plain": "Top kills"
+          },
+          {
+            "formatted": "§71. §r§aAlice §r§7- §r§b100",
+            "plain": "1. Alice - 100"
+          },
+          {
+            "formatted": "§72. §r§aBob §r§7- §r§b50",
+            "plain": "2. Bob - 50"
+          },
+          {
+            "formatted": "§73. §r§aCarol §r§7- §r§b50",
+            "plain": "3. Carol - 50"
+          },
+          {
+            "formatted": "§74. §r§aAdmin §r§7- §r§b0",
+            "plain": "4. Admin - 0"
+          },
+          {
+            "formatted": "§75. §r§aPlayer §r§7- §r§b0",
+            "plain": "5. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-topkillstreak",
+      "action": "chat",
+      "player": "Player",
+      "command": "/topkillstreak",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop killstreak",
+            "plain": "Top killstreak"
+          },
+          {
+            "formatted": "§71. §r§aStreaker §r§7- §r§b7",
+            "plain": "1. Streaker - 7"
+          },
+          {
+            "formatted": "§72. §r§aAdmin §r§7- §r§b0",
+            "plain": "2. Admin - 0"
+          },
+          {
+            "formatted": "§73. §r§aPlayer §r§7- §r§b0",
+            "plain": "3. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-kills",
+      "action": "rcon",
+      "command": "leaderboard kills",
+      "output": "§7§m                                                                                \n§c§lTop kills\n§71. §aAlice §7- §b100\n§72. §aBob §7- §b50\n§73. §aCarol §7- §b50\n§74. §aAdmin §7- §b0\n§75. §aPlayer §7- §b0\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-balance",
+      "action": "rcon",
+      "command": "leaderboard balance",
+      "output": "§7§m                                                                                \n§c§lTop balance\n§71. §aRich §7- §b$250\n§72. §aAdmin §7- §b$200\n§73. §aPlayer §7- §b$200\n§74. §aPoor §7- §b$-5\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-topbalance",
+      "action": "rcon",
+      "command": "topbalance",
+      "output": "§7§m                                                                                \n§c§lTop balance\n§71. §aRich §7- §b$250\n§72. §aAdmin §7- §b$200\n§73. §aPlayer §7- §b$200\n§74. §aPoor §7- §b$-5\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-topkillstreak",
+      "action": "rcon",
+      "command": "topkillstreak",
+      "output": "§7§m                                                                                \n§c§lTop killstreak\n§71. §aStreaker §7- §b7\n§72. §aAdmin §7- §b0\n§73. §aPlayer §7- §b0\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "players-cache-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/leaderboards/players.json",
+      "kind": "leaderboard",
+      "exists": true,
+      "empty": false,
+      "leaderboard": {
+        "topKills": [
+          {
+            "key": "00000000-0000-0000-0000-000000000101",
+            "name": "Alice",
+            "value": 100
+          },
+          {
+            "key": "00000000-0000-0000-0000-000000000102",
+            "name": "Bob",
+            "value": 50
+          },
+          {
+            "key": "00000000-0000-0000-0000-000000000103",
+            "name": "Carol",
+            "value": 50
+          },
+          {
+            "key": "40c73079-eb42-3445-9f3c-c31a5964a44a",
+            "name": "Admin",
+            "value": 0
+          },
+          {
+            "key": "a01e3843-e521-3998-958a-f459800e4d11",
+            "name": "Player",
+            "value": 0
+          }
+        ],
+        "topDeaths": [
+          {
+            "key": "40c73079-eb42-3445-9f3c-c31a5964a44a",
+            "name": "Admin",
+            "value": 0
+          },
+          {
+            "key": "a01e3843-e521-3998-958a-f459800e4d11",
+            "name": "Player",
+            "value": 0
+          }
+        ],
+        "topBalance": [
+          {
+            "key": "00000000-0000-0000-0000-000000000104",
+            "name": "Rich",
+            "value": 250
+          },
+          {
+            "key": "40c73079-eb42-3445-9f3c-c31a5964a44a",
+            "name": "Admin",
+            "value": 200
+          },
+          {
+            "key": "a01e3843-e521-3998-958a-f459800e4d11",
+            "name": "Player",
+            "value": 200
+          },
+          {
+            "key": "00000000-0000-0000-0000-000000000105",
+            "name": "Poor",
+            "value": -5
+          }
+        ],
+        "topHighestKillstreak": [
+          {
+            "key": "00000000-0000-0000-0000-000000000106",
+            "name": "Streaker",
+            "value": 7
+          },
+          {
+            "key": "40c73079-eb42-3445-9f3c-c31a5964a44a",
+            "name": "Admin",
+            "value": 0
+          },
+          {
+            "key": "a01e3843-e521-3998-958a-f459800e4d11",
+            "name": "Player",
+            "value": 0
+          }
+        ]
+      },
+      "messages": {}
+    },
+    {
+      "id": "factions-cache-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/leaderboards/factions.json",
+      "kind": "leaderboard",
+      "exists": true,
+      "empty": false,
+      "leaderboard": {
+        "topKills": [],
+        "topBalance": [],
+        "topPoints": [
+          {
+            "key": "00000000-0000-0000-0000-000000000201",
+            "name": "FactionOne",
+            "value": 42
+          },
+          {
+            "key": "00000000-0000-0000-0000-000000000202",
+            "name": "FactionTwo",
+            "value": 42
+          }
+        ],
+        "topKothsCapped": []
+      },
+      "messages": {}
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "rejoin-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-kills-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard kills",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop kills",
+            "plain": "Top kills"
+          },
+          {
+            "formatted": "§71. §r§aAlice §r§7- §r§b100",
+            "plain": "1. Alice - 100"
+          },
+          {
+            "formatted": "§72. §r§aBob §r§7- §r§b50",
+            "plain": "2. Bob - 50"
+          },
+          {
+            "formatted": "§73. §r§aCarol §r§7- §r§b50",
+            "plain": "3. Carol - 50"
+          },
+          {
+            "formatted": "§74. §r§aAdmin §r§7- §r§b0",
+            "plain": "4. Admin - 0"
+          },
+          {
+            "formatted": "§75. §r§aPlayer §r§7- §r§b0",
+            "plain": "5. Player - 0"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-balance-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard balance",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop balance",
+            "plain": "Top balance"
+          },
+          {
+            "formatted": "§71. §r§aRich §r§7- §r§b$250",
+            "plain": "1. Rich - $250"
+          },
+          {
+            "formatted": "§72. §r§aAdmin §r§7- §r§b$200",
+            "plain": "2. Admin - $200"
+          },
+          {
+            "formatted": "§73. §r§aPlayer §r§7- §r§b$200",
+            "plain": "3. Player - $200"
+          },
+          {
+            "formatted": "§74. §r§aPoor §r§7- §r§b$-5",
+            "plain": "4. Poor - $-5"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-faction-top-points-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/f top points",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§c§lTop faction points",
+            "plain": "Top faction points"
+          },
+          {
+            "formatted": "§71. §a§cFactionOne §7- §b42",
+            "plain": "1. FactionOne - 42"
+          },
+          {
+            "formatted": "§72. §a§cFactionTwo §7- §b42",
+            "plain": "2. FactionTwo - 42"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "players-cache-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/leaderboards/players.json",
+      "kind": "leaderboard",
+      "exists": true,
+      "empty": false,
+      "leaderboard": {
+        "topKills": [
+          {
+            "key": "00000000-0000-0000-0000-000000000101",
+            "name": "Alice",
+            "value": 100
+          },
+          {
+            "key": "00000000-0000-0000-0000-000000000102",
+            "name": "Bob",
+            "value": 50
+          },
+          {
+            "key": "00000000-0000-0000-0000-000000000103",
+            "name": "Carol",
+            "value": 50
+          },
+          {
+            "key": "40c73079-eb42-3445-9f3c-c31a5964a44a",
+            "name": "Admin",
+            "value": 0
+          },
+          {
+            "key": "a01e3843-e521-3998-958a-f459800e4d11",
+            "name": "Player",
+            "value": 0
+          }
+        ],
+        "topDeaths": [
+          {
+            "key": "40c73079-eb42-3445-9f3c-c31a5964a44a",
+            "name": "Admin",
+            "value": 0
+          },
+          {
+            "key": "a01e3843-e521-3998-958a-f459800e4d11",
+            "name": "Player",
+            "value": 0
+          }
+        ],
+        "topBalance": [
+          {
+            "key": "00000000-0000-0000-0000-000000000104",
+            "name": "Rich",
+            "value": 250
+          },
+          {
+            "key": "40c73079-eb42-3445-9f3c-c31a5964a44a",
+            "name": "Admin",
+            "value": 200
+          },
+          {
+            "key": "a01e3843-e521-3998-958a-f459800e4d11",
+            "name": "Player",
+            "value": 200
+          },
+          {
+            "key": "00000000-0000-0000-0000-000000000105",
+            "name": "Poor",
+            "value": -5
+          }
+        ],
+        "topHighestKillstreak": [
+          {
+            "key": "00000000-0000-0000-0000-000000000106",
+            "name": "Streaker",
+            "value": 7
+          },
+          {
+            "key": "40c73079-eb42-3445-9f3c-c31a5964a44a",
+            "name": "Admin",
+            "value": 0
+          },
+          {
+            "key": "a01e3843-e521-3998-958a-f459800e4d11",
+            "name": "Player",
+            "value": 0
+          }
+        ]
+      },
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "factions-cache-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/leaderboards/factions.json",
+      "kind": "leaderboard",
+      "exists": true,
+      "empty": false,
+      "leaderboard": {
+        "topKills": [],
+        "topBalance": [],
+        "topPoints": [
+          {
+            "key": "00000000-0000-0000-0000-000000000201",
+            "name": "FactionOne",
+            "value": 42
+          },
+          {
+            "key": "00000000-0000-0000-0000-000000000202",
+            "name": "FactionTwo",
+            "value": 42
+          }
+        ],
+        "topKothsCapped": []
+      },
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
