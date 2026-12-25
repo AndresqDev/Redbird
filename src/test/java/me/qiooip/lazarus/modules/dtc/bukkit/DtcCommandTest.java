@@ -184,9 +184,11 @@ class DtcCommandTest {
 
         TestConsoleSender allowed = new TestConsoleSender("lazarus.dtc.start", "lazarus.dtc.sethealth");
         this.execute(allowed, "start");
+        verify(this.api).startDtc(allowed, 300);
+
+        when(this.api.isActive()).thenReturn(true);
         this.execute(allowed, "sethealth", "8");
 
-        verify(this.api).startDtc(allowed, 300);
         assertEquals(Collections.singletonList("PCHANGED 8"), allowed.getMessages());
     }
 

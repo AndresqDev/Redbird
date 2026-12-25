@@ -25,6 +25,7 @@ public final class FakeDtcMessages implements DtcMessages {
         this.put(DtcMessage.SET_CORE_SET, "CORE <location>");
         this.put(DtcMessage.SET_HEALTH_CHANGED, "CHANGED <health>");
         this.put(DtcMessage.STOP_STOPPED, "STOPPED <player>");
+        this.put(DtcMessage.COMMANDS_COMMAND_NOT_FOUND, "COMMANDS_COMMAND_NOT_FOUND <command>");
     }
 
     public FakeDtcMessages put(DtcMessage message, String value) {
