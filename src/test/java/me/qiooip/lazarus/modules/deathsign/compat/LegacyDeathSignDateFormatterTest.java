@@ -4,6 +4,8 @@ import me.qiooip.lazarus.compat.lazarus.LegacyDeathSignDateFormatter;
 import me.qiooip.lazarus.config.Config;
 import org.junit.jupiter.api.Test;
 
+import java.util.TimeZone;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class LegacyDeathSignDateFormatterTest {
@@ -11,10 +13,10 @@ class LegacyDeathSignDateFormatterTest {
     @Test
     void formatsTimestampWithLiveConfigPatternAndTimezone() {
         String oldPattern = Config.DATE_FORMAT;
-        String oldTimezone = Config.TIMEZONE;
+        TimeZone oldTimezone = Config.TIMEZONE;
         try {
             Config.DATE_FORMAT = "yyyy-MM-dd HH:mm:ss";
-            Config.TIMEZONE = "UTC";
+            Config.TIMEZONE = TimeZone.getTimeZone("UTC");
             LegacyDeathSignDateFormatter formatter = new LegacyDeathSignDateFormatter();
             assertEquals("1970-01-01 00:00:00", formatter.format(0L));
 
