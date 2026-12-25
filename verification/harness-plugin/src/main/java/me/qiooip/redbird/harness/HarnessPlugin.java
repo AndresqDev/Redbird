@@ -1227,20 +1227,18 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             sender.sendMessage("Unknown pearl mode: " + mode);
             return;
         }
-        Location location = player.getLocation().clone().add(0.0D, 1.5D, 0.0D);
-        Entity entity = player.getWorld().spawnEntity(location, EntityType.ENDER_PEARL);
-        if (!(entity instanceof org.bukkit.entity.Projectile)) {
-            entity.remove();
-            sender.sendMessage("pearl error=not-projectile");
+        org.bukkit.entity.Projectile pearl;
+        try {
+            pearl = createEnderPearl(player);
+        } catch(Exception error) {
+            Throwable cause = error.getCause() == null ? error : error.getCause();
+            sender.sendMessage("pearl error=" + cause.getClass().getSimpleName());
             return;
         }
-        org.bukkit.entity.Projectile pearl = (org.bukkit.entity.Projectile) entity;
-        pearl.setShooter((LivingEntity) player);
         if (mode.equals("launch")) {
             org.bukkit.event.entity.ProjectileLaunchEvent event =
                 new org.bukkit.event.entity.ProjectileLaunchEvent(pearl);
             Bukkit.getPluginManager().callEvent(event);
-            pearl.remove();
             sender.sendMessage("pearl launch cancelled=" + event.isCancelled());
             return;
         }
@@ -1268,8 +1266,28 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         org.bukkit.event.entity.ProjectileHitEvent hit =
             new org.bukkit.event.entity.ProjectileHitEvent(pearl);
         Bukkit.getPluginManager().callEvent(hit);
-        pearl.remove();
         sender.sendMessage("pearl hit type=" + type + " refund=" + refund);
+    }
+
+    private org.bukkit.entity.Projectile createEnderPearl(Player player) throws Exception {
+        Object nmsPlayer = player.getClass().getMethod("getHandle").invoke(player);
+        Object nmsWorld = player.getWorld().getClass().getMethod("getHandle").invoke(player.getWorld());
+        Class<?> pearlClass = Class.forName(nmsPlayer.getClass().getPackage().getName()
+            + ".EntityEnderPearl");
+        java.lang.reflect.Constructor<?> constructor = null;
+        for(java.lang.reflect.Constructor<?> candidate : pearlClass.getConstructors()) {
+            Class<?>[] parameters = candidate.getParameterTypes();
+            if (parameters.length == 2 && parameters[1].isAssignableFrom(nmsPlayer.getClass())) {
+                constructor = candidate;
+                break;
+            }
+        }
+        if (constructor == null) {
+            throw new IllegalStateException("missing constructor");
+        }
+        Object nmsPearl = constructor.newInstance(nmsWorld, nmsPlayer);
+        Object bukkitEntity = nmsPearl.getClass().getMethod("getBukkitEntity").invoke(nmsPearl);
+        return (org.bukkit.entity.Projectile) bukkitEntity;
     }
 
     private void handleHealth(CommandSender sender, String[] args) {
