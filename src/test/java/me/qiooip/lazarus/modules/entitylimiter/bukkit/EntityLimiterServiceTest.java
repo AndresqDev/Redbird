@@ -90,9 +90,7 @@ class EntityLimiterServiceTest {
     private static EntitySpawnEvent entitySpawn(EntityType type) {
         Entity entity = mock(Entity.class);
         when(entity.getType()).thenReturn(type);
-        EntitySpawnEvent event = mock(EntitySpawnEvent.class);
-        when(event.getEntity()).thenReturn(entity);
-        return event;
+        return new EntitySpawnEvent(entity);
     }
 
     @Test
