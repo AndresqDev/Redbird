@@ -25,8 +25,8 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
 | `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
 | `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
-| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js`, `freeze/scenarios.js`, `staffchat/scenarios.js`, `chatcontrol/scenarios.js`, `blockedcommands/scenarios.js`, `filter/scenarios.js`, `messaging/scenarios.js`, `settings/scenarios.js`, `foundore/scenarios.js`, `bottle/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre y Bottle. |
-| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2, Freeze 2×2, StaffChat 2×2, ChatControl 2×2, BlockedCommands 2×2, Filter 2×2, Messaging 2×2, Settings 2×2, FoundOre 2×2, Bottle 2×2). |
+| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js`, `freeze/scenarios.js`, `staffchat/scenarios.js`, `chatcontrol/scenarios.js`, `blockedcommands/scenarios.js`, `filter/scenarios.js`, `messaging/scenarios.js`, `settings/scenarios.js`, `foundore/scenarios.js`, `bottle/scenarios.js`, `inventory/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle y Inventory. |
+| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2, Freeze 2×2, StaffChat 2×2, ChatControl 2×2, BlockedCommands 2×2, Filter 2×2, Messaging 2×2, Settings 2×2, FoundOre 2×2, Bottle 2×2, Inventory 2×2). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
 | `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `armor`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `click`, `hold`, `place`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `attack`, `block`, `setblock`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
@@ -1108,6 +1108,33 @@ node verification/scenarios/runner.js --suite bottle \
   --server all --scenario all --startup-timeout-ms 20000
 
 node verification/scenarios/runner.js --suite bottle \
+  --plugin-jar target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `inventory`
+
+La suite `verification/scenarios/inventory/scenarios.js` contiene 2 escenarios centrados en `InventoryHandler`/`InventoryService`, `/invsee`, `/fillbottle` (a través del puerto de Bottle) y el manejo de `cobble`. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false`, `VANISH.VANISH_ON_JOIN_ENABLED: false`, `PVP_PROTECTION.DURATION: 0` y `DEATHBAN.ENABLED: false`.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `inventory-invsee-permissions-and-clicks` | Comando `/invsee`, permisos, tabulación, inventario y clics | Admin (op), Player; denegación sin permiso, tabulación con/sin permiso, RCON `invsee`, grant de `lazarus.invsee`, usage, offline, tres diamantes en Admin, `/invsee Admin extra` silencioso, `openinv` de Player con `container.inventory` y diamantes, clic cancelado sin `lazarus.invsee.edit`, grant de edición y clic permitido, clic outside de Admin. |
+| `inventory-cobble-and-fillbottle-integration` | Integración de `/fillbottle` y rotura con cobble | Admin (op), Player; `/fillbottle` sin cristal, cofre colocado con `rbh tp`/`lookat`, llenado de 2 a través del puerto de Bottle, `/togglecobble` off con rotura de `STONE` y `COBBLESTONE` (`cancelled=true after=AIR`), consulta `rbh block` AIR, toggle on con rotura normal (`cancelled=false`), toggle off + creativo (omisión, `cancelled=false`), vuelta a supervivencia con `cancelled=true`, toggle final on. |
+
+Notas de la suite `inventory`:
+
+- **Arnés y motor**: sin cambios; se usan chats, `silentChat`, `rbh give`/`openinv`/`click`/`block`/`setblock`/`break`/`place`/`tp`/`lookat`, `tab` y RCON existentes. La recogida de cobblestone no se ejercita en escenarios reales (el arnés no tiene acción de pickup); se cubre en unitarias con `PlayerPickupItemEvent` simulado.
+- **Resultados VPS y formato confirmado**: 4 dorados del legado generados sin diferencias entre servidores (Paper 25,2 s; Spigot 26,7 s; total 51,9 s; `cross-server-diffs: []`). Se confirmaron `/invsee` con usage/offline/apertura silenciosa, `container.inventory` de 36 slots, cancelación de clic sin `lazarus.invsee.edit` y permiso de edición; `/fillbottle` a través del puerto de Bottle; y rotura de `STONE`/`COBBLESTONE` con `cobble` apagado (`cancelled=true after=AIR`), encendido y creativo. El primer control Redbird detectó y corrigió el orden de validación de `/invsee` antes del cast (`8cbeaea`). Control del legado: 4/4 PASS (Paper 25,1 s; Spigot 26,3 s; total 51,4 s). Redbird: 4/4 PASS (Paper 25,8 s; Spigot 26,1 s; total 51,9 s).
+- **Estado de dorados**: 4 dorados versionados en `verification/scenarios/inventory/golden/` (2 por servidor). Comandos:
+
+```bash
+node verification/scenarios/runner.js --suite inventory --list
+
+node verification/scenarios/runner.js --suite inventory \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite inventory \
   --plugin-jar target/Lazarus.jar \
   --server all --scenario all --startup-timeout-ms 20000
 ```
