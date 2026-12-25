@@ -1,0 +1,299 @@
+{
+  "scenario": "logout-cancellations-by-teleport-and-quit",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "LOGOUT_DELAY": 10,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-logout",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.logout",
+      "output": "grant lazarus.logout for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tp-player-initial",
+      "action": "rcon",
+      "command": "rbh tp Player 100 70 100",
+      "output": "teleport Player 100 70 100",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-logout-start-before-teleports",
+      "action": "chat",
+      "player": "Player",
+      "command": "/logout",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou will be safely §r§clogged out §r§ein §r§c10 §r§eseconds.",
+            "plain": "You will be safely logged out in 10 seconds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tp-player-same-block",
+      "action": "rcon",
+      "command": "rbh tp Player 100 70 100",
+      "output": "teleport Player 100 70 100",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-logout-still-running-after-same-block",
+      "action": "chat",
+      "player": "Player",
+      "command": "/logout",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour §r§clogout task §r§eis already running!",
+            "plain": "Your logout task is already running!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tp-player-different-block-cancels",
+      "action": "rcon",
+      "command": "rbh tp Player 100 70 101",
+      "output": "teleport Player 100 70 101",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cLogout §r§ecancelled because you §r§cmoved§r§e!",
+            "plain": "Logout cancelled because you moved!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-logout-restart-after-move-cancel",
+      "action": "chat",
+      "player": "Player",
+      "command": "/logout",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou will be safely §r§clogged out §r§ein §r§c10 §r§eseconds.",
+            "plain": "You will be safely logged out in 10 seconds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "quit-player-while-logout-active",
+      "action": "disconnect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "rejoin-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-logout-after-rejoin",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.logout",
+      "output": "grant lazarus.logout for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-logout-restart-after-quit-cancel",
+      "action": "chat",
+      "player": "Player",
+      "command": "/logout",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou will be safely §r§clogged out §r§ein §r§c10 §r§eseconds.",
+            "plain": "You will be safely logged out in 10 seconds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tp-player-different-block-cancels-again",
+      "action": "rcon",
+      "command": "rbh tp Player 100 70 102",
+      "output": "teleport Player 100 70 102",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cLogout §r§ecancelled because you §r§cmoved§r§e!",
+            "plain": "Logout cancelled because you moved!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-logout-restart-after-second-move-cancel",
+      "action": "chat",
+      "player": "Player",
+      "command": "/logout",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou will be safely §r§clogged out §r§ein §r§c10 §r§eseconds.",
+            "plain": "You will be safely logged out in 10 seconds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

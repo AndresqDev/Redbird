@@ -1,0 +1,269 @@
+{
+  "scenario": "logout-command-permissions-tab-and-expiry",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "LOGOUT_DELAY": 2,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-logout-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/logout",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-player-logout-denied",
+      "action": "tab",
+      "player": "Player",
+      "text": "/logout ",
+      "matches": []
+    },
+    {
+      "id": "tab-admin-logout-all",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/logout ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-admin-logout-prefix",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/logout Pl",
+      "matches": [
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-admin-logout-extra-arg",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/logout Player ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "grant-player-logout",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.logout",
+      "output": "grant lazarus.logout for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tab-player-logout-granted",
+      "action": "tab",
+      "player": "Player",
+      "text": "/logout ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-player-logout-prefix",
+      "action": "tab",
+      "player": "Player",
+      "text": "/logout Pl",
+      "matches": [
+        "Player"
+      ]
+    },
+    {
+      "id": "player-logout-start",
+      "action": "chat",
+      "player": "Player",
+      "command": "/logout",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou will be safely §r§clogged out §r§ein §r§c2 §r§eseconds.",
+            "plain": "You will be safely logged out in 2 seconds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-logout-already-running",
+      "action": "chat",
+      "player": "Player",
+      "command": "/logout",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour §r§clogout task §r§eis already running!",
+            "plain": "Your logout task is already running!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kick-player-by-logout",
+      "action": "await-kick",
+      "player": "Player",
+      "reason": {
+        "formatted": "§aYou have been safely logged out.",
+        "plain": "You have been safely logged out."
+      },
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "where-player-after-logout-kick",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "Player not online: Player",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "admin-logout-start",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/logout",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou will be safely §r§clogged out §r§ein §r§c2 §r§eseconds.",
+            "plain": "You will be safely logged out in 2 seconds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kick-admin-by-logout",
+      "action": "await-kick",
+      "player": "Admin",
+      "reason": {
+        "formatted": "§aYou have been safely logged out.",
+        "plain": "You have been safely logged out."
+      },
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "where-admin-after-logout-kick",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "Player not online: Admin",
+      "messages": {}
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [],
+      "exitCode": 0
+    }
+  ]
+}
