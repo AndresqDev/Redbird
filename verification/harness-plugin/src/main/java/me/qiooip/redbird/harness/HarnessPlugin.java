@@ -71,7 +71,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -148,6 +148,10 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("attack")) {
             handleAttack(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("damage")) {
+            handleDamage(sender, args);
             return true;
         }
         if (args[0].equalsIgnoreCase("block")) {
@@ -1086,6 +1090,33 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         target.setNoDamageTicks(0);
         target.damage(1000.0D, attacker);
         sender.sendMessage("attack attacker=" + attacker.getName() + " target=" + target.getName());
+    }
+
+    private void handleDamage(CommandSender sender, String[] args) {
+        if (args.length < 3) {
+            sender.sendMessage("Usage: /rbh damage <player> <amount>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        double amount;
+        try {
+            amount = Double.parseDouble(args[2]);
+        } catch (NumberFormatException error) {
+            sender.sendMessage("Invalid amount: " + args[2]);
+            return;
+        }
+        if (!Double.isFinite(amount) || amount <= 0.0D) {
+            sender.sendMessage("Invalid amount: " + args[2]);
+            return;
+        }
+        clearLoginInvulnerability(player);
+        player.setNoDamageTicks(0);
+        player.damage(amount);
+        sender.sendMessage("damage player=" + player.getName() + " amount=" + amount);
     }
 
     private void clearLoginInvulnerability(Player player) {
