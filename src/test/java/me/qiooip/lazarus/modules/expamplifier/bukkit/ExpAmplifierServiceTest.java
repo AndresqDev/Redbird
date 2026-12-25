@@ -103,7 +103,8 @@ class ExpAmplifierServiceTest {
         assertEquals(7, nullHand.getDroppedExp());
 
         EntityDeathEvent plainItem = this.death(this.player, 7);
-        when(this.player.getItemInHand()).thenReturn(this.item(0, 0));
+        ItemStack plain = this.item(0, 0);
+        when(this.player.getItemInHand()).thenReturn(plain);
         this.service.onEntityDeath(plainItem);
         assertEquals(7, plainItem.getDroppedExp());
         assertEquals(0, this.settings.lootingCalls);
@@ -111,7 +112,8 @@ class ExpAmplifierServiceTest {
 
     @Test
     void entityDeathWithLootingMultipliesDroppedExp() {
-        when(this.player.getItemInHand()).thenReturn(this.item(2, 0));
+        ItemStack looting = this.item(2, 0);
+        when(this.player.getItemInHand()).thenReturn(looting);
         EntityDeathEvent event = this.death(this.player, 5);
 
         this.service.onEntityDeath(event);
@@ -152,7 +154,8 @@ class ExpAmplifierServiceTest {
 
     @Test
     void multipliersAreReadLiveOnEachEvent() {
-        when(this.player.getItemInHand()).thenReturn(this.item(2, 3));
+        ItemStack both = this.item(2, 3);
+        when(this.player.getItemInHand()).thenReturn(both);
         EntityDeathEvent death = this.death(this.player, 1);
         BlockBreakEvent block = this.blockBreak(this.item(2, 3), 1);
         this.settings.lootingMultiplier = 1;
