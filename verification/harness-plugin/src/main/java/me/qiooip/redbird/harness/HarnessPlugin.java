@@ -8,6 +8,7 @@ import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.BlockState;
+import org.bukkit.block.CreatureSpawner;
 import org.bukkit.block.Sign;
 import org.bukkit.block.Skull;
 import org.bukkit.command.Command;
@@ -70,7 +71,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|block|setblock|recipes|signlines|skull|nearby|lore|holo|world|dragonhit>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -231,6 +232,10 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("lore")) {
             handleLore(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("spawner")) {
+            handleSpawner(sender, args);
             return true;
         }
 
@@ -1296,6 +1301,45 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         sender.sendMessage("lore player=" + player.getName() + " slot=" + slot + " type="
             + item.getType().name() + " data=" + item.getDurability() + " amount=" + item.getAmount()
             + " name=" + displayName + " lore=" + loreText);
+    }
+
+    private void handleSpawner(CommandSender sender, String[] args) {
+        if (args.length < 7) {
+            sender.sendMessage("Usage: /rbh spawner <player> <x> <y> <z> <entityType>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        int[] coordinates = parseCoordinates(args, 2);
+        if (coordinates == null) {
+            sender.sendMessage("Invalid coordinates");
+            return;
+        }
+        EntityType entityType;
+        try {
+            entityType = EntityType.valueOf(args[6].toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException error) {
+            sender.sendMessage("Invalid entity type: " + args[6]);
+            return;
+        }
+        Block block = player.getWorld().getBlockAt(coordinates[0], coordinates[1], coordinates[2]);
+        block.setType(Material.MOB_SPAWNER);
+        BlockState state = block.getState();
+        if (!(state instanceof CreatureSpawner)) {
+            sender.sendMessage("Not a spawner block at " + coordinates[0] + " " + coordinates[1] + " " + coordinates[2]);
+            return;
+        }
+        CreatureSpawner spawner = (CreatureSpawner) state;
+        spawner.setSpawnedType(entityType);
+        spawner.update();
+        BlockState refreshed = block.getState();
+        EntityType stored = refreshed instanceof CreatureSpawner
+            ? ((CreatureSpawner) refreshed).getSpawnedType() : null;
+        sender.sendMessage("spawner " + coordinates[0] + " " + coordinates[1] + " " + coordinates[2]
+            + " type=" + (stored == null ? "-" : stored.name()));
     }
 
     private void handleSetOpen(CommandSender sender, String[] args) {
