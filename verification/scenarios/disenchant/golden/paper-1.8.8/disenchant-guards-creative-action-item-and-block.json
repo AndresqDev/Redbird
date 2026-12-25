@@ -1,0 +1,371 @@
+{
+  "scenario": "disenchant-guards-creative-action-item-and-block",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "setblock-enchantment-table",
+      "action": "rcon",
+      "command": "rbh setblock 1100 70 1100 ENCHANTMENT_TABLE",
+      "output": "setblock 1100 70 1100 type=ENCHANTMENT_TABLE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "setblock-stone-block",
+      "action": "rcon",
+      "command": "rbh setblock 1101 70 1100 STONE",
+      "output": "setblock 1101 70 1100 type=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-set-player-creative",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/gamemode 1 Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have set §r§cPlayer's §r§egamemode to §r§acreative§r§e.",
+            "plain": "You have set Player's gamemode to creative."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour gamemode has been updated to §r§ccreative§r§e.",
+            "plain": "Your gamemode has been updated to creative."
+          }
+        ]
+      }
+    },
+    {
+      "id": "give-book-creative",
+      "action": "rcon",
+      "command": "rbh give Player ENCHANTED_BOOK 1",
+      "output": "gave Player ENCHANTED_BOOK amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-book-creative",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=ENCHANTED_BOOK name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "creative-left-table-ignored",
+      "action": "rcon",
+      "command": "rbh interact Player 1100 70 1100 left",
+      "output": "interact Player 1100 70 1100 block=ENCHANTMENT_TABLE cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-after-creative",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=ENCHANTED_BOOK name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-set-player-survival",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/gamemode 0 Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have set §r§cPlayer's §r§egamemode to §r§asurvival§r§e.",
+            "plain": "You have set Player's gamemode to survival."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour gamemode has been updated to §r§csurvival§r§e.",
+            "plain": "Your gamemode has been updated to survival."
+          }
+        ]
+      }
+    },
+    {
+      "id": "right-click-table-ignored",
+      "action": "rcon",
+      "command": "rbh interact Player 1100 70 1100",
+      "output": "interact Player 1100 70 1100 block=ENCHANTMENT_TABLE cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-after-right-click",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=ENCHANTED_BOOK name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "clear-player-for-stone",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "give-stone",
+      "action": "rcon",
+      "command": "rbh give Player STONE 1",
+      "output": "gave Player STONE amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-stone",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=STONE name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "left-click-table-with-stone-ignored",
+      "action": "rcon",
+      "command": "rbh interact Player 1100 70 1100 left",
+      "output": "interact Player 1100 70 1100 block=ENCHANTMENT_TABLE cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-after-stone-interact",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=STONE name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "clear-player-for-book",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "give-book-for-stone-block",
+      "action": "rcon",
+      "command": "rbh give Player ENCHANTED_BOOK 1",
+      "output": "gave Player ENCHANTED_BOOK amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-book-for-stone-block",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=ENCHANTED_BOOK name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "left-click-stone-block-ignored",
+      "action": "rcon",
+      "command": "rbh interact Player 1101 70 1100 left",
+      "output": "interact Player 1101 70 1100 block=STONE cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-after-stone-block",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=ENCHANTED_BOOK name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "left-click-table-succeeds",
+      "action": "rcon",
+      "command": "rbh interact Player 1100 70 1100 left",
+      "output": "interact Player 1100 70 1100 block=ENCHANTMENT_TABLE cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eRemoved all §r§cenchantments §r§efrom this book.",
+            "plain": "Removed all enchantments from this book."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-after-success",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=BOOK name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "clear-player-for-empty-hand",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "left-click-table-empty-hand-ignored",
+      "action": "rcon",
+      "command": "rbh interact Player 1100 70 1100 left",
+      "output": "interact Player 1100 70 1100 block=ENCHANTMENT_TABLE cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
