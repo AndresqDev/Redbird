@@ -1,0 +1,582 @@
+{
+  "scenario": "messaging-ignoring-vanish-and-quit-cleanup",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-target",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-ignorer",
+      "action": "connect",
+      "player": "Ignorer",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Ignorer": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Ignorer to §r§6HCF §r§emap 1",
+            "plain": " Welcome Ignorer to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-vanish-on",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/vanish",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§aenabled §r§evanish.",
+            "plain": "You have enabled vanish."
+          }
+        ],
+        "Player": [],
+        "Target": [],
+        "Ignorer": []
+      }
+    },
+    {
+      "id": "player-message-vanished-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/message Admin hi",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cAdmin §r§eis not online!",
+            "plain": "Player Admin is not online!"
+          }
+        ],
+        "Target": [],
+        "Ignorer": []
+      }
+    },
+    {
+      "id": "grant-player-staff",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.staff",
+      "output": "grant lazarus.staff for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Ignorer": []
+      }
+    },
+    {
+      "id": "player-message-vanished-staff",
+      "action": "chat",
+      "player": "Player",
+      "command": "/msg Admin secret",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§d(From Player) secret",
+            "plain": "(From Player) secret"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§d(To Admin) secret",
+            "plain": "(To Admin) secret"
+          }
+        ],
+        "Target": [],
+        "Ignorer": []
+      }
+    },
+    {
+      "id": "admin-message-player",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/message Player from admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§d(To Player) from admin",
+            "plain": "(To Player) from admin"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§d(From Admin) from admin",
+            "plain": "(From Admin) from admin"
+          }
+        ],
+        "Target": [],
+        "Ignorer": []
+      }
+    },
+    {
+      "id": "admin-vanish-off",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/vanish",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§cdisabled §r§evanish.",
+            "plain": "You have disabled vanish."
+          }
+        ],
+        "Player": [],
+        "Target": [],
+        "Ignorer": []
+      }
+    },
+    {
+      "id": "player-message-ignorer",
+      "action": "chat",
+      "player": "Player",
+      "command": "/message Ignorer ignored hello",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§d(To Ignorer) ignored hello",
+            "plain": "(To Ignorer) ignored hello"
+          }
+        ],
+        "Target": [],
+        "Ignorer": []
+      }
+    },
+    {
+      "id": "player-reply-after-ignore",
+      "action": "chat",
+      "player": "Player",
+      "command": "/reply nobody",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§d(From Player) nobody",
+            "plain": "(From Player) nobody"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§d(To Admin) nobody",
+            "plain": "(To Admin) nobody"
+          }
+        ],
+        "Target": [],
+        "Ignorer": []
+      }
+    },
+    {
+      "id": "ignorer-message-player",
+      "action": "chat",
+      "player": "Ignorer",
+      "command": "/message Player ignore reply",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§d(From Ignorer) ignore reply",
+            "plain": "(From Ignorer) ignore reply"
+          }
+        ],
+        "Target": [],
+        "Ignorer": [
+          {
+            "formatted": "§d(To Player) ignore reply",
+            "plain": "(To Player) ignore reply"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-reply-to-ignorer",
+      "action": "chat",
+      "player": "Player",
+      "command": "/reply back to ignorer",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§d(To Ignorer) back to ignorer",
+            "plain": "(To Ignorer) back to ignorer"
+          }
+        ],
+        "Target": [],
+        "Ignorer": []
+      }
+    },
+    {
+      "id": "grant-target-socialspy",
+      "action": "rcon",
+      "command": "rbh perm Target grant lazarus.socialspy",
+      "output": "grant lazarus.socialspy for Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Ignorer": []
+      }
+    },
+    {
+      "id": "target-socialspy-on",
+      "action": "chat",
+      "player": "Target",
+      "command": "/chatspy",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§eYou have §r§aenabled §r§esocial spy.",
+            "plain": "You have enabled social spy."
+          }
+        ],
+        "Ignorer": []
+      }
+    },
+    {
+      "id": "player-message-target-one",
+      "action": "chat",
+      "player": "Player",
+      "command": "/message Target one",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§d(To Target) one",
+            "plain": "(To Target) one"
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§d(From Player) one",
+            "plain": "(From Player) one"
+          },
+          {
+            "formatted": "§8[§r§cSpy§r§8] §r§7Player -> Target: one",
+            "plain": "[Spy] Player -> Target: one"
+          }
+        ],
+        "Ignorer": []
+      }
+    },
+    {
+      "id": "target-quit",
+      "action": "disconnect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Ignorer": []
+      }
+    },
+    {
+      "id": "target-rejoin",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Ignorer": []
+      }
+    },
+    {
+      "id": "grant-target-socialspy-after-rejoin",
+      "action": "rcon",
+      "command": "rbh perm Target grant lazarus.socialspy",
+      "output": "grant lazarus.socialspy for Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Ignorer": []
+      }
+    },
+    {
+      "id": "player-reply-still-works",
+      "action": "chat",
+      "player": "Player",
+      "command": "/reply still works",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§d(To Target) still works",
+            "plain": "(To Target) still works"
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§d(From Player) still works",
+            "plain": "(From Player) still works"
+          }
+        ],
+        "Ignorer": []
+      }
+    },
+    {
+      "id": "player-message-target-two",
+      "action": "chat",
+      "player": "Player",
+      "command": "/message Target two",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§d(To Target) two",
+            "plain": "(To Target) two"
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§d(From Player) two",
+            "plain": "(From Player) two"
+          }
+        ],
+        "Ignorer": []
+      }
+    },
+    {
+      "id": "player-message-target-three",
+      "action": "chat",
+      "player": "Player",
+      "command": "/message Target three",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§d(To Target) three",
+            "plain": "(To Target) three"
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§d(From Player) three",
+            "plain": "(From Player) three"
+          }
+        ],
+        "Ignorer": []
+      }
+    },
+    {
+      "id": "target-quit-offline",
+      "action": "disconnect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Ignorer": []
+      }
+    },
+    {
+      "id": "player-reply-offline",
+      "action": "chat",
+      "player": "Player",
+      "command": "/reply offline",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§cnobody §r§eto reply to!",
+            "plain": "You have nobody to reply to!"
+          }
+        ],
+        "Ignorer": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player",
+        "Ignorer"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

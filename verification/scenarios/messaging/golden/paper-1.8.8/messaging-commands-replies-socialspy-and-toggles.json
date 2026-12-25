@@ -1,0 +1,880 @@
+{
+  "scenario": "messaging-commands-replies-socialspy-and-toggles",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-target",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-message-usage-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/message",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /message <player> <message>",
+            "plain": "Usage: /message <player> <message>"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-message-usage-one",
+      "action": "chat",
+      "player": "Player",
+      "command": "/message Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /message <player> <message>",
+            "plain": "Usage: /message <player> <message>"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-message-offline",
+      "action": "chat",
+      "player": "Player",
+      "command": "/message Ghost hi",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-msg-alias",
+      "action": "chat",
+      "player": "Player",
+      "command": "/msg Target hello there",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§d(To Target) hello there",
+            "plain": "(To Target) hello there"
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§d(From Player) hello there",
+            "plain": "(From Player) hello there"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-m-alias",
+      "action": "chat",
+      "player": "Player",
+      "command": "/m Target second message",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§d(To Target) second message",
+            "plain": "(To Target) second message"
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§d(From Player) second message",
+            "plain": "(From Player) second message"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-tell-alias",
+      "action": "chat",
+      "player": "Player",
+      "command": "/tell Target third message",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§d(To Target) third message",
+            "plain": "(To Target) third message"
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§d(From Player) third message",
+            "plain": "(From Player) third message"
+          }
+        ]
+      }
+    },
+    {
+      "id": "target-reply",
+      "action": "chat",
+      "player": "Target",
+      "command": "/reply hello back",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§d(From Target) hello back",
+            "plain": "(From Target) hello back"
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§d(To Player) hello back",
+            "plain": "(To Player) hello back"
+          }
+        ]
+      }
+    },
+    {
+      "id": "target-r-alias",
+      "action": "chat",
+      "player": "Target",
+      "command": "/r another reply",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§d(From Target) another reply",
+            "plain": "(From Target) another reply"
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§d(To Player) another reply",
+            "plain": "(To Player) another reply"
+          }
+        ]
+      }
+    },
+    {
+      "id": "target-reply-usage",
+      "action": "chat",
+      "player": "Target",
+      "command": "/reply",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§cUsage: /reply <message>",
+            "plain": "Usage: /reply <message>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-r-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/r",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /reply <message>",
+            "plain": "Usage: /reply <message>"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-socialspy-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/socialspy",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-chatspy-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/chatspy",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-socialspy-on",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/socialspy",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§aenabled §r§esocial spy.",
+            "plain": "You have enabled social spy."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-message-spied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/message Target spy observed",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§cSpy§r§8] §r§7Player -> Target: spy observed",
+            "plain": "[Spy] Player -> Target: spy observed"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§d(To Target) spy observed",
+            "plain": "(To Target) spy observed"
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§d(From Player) spy observed",
+            "plain": "(From Player) spy observed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "target-reply-spied",
+      "action": "chat",
+      "player": "Target",
+      "command": "/r reply observed",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§cSpy§r§8] §r§7Target -> Player: reply observed",
+            "plain": "[Spy] Target -> Player: reply observed"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§d(From Target) reply observed",
+            "plain": "(From Target) reply observed"
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§d(To Player) reply observed",
+            "plain": "(To Player) reply observed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-socialspy-off",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/socialspy",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§cdisabled §r§esocial spy.",
+            "plain": "You have disabled social spy."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-player-socialspy",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.socialspy",
+      "output": "grant lazarus.socialspy for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-chatspy-on",
+      "action": "chat",
+      "player": "Player",
+      "command": "/chatspy",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§aenabled §r§esocial spy.",
+            "plain": "You have enabled social spy."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-message-self-spied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/message Target spy again",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§d(To Target) spy again",
+            "plain": "(To Target) spy again"
+          },
+          {
+            "formatted": "§8[§r§cSpy§r§8] §r§7Player -> Target: spy again",
+            "plain": "[Spy] Player -> Target: spy again"
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§d(From Player) spy again",
+            "plain": "(From Player) spy again"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-socialspy-off",
+      "action": "chat",
+      "player": "Player",
+      "command": "/socialspy",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§cdisabled §r§esocial spy.",
+            "plain": "You have disabled social spy."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-toggle-messages-off",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglemessages",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§coff §r§eyour §r§cmessages§r§e.",
+            "plain": "You have toggled off your messages."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "target-message-disabled",
+      "action": "chat",
+      "player": "Target",
+      "command": "/message Player blocked",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§ePlayer §r§cPlayer §r§ehas messages §r§ctoggled off§r§e!",
+            "plain": "Player Player has messages toggled off!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-togglemsg-alias-on",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglemsg",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§aon §r§eyour §r§cmessages§r§e.",
+            "plain": "You have toggled on your messages."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "target-message-allowed",
+      "action": "chat",
+      "player": "Target",
+      "command": "/message Player allowed",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§d(From Target) allowed",
+            "plain": "(From Target) allowed"
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§d(To Player) allowed",
+            "plain": "(To Player) allowed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-tmsg-alias-off",
+      "action": "chat",
+      "player": "Player",
+      "command": "/tmsg",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§coff §r§eyour §r§cmessages§r§e.",
+            "plain": "You have toggled off your messages."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-togglepm-alias-on",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglepm",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§aon §r§eyour §r§cmessages§r§e.",
+            "plain": "You have toggled on your messages."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-tpm-alias-off",
+      "action": "chat",
+      "player": "Player",
+      "command": "/tpm",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§coff §r§eyour §r§cmessages§r§e.",
+            "plain": "You have toggled off your messages."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-togglemsg-on-again",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglemsg",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§aon §r§eyour §r§cmessages§r§e.",
+            "plain": "You have toggled on your messages."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-togglesounds-off",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglesounds",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§coff §r§eyour §r§cmessage sounds§r§e.",
+            "plain": "You have toggled off your message sounds."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "target-message-quiet",
+      "action": "chat",
+      "player": "Target",
+      "command": "/message Player quiet message",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§d(From Target) quiet message",
+            "plain": "(From Target) quiet message"
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§d(To Player) quiet message",
+            "plain": "(To Player) quiet message"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-tsounds-on",
+      "action": "chat",
+      "player": "Player",
+      "command": "/tsounds",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§aon §r§eyour §r§cmessage sounds§r§e.",
+            "plain": "You have toggled on your message sounds."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-togglesounds-off-final",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglesounds",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§coff §r§eyour §r§cmessage sounds§r§e.",
+            "plain": "You have toggled off your message sounds."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-toggle-messages-off-final",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglemessages",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§coff §r§eyour §r§cmessages§r§e.",
+            "plain": "You have toggled off your messages."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "quit-player",
+      "action": "disconnect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "profile-after-quit",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/a01e3843-e521-3998-958a-f459800e4d11.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "a01e3843-e521-3998-958a-f459800e4d11",
+        "name": "Player",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "10011111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {
+        "Admin": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "rejoin-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "target-message-persisted-off",
+      "action": "chat",
+      "player": "Target",
+      "command": "/message Player persisted off",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§ePlayer §r§cPlayer §r§ehas messages §r§ctoggled off§r§e!",
+            "plain": "Player Player has messages toggled off!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-toggle-messages-persisted",
+      "action": "chat",
+      "player": "Player",
+      "command": "/togglemsg",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§aon §r§eyour §r§cmessages§r§e.",
+            "plain": "You have toggled on your messages."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-toggle-sounds-persisted",
+      "action": "chat",
+      "player": "Player",
+      "command": "/tsounds",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have toggled §r§aon §r§eyour §r§cmessage sounds§r§e.",
+            "plain": "You have toggled on your message sounds."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "target-message-now-on",
+      "action": "chat",
+      "player": "Target",
+      "command": "/message Player now on",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§d(From Target) now on",
+            "plain": "(From Target) now on"
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§d(To Player) now on",
+            "plain": "(To Player) now on"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Target",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
