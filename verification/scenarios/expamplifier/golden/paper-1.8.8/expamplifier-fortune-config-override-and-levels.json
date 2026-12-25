@@ -1,0 +1,287 @@
+{
+  "scenario": "expamplifier-fortune-config-override-and-levels",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "EXPERIENCE_AMPLIFIER.FORTUNE": 5,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-enchant",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.enchant",
+      "output": "grant lazarus.enchant for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "give-pickaxe-fortune-3",
+      "action": "rcon",
+      "command": "rbh give Player DIAMOND_PICKAXE 1",
+      "output": "gave Player DIAMOND_PICKAXE amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-pickaxe-fortune-3",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=DIAMOND_PICKAXE name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "enchant-fortune-3",
+      "action": "chat",
+      "player": "Player",
+      "command": "/enchant fortune 3",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have enchanted §r§cDiamondPickaxe§r§e.",
+            "plain": "You have enchanted DiamondPickaxe."
+          }
+        ]
+      }
+    },
+    {
+      "id": "setblock-stone-fortune-3",
+      "action": "rcon",
+      "command": "rbh setblock 1110 70 1100 STONE",
+      "output": "setblock 1110 70 1100 type=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-fortune-3-exp-2",
+      "action": "rcon",
+      "command": "rbh breakexp Player 1110 70 1100 2",
+      "output": "breakexp Player 1110 70 1100 block=STONE cancelled=false after=AIR expToDrop=30",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "clear-player-fortune-1",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "give-pickaxe-fortune-1",
+      "action": "rcon",
+      "command": "rbh give Player DIAMOND_PICKAXE 1",
+      "output": "gave Player DIAMOND_PICKAXE amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-pickaxe-fortune-1",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=DIAMOND_PICKAXE name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "enchant-fortune-1",
+      "action": "chat",
+      "player": "Player",
+      "command": "/enchant fortune 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have enchanted §r§cDiamondPickaxe§r§e.",
+            "plain": "You have enchanted DiamondPickaxe."
+          }
+        ]
+      }
+    },
+    {
+      "id": "setblock-stone-fortune-1",
+      "action": "rcon",
+      "command": "rbh setblock 1111 70 1100 STONE",
+      "output": "setblock 1111 70 1100 type=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-fortune-1-exp-4",
+      "action": "rcon",
+      "command": "rbh breakexp Player 1111 70 1100 4",
+      "output": "breakexp Player 1111 70 1100 block=STONE cancelled=false after=AIR expToDrop=20",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "clear-player-plain",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "give-pickaxe-plain",
+      "action": "rcon",
+      "command": "rbh give Player DIAMOND_PICKAXE 1",
+      "output": "gave Player DIAMOND_PICKAXE amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-pickaxe-plain",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=DIAMOND_PICKAXE name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "setblock-stone-plain",
+      "action": "rcon",
+      "command": "rbh setblock 1112 70 1100 STONE",
+      "output": "setblock 1112 70 1100 type=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-plain-exp-9",
+      "action": "rcon",
+      "command": "rbh breakexp Player 1112 70 1100 9",
+      "output": "breakexp Player 1112 70 1100 block=STONE cancelled=false after=AIR expToDrop=9",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
