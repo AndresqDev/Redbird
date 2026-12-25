@@ -26,7 +26,6 @@ import me.qiooip.lazarus.handlers.portal.EndPortalHandler;
 import me.qiooip.lazarus.handlers.portal.PortalHandler;
 import me.qiooip.lazarus.handlers.rank.RankAnnouncerHandler;
 import me.qiooip.lazarus.handlers.rank.RankReviveHandler;
-import me.qiooip.lazarus.handlers.rank.ReclaimHandler;
 import me.qiooip.lazarus.handlers.salvage.SalvageHandler;
 import me.qiooip.lazarus.handlers.staff.RebootHandler;
 import me.qiooip.lazarus.handlers.timer.CombatTagHandler;
@@ -70,7 +69,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new PvpProtHandler());
         this.handlers.add(new RankReviveHandler());
         this.handlers.add(new RebootHandler());
-        this.handlers.add(new ReclaimHandler());
         this.handlers.add(new SalvageHandler());
         this.handlers.add(new SignElevatorHandler());
         this.handlers.add(new SotwHandler());

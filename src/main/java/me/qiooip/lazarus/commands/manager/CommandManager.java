@@ -58,7 +58,6 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new MinerEffectsCommand());
         this.commands.add(new PvpCommand());
         this.commands.add(new RankReviveCommand());
-        this.commands.add(new ReclaimCommand());
         this.commands.add(new ReportCommand());
         this.commands.add(new RequestCommand());
         this.commands.add(new SalvageCommand());

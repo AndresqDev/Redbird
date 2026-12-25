@@ -52,6 +52,12 @@ import me.qiooip.lazarus.compat.lazarus.LegacyLogoutMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyLogoutServer;
 import me.qiooip.lazarus.compat.lazarus.LegacyLogoutSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyLogoutTimers;
+import me.qiooip.lazarus.compat.lazarus.LegacyReclaimBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyReclaimChatPrefix;
+import me.qiooip.lazarus.compat.lazarus.LegacyReclaimDispatcher;
+import me.qiooip.lazarus.compat.lazarus.LegacyReclaimMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyReclaimRanks;
+import me.qiooip.lazarus.compat.lazarus.LegacyReclaimServer;
 import me.qiooip.lazarus.compat.lazarus.LegacyPurgeBroadcasts;
 import me.qiooip.lazarus.compat.lazarus.LegacyPurgeDurationParser;
 import me.qiooip.lazarus.compat.lazarus.LegacyPurgeFormatter;
@@ -224,6 +230,8 @@ import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
 import me.qiooip.lazarus.modules.leaderboard.storage.JsonLeaderboardRepository;
 import me.qiooip.lazarus.modules.stats.StatsModule;
 import me.qiooip.lazarus.modules.logout.LogoutModule;
+import me.qiooip.lazarus.modules.reclaim.ReclaimModule;
+import me.qiooip.lazarus.modules.reclaim.api.ReclaimApi;
 import me.qiooip.lazarus.modules.purge.PurgeModule;
 import me.qiooip.lazarus.modules.purge.api.PurgeApi;
 import me.qiooip.lazarus.modules.cobwebremover.CobwebRemoverModule;
@@ -282,7 +290,6 @@ import me.qiooip.lazarus.handlers.manager.Handler;
 import me.qiooip.lazarus.handlers.manager.HandlerManager;
 import me.qiooip.lazarus.handlers.portal.EndPortalHandler;
 import me.qiooip.lazarus.handlers.rank.RankReviveHandler;
-import me.qiooip.lazarus.handlers.rank.ReclaimHandler;
 import me.qiooip.lazarus.handlers.salvage.SalvageHandler;
 import me.qiooip.lazarus.handlers.staff.RebootHandler;
 import me.qiooip.lazarus.handlers.timer.EotwHandler;
@@ -406,6 +413,7 @@ public class Lazarus extends JavaPlugin {
     private RecipesModule recipesModule;
     private CobwebRemoverModule cobwebRemoverModule;
     private PurgeModule purgeModule;
+    private ReclaimModule reclaimModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -456,7 +464,7 @@ public class Lazarus extends JavaPlugin {
     private PurgeApi purgeHandler;
     private RankReviveHandler rankReviveHandler;
     private RebootHandler rebootHandler;
-    private ReclaimHandler reclaimHandler;
+    private ReclaimApi reclaimHandler;
     private SalvageHandler salvageHandler;
     private SettingsApi settingsHandler;
     private SettingsModule settingsModule;
@@ -580,6 +588,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("recipes");
         this.core.stop("cobwebremover");
         this.core.stop("purge");
+        this.core.stop("reclaim");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -731,6 +740,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == PurgeModule.class) {
                 this.startPurgeModule();
+                continue;
+            }
+            if(field.getType() == ReclaimModule.class) {
+                this.startReclaimModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1071,6 +1084,23 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.filterModule = module;
         this.filterHandler = module;
+    }
+
+    private void startReclaimModule() {
+        ReclaimModule module = new ReclaimModule(
+            this.userdataManager,
+            new LegacyReclaimRanks(),
+            new LegacyReclaimMessages(),
+            new LegacyReclaimDispatcher(),
+            new LegacyReclaimChatPrefix(),
+            new LegacyReclaimBroadcasts(),
+            new LegacyReclaimServer(),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.reclaimModule = module;
+        this.reclaimHandler = module;
     }
 
     private void startPurgeModule() {
