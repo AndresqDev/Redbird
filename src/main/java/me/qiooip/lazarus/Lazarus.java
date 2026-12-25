@@ -519,8 +519,8 @@ public class Lazarus extends JavaPlugin {
     private EndPortalModule endPortalModule;
     private RebootModule rebootModule;
     private PotionLimiterModule potionLimiterModule;
-    private KitmapModule kitmapModule;
     private HandlerManager handlerManager;
+    private KitmapModule kitmapModule;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
     private HologramApi hologramManager;
