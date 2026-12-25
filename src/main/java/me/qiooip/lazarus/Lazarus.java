@@ -48,6 +48,8 @@ import me.qiooip.lazarus.compat.lazarus.LegacyStatsInventories;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyBorderMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyBorderSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyInventoryItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyInventoryMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyInventoryServer;
@@ -192,6 +194,7 @@ import me.qiooip.lazarus.modules.leaderboard.LeaderboardModule;
 import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
 import me.qiooip.lazarus.modules.leaderboard.storage.JsonLeaderboardRepository;
 import me.qiooip.lazarus.modules.stats.StatsModule;
+import me.qiooip.lazarus.modules.border.BorderModule;
 import me.qiooip.lazarus.modules.inventory.InventoryModule;
 import me.qiooip.lazarus.modules.inventory.api.InventoryApi;
 import me.qiooip.lazarus.modules.bottle.BottleModule;
@@ -355,6 +358,7 @@ public class Lazarus extends JavaPlugin {
     private ChatControlApi chatControlHandler;
     private ChatControlModule chatControlModule;
     private BlockedCommandsModule blockedCommandsModule;
+    private BorderModule borderModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -519,6 +523,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("staffchat");
         this.core.stop("chatcontrol");
         this.core.stop("blockedcommands");
+        this.core.stop("border");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -630,6 +635,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == BlockedCommandsModule.class) {
                 this.startBlockedCommandsModule();
+                continue;
+            }
+            if(field.getType() == BorderModule.class) {
+                this.startBorderModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -970,6 +979,17 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.filterModule = module;
         this.filterHandler = module;
+    }
+
+    private void startBorderModule() {
+        BorderModule module = new BorderModule(
+            new LegacyBorderSettings(),
+            new LegacyBorderMessages(),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.borderModule = module;
     }
 
     private void startBlockedCommandsModule() {

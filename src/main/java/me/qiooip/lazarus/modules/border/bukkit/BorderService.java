@@ -1,8 +1,9 @@
-package me.qiooip.lazarus.handlers;
+package me.qiooip.lazarus.modules.border.bukkit;
 
-import me.qiooip.lazarus.config.Config;
-import me.qiooip.lazarus.config.Language;
-import me.qiooip.lazarus.handlers.manager.Handler;
+import me.qiooip.lazarus.modules.border.api.BorderMessage;
+import me.qiooip.lazarus.modules.border.api.BorderMessages;
+import me.qiooip.lazarus.modules.border.api.BorderSettings;
+import me.qiooip.lazarus.platform.bukkit.events.ListenerRegistrar;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -17,10 +18,39 @@ import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerPortalEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 
-public class BorderHandler extends Handler implements Listener {
+import java.util.Objects;
+
+public final class BorderService implements Listener {
+
+    private final BorderSettings settings;
+    private final BorderMessages messages;
+    private final ListenerRegistrar listenerRegistrar;
+    private boolean listenerRegistered;
+
+    public BorderService(
+        BorderSettings settings,
+        BorderMessages messages,
+        ListenerRegistrar listenerRegistrar
+    ) {
+        this.settings = Objects.requireNonNull(settings, "settings");
+        this.messages = Objects.requireNonNull(messages, "messages");
+        this.listenerRegistrar = Objects.requireNonNull(listenerRegistrar, "listenerRegistrar");
+    }
+
+    public void start() {
+        this.listenerRegistrar.register(this);
+        this.listenerRegistered = true;
+    }
+
+    public void stop() {
+        if(this.listenerRegistered) {
+            this.listenerRegistrar.unregister(this);
+            this.listenerRegistered = false;
+        }
+    }
 
     private boolean isInsideBorder(Location location) {
-        int border = Config.BORDER_SIZE.get(location.getWorld().getEnvironment());
+        int border = this.settings.borderSize(location.getWorld().getEnvironment());
         return Math.abs(location.getBlockX()) <= border && Math.abs(location.getBlockZ()) <= border;
     }
 
@@ -36,7 +66,8 @@ public class BorderHandler extends Handler implements Listener {
         if(this.isInsideBorder(event.getBlock().getLocation())) return;
 
         event.setCancelled(true);
-        event.getPlayer().sendMessage(Language.PREFIX + Language.BORDER_BLOCK_PLACE_DENY);
+        event.getPlayer().sendMessage(this.messages.prefix() + this.messages.message(
+            BorderMessage.BORDER_BLOCK_PLACE_DENY));
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -44,15 +75,17 @@ public class BorderHandler extends Handler implements Listener {
         if(this.isInsideBorder(event.getBlock().getLocation())) return;
 
         event.setCancelled(true);
-        event.getPlayer().sendMessage(Language.PREFIX + Language.BORDER_BLOCK_BREAK_DENY);
+        event.getPlayer().sendMessage(this.messages.prefix() + this.messages.message(
+            BorderMessage.BORDER_BLOCK_BREAK_DENY));
     }
 
     @EventHandler(ignoreCancelled = true)
-    public void onBucketEmpty(PlayerBucketFillEvent event) {
+    public void onBucketFill(PlayerBucketFillEvent event) {
         if(this.isInsideBorder(event.getBlockClicked().getLocation())) return;
 
         event.setCancelled(true);
-        event.getPlayer().sendMessage(Language.PREFIX + Language.BORDER_BUCKET_FILL_DENY);
+        event.getPlayer().sendMessage(this.messages.prefix() + this.messages.message(
+            BorderMessage.BORDER_BUCKET_FILL_DENY));
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -60,7 +93,8 @@ public class BorderHandler extends Handler implements Listener {
         if(this.isInsideBorder(event.getBlockClicked().getLocation())) return;
 
         event.setCancelled(true);
-        event.getPlayer().sendMessage(Language.PREFIX + Language.BORDER_BUCKET_EMPTY_DENY);
+        event.getPlayer().sendMessage(this.messages.prefix() + this.messages.message(
+            BorderMessage.BORDER_BUCKET_EMPTY_DENY));
     }
 
     @EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
@@ -68,7 +102,8 @@ public class BorderHandler extends Handler implements Listener {
         if(this.isInsideBorder(event.getTo())) return;
 
         event.setCancelled(true);
-        event.getPlayer().sendMessage(Language.PREFIX + Language.BORDER_TELEPORT_DENY);
+        event.getPlayer().sendMessage(this.messages.prefix() + this.messages.message(
+            BorderMessage.BORDER_TELEPORT_DENY));
     }
 
     @EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
@@ -76,14 +111,15 @@ public class BorderHandler extends Handler implements Listener {
         if(this.isInsideBorder(event.getTo())) return;
 
         if(!this.isInsideBorder(event.getFrom())) {
-            int border = Config.BORDER_SIZE.get(event.getFrom().getWorld().getEnvironment());
-
+            int border = this.settings.borderSize(event.getFrom().getWorld().getEnvironment());
             Location newTo = event.getFrom().clone();
 
             if(Math.abs(newTo.getX()) > Math.abs(newTo.getZ())) {
-                newTo.setX(newTo.getX() > 0 ? Math.min(border, newTo.getX()) - 1 : Math.max(border, newTo.getX()) + 1);
+                newTo.setX(newTo.getX() > 0 ? Math.min(border, newTo.getX()) - 1
+                    : Math.max(border, newTo.getX()) + 1);
             } else {
-                newTo.setZ(newTo.getZ() > 0 ? Math.min(border, newTo.getZ()) - 1 : Math.max(border, newTo.getZ()) + 1);
+                newTo.setZ(newTo.getZ() > 0 ? Math.min(border, newTo.getZ()) - 1
+                    : Math.max(border, newTo.getZ()) + 1);
             }
 
             event.setTo(newTo);
@@ -91,7 +127,8 @@ public class BorderHandler extends Handler implements Listener {
         }
 
         event.setCancelled(true);
-        event.getPlayer().sendMessage(Language.PREFIX + Language.BORDER_TELEPORT_DENY);
+        event.getPlayer().sendMessage(this.messages.prefix() + this.messages.message(
+            BorderMessage.BORDER_TELEPORT_DENY));
     }
 
     @EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
@@ -107,6 +144,7 @@ public class BorderHandler extends Handler implements Listener {
         if(player.getVehicle() != null) player.eject();
 
         event.setTo(from);
-        player.sendMessage(Language.PREFIX + Language.BORDER_REACHED_BORDER);
+        player.sendMessage(this.messages.prefix() + this.messages.message(
+            BorderMessage.BORDER_REACHED_BORDER));
     }
 }

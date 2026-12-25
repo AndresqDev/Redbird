@@ -2,7 +2,6 @@ package me.qiooip.lazarus.handlers.manager;
 
 import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.config.Config;
-import me.qiooip.lazarus.handlers.BorderHandler;
 import me.qiooip.lazarus.handlers.CustomRecipeHandler;
 import me.qiooip.lazarus.handlers.DisenchantHandler;
 import me.qiooip.lazarus.handlers.DynamicEventHandler;
@@ -60,7 +59,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers = new ArrayList<>();
 
         this.handlers.add(new AutoSmeltHandler());
-        this.handlers.add(new BorderHandler());
         this.handlers.add(new ChatHandler());
         this.handlers.add(new CombatLoggerHandler());
         this.handlers.add(new CombatTagHandler());
