@@ -134,6 +134,28 @@ function summarizeMountainJson(text) {
   }).sort((left, right) => Number(left.id) - Number(right.id));
 }
 
+function summarizeConquestJson(text) {
+  const parsed = JSON.parse(text);
+  if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error('conquest.json is not an object');
+  }
+  const cuboids = parsed.cuboids && typeof parsed.cuboids === 'object' ? parsed.cuboids : {};
+  const summary = {};
+  for (const zone of ['RED', 'BLUE', 'GREEN', 'YELLOW']) {
+    const cuboid = cuboids[zone] && typeof cuboids[zone] === 'object' ? cuboids[zone] : null;
+    summary[zone] = cuboid === null ? null : {
+      worldName: cuboid.worldName,
+      minX: cuboid.minX,
+      maxX: cuboid.maxX,
+      minY: cuboid.minY,
+      maxY: cuboid.maxY,
+      minZ: cuboid.minZ,
+      maxZ: cuboid.maxZ
+    };
+  }
+  return summary;
+}
+
 function summarizeKothJson(text) {
   const trimmed = String(text == null ? '' : text).trim();
   if (trimmed.length === 0) {
