@@ -25,6 +25,7 @@ function scenario(id, description, spec) {
 const connect = (id, player, options = {}) => Object.assign({ id, action: 'connect', player }, options);
 const rcon = (id, command, options = {}) => Object.assign({ id, action: 'rcon', command }, options);
 const setblock = (id, x, y, z, material) => rcon(id, `rbh setblock ${x} ${y} ${z} ${material}`);
+const setblockRaw = (id, x, y, z, material) => rcon(id, `rbh setblock ${x} ${y} ${z} ${material} raw`);
 const tp = (id, player, x, y, z) => rcon(id, `rbh tp ${player} ${x} ${y} ${z}`);
 const where = (id, player) => rcon(id, `rbh where ${player}`);
 const interact = (id, player, x, y, z, mode) => rcon(id,
@@ -37,9 +38,9 @@ const list = [
     steps: [
       connect('join-admin', 'Admin'),
       connect('join-player', 'Player'),
-      setblock('setblock-portal-feet', 1100, 70, 1100, 'PORTAL'),
-      setblock('setblock-portal-eye', 1100, 71, 1100, 'PORTAL'),
-      setblock('setblock-portal-side', 1099, 70, 1100, 'PORTAL'),
+      setblockRaw('setblock-portal-feet', 1100, 70, 1100, 'PORTAL'),
+      setblockRaw('setblock-portal-eye', 1100, 71, 1100, 'PORTAL'),
+      setblockRaw('setblock-portal-side', 1099, 70, 1100, 'PORTAL'),
       tp('tp-player-into-portal', 'Player', 1100, 70, 1100),
       where('where-player-in-portal', 'Player'),
       interact('right-click-portal-inside', 'Player', 1100, 70, 1100),
@@ -54,10 +55,10 @@ const list = [
     steps: [
       connect('join-admin', 'Admin'),
       connect('join-player', 'Player'),
-      setblock('setblock-portal-feet', 1100, 70, 1100, 'PORTAL'),
+      setblockRaw('setblock-portal-feet', 1100, 70, 1100, 'PORTAL'),
       tp('tp-player-feet-only', 'Player', 1100, 70, 1100),
       interact('right-click-feet-portal-eye-air-ignored', 'Player', 1100, 70, 1100),
-      setblock('setblock-portal-eye', 1100, 71, 1100, 'PORTAL'),
+      setblockRaw('setblock-portal-eye', 1100, 71, 1100, 'PORTAL'),
       interact('right-click-feet-and-eye-portal-messages', 'Player', 1100, 70, 1100),
       tp('tp-player-eye-only', 'Player', 1100, 69, 1100),
       interact('right-click-eye-portal-feet-air-ignored', 'Player', 1100, 70, 1100),
