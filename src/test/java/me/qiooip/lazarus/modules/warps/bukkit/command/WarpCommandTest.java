@@ -114,7 +114,7 @@ class WarpCommandTest {
         this.setWarp.execute(this.player.asPlayer(), "setwarp", new String[]{"arena", "ignored"});
         assertEquals(Collections.singletonList("LIVECREATED arena W:world 10 64 20"),
             this.player.messages());
-        verify(this.api).addWarp("arena", this.player.getLocation());
+        verify(this.api).addWarp("arena", this.player.asPlayer().getLocation());
     }
 
     @Test
