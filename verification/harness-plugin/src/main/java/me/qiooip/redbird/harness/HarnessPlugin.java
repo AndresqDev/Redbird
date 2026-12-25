@@ -260,11 +260,19 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         } catch (ReflectiveOperationException error) {
             flags = "reflection=" + error;
         }
+        String debugDrop = "-";
         if (player.getName().equals("VictimTwo")) {
-            player.getLocation().getWorld().dropItemNaturally(player.getLocation(), new ItemStack(Material.DIAMOND));
+            Item spawned = player.getLocation().getWorld().dropItemNaturally(player.getLocation(),
+                new ItemStack(Material.DIAMOND));
+            debugDrop = spawned == null ? "null" : ("valid=" + spawned.isValid()
+                + " at=" + describeLocation(spawned.getLocation()));
+            Bukkit.getScheduler().runTaskLater(this, () -> {
+                int later = player.getWorld().getEntitiesByClass(Item.class).size();
+                this.lastDeath.put("later", "count=" + later);
+            }, 5L);
         }
         int afterDrop = player.getWorld().getEntitiesByClass(Item.class).size();
-        this.lastDeath.put(player.getName(), "afterDebugDrop=" + afterDrop + " killer="
+        this.lastDeath.put(player.getName(), "debugDrop=" + debugDrop + " afterDebugDrop=" + afterDrop + " killer="
             + (player.getKiller() == null ? "-" : player.getKiller().getName())
             + " perm=" + (player.getKiller() == null ? "-" : player.getKiller().hasPermission("lazarus.headdrop"))
             + " items=" + count + " dead=" + player.isDead() + " " + flags);
@@ -1268,6 +1276,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             return;
         }
         sender.sendMessage("deathinfo " + args[1] + " " + this.lastDeath.get(args[1]));
+        sender.sendMessage("deathinfo-later " + this.lastDeath.get("later"));
     }
 
     private void handleWorldItems(CommandSender sender, String[] args) {
