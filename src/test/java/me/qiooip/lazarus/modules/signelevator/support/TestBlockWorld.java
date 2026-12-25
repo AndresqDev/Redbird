@@ -1,5 +1,6 @@
 package me.qiooip.lazarus.modules.signelevator.support;
 
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
@@ -8,6 +9,7 @@ import org.bukkit.block.BlockFace;
 import java.util.HashMap;
 import java.util.Map;
 
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -24,6 +26,10 @@ public final class TestBlockWorld {
         when(this.world.getBlockAt(anyInt(), anyInt(), anyInt())).thenAnswer(invocation ->
             this.blockAt(invocation.getArgument(0), invocation.getArgument(1),
                 invocation.getArgument(2)));
+        when(this.world.getBlockAt(any(Location.class))).thenAnswer(invocation -> {
+            Location location = invocation.getArgument(0);
+            return this.blockAt(location.getBlockX(), location.getBlockY(), location.getBlockZ());
+        });
     }
 
     public World world() {
