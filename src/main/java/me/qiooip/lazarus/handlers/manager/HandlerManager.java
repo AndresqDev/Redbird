@@ -4,7 +4,6 @@ import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.handlers.DynamicEventHandler;
 import me.qiooip.lazarus.handlers.MobStackHandler;
-import me.qiooip.lazarus.handlers.SpawnTeleportHandler;
 import me.qiooip.lazarus.handlers.block.SubclaimHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
@@ -51,7 +50,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new PvpProtHandler());
         this.handlers.add(new RebootHandler());
         this.handlers.add(new SotwHandler());
-        this.handlers.add(new SpawnTeleportHandler());
         this.handlers.add(new SubclaimHandler());
 
         if(Config.KITMAP_MODE_ENABLED) this.handlers.add(new KitmapHandler());

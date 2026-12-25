@@ -172,6 +172,10 @@ import me.qiooip.lazarus.compat.lazarus.LegacyChatControlFormatter;
 import me.qiooip.lazarus.compat.lazarus.LegacyChatControlMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyChatControlServer;
 import me.qiooip.lazarus.compat.lazarus.LegacyChatControlSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacySpawnTeleportMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacySpawnTeleportProfiles;
+import me.qiooip.lazarus.compat.lazarus.LegacySpawnTeleportSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacySpawnTeleportTimers;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffChatBroadcasts;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffChatFormatter;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffChatMessages;
@@ -328,6 +332,7 @@ import me.qiooip.lazarus.modules.filter.api.FilterApi;
 import me.qiooip.lazarus.modules.blockedcommands.BlockedCommandsModule;
 import me.qiooip.lazarus.modules.chatcontrol.ChatControlModule;
 import me.qiooip.lazarus.modules.chatcontrol.api.ChatControlApi;
+import me.qiooip.lazarus.modules.spawnteleport.SpawnTeleportModule;
 import me.qiooip.lazarus.modules.staffchat.StaffChatModule;
 import me.qiooip.lazarus.modules.staffchat.api.StaffChatApi;
 import me.qiooip.lazarus.modules.freeze.FreezeModule;
@@ -349,7 +354,6 @@ import me.qiooip.lazarus.modules.mountain.MountainModule;
 import me.qiooip.lazarus.modules.mountain.api.MountainApi;
 import me.qiooip.lazarus.modules.mountain.storage.JsonMountainRepository;
 import me.qiooip.lazarus.glass.GlassManager;
-import me.qiooip.lazarus.handlers.SpawnTeleportHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
 import me.qiooip.lazarus.handlers.limiter.PotionLimiterHandler;
@@ -491,6 +495,7 @@ public class Lazarus extends JavaPlugin {
     private CrowbarModule crowbarModule;
     private KillstreakModule killstreakModule;
     private CombatTagModule combatTagModule;
+    private SpawnTeleportModule spawnTeleportModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -546,7 +551,6 @@ public class Lazarus extends JavaPlugin {
     private SettingsApi settingsHandler;
     private SettingsModule settingsModule;
     private SotwHandler sotwHandler;
-    private SpawnTeleportHandler spawnTeleportHandler;
     private StaffChatApi staffChatHandler;
     private StaffChatModule staffChatModule;
     private StatsApi statsHandler;
@@ -677,6 +681,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("crowbar");
         this.core.stop("killstreak");
         this.core.stop("combattag");
+        this.core.stop("spawnteleport");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -876,6 +881,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == CombatTagModule.class) {
                 this.startCombatTagModule();
+                continue;
+            }
+            if(field.getType() == SpawnTeleportModule.class) {
+                this.startSpawnTeleportModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1232,6 +1241,20 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.autoSmeltModule = module;
         this.autoSmeltHandler = module;
+    }
+
+    private void startSpawnTeleportModule() {
+        SpawnTeleportModule module = new SpawnTeleportModule(
+            new LegacySpawnTeleportSettings(),
+            new LegacySpawnTeleportProfiles(),
+            new LegacySpawnTeleportTimers(),
+            new LegacySpawnTeleportMessages(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.spawnTeleportModule = module;
     }
 
     private void startCombatTagModule() {
