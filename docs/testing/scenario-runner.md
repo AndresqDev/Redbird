@@ -20,13 +20,13 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | `verification/scenarios/lib/yaml.js` | Reemplazo de escalares YAML por ruta punteada y resumen de `kits.yml` (`nombre`, `type`, `delay`). |
 | `verification/scenarios/lib/profile.js` | Resumen determinista de `userdata/<uuid>.json` para `state` con `kind: "profile"`: campos seleccionados sin timestamps y `kitDelays` clasificados como `permanent`, `future` o `expired`. |
 | `verification/scenarios/lib/ports.js` | Asignación de puertos libres por plantilla/escenario y comprobación de disponibilidad mediante bind TCP antes de arrancar. |
-| `verification/scenarios/lib/normalize.js` | Único normalizador explícito de trazas: duración restante en el mensaje de cooldown, hora/duración de Schedule y duraciones variables de Deathban, DTC, Mountain y uptime de victoria de KoTH. |
+| `verification/scenarios/lib/normalize.js` | Único normalizador explícito de trazas: duración restante en el mensaje de cooldown, hora/duración de Schedule y duraciones variables de Deathban, DTC, Mountain y uptime de victoria de KoTH/Conquest. |
 | `verification/scenarios/kits/scenarios.js` | Definición de los 28 escenarios de Kits. |
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
 | `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
 | `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
-| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore y KoTH. |
-| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2). |
+| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH y Conquest. |
+| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
 | `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `armor`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `click`, `hold`, `place`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `attack`, `block`, `setblock`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
@@ -693,6 +693,40 @@ node verification/scenarios/runner.js --suite koth \
 
 node verification/scenarios/runner.js --suite koth \
   --plugin-jar /ruta/al/lazarus-refactorizado.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `conquest`
+
+La suite `verification/scenarios/conquest/scenarios.js` contiene 4 escenarios centrados en `ConquestManager`, `RunningConquest`, `ConquestEventListener`, `games/conquest.json`, el comando `/conquest` y los carteles de cap, ejecutados con el mismo motor, fixture aislado y contrato diferencial. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false`, `VANISH.VANISH_ON_JOIN_ENABLED: false`, `PVP_PROTECTION.DURATION: 0` y `DEATHBAN.ENABLED: false`; los escenarios con datos aportan `conquest.json` con cúbicos `RED` (`1100..1102`), `BLUE` (`1110..1112`), `GREEN` (`1120..1122`) y `YELLOW` (`1130..1132`), y una `PlayerFaction` `Team` con `players.json` que incluye a Player como líder para ejercitar capping y recompensas. El runner descubre la suite automáticamente y lee sus dorados por defecto en `verification/scenarios/conquest/golden/<servidor>/<escenario>.json`.
+
+Alcance cubierto: uso de `/conquest` admin/jugador, subcomando desconocido, permisos/aliases (`tp`) y grants; `info` sin permiso y `NOT_SETUP`; `loot` de jugador/admin con apertura de `Conquest's loot`; `start`/`stop`/`NOT_RUNNING`/`NOT_SETUP`; `setcapzone` uso, zona inválida, inicio de selección, posiciones faltantes; `area` inicio de selección, posiciones faltantes; `teleport`/`tp` uso, zona inválida, zona no definida, centro con `rbh where`; respuestas RCON de uso/info/start/stop/teleport/setcapzone/setpoints; tabulación con/sin permisos, prefijos y orden; fixtures con `info` de localizaciones/captime/puntos, `setpoints` con facción inexistente/número inválido/clamp; `stop`/reinicio/`stop`; capping real de `Team` en `RED` con mensaje de inicio de capping, puntos por tick, `CONQUEST_CAPPED` con uptime normalizado, entrega de loot por defecto y cartel `Conquest Cap Sign`, parada automática, `start`/`stop` posteriores; detección/notificación de carteles `§dcapped by`, cancelación de `SignChangeEvent`, rotura con drop y bloque no coincidente; persistencia de `conquest.json` antes/después de `stop` y tras `restart`.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `conquest-commands-permissions` | Comandos, permisos, consola, tabulación y persistencia vacía | Admin (op), Player (no op); sin fixture: usos, desconocido, denegaciones por permiso y alias `tp`, `info` y `start`/`stop`/`setpoints`/`setcapzone`/`teleport` en estados vacíos, `loot` + `openinv`, inicio de selección/posiciones faltantes de `setcapzone` y `area`, RCON de uso/unknown/info/start/stop/usage subcomandos, tabulación y grants sucesivos a Player, snapshots `conquest.json` vacío antes de `stop`, objeto con zonas nulas tras `stop`/`restart`, rejoin e `info` tras reinicio. |
+| `conquest-runtime-info-and-persistence` | Info con fixture, teletransporte, inicio/stop, setpoints y persistencia | Admin (op), Player (no op), fixture `conquest.json` + `Team`: snapshots iniciales, `info` admin/jugador con localizaciones/30s/3 puntos, `tp red` + `where` al centro, salida de Admin, `start`, `start` repetido, `setpoints Team 2`/`999` (clamp a 2)/`abc`/`Ghost`/uso, `stop` y repetido, `loot Team`/`Conquest` + `openinv`, `stop`/`restart` con `conquest.json` persistido, `info` tras reinicio, `start`/`stop` y estado final. |
+| `conquest-capping-win-and-sign` | Capping de facción, puntos, victoria, loot/cartel y parada automática | Admin (op), Player (no op), fixture con `Team`: `start`, `setpoints Team 2`, teletransporte de Player a `RED` (mensaje de inicio de capping), espera con captura de líneas `CONQUEST_CAPPED` y uptime normalizado, inventario con `COOKIE` de loot por defecto y `SIGN` `Conquest Cap Sign`, `stop` no en ejecución, salida de Player, `start`/`stop` posteriores y snapshot final. |
+| `conquest-capped-sign-blocks` | Detección, cambio y rotura de carteles de Conquest | Admin (op), Player (no op); `setblock SIGN_POST`, `rbh sign` con línea `§dcapped by` nueva (no cancela) y existente (cancela), `rbh break` cancela/rompe el cartel coincidente y deja `AIR`, cartel no coincidente no cancela y se rompe. |
+
+Notas de la suite `conquest`:
+
+- **Arnés y motor**: no se añadieron comandos nuevos al arnés; se reutilizan `rbh sign`, `rbh signlines`, `rbh break`, `rbh setblock`, `rbh openinv`, `rbh inventory`, `rbh tp` y `rbh where`. `engine.js` añade `state` con `kind: "conquest"` y `summarizeConquestJson` (resumen de `cuboids` para `RED`/`BLUE`/`GREEN`/`YELLOW` con `null` o `worldName/minX/maxX/minY/maxY/minZ/maxZ`); `lib/normalize.js` reutiliza `KOTH_CAPPED_UPTIME` (líneas con bloque y duración), que también normaliza `<uptime>` en `CONQUEST_CAPPED` sin tocar la línea `* <faction>`.
+- **Fixture de facción**: `Team` es una `PlayerFaction` con UUID fijo y `players.json` con el UUID offline de Player como `LEADER`; la facción sistema `Conquest` la crea `FactionsManager.setupInitialFactions()` y se usa para `setDeathban`/claim e info.
+- **Tiempo y captura**: en `conquest-capping-win-and-sign` se fija `CAP_TIME: 1`, `POINTS_PER_CAP: 1`, `POINTS_TO_WIN: 3` y `setpoints Team 2` para que un tick de capping alcance la victoria; la salida `CONQUEST_CAPPED` se captura con un paso RCON `quietMs: 1800`/`maxSettleMs: 8000`, y `wait`/`inventory` posteriores confirman loot y cartel. En los escenarios sin capping los intervalos de tick no producen mensajes porque no hay jugadores en capzones.
+- **Exclusiones**: la finalización de selecciones de `area`/`setcapzone` con dos posiciones, la penalización por muerte sobre puntos de facción, los listeners de creación/disbandición de facción y la colocación de cartel se cubren con unitarias y dobles de puertos; los escenarios reales cubren inicio de selección/posiciones faltantes, victoria, recompensas visibles, cambio/rotura de carteles y resto de flujos.
+- **Resultados VPS y formato confirmado**: 8 dorados del legado generados sin diferencias entre servidores (Paper 79,8 s; Spigot 80,9 s; total 160,7 s; `cross-server-diffs: []`). Control del legado: 8/8 PASS (Paper 79,0 s; Spigot 81,3 s; total 160,3 s). Redbird: 8/8 PASS (Paper 79,0 s; Spigot 83,1 s; total 162,0 s). La captura de `CONQUEST_CAPPED` se fijó con `quietMs: 3000`/`maxSettleMs: 8000` en el teletransporte de `conquest-capping-win-and-sign` para absorber la fase de la tarea asíncrona de 20 ticks; un control legado previo con `quietMs: 1800` dio 7/8 y motivó la ventana ampliada. La línea de uptime se normaliza con `KOTH_CAPPED_UPTIME`; el resto de la salida de victoria se conserva.
+- **Estado de dorados**: 8 dorados versionados en `verification/scenarios/conquest/golden/` (4 por servidor). Comandos:
+
+```bash
+node verification/scenarios/runner.js --suite conquest --list
+
+node verification/scenarios/runner.js --suite conquest \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite conquest \
+  --plugin-jar target/Lazarus.jar \
   --server all --scenario all --startup-timeout-ms 20000
 ```
 
