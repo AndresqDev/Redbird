@@ -1086,7 +1086,21 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             sender.sendMessage("dragonhit none");
             return;
         }
-        target.damage(amount, attacker);
+        try {
+            Object handle = target.getClass().getMethod("getHandle").invoke(target);
+            Object playerHandle = attacker.getClass().getMethod("getHandle").invoke(attacker);
+            String packageName = handle.getClass().getPackage().getName();
+            Class<?> damageSource = Class.forName(packageName + ".DamageSource");
+            Class<?> entityHuman = Class.forName(packageName + ".EntityHuman");
+            Object source = damageSource.getMethod("playerAttack", entityHuman).invoke(null, playerHandle);
+            Object[] children = (Object[]) handle.getClass().getField("children").get(handle);
+            Object head = children[0];
+            handle.getClass().getMethod("a", head.getClass(), damageSource, float.class)
+                .invoke(handle, head, source, (float) amount);
+        } catch (ReflectiveOperationException error) {
+            sender.sendMessage("dragonhit error=" + error.getClass().getSimpleName());
+            return;
+        }
         sender.sendMessage("dragonhit target=" + target.getType().name());
     }
 
