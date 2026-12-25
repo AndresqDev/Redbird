@@ -101,6 +101,39 @@ function summarizeDeathbanJson(text, now) {
   });
 }
 
+function summarizeMountainJson(text) {
+  const trimmed = String(text == null ? '' : text).trim();
+  if (trimmed.length === 0) {
+    return [];
+  }
+  const parsed = JSON.parse(trimmed);
+  if (parsed === null) {
+    return [];
+  }
+  if (!Array.isArray(parsed)) {
+    throw new Error('mountains.json is not an array');
+  }
+  return parsed.map((entry) => {
+    const cuboid = entry.cuboid && typeof entry.cuboid === 'object' ? entry.cuboid : null;
+    const materials = entry.materials && typeof entry.materials === 'object' ? entry.materials : {};
+    return {
+      id: entry.id,
+      type: entry.type,
+      factionId: entry.factionId,
+      cuboid: cuboid === null ? null : {
+        worldName: cuboid.worldName,
+        minX: cuboid.minX,
+        maxX: cuboid.maxX,
+        minY: cuboid.minY,
+        maxY: cuboid.maxY,
+        minZ: cuboid.minZ,
+        maxZ: cuboid.maxZ
+      },
+      materials: Object.keys(materials).sort().map((key) => ({ key, value: materials[key] }))
+    };
+  }).sort((left, right) => Number(left.id) - Number(right.id));
+}
+
 function summarizeDtcJson(text) {
   const trimmed = String(text == null ? '' : text).trim();
   if (trimmed.length === 0) {
@@ -562,6 +595,15 @@ class ScenarioEngine {
         result.exists = exists;
         result.empty = exists ? text.trim().length === 0 : true;
         result.entries = summarizeHologramJson(text);
+      } else if (step.kind === 'mountain') {
+        const fullPath = path.join(this.runtimeDir, step.path);
+        const exists = fs.existsSync(fullPath);
+        const text = exists ? fs.readFileSync(fullPath, 'utf8') : '';
+        result.path = step.path;
+        result.kind = step.kind;
+        result.exists = exists;
+        result.empty = exists ? text.trim().length === 0 : true;
+        result.entries = summarizeMountainJson(text);
       } else if (step.kind === 'dtc') {
         const fullPath = path.join(this.runtimeDir, step.path);
         const exists = fs.existsSync(fullPath);

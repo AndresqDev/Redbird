@@ -6,6 +6,7 @@ const SCHEDULE_NEXT_DURATION = /^(.*starts in: (?:\u00a7[0-9a-fk-or])*)(.+)$/;
 const DEATHBAN_BAN_DURATION = /(deathbanned (?:\u00a7[0-9a-fk-or])*for: (?:\u00a7[0-9a-fk-or])*)([^\u00a7\n.]+)/i;
 const DEATHBAN_CHECK_DURATION = /(Duration: (?:\u00a7[0-9a-fk-or])*)([^\u00a7\n]+)/i;
 const DTC_DESTROYED_DURATION = /^(.*Core .*?has been destroyed by .*?after (?:\u00a7[0-9a-fk-or])*)([^\u00a7\n.]+)(.*)$/i;
+const MOUNTAIN_NEXT_RESPAWN = /^(.*respawn will commence in (?:\u00a7[0-9a-fk-or])*)([^\u00a7\n.]+)(.*)$/i;
 
 function normalizeEventDurations(text) {
   return text
@@ -13,7 +14,8 @@ function normalizeEventDurations(text) {
     .replace(DEATHBAN_CHECK_DURATION, (match, prefix, value) => {
       return value.trim() === 'Unbanned' ? match : `${prefix}<duration>`;
     })
-    .replace(DTC_DESTROYED_DURATION, '$1<duration>$3');
+    .replace(DTC_DESTROYED_DURATION, '$1<duration>$3')
+    .replace(MOUNTAIN_NEXT_RESPAWN, '$1<duration>$3');
 }
 
 function normalizeMessageText(text) {

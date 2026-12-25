@@ -54,7 +54,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|sign|interact|break|place|hold|openinv|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|attack|signlines|holo>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|sign|interact|break|place|hold|openinv|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|attack|block|setblock|signlines|holo>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -119,6 +119,14 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("attack")) {
             handleAttack(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("block")) {
+            handleBlockQuery(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("setblock")) {
+            handleSetBlock(sender, args);
             return true;
         }
         if (args[0].equalsIgnoreCase("openinv")) {
@@ -590,6 +598,51 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         player.setHealth(player.getMaxHealth());
         sender.sendMessage("healed " + player.getName());
+    }
+
+    private void handleBlockQuery(CommandSender sender, String[] args) {
+        if (args.length < 4) {
+            sender.sendMessage("Usage: /rbh block <x> <y> <z>");
+            return;
+        }
+        int[] coordinates = parseCoordinates(args, 1);
+        if (coordinates == null) {
+            sender.sendMessage("Invalid coordinates");
+            return;
+        }
+        World world = Bukkit.getWorld("world");
+        if (world == null) {
+            sender.sendMessage("World not found: world");
+            return;
+        }
+        sender.sendMessage("block " + coordinates[0] + " " + coordinates[1] + " " + coordinates[2]
+            + " type=" + world.getBlockAt(coordinates[0], coordinates[1], coordinates[2]).getType().name());
+    }
+
+    private void handleSetBlock(CommandSender sender, String[] args) {
+        if (args.length < 5) {
+            sender.sendMessage("Usage: /rbh setblock <x> <y> <z> <material>");
+            return;
+        }
+        int[] coordinates = parseCoordinates(args, 1);
+        if (coordinates == null) {
+            sender.sendMessage("Invalid coordinates");
+            return;
+        }
+        Material material = parseMaterial(args[4]);
+        if (material == null) {
+            sender.sendMessage("Unknown material: " + args[4]);
+            return;
+        }
+        World world = Bukkit.getWorld("world");
+        if (world == null) {
+            sender.sendMessage("World not found: world");
+            return;
+        }
+        Block block = world.getBlockAt(coordinates[0], coordinates[1], coordinates[2]);
+        block.setType(material);
+        sender.sendMessage("setblock " + coordinates[0] + " " + coordinates[1] + " " + coordinates[2]
+            + " type=" + block.getType().name());
     }
 
     private void handleLookAt(CommandSender sender, String[] args) {
