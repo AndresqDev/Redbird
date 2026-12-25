@@ -1,0 +1,275 @@
+{
+  "scenario": "combatlogger-spawn-timer-removal-and-kickall",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMBAT_LOGGER.TIME": 2,
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "tp-admin-arena",
+      "action": "rcon",
+      "command": "rbh tp Admin 193 4 -387",
+      "output": "teleport Admin 193 4 -387",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tp-player-arena",
+      "action": "rcon",
+      "command": "rbh tp Player 193 4 -387",
+      "output": "teleport Player 193 4 -387",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "where-admin-before-quit",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:193.500,4.000,-386.500",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "health-player-before-quit",
+      "action": "rcon",
+      "command": "rbh health Player",
+      "output": "health player=Player health=20.0 max=20.0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "living-admin-before-quit",
+      "action": "rcon",
+      "command": "rbh living Admin 10",
+      "output": "living player=Admin count=1\nliving type=PLAYER;name=-;visible=false;dead=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "quit-player",
+      "action": "disconnect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "living-admin-after-quit",
+      "action": "rcon",
+      "command": "rbh living Admin 10",
+      "output": "living player=Admin count=1\nliving type=SKELETON;name=\\u00A77(CombatLogger) \\u00A7cPlayer;visible=true;dead=false",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "wait-combatlogger-expiry",
+      "action": "wait",
+      "ms": 2600
+    },
+    {
+      "id": "living-admin-after-expiry",
+      "action": "rcon",
+      "command": "rbh living Admin 10",
+      "output": "living player=Admin count=0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "rejoin-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "tp-player-again",
+      "action": "rcon",
+      "command": "rbh tp Player 193 4 -387",
+      "output": "teleport Player 193 4 -387",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-kickall",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kickall test",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eAll players have been kicked by §r§cAdmin §r§efor: §r§ctest",
+            "plain": "All players have been kicked by Admin for: test"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "await-kick-player",
+      "action": "await-kick",
+      "player": "Player",
+      "reason": {
+        "formatted": "§ctest",
+        "plain": "test"
+      },
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "living-admin-after-kickall",
+      "action": "rcon",
+      "command": "rbh living Admin 10",
+      "output": "living player=Admin count=0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
