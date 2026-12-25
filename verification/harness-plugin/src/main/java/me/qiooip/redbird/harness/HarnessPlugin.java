@@ -73,7 +73,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|console|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit|portal|spawn|entitycount|vehicle|stack|living|killliving|rankannounce|eotw>");
+            sender.sendMessage("Usage: /rbh <perm|run|console|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit|portal|spawn|entitycount|vehicle|stack|living|killliving|rankannounce|eotw|eotwstart>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -150,6 +150,10 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("eotw")) {
             handleEotw(sender);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("eotwstart")) {
+            handleEotwStart(sender);
             return true;
         }
         if (args[0].equalsIgnoreCase("staffstate")) {
@@ -1889,6 +1893,18 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
                 ? "none" : String.join(", ", pvpLines)));
         } catch(Exception error) {
             sender.sendMessage("eotw error=" + error.getClass().getSimpleName());
+        }
+    }
+
+    private void handleEotwStart(CommandSender sender) {
+        try {
+            Object plugin = Class.forName("me.qiooip.lazarus.Lazarus")
+                .getMethod("getInstance").invoke(null);
+            Object handler = plugin.getClass().getMethod("getEotwHandler").invoke(plugin);
+            handler.getClass().getMethod("startEotw", int.class).invoke(handler, 0);
+            sender.sendMessage("eotwstart done");
+        } catch(Exception error) {
+            sender.sendMessage("eotwstart error=" + error.getClass().getSimpleName());
         }
     }
 
