@@ -30,7 +30,8 @@ class LegacyFilterFormatterTest {
             LegacyFilterFormatter formatter = new LegacyFilterFormatter();
 
             assertEquals(Material.IRON_ORE, formatter.parseMaterial("IRON_ORE"));
-            assertEquals(Material.WOOL, formatter.parseMaterial("351:1"));
+            assertEquals(Material.WOOL, formatter.parseMaterial("35:1"));
+            assertEquals(Material.INK_SACK, formatter.parseMaterial("351:1"));
             assertNull(formatter.parseMaterial("unknown"));
             assertEquals("iron ore", formatter.materialName(Material.IRON_ORE));
             assertEquals("Hello world", formatter.capitalize("hello world"));
