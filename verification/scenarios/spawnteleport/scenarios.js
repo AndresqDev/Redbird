@@ -98,7 +98,8 @@ const list = [
   scenario('spawnteleport-already-teleporting-and-cancellations', 'Already teleporting guard, teleport and damage cancellations that stop movement and leave spawn credits unspent', {
     config: {
       'SPAWN_CREDITS.INITIAL_SPAWN_CREDITS': 2,
-      'SPAWN_CREDITS.SPAWN_TELEPORT_DELAY': 3
+      'SPAWN_CREDITS.SPAWN_TELEPORT_DELAY': 3,
+      'COMBAT_TAG.DURATION': 1
     },
     files: {
       'plugins/Lazarus/utilities.yml': UTILITIES_WITH_SPAWN
@@ -116,7 +117,8 @@ const list = [
       wait('wait-original-delay', 3400),
       rcon('where-after-damage-cancel', 'rbh where Player'),
       chat('credits-unspent-after-damage-cancel', 'Player', '/spawncredits check'),
-      stop()
+      stop(),
+      state('profile-after-stop', profilePath('Player'), 'profile')
     ]
   }),
   scenario('spawnteleport-kitmap-mode-and-staff-immediate-teleports', 'Kitmap spawn teleport delay without credits, timer expiry, and staff immediate spawn teleports by environment argument', {
