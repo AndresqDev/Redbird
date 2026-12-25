@@ -37,20 +37,21 @@ public final class TestElevatorGrid {
 
     private void prepareAll() {
         for(int y = 0; y < this.maxHeight + 3; y++) {
+            final int level = y;
             Block block = mock(Block.class);
-            String key = key(0, y, 0);
+            String key = key(0, level, 0);
             this.blocks.put(key, block);
             when(block.getType()).thenReturn(Material.AIR);
             when(block.getRelative(any(BlockFace.class))).thenAnswer(invocation -> {
                 BlockFace face = invocation.getArgument(0);
-                return this.blocks.get(key(face.getModX(), y + face.getModY(), face.getModZ()));
+                return this.blocks.get(key(face.getModX(), level + face.getModY(), face.getModZ()));
             });
             when(block.getRelative(any(BlockFace.class), org.mockito.ArgumentMatchers.anyInt()))
                 .thenAnswer(invocation -> {
                     BlockFace face = invocation.getArgument(0);
                     int amount = invocation.getArgument(1);
                     return this.blocks.get(key(face.getModX() * amount,
-                        y + face.getModY() * amount, face.getModZ() * amount));
+                        level + face.getModY() * amount, face.getModZ() * amount));
                 });
         }
     }
