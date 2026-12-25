@@ -98,6 +98,7 @@ const list = [
       disconnect('quit-player', 'Player'),
       profileState('profile-after-quit', 'Player'),
       connect('rejoin-player', 'Player'),
+      grant('grant-player-cobble-after-rejoin', 'Player', 'lazarus.cobble'),
       chat('rejoin-togglecobble-on', 'Player', '/togglecobble'),
       chat('rejoin-togglechat-on', 'Player', '/togglechat'),
       chat('rejoin-deathmessages-on', 'Player', '/toggledeathmessages'),
