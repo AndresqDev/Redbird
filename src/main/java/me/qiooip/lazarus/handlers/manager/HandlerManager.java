@@ -36,7 +36,6 @@ import me.qiooip.lazarus.handlers.staff.RebootHandler;
 import me.qiooip.lazarus.handlers.timer.CombatTagHandler;
 import me.qiooip.lazarus.handlers.timer.EnderPearlHandler;
 import me.qiooip.lazarus.handlers.timer.EotwHandler;
-import me.qiooip.lazarus.handlers.timer.GoldenAppleHandler;
 import me.qiooip.lazarus.handlers.timer.PurgeHandler;
 import me.qiooip.lazarus.handlers.timer.PvpProtHandler;
 import me.qiooip.lazarus.handlers.timer.SotwHandler;
@@ -69,7 +68,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new EntityLimiterHandler());
         this.handlers.add(new EotwHandler());
         this.handlers.add(new GlisteringMelonHandler());
-        this.handlers.add(new GoldenAppleHandler());
         this.handlers.add(new HeadDropHandler());
         this.handlers.add(new KillstreakHandler());
         this.handlers.add(new MapkitHandler());

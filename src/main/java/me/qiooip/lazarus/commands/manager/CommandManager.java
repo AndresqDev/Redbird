@@ -51,7 +51,6 @@ public class CommandManager implements ManagerEnabler {
 
         this.commands.add(new CoordsCommand());
         this.commands.add(new FocusCommand());
-        this.commands.add(new GoldenAppleCommand());
         this.commands.add(new HelpCommand());
         this.commands.add(new LazarusCommand());
         this.commands.add(new LffCommand());

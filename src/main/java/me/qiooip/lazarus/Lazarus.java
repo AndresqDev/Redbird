@@ -52,6 +52,11 @@ import me.qiooip.lazarus.compat.lazarus.LegacyLogoutMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyLogoutServer;
 import me.qiooip.lazarus.compat.lazarus.LegacyLogoutSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyLogoutTimers;
+import me.qiooip.lazarus.compat.lazarus.LegacyGoldenAppleFormatter;
+import me.qiooip.lazarus.compat.lazarus.LegacyGoldenAppleMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyGoldenAppleServer;
+import me.qiooip.lazarus.compat.lazarus.LegacyGoldenAppleSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyGoldenAppleTimers;
 import me.qiooip.lazarus.compat.lazarus.LegacyExpAmplifierSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyDisenchantItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyDisenchantMessages;
@@ -205,6 +210,7 @@ import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
 import me.qiooip.lazarus.modules.leaderboard.storage.JsonLeaderboardRepository;
 import me.qiooip.lazarus.modules.stats.StatsModule;
 import me.qiooip.lazarus.modules.logout.LogoutModule;
+import me.qiooip.lazarus.modules.goldenapple.GoldenAppleModule;
 import me.qiooip.lazarus.modules.expamplifier.ExpAmplifierModule;
 import me.qiooip.lazarus.modules.disenchant.DisenchantModule;
 import me.qiooip.lazarus.modules.disabledblocks.DisabledBlocksModule;
@@ -377,6 +383,7 @@ public class Lazarus extends JavaPlugin {
     private DisabledBlocksModule disabledBlocksModule;
     private DisenchantModule disenchantModule;
     private ExpAmplifierModule expAmplifierModule;
+    private GoldenAppleModule goldenAppleModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -546,6 +553,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("disabledblocks");
         this.core.stop("disenchant");
         this.core.stop("expamplifier");
+        this.core.stop("goldenapple");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -677,6 +685,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == ExpAmplifierModule.class) {
                 this.startExpAmplifierModule();
+                continue;
+            }
+            if(field.getType() == GoldenAppleModule.class) {
+                this.startGoldenAppleModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1017,6 +1029,21 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.filterModule = module;
         this.filterHandler = module;
+    }
+
+    private void startGoldenAppleModule() {
+        GoldenAppleModule module = new GoldenAppleModule(
+            new LegacyGoldenAppleSettings(),
+            new LegacyGoldenAppleMessages(),
+            new LegacyGoldenAppleFormatter(),
+            new LegacyGoldenAppleTimers(),
+            new LegacyGoldenAppleServer(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.goldenAppleModule = module;
     }
 
     private void startExpAmplifierModule() {
