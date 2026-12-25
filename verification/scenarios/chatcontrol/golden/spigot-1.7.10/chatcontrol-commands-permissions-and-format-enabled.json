@@ -1,0 +1,887 @@
+{
+  "scenario": "chatcontrol-commands-permissions-and-format-enabled",
+  "server": "spigot-1.7.10",
+  "config": {
+    "CHAT_FORMAT.ENABLED": true,
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-staff",
+      "action": "connect",
+      "player": "Staff",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Staff to §r§6HCF §r§emap 1",
+            "plain": " Welcome Staff to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-usage-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/chat",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-mute-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/chat mute",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-clear-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/chat clear",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-delay-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/chat delay 5",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-toggle-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/chat toggle foundore",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-usage-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/chat",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lChat management",
+            "plain": " Chat management"
+          },
+          {
+            "formatted": "  §e/chat mute",
+            "plain": "  /chat mute"
+          },
+          {
+            "formatted": "  §e/chat clear",
+            "plain": "  /chat clear"
+          },
+          {
+            "formatted": "  §e/chat delay <amount>",
+            "plain": "  /chat delay <amount>"
+          },
+          {
+            "formatted": "  §e/chat toggle foundore",
+            "plain": "  /chat toggle foundore"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-usage-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/chat bogus",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lChat management",
+            "plain": " Chat management"
+          },
+          {
+            "formatted": "  §e/chat mute",
+            "plain": "  /chat mute"
+          },
+          {
+            "formatted": "  §e/chat clear",
+            "plain": "  /chat clear"
+          },
+          {
+            "formatted": "  §e/chat delay <amount>",
+            "plain": "  /chat delay <amount>"
+          },
+          {
+            "formatted": "  §e/chat toggle foundore",
+            "plain": "  /chat toggle foundore"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-usage-delay-noarg",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/chat delay",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lChat management",
+            "plain": " Chat management"
+          },
+          {
+            "formatted": "  §e/chat mute",
+            "plain": "  /chat mute"
+          },
+          {
+            "formatted": "  §e/chat clear",
+            "plain": "  /chat clear"
+          },
+          {
+            "formatted": "  §e/chat delay <amount>",
+            "plain": "  /chat delay <amount>"
+          },
+          {
+            "formatted": "  §e/chat toggle foundore",
+            "plain": "  /chat toggle foundore"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-usage-toggle-noarg",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/chat toggle",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lChat management",
+            "plain": " Chat management"
+          },
+          {
+            "formatted": "  §e/chat mute",
+            "plain": "  /chat mute"
+          },
+          {
+            "formatted": "  §e/chat clear",
+            "plain": "  /chat clear"
+          },
+          {
+            "formatted": "  §e/chat delay <amount>",
+            "plain": "  /chat delay <amount>"
+          },
+          {
+            "formatted": "  §e/chat toggle foundore",
+            "plain": "  /chat toggle foundore"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-usage-toggle-bad",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/chat toggle bogus",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lChat management",
+            "plain": " Chat management"
+          },
+          {
+            "formatted": "  §e/chat mute",
+            "plain": "  /chat mute"
+          },
+          {
+            "formatted": "  §e/chat clear",
+            "plain": "  /chat clear"
+          },
+          {
+            "formatted": "  §e/chat delay <amount>",
+            "plain": "  /chat delay <amount>"
+          },
+          {
+            "formatted": "  §e/chat toggle foundore",
+            "plain": "  /chat toggle foundore"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-usage-mute-extra",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/chat mute extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lChat management",
+            "plain": " Chat management"
+          },
+          {
+            "formatted": "  §e/chat mute",
+            "plain": "  /chat mute"
+          },
+          {
+            "formatted": "  §e/chat clear",
+            "plain": "  /chat clear"
+          },
+          {
+            "formatted": "  §e/chat delay <amount>",
+            "plain": "  /chat delay <amount>"
+          },
+          {
+            "formatted": "  §e/chat toggle foundore",
+            "plain": "  /chat toggle foundore"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-usage-clear-extra",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/chat clear extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lChat management",
+            "plain": " Chat management"
+          },
+          {
+            "formatted": "  §e/chat mute",
+            "plain": "  /chat mute"
+          },
+          {
+            "formatted": "  §e/chat clear",
+            "plain": "  /chat clear"
+          },
+          {
+            "formatted": "  §e/chat delay <amount>",
+            "plain": "  /chat delay <amount>"
+          },
+          {
+            "formatted": "  §e/chat toggle foundore",
+            "plain": "  /chat toggle foundore"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-invalid-delay",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/chat delay abc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlease use a valid §r§ctime duration§r§e.",
+            "plain": "Please use a valid time duration."
+          }
+        ],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "grant-staff-chatcontrol",
+      "action": "rcon",
+      "command": "rbh perm Staff grant lazarus.chatcontrol",
+      "output": "grant lazarus.chatcontrol for Staff",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "tab-admin-all",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/chat ",
+      "matches": [
+        "Admin",
+        "Player",
+        "Staff"
+      ]
+    },
+    {
+      "id": "tab-staff-prefix",
+      "action": "tab",
+      "player": "Staff",
+      "text": "/chat P",
+      "matches": [
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-player-denied",
+      "action": "tab",
+      "player": "Player",
+      "text": "/chat ",
+      "matches": []
+    },
+    {
+      "id": "staff-delay-zero",
+      "action": "chat",
+      "player": "Staff",
+      "command": "/chat delay 0s",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cChat delay §r§ehas been set to §r§c0 seconds§r§e!",
+            "plain": "Chat delay has been set to 0 seconds!"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cChat delay §r§ehas been set to §r§c0 seconds§r§e!",
+            "plain": "Chat delay has been set to 0 seconds!"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§cChat delay §r§ehas been set to §r§c0 seconds§r§e!",
+            "plain": "Chat delay has been set to 0 seconds!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "staff-delay-ten",
+      "action": "chat",
+      "player": "Staff",
+      "command": "/chat delay 10 extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cChat delay §r§ehas been set to §r§c10 seconds§r§e!",
+            "plain": "Chat delay has been set to 10 seconds!"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cChat delay §r§ehas been set to §r§c10 seconds§r§e!",
+            "plain": "Chat delay has been set to 10 seconds!"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§cChat delay §r§ehas been set to §r§c10 seconds§r§e!",
+            "plain": "Chat delay has been set to 10 seconds!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-delay-first",
+      "action": "chat",
+      "player": "Player",
+      "command": "delay first",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§6[§r§c*§r§6] Player§r§7: delay first",
+            "plain": "[*] Player: delay first"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§6[§r§c*§r§6] Player§r§7: delay first",
+            "plain": "[*] Player: delay first"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§6[§r§c*§r§6] Player§r§7: delay first",
+            "plain": "[*] Player: delay first"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-mute",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/chat mute",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eChat has been §r§cmuted §r§eby §r§cAdmin§r§e.",
+            "plain": "Chat has been muted by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eChat has been §r§cmuted §r§eby §r§cAdmin§r§e.",
+            "plain": "Chat has been muted by Admin."
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§eChat has been §r§cmuted §r§eby §r§cAdmin§r§e.",
+            "plain": "Chat has been muted by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-muted-public",
+      "action": "chat",
+      "player": "Player",
+      "command": "muted public",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eChat is currently §r§cmuted§r§e!",
+            "plain": "Chat is currently muted!"
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "staff-foundore-off",
+      "action": "chat",
+      "player": "Staff",
+      "command": "/chat toggle FOUNDORE",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [
+          {
+            "formatted": "§cFound ore §r§enotifications have been §r§cdisabled§r§e!",
+            "plain": "Found ore notifications have been disabled!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "staff-foundore-on",
+      "action": "chat",
+      "player": "Staff",
+      "command": "/chat toggle foundore extra",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [
+          {
+            "formatted": "§cFound ore §r§enotifications have been §r§aenabled§r§e!",
+            "plain": "Found ore notifications have been enabled!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-unmute",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/chat mute",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eChat has been §r§aunmuted §r§eby §r§cAdmin§r§e.",
+            "plain": "Chat has been unmuted by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eChat has been §r§aunmuted §r§eby §r§cAdmin§r§e.",
+            "plain": "Chat has been unmuted by Admin."
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§eChat has been §r§aunmuted §r§eby §r§cAdmin§r§e.",
+            "plain": "Chat has been unmuted by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "staff-delay-reset",
+      "action": "chat",
+      "player": "Staff",
+      "command": "/chat delay 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cChat delay §r§ehas been set to §r§c0 seconds§r§e!",
+            "plain": "Chat delay has been set to 0 seconds!"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cChat delay §r§ehas been set to §r§c0 seconds§r§e!",
+            "plain": "Chat delay has been set to 0 seconds!"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§cChat delay §r§ehas been set to §r§c0 seconds§r§e!",
+            "plain": "Chat delay has been set to 0 seconds!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-clear-bypass",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.chatcontrol.clear.bypass",
+      "output": "grant lazarus.chatcontrol.clear.bypass for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "grant-staff-clear-bypass",
+      "action": "rcon",
+      "command": "rbh perm Staff grant lazarus.chatcontrol.clear.bypass",
+      "output": "grant lazarus.chatcontrol.clear.bypass for Staff",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "staff-clear",
+      "action": "chat",
+      "player": "Staff",
+      "command": "/chat clear",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eChat has been §r§ccleared §r§eby §r§cStaff§r§e.",
+            "plain": "Chat has been cleared by Staff."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eChat has been §r§ccleared §r§eby §r§cStaff§r§e.",
+            "plain": "Chat has been cleared by Staff."
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§eChat has been §r§ccleared §r§eby §r§cStaff§r§e.",
+            "plain": "Chat has been cleared by Staff."
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-chat-usage",
+      "action": "rcon",
+      "command": "chat",
+      "output": "§7§m                                                      \n §6§lChat management\n  §e/chat mute\n  §e/chat clear\n  §e/chat delay <amount>\n  §e/chat toggle foundore\n§7§m                                                      ",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "console-chat-mute",
+      "action": "rcon",
+      "command": "chat mute",
+      "output": "",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eChat has been §r§cmuted §r§eby §r§cRcon§r§e.",
+            "plain": "Chat has been muted by Rcon."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eChat has been §r§cmuted §r§eby §r§cRcon§r§e.",
+            "plain": "Chat has been muted by Rcon."
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§eChat has been §r§cmuted §r§eby §r§cRcon§r§e.",
+            "plain": "Chat has been muted by Rcon."
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-chat-unmute",
+      "action": "rcon",
+      "command": "chat mute",
+      "output": "",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eChat has been §r§aunmuted §r§eby §r§cRcon§r§e.",
+            "plain": "Chat has been unmuted by Rcon."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eChat has been §r§aunmuted §r§eby §r§cRcon§r§e.",
+            "plain": "Chat has been unmuted by Rcon."
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§eChat has been §r§aunmuted §r§eby §r§cRcon§r§e.",
+            "plain": "Chat has been unmuted by Rcon."
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-chat-delay-invalid",
+      "action": "rcon",
+      "command": "chat delay nope",
+      "output": "§ePlease use a valid §ctime duration§e.",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player",
+        "Staff"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
