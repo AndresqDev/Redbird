@@ -7,12 +7,16 @@ import org.bukkit.command.ConsoleCommandSender;
 import org.bukkit.entity.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.InOrder;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.inOrder;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -53,11 +57,19 @@ class EndPortalCommandHandlerTest {
 
     @Test
     void permittedPlayerStartsSelectionThenGetsSelectorMessage() {
+        List<String> events = new ArrayList<>();
+        EndPortalCommandHandler local = new EndPortalCommandHandler(player -> events.add("api"),
+            this.messages);
         when(this.player.hasPermission("lazarus.endportal")).thenReturn(true);
-        assertTrue(this.handler.execute(this.player, "alias", new String[] { "ignored" }));
-        InOrder order = inOrder(this.api, this.player);
-        order.verify(this.api).startSelection(this.player);
-        order.verify(this.player).sendMessage("PENDPORTAL_SELECTOR_ADDED_TO_INVENTORY");
+        doAnswer(invocation -> {
+            events.add("message:" + invocation.getArgument(0));
+            return null;
+        }).when(this.player).sendMessage(anyString());
+
+        assertTrue(local.execute(this.player, "alias", new String[] { "ignored" }));
+
+        assertEquals(Arrays.asList("api",
+            "message:PENDPORTAL_SELECTOR_ADDED_TO_INVENTORY"), events);
     }
 
     @Test
