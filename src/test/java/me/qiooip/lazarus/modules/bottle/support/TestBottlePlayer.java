@@ -52,11 +52,11 @@ public final class TestBottlePlayer {
             return null;
         }).when(this.player).sendMessage(anyString());
         doAnswer(invocation -> {
-            this.level = invocation.getArgument(0);
+            this.level = (Integer) invocation.getArgument(0);
             return null;
         }).when(this.player).setLevel(org.mockito.ArgumentMatchers.anyInt());
         doAnswer(invocation -> {
-            this.givenLevels += invocation.getArgument(0);
+            this.givenLevels += (Integer) invocation.getArgument(0);
             return null;
         }).when(this.player).giveExpLevels(org.mockito.ArgumentMatchers.anyInt());
         doAnswer(invocation -> {

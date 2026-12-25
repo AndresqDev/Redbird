@@ -97,10 +97,10 @@ class BottleCommandsTest {
         granted.clearMessages();
 
         this.formatter.result = true;
+        this.messages.put(BottleMessage.BOTTLE_NOT_ENOUGH_LEVELS, "NEED <level>");
         when(this.api.getBottle(granted.asPlayer(), 5)).thenReturn(null);
         this.bottle.execute(granted.asPlayer(), "bottle", new String[]{"-5"});
-        assertEquals(Collections.singletonList("P" + BottleMessage.BOTTLE_NOT_ENOUGH_LEVELS.replace(
-            "<level>", "5")), granted.messages());
+        assertEquals(Collections.singletonList("PNEED 5"), granted.messages());
 
         granted.clearMessages();
         ItemStack expected = mock(ItemStack.class);
