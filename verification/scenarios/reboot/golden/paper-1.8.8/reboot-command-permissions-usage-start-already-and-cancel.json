@@ -1,0 +1,393 @@
+{
+  "scenario": "reboot-command-permissions-usage-start-already-and-cancel",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-reboot-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/reboot",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-reboot",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.reboot",
+      "output": "grant lazarus.reboot for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-reboot-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/reboot",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          },
+          {
+            "formatted": " §4§lReboot management",
+            "plain": " Reboot management"
+          },
+          {
+            "formatted": "  §c/reboot start <time>",
+            "plain": "  /reboot start <time>"
+          },
+          {
+            "formatted": "  §c/reboot cancel",
+            "plain": "  /reboot cancel"
+          },
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-reboot-unknown-subcommand",
+      "action": "chat",
+      "player": "Player",
+      "command": "/reboot bogus extra",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          },
+          {
+            "formatted": " §4§lReboot management",
+            "plain": " Reboot management"
+          },
+          {
+            "formatted": "  §c/reboot start <time>",
+            "plain": "  /reboot start <time>"
+          },
+          {
+            "formatted": "  §c/reboot cancel",
+            "plain": "  /reboot cancel"
+          },
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-reboot-start-missing-duration",
+      "action": "chat",
+      "player": "Player",
+      "command": "/reboot start",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          },
+          {
+            "formatted": " §4§lReboot management",
+            "plain": " Reboot management"
+          },
+          {
+            "formatted": "  §c/reboot start <time>",
+            "plain": "  /reboot start <time>"
+          },
+          {
+            "formatted": "  §c/reboot cancel",
+            "plain": "  /reboot cancel"
+          },
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-reboot-cancel-not-running",
+      "action": "chat",
+      "player": "Player",
+      "command": "/reboot cancel",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eServer is currently not §r§crebooting§r§e.",
+            "plain": "Server is currently not rebooting."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-reboot-stop-not-running",
+      "action": "chat",
+      "player": "Player",
+      "command": "/reboot stop",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eServer is currently not §r§crebooting§r§e.",
+            "plain": "Server is currently not rebooting."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-reboot-start-invalid-duration",
+      "action": "chat",
+      "player": "Player",
+      "command": "/reboot start not-a-time",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlease use a valid §r§ctime duration§r§e.",
+            "plain": "Please use a valid time duration."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-reboot-start-60",
+      "action": "chat",
+      "player": "Player",
+      "command": "/reboot start 60",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§c§m   §r§4§m                                                        §r§c§m   ",
+            "plain": "                                                              "
+          },
+          {
+            "formatted": " §cServer rebooting in 1 minute",
+            "plain": " Server rebooting in 1 minute"
+          },
+          {
+            "formatted": "§c§m   §r§4§m                                                        §r§c§m   ",
+            "plain": "                                                              "
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§c§m   §r§4§m                                                        §r§c§m   ",
+            "plain": "                                                              "
+          },
+          {
+            "formatted": " §cServer rebooting in 1 minute",
+            "plain": " Server rebooting in 1 minute"
+          },
+          {
+            "formatted": "§c§m   §r§4§m                                                        §r§c§m   ",
+            "plain": "                                                              "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-reboot-start-already-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/reboot start 30",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eServer is already §r§crebooting§r§e.",
+            "plain": "Server is already rebooting."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-reboot-cancel",
+      "action": "chat",
+      "player": "Player",
+      "command": "/reboot cancel",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§c§m   §r§4§m                                                        §r§c§m   ",
+            "plain": "                                                              "
+          },
+          {
+            "formatted": " §cServer reboot has been canceled.",
+            "plain": " Server reboot has been canceled."
+          },
+          {
+            "formatted": "§c§m   §r§4§m                                                        §r§c§m   ",
+            "plain": "                                                              "
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§c§m   §r§4§m                                                        §r§c§m   ",
+            "plain": "                                                              "
+          },
+          {
+            "formatted": " §cServer reboot has been canceled.",
+            "plain": " Server reboot has been canceled."
+          },
+          {
+            "formatted": "§c§m   §r§4§m                                                        §r§c§m   ",
+            "plain": "                                                              "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-reboot-cancel-again",
+      "action": "chat",
+      "player": "Player",
+      "command": "/reboot cancel",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eServer is currently not §r§crebooting§r§e.",
+            "plain": "Server is currently not rebooting."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-after-cancel",
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "id": "player-reboot-cancel-after-wait",
+      "action": "chat",
+      "player": "Player",
+      "command": "/reboot cancel",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eServer is currently not §r§crebooting§r§e.",
+            "plain": "Server is currently not rebooting."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
