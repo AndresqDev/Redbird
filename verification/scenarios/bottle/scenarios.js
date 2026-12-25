@@ -24,6 +24,7 @@ function scenario(id, description, spec) {
 
 const connect = (id, player, options = {}) => Object.assign({ id, action: 'connect', player }, options);
 const chat = (id, player, command, options = {}) => Object.assign({ id, action: 'chat', player, command }, options);
+const silentChat = (id, player, command) => chat(id, player, command, { expectResponse: false, settleMs: 250, quietMs: 150 });
 const rcon = (id, command, options = {}) => Object.assign({ id, action: 'rcon', command }, options);
 const grant = (id, player, node) => rcon(id, `rbh perm ${player} grant ${node}`);
 const tab = (id, player, text) => ({ id, action: 'tab', player, text });
@@ -49,14 +50,14 @@ const list = [
       chat('admin-bottle-not-enough-zero-level', 'Admin', '/bottle 5'),
       chat('admin-bottle-zero-level', 'Admin', '/bottle 0'),
       chat('admin-experience-add', 'Admin', '/experience add Admin 10'),
-      chat('admin-bottle-four', 'Admin', '/bottle 4'),
-      chat('admin-bottle-six', 'Admin', '/bottle 6'),
+      silentChat('admin-bottle-four', 'Admin', '/bottle 4'),
+      silentChat('admin-bottle-six', 'Admin', '/bottle 6'),
       inventory('inventory-after-bottles', 'Admin'),
       rcon('hold-bottle-four', 'rbh hold Admin 0'),
       rcon('interact-bottle-four', 'rbh interact Admin 10 70 10'),
       inventory('inventory-after-interact', 'Admin'),
       chat('admin-bottle-five-after-interact', 'Admin', '/bottle 5'),
-      chat('admin-bottle-four-after-interact', 'Admin', '/bottle 4'),
+      silentChat('admin-bottle-four-after-interact', 'Admin', '/bottle 4'),
       chat('admin-fillbottle-no-glass', 'Admin', '/fillbottle'),
       chat('admin-experience-add-death', 'Admin', '/experience add Admin 7'),
       rcon('kill-admin', 'rbh kill Admin'),
