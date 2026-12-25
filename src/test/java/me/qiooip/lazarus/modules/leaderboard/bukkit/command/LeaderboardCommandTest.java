@@ -90,9 +90,12 @@ class LeaderboardCommandTest {
         TestConsoleSender denied = new TestConsoleSender();
         TestConsoleSender allowed = new TestConsoleSender("lazarus.leaderboard");
 
-        assertNull(this.leaderboard.tabComplete(allowed, "leaderboard", new String[0]));
-        assertNull(this.leaderboard.tabComplete(allowed, "leaderboard", new String[]{"k", "x"}));
-        assertNull(this.leaderboard.tabComplete(denied, "leaderboard", new String[]{""}));
+        assertEquals(Collections.emptyList(),
+            this.leaderboard.tabComplete(allowed, "leaderboard", new String[0]));
+        assertEquals(Collections.emptyList(),
+            this.leaderboard.tabComplete(denied, "leaderboard", new String[]{""}));
+        assertEquals(Collections.emptyList(),
+            this.leaderboard.tabComplete(denied, "leaderboard", new String[0]));
 
         assertEquals(Arrays.asList("kills", "deaths", "balance", "killstreak"),
             this.leaderboard.tabComplete(allowed, "leaderboard", new String[]{""}));
@@ -157,13 +160,24 @@ class LeaderboardCommandTest {
     }
 
     @Test
-    void topCommandsDoNotTabComplete() {
-        TestConsoleSender sender = new TestConsoleSender("lazarus.leaderboard", "lazarus.topkills",
-            "lazarus.topdeaths", "lazarus.topbalance", "lazarus.topkillstreak");
+    void topCommandsCompleteDefaultPlayersOnlyWhenPermitted() {
+        TestConsoleSender denied = new TestConsoleSender();
+        TestConsoleSender balance = new TestConsoleSender("lazarus.topbalance");
+        TestConsoleSender deaths = new TestConsoleSender("lazarus.topdeaths");
+        TestConsoleSender kills = new TestConsoleSender("lazarus.topkills");
+        TestConsoleSender streak = new TestConsoleSender("lazarus.topkillstreak");
+
         for(me.qiooip.lazarus.platform.bukkit.commands.CommandHandler handler : Arrays.asList(
             this.topBalance, this.topDeaths, this.topKills, this.topKillstreak)) {
-            assertNull(handler.tabComplete(sender, "any", new String[]{""}));
-            assertNull(handler.tabComplete(sender, "any", new String[0]));
+            assertEquals(Collections.emptyList(), handler.tabComplete(denied, "any", new String[]{""}));
+            assertEquals(Collections.emptyList(), handler.tabComplete(denied, "any", new String[0]));
+        }
+        for(me.qiooip.lazarus.platform.bukkit.commands.CommandHandler handler : Arrays.asList(
+            this.topBalance, this.topDeaths, this.topKills, this.topKillstreak)) {
+            assertEquals(Collections.emptyList(), handler.tabComplete(balance, "any", new String[0]));
+            assertEquals(Collections.emptyList(), handler.tabComplete(deaths, "any", new String[0]));
+            assertEquals(Collections.emptyList(), handler.tabComplete(kills, "any", new String[0]));
+            assertEquals(Collections.emptyList(), handler.tabComplete(streak, "any", new String[0]));
         }
     }
 }

@@ -34,7 +34,11 @@ abstract class TopCommandHandler implements CommandHandler {
 
     @Override
     public List<String> tabComplete(CommandSender sender, String alias, String[] args) {
-        return null;
+        if(!sender.hasPermission(this.permission)) {
+            return new java.util.ArrayList<>();
+        }
+
+        return CommandTabCompletion.completePlayers(sender, args);
     }
 
     abstract void executeAllowed(CommandSender sender, String[] args);

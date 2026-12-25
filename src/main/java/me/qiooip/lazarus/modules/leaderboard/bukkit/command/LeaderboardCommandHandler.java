@@ -60,8 +60,12 @@ public final class LeaderboardCommandHandler implements CommandHandler {
 
     @Override
     public List<String> tabComplete(CommandSender sender, String alias, String[] args) {
-        if(args.length != 1 || !sender.hasPermission(PERMISSION)) {
-            return null;
+        if(!sender.hasPermission(PERMISSION)) {
+            return new ArrayList<>();
+        }
+
+        if(args.length != 1) {
+            return CommandTabCompletion.completePlayers(sender, args);
         }
 
         List<String> completions = new ArrayList<>();
