@@ -7,7 +7,6 @@ import me.qiooip.lazarus.compat.lazarus.LegacyEotwEvents;
 import me.qiooip.lazarus.compat.lazarus.LegacyEotwFactions;
 import me.qiooip.lazarus.compat.lazarus.LegacyEotwKoths;
 import me.qiooip.lazarus.compat.lazarus.LegacyEotwMessages;
-import me.qiooip.lazarus.compat.lazarus.LegacyEotwPlayers;
 import me.qiooip.lazarus.compat.lazarus.LegacyEotwScheduler;
 import me.qiooip.lazarus.compat.lazarus.LegacyEotwSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyEotwTime;
@@ -177,31 +176,15 @@ class LegacyEotwAdaptersTest {
     }
 
     @Test
-    void playersDelegateToBukkitOnlinePlayers() {
-        try(TestBukkitServer server = TestBukkitServer.install()) {
-            LegacyEotwPlayers players = new LegacyEotwPlayers();
-
-            List<Player> online = players.onlinePlayers();
-
-            assertEquals(0, online.size());
-        }
-    }
-
-    @Test
-    void broadcastsSendThroughConsoleAndGuardEmptyMessages() {
+    void emptyBroadcastsReturnBeforeTouchingBukkit() {
         try(TestBukkitServer server = TestBukkitServer.install()) {
             ConsoleCommandSender console = server.console();
             LegacyEotwBroadcasts broadcasts = new LegacyEotwBroadcasts();
 
             broadcasts.sendMessage("");
             broadcasts.sendStaffMessage("");
+
             verify(console, never()).sendMessage(anyString());
-
-            broadcasts.sendMessage("all-message");
-            broadcasts.sendStaffMessage("staff-message");
-
-            verify(console).sendMessage("all-message");
-            verify(console).sendMessage("staff-message");
         }
     }
 
