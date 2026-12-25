@@ -3,6 +3,7 @@ package me.qiooip.lazarus.modules.potionlimiter.bukkit;
 import me.qiooip.lazarus.modules.potionlimiter.api.PotionLimit;
 import me.qiooip.lazarus.modules.potionlimiter.api.PotionLimiterApi;
 import me.qiooip.lazarus.modules.potionlimiter.api.PotionLimiterMessages;
+import me.qiooip.lazarus.modules.potionlimiter.api.PotionLimiterPotions;
 import me.qiooip.lazarus.modules.potionlimiter.api.PotionLimiterScheduler;
 import me.qiooip.lazarus.modules.potionlimiter.api.PotionLimits;
 import me.qiooip.lazarus.platform.bukkit.events.ListenerRegistrar;
@@ -17,7 +18,6 @@ import org.bukkit.event.inventory.BrewEvent;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.inventory.BrewerInventory;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.potion.Potion;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
@@ -29,6 +29,7 @@ public final class PotionLimiterService implements PotionLimiterApi, Listener {
 
     private final List<PotionLimit> limits;
     private final PotionLimiterMessages messages;
+    private final PotionLimiterPotions potions;
     private final PotionLimiterScheduler scheduler;
     private final ListenerRegistrar listenerRegistrar;
     private boolean listenerRegistered;
@@ -36,10 +37,12 @@ public final class PotionLimiterService implements PotionLimiterApi, Listener {
     public PotionLimiterService(
         PotionLimits limits,
         PotionLimiterMessages messages,
+        PotionLimiterPotions potions,
         PotionLimiterScheduler scheduler,
         ListenerRegistrar listenerRegistrar
     ) {
         this.messages = Objects.requireNonNull(messages, "messages");
+        this.potions = Objects.requireNonNull(potions, "potions");
         this.scheduler = Objects.requireNonNull(scheduler, "scheduler");
         this.listenerRegistrar = Objects.requireNonNull(listenerRegistrar, "listenerRegistrar");
         this.limits = new ArrayList<>(Objects.requireNonNull(limits, "limits").load());
@@ -63,7 +66,7 @@ public final class PotionLimiterService implements PotionLimiterApi, Listener {
     }
 
     @Override
-    public boolean shouldNotCancelEffect(Potion potion) {
+    public boolean shouldNotCancelEffect(org.bukkit.potion.Potion potion) {
         if(potion == null) return true;
 
         for(PotionEffect effect : potion.getEffects()) {
@@ -78,7 +81,7 @@ public final class PotionLimiterService implements PotionLimiterApi, Listener {
     }
 
     @Override
-    public boolean shouldNotCancelEffect(PotionEffect effect) {
+    public boolean shouldNotCancelEffect(org.bukkit.potion.PotionEffect effect) {
         PotionLimit limit = this.getPotionLimit(effect.getType());
         if(limit == null) return true;
 
@@ -101,7 +104,7 @@ public final class PotionLimiterService implements PotionLimiterApi, Listener {
         this.scheduler.runSync(() -> {
             for(int i = 0; i < 3; i++) {
                 if(brewer.getItem(i) == null || brewer.getItem(i).getDurability() == 0) continue;
-                if(this.shouldNotCancelEffect(Potion.fromItemStack(brewer.getItem(i)))) continue;
+                if(this.shouldNotCancelEffect(this.potions.fromItemStack(brewer.getItem(i)))) continue;
 
                 brewer.setItem(i, potions[i]);
             }
@@ -113,7 +116,7 @@ public final class PotionLimiterService implements PotionLimiterApi, Listener {
         ItemStack item = event.getItem();
 
         if(item.getType() != Material.POTION || item.getDurability() == 0) return;
-        if(this.shouldNotCancelEffect(Potion.fromItemStack(item))) return;
+        if(this.shouldNotCancelEffect(this.potions.fromItemStack(item))) return;
 
         event.setCancelled(true);
 
@@ -126,7 +129,7 @@ public final class PotionLimiterService implements PotionLimiterApi, Listener {
     @EventHandler(ignoreCancelled = true)
     public void onPotionSplash(PotionSplashEvent event) {
         ThrownPotion thrownPotion = event.getPotion();
-        if(this.shouldNotCancelEffect(Potion.fromItemStack(thrownPotion.getItem()))) return;
+        if(this.shouldNotCancelEffect(this.potions.fromItemStack(thrownPotion.getItem()))) return;
 
         event.setCancelled(true);
 

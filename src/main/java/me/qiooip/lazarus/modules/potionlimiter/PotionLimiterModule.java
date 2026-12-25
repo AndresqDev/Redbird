@@ -3,6 +3,7 @@ package me.qiooip.lazarus.modules.potionlimiter;
 import me.qiooip.lazarus.core.Module;
 import me.qiooip.lazarus.modules.potionlimiter.api.PotionLimiterApi;
 import me.qiooip.lazarus.modules.potionlimiter.api.PotionLimiterMessages;
+import me.qiooip.lazarus.modules.potionlimiter.api.PotionLimiterPotions;
 import me.qiooip.lazarus.modules.potionlimiter.api.PotionLimiterScheduler;
 import me.qiooip.lazarus.modules.potionlimiter.api.PotionLimits;
 import me.qiooip.lazarus.modules.potionlimiter.bukkit.PotionLimiterService;
@@ -17,10 +18,12 @@ public final class PotionLimiterModule implements Module, PotionLimiterApi {
     public PotionLimiterModule(
         PotionLimits limits,
         PotionLimiterMessages messages,
+        PotionLimiterPotions potions,
         PotionLimiterScheduler scheduler,
         ListenerRegistrar listenerRegistrar
     ) {
-        this.service = new PotionLimiterService(limits, messages, scheduler, listenerRegistrar);
+        this.service = new PotionLimiterService(limits, messages, potions, scheduler,
+            listenerRegistrar);
     }
 
     @Override

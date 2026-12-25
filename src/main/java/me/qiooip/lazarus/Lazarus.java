@@ -87,6 +87,7 @@ import me.qiooip.lazarus.compat.lazarus.LegacyRebootScheduler;
 import me.qiooip.lazarus.compat.lazarus.LegacyRebootServer;
 import me.qiooip.lazarus.compat.lazarus.LegacyRebootTime;
 import me.qiooip.lazarus.compat.lazarus.LegacyPotionLimiterMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyPotionLimiterPotions;
 import me.qiooip.lazarus.compat.lazarus.LegacyPotionLimiterScheduler;
 import me.qiooip.lazarus.compat.lazarus.LegacyPotionLimits;
 import me.qiooip.lazarus.compat.lazarus.LegacyRankReviveBroadcasts;
@@ -1274,6 +1275,7 @@ public class Lazarus extends JavaPlugin {
         PotionLimiterModule module = new PotionLimiterModule(
             new LegacyPotionLimits(),
             new LegacyPotionLimiterMessages(),
+            new LegacyPotionLimiterPotions(),
             new LegacyPotionLimiterScheduler(),
             new BukkitListenerRegistrar(this));
 

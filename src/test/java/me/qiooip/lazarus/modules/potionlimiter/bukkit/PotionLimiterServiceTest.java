@@ -3,9 +3,9 @@ package me.qiooip.lazarus.modules.potionlimiter.bukkit;
 import me.qiooip.lazarus.modules.potionlimiter.api.PotionLimit;
 import me.qiooip.lazarus.modules.potionlimiter.support.FakeListenerRegistrar;
 import me.qiooip.lazarus.modules.potionlimiter.support.FakePotionLimiterMessages;
+import me.qiooip.lazarus.modules.potionlimiter.support.FakePotionLimiterPotions;
 import me.qiooip.lazarus.modules.potionlimiter.support.FakePotionLimiterScheduler;
 import me.qiooip.lazarus.modules.potionlimiter.support.FakePotionLimits;
-import me.qiooip.lazarus.modules.potionlimiter.support.TestPotionBrewer;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.ThrownPotion;
@@ -45,6 +45,7 @@ class PotionLimiterServiceTest {
 
     private FakePotionLimits limits;
     private FakePotionLimiterMessages messages;
+    private FakePotionLimiterPotions potions;
     private FakePotionLimiterScheduler scheduler;
     private FakeListenerRegistrar listeners;
     private PotionLimiterService service;
@@ -56,10 +57,11 @@ class PotionLimiterServiceTest {
         this.limits.limits.add(new PotionLimit(PotionEffectType.SLOW, 1, false));
         this.limits.limits.add(new PotionLimit(PotionEffectType.INCREASE_DAMAGE, 0, true));
         this.messages = new FakePotionLimiterMessages();
+        this.potions = new FakePotionLimiterPotions();
         this.scheduler = new FakePotionLimiterScheduler();
         this.listeners = new FakeListenerRegistrar();
-        this.service = new PotionLimiterService(this.limits, this.messages, this.scheduler,
-            this.listeners);
+        this.service = new PotionLimiterService(this.limits, this.messages, this.potions,
+            this.scheduler, this.listeners);
         this.player = mock(Player.class);
     }
 
@@ -164,124 +166,123 @@ class PotionLimiterServiceTest {
         this.service.onPlayerItemConsume(waterEvent);
         assertFalse(waterEvent.isCancelled());
 
-        try(TestPotionBrewer ignored = TestPotionBrewer.install()) {
-            ItemStack allowed = item(Material.POTION, 8202);
-            PlayerItemConsumeEvent allowedEvent = new PlayerItemConsumeEvent(this.player, allowed);
-            this.service.onPlayerItemConsume(allowedEvent);
-            assertFalse(allowedEvent.isCancelled());
-            verify(this.player, never()).setItemInHand(any(ItemStack.class));
-            verify(this.player, never()).sendMessage(anyString());
-        }
+        ItemStack allowed = item(Material.POTION, 8202);
+        this.potions.potions.put(allowed, potion(0, false));
+        PlayerItemConsumeEvent allowedEvent = new PlayerItemConsumeEvent(this.player, allowed);
+        this.service.onPlayerItemConsume(allowedEvent);
+        assertFalse(allowedEvent.isCancelled());
+        verify(this.player, never()).setItemInHand(any(ItemStack.class));
+        verify(this.player, never()).sendMessage(anyString());
+        assertEquals(1, this.potions.calls);
     }
 
     @Test
     void consumeDeniedLevelTwoPotionCancelsClearsHandAndMessages() {
-        try(TestPotionBrewer ignored = TestPotionBrewer.install()) {
-            ItemStack denied = item(Material.POTION, 8234);
-            PlayerItemConsumeEvent event = new PlayerItemConsumeEvent(this.player, denied);
+        ItemStack denied = item(Material.POTION, 8234);
+        this.potions.potions.put(denied, potion(1, false));
+        PlayerItemConsumeEvent event = new PlayerItemConsumeEvent(this.player, denied);
 
-            this.service.onPlayerItemConsume(event);
+        this.service.onPlayerItemConsume(event);
 
-            assertTrue(event.isCancelled());
-            ArgumentCaptor<ItemStack> hand = ArgumentCaptor.forClass(ItemStack.class);
-            verify(this.player).setItemInHand(hand.capture());
-            assertEquals(Material.AIR, hand.getValue().getType());
-            verify(this.player).sendMessage("PDENY");
-        }
+        assertTrue(event.isCancelled());
+        ArgumentCaptor<ItemStack> hand = ArgumentCaptor.forClass(ItemStack.class);
+        verify(this.player).setItemInHand(hand.capture());
+        assertEquals(Material.AIR, hand.getValue().getType());
+        verify(this.player).sendMessage("PDENY");
     }
 
     @Test
     void consumeDeniedExtendedPotionAtAllowedLevelCancels() {
-        try(TestPotionBrewer ignored = TestPotionBrewer.install()) {
-            ItemStack denied = item(Material.POTION, 8266);
-            PlayerItemConsumeEvent event = new PlayerItemConsumeEvent(this.player, denied);
+        ItemStack denied = item(Material.POTION, 8266);
+        this.potions.potions.put(denied, potion(0, true));
+        PlayerItemConsumeEvent event = new PlayerItemConsumeEvent(this.player, denied);
 
-            this.service.onPlayerItemConsume(event);
+        this.service.onPlayerItemConsume(event);
 
-            assertTrue(event.isCancelled());
-            verify(this.player).sendMessage("PDENY");
-        }
+        assertTrue(event.isCancelled());
+        verify(this.player).sendMessage("PDENY");
     }
 
     @Test
     void splashDeniedWithPlayerCancelsClearsHandAndMessages() {
-        try(TestPotionBrewer ignored = TestPotionBrewer.install()) {
-            PotionSplashEvent event = splashEvent(item(Material.POTION, 8234), this.player);
+        ItemStack denied = item(Material.POTION, 8234);
+        this.potions.potions.put(denied, potion(1, false));
+        PotionSplashEvent event = splashEvent(denied, this.player);
 
-            this.service.onPotionSplash(event);
+        this.service.onPotionSplash(event);
 
-            verify(event).setCancelled(true);
-            verify(this.player).setItemInHand(any(ItemStack.class));
-            verify(this.player).sendMessage("PDENY");
-        }
+        verify(event).setCancelled(true);
+        verify(this.player).setItemInHand(any(ItemStack.class));
+        verify(this.player).sendMessage("PDENY");
     }
 
     @Test
     void splashDeniedWithoutPlayerOnlyCancels() {
-        try(TestPotionBrewer ignored = TestPotionBrewer.install()) {
-            PotionSplashEvent event = splashEvent(item(Material.POTION, 8234), null);
+        ItemStack denied = item(Material.POTION, 8234);
+        this.potions.potions.put(denied, potion(1, false));
+        PotionSplashEvent event = splashEvent(denied, null);
 
-            this.service.onPotionSplash(event);
+        this.service.onPotionSplash(event);
 
-            verify(event).setCancelled(true);
-            verify(this.player, never()).setItemInHand(any(ItemStack.class));
-            verify(this.player, never()).sendMessage(anyString());
-        }
+        verify(event).setCancelled(true);
+        verify(this.player, never()).setItemInHand(any(ItemStack.class));
+        verify(this.player, never()).sendMessage(anyString());
     }
 
     @Test
     void splashAllowedPotionDoesNotCancel() {
-        try(TestPotionBrewer ignored = TestPotionBrewer.install()) {
-            PotionSplashEvent event = splashEvent(item(Material.POTION, 8202), this.player);
+        ItemStack allowed = item(Material.POTION, 8202);
+        this.potions.potions.put(allowed, potion(0, false));
+        PotionSplashEvent event = splashEvent(allowed, this.player);
 
-            this.service.onPotionSplash(event);
+        this.service.onPotionSplash(event);
 
-            verify(event, never()).setCancelled(anyBoolean());
-            verify(this.player, never()).setItemInHand(any(ItemStack.class));
-            verify(this.player, never()).sendMessage(anyString());
-        }
+        verify(event, never()).setCancelled(anyBoolean());
+        verify(this.player, never()).setItemInHand(any(ItemStack.class));
+        verify(this.player, never()).sendMessage(anyString());
     }
 
     @Test
     void brewCapturesPotionClonesAndRestoresDeniedResultsOnSyncTask() {
-        try(TestPotionBrewer ignored = TestPotionBrewer.install()) {
-            BrewEvent event = mock(BrewEvent.class);
-            BrewerInventory brewer = mock(BrewerInventory.class);
-            when(event.getContents()).thenReturn(brewer);
-            ItemStack ingredient = mock(ItemStack.class);
-            ItemStack ingredientClone = mock(ItemStack.class);
-            when(brewer.getIngredient()).thenReturn(ingredient);
-            when(ingredient.clone()).thenReturn(ingredientClone);
-            ItemStack originalZero = mock(ItemStack.class);
-            ItemStack cloneZero = mock(ItemStack.class);
-            ItemStack originalOne = mock(ItemStack.class);
-            ItemStack cloneOne = mock(ItemStack.class);
-            when(originalZero.clone()).thenReturn(cloneZero);
-            when(originalOne.clone()).thenReturn(cloneOne);
-            when(brewer.getItem(0)).thenReturn(originalZero);
-            when(brewer.getItem(1)).thenReturn(originalOne);
-            when(brewer.getItem(2)).thenReturn(null);
+        BrewEvent event = mock(BrewEvent.class);
+        BrewerInventory brewer = mock(BrewerInventory.class);
+        when(event.getContents()).thenReturn(brewer);
+        ItemStack ingredient = mock(ItemStack.class);
+        ItemStack ingredientClone = mock(ItemStack.class);
+        when(brewer.getIngredient()).thenReturn(ingredient);
+        when(ingredient.clone()).thenReturn(ingredientClone);
+        ItemStack originalZero = mock(ItemStack.class);
+        ItemStack cloneZero = mock(ItemStack.class);
+        ItemStack originalOne = mock(ItemStack.class);
+        ItemStack cloneOne = mock(ItemStack.class);
+        when(originalZero.clone()).thenReturn(cloneZero);
+        when(originalOne.clone()).thenReturn(cloneOne);
+        when(brewer.getItem(0)).thenReturn(originalZero);
+        when(brewer.getItem(1)).thenReturn(originalOne);
+        when(brewer.getItem(2)).thenReturn(null);
 
-            this.service.onPotionBrew(event);
+        this.service.onPotionBrew(event);
 
-            verify(ingredient).clone();
-            verify(originalZero).clone();
-            verify(originalOne).clone();
-            assertEquals(1, this.scheduler.syncActions.size());
-            verify(brewer, never()).setItem(anyInt(), any(ItemStack.class));
+        verify(ingredient).clone();
+        verify(originalZero).clone();
+        verify(originalOne).clone();
+        assertEquals(1, this.scheduler.syncActions.size());
+        verify(brewer, never()).setItem(anyInt(), any(ItemStack.class));
 
-            ItemStack brewedDenied = item(Material.POTION, 8234);
-            ItemStack brewedAllowed = item(Material.POTION, 8202);
-            when(brewer.getItem(0)).thenReturn(brewedDenied);
-            when(brewer.getItem(1)).thenReturn(brewedAllowed);
-            when(brewer.getItem(2)).thenReturn(null);
+        ItemStack brewedDenied = item(Material.POTION, 8234);
+        ItemStack brewedAllowed = item(Material.POTION, 8202);
+        this.potions.potions.put(brewedDenied, potion(1, false));
+        this.potions.potions.put(brewedAllowed, potion(0, false));
+        when(brewer.getItem(0)).thenReturn(brewedDenied);
+        when(brewer.getItem(1)).thenReturn(brewedAllowed);
+        when(brewer.getItem(2)).thenReturn(null);
 
-            this.scheduler.runAllSync();
+        this.scheduler.runAllSync();
 
-            verify(brewer).setItem(0, cloneZero);
-            verify(brewer, never()).setItem(eq(1), any(ItemStack.class));
-            verify(brewer, never()).setItem(eq(2), any(ItemStack.class));
-        }
+        verify(brewer).setItem(0, cloneZero);
+        verify(brewer, never()).setItem(eq(1), any(ItemStack.class));
+        verify(brewer, never()).setItem(eq(2), any(ItemStack.class));
+        assertEquals(2, this.potions.calls);
     }
 
     @Test
@@ -293,6 +294,14 @@ class PotionLimiterServiceTest {
 
         assertThrows(NullPointerException.class, () -> this.service.onPotionBrew(event));
         assertTrue(this.scheduler.syncActions.isEmpty());
+    }
+
+    private static Potion potion(int amplifier, boolean extended) {
+        Potion potion = mock(Potion.class);
+        when(potion.getEffects()).thenReturn(Collections.singletonList(
+            new PotionEffect(PotionEffectType.SLOW, 20, amplifier)));
+        when(potion.hasExtendedDuration()).thenReturn(extended);
+        return potion;
     }
 
     private static ItemStack item(Material material, int durability) {

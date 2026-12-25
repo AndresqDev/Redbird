@@ -8,6 +8,7 @@ import me.qiooip.lazarus.modules.potionlimiter.api.PotionLimiterApi;
 import me.qiooip.lazarus.modules.potionlimiter.bukkit.PotionLimiterService;
 import me.qiooip.lazarus.modules.potionlimiter.support.FakeListenerRegistrar;
 import me.qiooip.lazarus.modules.potionlimiter.support.FakePotionLimiterMessages;
+import me.qiooip.lazarus.modules.potionlimiter.support.FakePotionLimiterPotions;
 import me.qiooip.lazarus.modules.potionlimiter.support.FakePotionLimiterScheduler;
 import me.qiooip.lazarus.modules.potionlimiter.support.FakePotionLimits;
 import org.bukkit.potion.Potion;
@@ -32,6 +33,7 @@ class PotionLimiterModuleTest {
 
     private FakePotionLimits limits;
     private FakePotionLimiterMessages messages;
+    private FakePotionLimiterPotions potions;
     private FakePotionLimiterScheduler scheduler;
     private FakeListenerRegistrar listeners;
 
@@ -40,13 +42,14 @@ class PotionLimiterModuleTest {
         this.limits = new FakePotionLimits();
         this.limits.limits.add(new PotionLimit(PotionEffectType.SLOW, 1, false));
         this.messages = new FakePotionLimiterMessages();
+        this.potions = new FakePotionLimiterPotions();
         this.scheduler = new FakePotionLimiterScheduler();
         this.listeners = new FakeListenerRegistrar();
     }
 
     private PotionLimiterModule newModule() {
-        return new PotionLimiterModule(this.limits, this.messages, this.scheduler,
-            this.listeners);
+        return new PotionLimiterModule(this.limits, this.messages, this.potions,
+            this.scheduler, this.listeners);
     }
 
     @Test
