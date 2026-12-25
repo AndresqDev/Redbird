@@ -25,6 +25,8 @@ public final class FakeKillstreakProfiles implements KillstreakProfiles {
     @Override
     public int resetKillstreak(Player player) {
         this.reset.add(player);
-        return this.streaks.getOrDefault(player, 0);
+        int value = this.streaks.getOrDefault(player, 0);
+        this.streaks.put(player, 0);
+        return value;
     }
 }
