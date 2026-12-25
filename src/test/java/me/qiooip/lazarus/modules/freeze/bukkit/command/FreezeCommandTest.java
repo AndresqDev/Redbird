@@ -91,12 +91,14 @@ class FreezeCommandTest {
     }
 
     @Test
-    void tabCompletionRequiresPermissionAndReturnsEmptyForNoArguments() {
+    void tabCompletionFallsBackToBukkitDefault() {
         TestConsoleSender denied = new TestConsoleSender();
-        assertEquals(Collections.emptyList(), this.freeze.tabComplete(denied, "freeze", new String[]{""}));
-        assertEquals(Collections.emptyList(), this.freezeAll.tabComplete(denied, "freezeall", new String[]{""}));
-        assertEquals(Collections.emptyList(), this.freeze.tabComplete(this.sender, "freeze", new String[0]));
-        assertEquals(Collections.emptyList(), this.freezeAll.tabComplete(this.sender, "freezeall", new String[0]));
-        assertTrue(this.sender.getMessages().isEmpty());
+        assertNull(this.freeze.tabComplete(denied, "freeze", new String[]{""}));
+        assertNull(this.freezeAll.tabComplete(denied, "freezeall", new String[]{""}));
+        assertNull(this.freeze.tabComplete(this.sender, "freeze", new String[0]));
+        assertNull(this.freezeAll.tabComplete(this.sender, "freezeall", new String[0]));
+        assertNull(this.freeze.tabComplete(this.sender, "freeze", new String[]{"T"}));
+        assertNull(this.freezeAll.tabComplete(this.sender, "freezeall", new String[]{"T"}));
     }
+
 }
