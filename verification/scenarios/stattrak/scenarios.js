@@ -14,6 +14,7 @@ const PLAYER = { name: 'Player', op: false };
 const VICTIM_ONE = { name: 'VictimOne', op: false };
 const VICTIM_TWO = { name: 'VictimTwo', op: false };
 const VICTIM_THREE = { name: 'VictimThree', op: false };
+const STONE_KILLER = { name: 'StoneKiller', op: false };
 
 function scenario(id, description, spec) {
   return {
@@ -39,12 +40,13 @@ const stop = (id = 'stop') => ({ id, action: 'stop' });
 
 const list = [
   scenario('stattrak-increments-frames-and-untracked-item', 'Stattrak lore starts on first kill, increments across kills, keeps newest lines and ignores untracked items', {
-    players: [PLAYER, VICTIM_ONE, VICTIM_TWO, VICTIM_THREE],
+    players: [PLAYER, VICTIM_ONE, VICTIM_TWO, VICTIM_THREE, STONE_KILLER],
     steps: [
       connect('join-player', 'Player'),
       connect('join-victim-one', 'VictimOne'),
       connect('join-victim-two', 'VictimTwo'),
       connect('join-victim-three', 'VictimThree'),
+      connect('join-stone-killer', 'StoneKiller'),
       give('give-diamond-sword', 'Player', 'DIAMOND_SWORD'),
       hold('hold-diamond-sword', 'Player', 0),
       lore('lore-before-kills', 'Player', 0),
@@ -56,13 +58,13 @@ const list = [
       block('load-victim-two-chunk', 1120, 4, 1100),
       attack('attack-second-kill', 'Player', 'VictimTwo'),
       lore('lore-after-second-kill', 'Player', 0),
-      give('give-stone', 'Player', 'STONE'),
-      hold('hold-stone', 'Player', 1),
+      give('give-stone-killer-stone', 'StoneKiller', 'STONE'),
+      hold('hold-stone-killer-stone', 'StoneKiller', 0),
       tp('tp-victim-three', 'VictimThree', 1140, 4, 1100),
       block('load-victim-three-chunk', 1140, 4, 1100),
-      attack('attack-with-stone', 'Player', 'VictimThree'),
+      attack('attack-with-stone', 'StoneKiller', 'VictimThree'),
       lore('lore-diamond-sword-after-stone-kill', 'Player', 0),
-      lore('lore-stone-untracked', 'Player', 1),
+      lore('lore-stone-untracked', 'StoneKiller', 0),
       stop()
     ]
   }),
