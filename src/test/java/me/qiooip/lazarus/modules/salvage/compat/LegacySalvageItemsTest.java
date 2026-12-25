@@ -8,6 +8,7 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.inventory.meta.EnchantmentStorageMeta;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Field;
@@ -27,6 +28,9 @@ class LegacySalvageItemsTest {
     @Test
     void delegatesSalvageableChecksBuilderCreationRemovalAndNames() throws Exception {
         try(TestBukkitServer server = TestBukkitServer.install()) {
+            EnchantmentStorageMeta storageMeta = mock(EnchantmentStorageMeta.class);
+            when(server.server().getItemFactory().getItemMeta(Material.ENCHANTED_BOOK))
+                .thenReturn(storageMeta);
             Field field = ItemUtils.class.getDeclaredField("ITEMS_BY_MATERIAL");
             field.setAccessible(true);
             Object old = field.get(null);
@@ -56,6 +60,7 @@ class LegacySalvageItemsTest {
                 ItemStack book = items.createEnchantedBook(Enchantment.DAMAGE_ALL, 2);
                 assertEquals(Material.ENCHANTED_BOOK, book.getType());
                 assertEquals(1, book.getAmount());
+                verify(storageMeta).addStoredEnchant(Enchantment.DAMAGE_ALL, 2, false);
                 assertEquals("EnchantedBook", items.itemName(book));
 
                 Player player = mock(Player.class);
