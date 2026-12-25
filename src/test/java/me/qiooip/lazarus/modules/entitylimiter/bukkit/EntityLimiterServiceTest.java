@@ -47,7 +47,9 @@ class EntityLimiterServiceTest {
 
     @Test
     void constructorLoadsOnceAndStartStopRegistersAndClearsDisabledEntities() {
-        EntityLimitsFake();
+        this.limits.disabled.add(EntityType.CHICKEN);
+        this.service = new EntityLimiterService(this.limits, this.settings, this.listeners);
+        assertEquals(1, this.limits.loadCalls);
         EntitySpawnEvent event = entitySpawn(EntityType.CHICKEN);
         this.service.onEntitySpawn(event);
         assertTrue(event.isCancelled());
@@ -61,13 +63,6 @@ class EntityLimiterServiceTest {
         EntitySpawnEvent afterStop = entitySpawn(EntityType.CHICKEN);
         this.service.onEntitySpawn(afterStop);
         assertFalse(afterStop.isCancelled());
-    }
-
-    private void EntityLimitsFake() {
-        FakeEntityLimits fresh = new FakeEntityLimits();
-        fresh.disabled.add(EntityType.CHICKEN);
-        this.service = new EntityLimiterService(fresh, this.settings, this.listeners);
-        assertEquals(1, fresh.loadCalls);
     }
 
     @Test
@@ -119,16 +114,14 @@ class EntityLimiterServiceTest {
         this.service = new EntityLimiterService(this.limits, this.settings, this.listeners);
         Vehicle boat = mock(Vehicle.class);
         when(boat.getType()).thenReturn(EntityType.BOAT);
-        VehicleCreateEvent denied = mock(VehicleCreateEvent.class);
-        when(denied.getVehicle()).thenReturn(boat);
+        VehicleCreateEvent denied = new VehicleCreateEvent(boat);
 
         this.service.onEntitySpawn(denied);
         verify(boat).remove();
 
         Vehicle cart = mock(Vehicle.class);
         when(cart.getType()).thenReturn(EntityType.MINECART);
-        VehicleCreateEvent allowed = mock(VehicleCreateEvent.class);
-        when(allowed.getVehicle()).thenReturn(cart);
+        VehicleCreateEvent allowed = new VehicleCreateEvent(cart);
         this.service.onEntitySpawn(allowed);
         verify(cart, never()).remove();
     }
