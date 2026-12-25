@@ -1,0 +1,562 @@
+{
+  "scenario": "dtc-set-and-persistence",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DTC.BREAK_MESSAGE_INTERVAL": 2,
+    "DTC.CORE_BREAKS": 5,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "state-initial",
+      "action": "state",
+      "path": "plugins/Lazarus/games/dtc.json",
+      "kind": "dtc",
+      "exists": true,
+      "empty": true,
+      "location": null,
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-info-not-setup",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dtc info",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§cDTC §r§7core is not set yet.",
+            "plain": "[DTC] DTC core is not set yet."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-start-not-setup",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dtc start",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§7Please setup §r§cDTC §r§7core first!",
+            "plain": "[DTC] Please setup DTC core first!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "tp-admin-near-core",
+      "action": "rcon",
+      "command": "rbh tp Admin 1100 4 1097",
+      "output": "teleport Admin 1100 4 1097",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "place-obsidian-core",
+      "action": "rcon",
+      "command": "rbh place Admin 1100 4 1100 OBSIDIAN",
+      "output": "place player=Admin 1100 4 1100 material=OBSIDIAN cancelled=false after=OBSIDIAN",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "lookat-admin-core",
+      "action": "rcon",
+      "command": "rbh lookat Admin 1100 4 1100",
+      "output": "lookat Admin 1100 4 1100",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-set-core-inactive",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dtc set",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§cDTC §r§7core has been set at: §r§c1100, 4, 1100 (World)",
+            "plain": "[DTC] DTC core has been set at: 1100, 4, 1100 (World)"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-block-removed-inactive",
+      "action": "rcon",
+      "command": "rbh break Admin 1100 4 1100",
+      "output": "break Admin 1100 4 1100 block=AIR cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-info-after-set",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dtc info",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                 ",
+            "plain": "                                                 "
+          },
+          {
+            "formatted": " §cDTC info:",
+            "plain": " DTC info:"
+          },
+          {
+            "formatted": " §e* §r§7Core location: §r§e1100, 4, 1100 (World)",
+            "plain": " * Core location: 1100, 4, 1100 (World)"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §e* §r§7Core breaks to win: §r§e5",
+            "plain": " * Core breaks to win: 5"
+          },
+          {
+            "formatted": "§7§m                                                 ",
+            "plain": "                                                 "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-teleport-after-set",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dtc teleport",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "where-admin-after-teleport",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:1100.500,6.000,1100.500",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-start-explicit-three",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dtc start 3",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                 ",
+            "plain": "                                                 "
+          },
+          {
+            "formatted": " §cDTC has started. Good luck!",
+            "plain": " DTC has started. Good luck!"
+          },
+          {
+            "formatted": " §e* §r§7Core location: §r§e1100, 4, 1100 (World)",
+            "plain": " * Core location: 1100, 4, 1100 (World)"
+          },
+          {
+            "formatted": " §e* §r§7Core breaks to win: §r§e3",
+            "plain": " * Core breaks to win: 3"
+          },
+          {
+            "formatted": "§7§m                                                 ",
+            "plain": "                                                 "
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7§m                                                 ",
+            "plain": "                                                 "
+          },
+          {
+            "formatted": " §cDTC has started. Good luck!",
+            "plain": " DTC has started. Good luck!"
+          },
+          {
+            "formatted": " §e* §r§7Core location: §r§e1100, 4, 1100 (World)",
+            "plain": " * Core location: 1100, 4, 1100 (World)"
+          },
+          {
+            "formatted": " §e* §r§7Core breaks to win: §r§e3",
+            "plain": " * Core breaks to win: 3"
+          },
+          {
+            "formatted": "§7§m                                                 ",
+            "plain": "                                                 "
+          }
+        ]
+      }
+    },
+    {
+      "id": "break-health-two",
+      "action": "rcon",
+      "command": "rbh break Admin 1100 4 1100",
+      "output": "break Admin 1100 4 1100 block=OBSIDIAN cancelled=true after=OBSIDIAN",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§cCore §r§7is at §r§e2 §r§7health points.",
+            "plain": "[DTC] Core is at 2 health points."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§cCore §r§7is at §r§e2 §r§7health points.",
+            "plain": "[DTC] Core is at 2 health points."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lookat-admin-active-core",
+      "action": "rcon",
+      "command": "rbh lookat Admin 1100 4 1100",
+      "output": "lookat Admin 1100 4 1100",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-set-core-active",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dtc set",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§cDTC §r§7core has been set at: §r§c1100, 4, 1100 (World)",
+            "plain": "[DTC] DTC core has been set at: 1100, 4, 1100 (World)"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-health-one",
+      "action": "rcon",
+      "command": "rbh break Admin 1100 4 1100",
+      "output": "break Admin 1100 4 1100 block=OBSIDIAN cancelled=true after=OBSIDIAN",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-stop",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dtc stop",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§cDTC §r§7has been stopped by §r§cAdmin§r§7!",
+            "plain": "[DTC] DTC has been stopped by Admin!"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§cDTC §r§7has been stopped by §r§cAdmin§r§7!",
+            "plain": "[DTC] DTC has been stopped by Admin!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "break-after-stop-listener-removed",
+      "action": "rcon",
+      "command": "rbh break Admin 1100 4 1100",
+      "output": "break Admin 1100 4 1100 block=AIR cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "state-before-server-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/games/dtc.json",
+      "kind": "dtc",
+      "exists": true,
+      "empty": true,
+      "location": null,
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "state-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/games/dtc.json",
+      "kind": "dtc",
+      "exists": true,
+      "empty": false,
+      "location": "world|1100.0|4.0|1100.0|0.0|0.0",
+      "messages": {}
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "state-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/games/dtc.json",
+      "kind": "dtc",
+      "exists": true,
+      "empty": false,
+      "location": "world|1100.0|4.0|1100.0|0.0|0.0",
+      "messages": {}
+    },
+    {
+      "id": "rejoin-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-info-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dtc info",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                 ",
+            "plain": "                                                 "
+          },
+          {
+            "formatted": " §cDTC info:",
+            "plain": " DTC info:"
+          },
+          {
+            "formatted": " §e* §r§7Core location: §r§e1100, 4, 1100 (World)",
+            "plain": " * Core location: 1100, 4, 1100 (World)"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §e* §r§7Core breaks to win: §r§e5",
+            "plain": " * Core breaks to win: 5"
+          },
+          {
+            "formatted": "§7§m                                                 ",
+            "plain": "                                                 "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-start-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dtc start",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                 ",
+            "plain": "                                                 "
+          },
+          {
+            "formatted": " §cDTC has started. Good luck!",
+            "plain": " DTC has started. Good luck!"
+          },
+          {
+            "formatted": " §e* §r§7Core location: §r§e1100, 4, 1100 (World)",
+            "plain": " * Core location: 1100, 4, 1100 (World)"
+          },
+          {
+            "formatted": " §e* §r§7Core breaks to win: §r§e5",
+            "plain": " * Core breaks to win: 5"
+          },
+          {
+            "formatted": "§7§m                                                 ",
+            "plain": "                                                 "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-stop-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dtc stop",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§cDTC §r§7has been stopped by §r§cAdmin§r§7!",
+            "plain": "[DTC] DTC has been stopped by Admin!"
+          }
+        ]
+      }
+    }
+  ]
+}

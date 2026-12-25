@@ -1,0 +1,863 @@
+{
+  "scenario": "dtc-usage-permissions",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dtc",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §4§lDTC Help",
+            "plain": " DTC Help"
+          },
+          {
+            "formatted": "  §c/dtc info §r§f- §r§7Print dtc info",
+            "plain": "  /dtc info - Print dtc info"
+          },
+          {
+            "formatted": "  §c/dtc loot §r§f- §r§7View dtc loot",
+            "plain": "  /dtc loot - View dtc loot"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-alias-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/destroythecore",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §4§lDTC Help",
+            "plain": " DTC Help"
+          },
+          {
+            "formatted": "  §c/dtc info §r§f- §r§7Print dtc info",
+            "plain": "  /dtc info - Print dtc info"
+          },
+          {
+            "formatted": "  §c/dtc loot §r§f- §r§7View dtc loot",
+            "plain": "  /dtc loot - View dtc loot"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dtc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §4§lDTC Help",
+            "plain": " DTC Help"
+          },
+          {
+            "formatted": "  §c/dtc area §r§f- §r§7Define dtc faction area",
+            "plain": "  /dtc area - Define dtc faction area"
+          },
+          {
+            "formatted": "  §c/dtc set §r§f- §r§7Set core block",
+            "plain": "  /dtc set - Set core block"
+          },
+          {
+            "formatted": "  §c/dtc start §r§f- §r§7Start dtc",
+            "plain": "  /dtc start - Start dtc"
+          },
+          {
+            "formatted": "  §c/dtc stop §r§f- §r§7Stop dtc",
+            "plain": "  /dtc stop - Stop dtc"
+          },
+          {
+            "formatted": "  §c/dtc info §r§f- §r§7Print dtc info",
+            "plain": "  /dtc info - Print dtc info"
+          },
+          {
+            "formatted": "  §c/dtc loot §r§f- §r§7View dtc loot",
+            "plain": "  /dtc loot - View dtc loot"
+          },
+          {
+            "formatted": "  §c/dtc tp §r§f- §r§7Teleport to the core",
+            "plain": "  /dtc tp - Teleport to the core"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-alias-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/destroythecore",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §4§lDTC Help",
+            "plain": " DTC Help"
+          },
+          {
+            "formatted": "  §c/dtc area §r§f- §r§7Define dtc faction area",
+            "plain": "  /dtc area - Define dtc faction area"
+          },
+          {
+            "formatted": "  §c/dtc set §r§f- §r§7Set core block",
+            "plain": "  /dtc set - Set core block"
+          },
+          {
+            "formatted": "  §c/dtc start §r§f- §r§7Start dtc",
+            "plain": "  /dtc start - Start dtc"
+          },
+          {
+            "formatted": "  §c/dtc stop §r§f- §r§7Stop dtc",
+            "plain": "  /dtc stop - Stop dtc"
+          },
+          {
+            "formatted": "  §c/dtc info §r§f- §r§7Print dtc info",
+            "plain": "  /dtc info - Print dtc info"
+          },
+          {
+            "formatted": "  §c/dtc loot §r§f- §r§7View dtc loot",
+            "plain": "  /dtc loot - View dtc loot"
+          },
+          {
+            "formatted": "  §c/dtc tp §r§f- §r§7Teleport to the core",
+            "plain": "  /dtc tp - Teleport to the core"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-unknown-subcommand",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dtc bogus",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§eCommand §r§cbogus §r§ecould not be found!",
+            "plain": "[DTC] Command bogus could not be found!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-info-not-setup",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dtc info",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§cDTC §r§7core is not set yet.",
+            "plain": "[DTC] DTC core is not set yet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-start-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dtc start",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[DTC] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-stop-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dtc stop",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[DTC] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-sethealth-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dtc sethealth 5",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[DTC] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-area-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dtc area",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[DTC] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-set-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dtc set",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[DTC] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-teleport-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dtc tp",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[DTC] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-loot",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dtc loot",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "openinv-player-dtc-loot",
+      "action": "rcon",
+      "command": "rbh openinv Player",
+      "output": "openinv player=Player name=§3§lDTC's §4§lloot size=9\n  slot=4 type=COOKIE data=0 amount=1 name=\\u00A7cDefault loot (Please change)",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tab-unprivileged-all",
+      "action": "tab",
+      "player": "Player",
+      "text": "/dtc ",
+      "matches": [
+        "info",
+        "loot"
+      ]
+    },
+    {
+      "id": "tab-unprivileged-s",
+      "action": "tab",
+      "player": "Player",
+      "text": "/dtc s",
+      "matches": []
+    },
+    {
+      "id": "tab-unprivileged-alias-prefix",
+      "action": "tab",
+      "player": "Player",
+      "text": "/dtc tp",
+      "matches": []
+    },
+    {
+      "id": "admin-info-not-setup",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dtc info",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§cDTC §r§7core is not set yet.",
+            "plain": "[DTC] DTC core is not set yet."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-stop-not-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dtc stop",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§cDTC §r§7is not running!",
+            "plain": "[DTC] DTC is not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-start-not-setup",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dtc start",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§7Please setup §r§cDTC §r§7core first!",
+            "plain": "[DTC] Please setup DTC core first!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-sethealth-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dtc sethealth",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§7Usage: §r§c/§r§7dtc sethealth §r§c<§r§7health§r§c>",
+            "plain": "[DTC] Usage: /dtc sethealth <health>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-sethealth-not-running-before-number",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dtc sethealth abc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§cDTC §r§7is not running!",
+            "plain": "[DTC] DTC is not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-teleport-not-set",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dtc teleport",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§cDTC §r§7core is not set!",
+            "plain": "[DTC] DTC core is not set!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-set-not-obsidian",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/dtc set",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§7You must be looking at §r§5Obsidian§r§7!",
+            "plain": "[DTC] You must be looking at Obsidian!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-usage",
+      "action": "rcon",
+      "command": "dtc",
+      "output": "§7§m                                                                                \n §4§lDTC Help\n  §c/dtc area §f- §7Define dtc faction area\n  §c/dtc set §f- §7Set core block\n  §c/dtc start §f- §7Start dtc\n  §c/dtc stop §f- §7Stop dtc\n  §c/dtc info §f- §7Print dtc info\n  §c/dtc loot §f- §7View dtc loot\n  §c/dtc tp §f- §7Teleport to the core\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-alias-usage",
+      "action": "rcon",
+      "command": "destroythecore",
+      "output": "§7§m                                                                                \n §4§lDTC Help\n  §c/dtc area §f- §7Define dtc faction area\n  §c/dtc set §f- §7Set core block\n  §c/dtc start §f- §7Start dtc\n  §c/dtc stop §f- §7Stop dtc\n  §c/dtc info §f- §7Print dtc info\n  §c/dtc loot §f- §7View dtc loot\n  §c/dtc tp §f- §7Teleport to the core\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-unknown-subcommand",
+      "action": "rcon",
+      "command": "dtc bogus",
+      "output": "§8[§c§lDTC§8] §eCommand §cbogus §ecould not be found!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-info",
+      "action": "rcon",
+      "command": "dtc info",
+      "output": "§8[§c§lDTC§8] §cDTC §7core is not set yet.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-start",
+      "action": "rcon",
+      "command": "dtc start",
+      "output": "§8[§c§lDTC§8] §7Please setup §cDTC §7core first!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-stop",
+      "action": "rcon",
+      "command": "dtc stop",
+      "output": "§8[§c§lDTC§8] §cDTC §7is not running!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-sethealth-usage",
+      "action": "rcon",
+      "command": "dtc sethealth",
+      "output": "§8[§c§lDTC§8] §7Usage: §c/§7dtc sethealth §c<§7health§c>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-sethealth-not-running",
+      "action": "rcon",
+      "command": "dtc sethealth 5",
+      "output": "§8[§c§lDTC§8] §cDTC §7is not running!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-player-start",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.dtc.start",
+      "output": "grant lazarus.dtc.start for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-start-not-setup",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dtc start",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§7Please setup §r§cDTC §r§7core first!",
+            "plain": "[DTC] Please setup DTC core first!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-stop",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.dtc.stop",
+      "output": "grant lazarus.dtc.stop for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-stop-not-running",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dtc stop",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§cDTC §r§7is not running!",
+            "plain": "[DTC] DTC is not running!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-sethealth",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.dtc.sethealth",
+      "output": "grant lazarus.dtc.sethealth for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-sethealth-not-running",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dtc sethealth 5",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§cDTC §r§7is not running!",
+            "plain": "[DTC] DTC is not running!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-area",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.dtc.area",
+      "output": "grant lazarus.dtc.area for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-area-selection",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dtc area",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§7Please first make a §r§cselection§r§7.",
+            "plain": "[DTC] Please first make a selection."
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-set",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.dtc.set",
+      "output": "grant lazarus.dtc.set for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-set-not-obsidian",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dtc set",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§7You must be looking at §r§5Obsidian§r§7!",
+            "plain": "[DTC] You must be looking at Obsidian!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-teleport",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.dtc.teleport",
+      "output": "grant lazarus.dtc.teleport for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-teleport-not-set",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dtc teleport",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§c§lDTC§r§8] §r§cDTC §r§7core is not set!",
+            "plain": "[DTC] DTC core is not set!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-admin",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.dtc.admin",
+      "output": "grant lazarus.dtc.admin for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-usage-admin-after-grant",
+      "action": "chat",
+      "player": "Player",
+      "command": "/dtc",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §4§lDTC Help",
+            "plain": " DTC Help"
+          },
+          {
+            "formatted": "  §c/dtc area §r§f- §r§7Define dtc faction area",
+            "plain": "  /dtc area - Define dtc faction area"
+          },
+          {
+            "formatted": "  §c/dtc set §r§f- §r§7Set core block",
+            "plain": "  /dtc set - Set core block"
+          },
+          {
+            "formatted": "  §c/dtc start §r§f- §r§7Start dtc",
+            "plain": "  /dtc start - Start dtc"
+          },
+          {
+            "formatted": "  §c/dtc stop §r§f- §r§7Stop dtc",
+            "plain": "  /dtc stop - Stop dtc"
+          },
+          {
+            "formatted": "  §c/dtc info §r§f- §r§7Print dtc info",
+            "plain": "  /dtc info - Print dtc info"
+          },
+          {
+            "formatted": "  §c/dtc loot §r§f- §r§7View dtc loot",
+            "plain": "  /dtc loot - View dtc loot"
+          },
+          {
+            "formatted": "  §c/dtc tp §r§f- §r§7Teleport to the core",
+            "plain": "  /dtc tp - Teleport to the core"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-all-permissions-all",
+      "action": "tab",
+      "player": "Player",
+      "text": "/dtc ",
+      "matches": [
+        "area",
+        "info",
+        "loot",
+        "set",
+        "sethealth",
+        "start",
+        "stop",
+        "teleport"
+      ]
+    },
+    {
+      "id": "tab-all-permissions-t",
+      "action": "tab",
+      "player": "Player",
+      "text": "/dtc T",
+      "matches": [
+        "teleport"
+      ]
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "state-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/games/dtc.json",
+      "kind": "dtc",
+      "exists": true,
+      "empty": false,
+      "location": null,
+      "messages": {}
+    }
+  ]
+}
