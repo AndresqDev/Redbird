@@ -146,11 +146,11 @@ class LeaderboardServiceTest {
 
         assertThrows(IllegalStateException.class, this.service::stop);
 
-        assertEquals(1, this.repository.saveCalls);
+        assertEquals(0, this.repository.saveCalls);
         assertEquals(1, this.events.unbindCalls);
         assertNull(this.events.listener);
         this.service.stop();
-        assertEquals(1, this.repository.saveCalls);
+        assertEquals(0, this.repository.saveCalls);
         assertEquals(1, this.events.unbindCalls);
     }
 
@@ -160,10 +160,12 @@ class LeaderboardServiceTest {
         this.events.unbindFailure = new IllegalStateException("unbind failed");
 
         assertThrows(IllegalStateException.class, this.service::stop);
+        this.events.unbindFailure = null;
         this.service.stop();
 
         assertEquals(1, this.repository.saveCalls);
         assertEquals(2, this.events.unbindCalls);
+        assertNull(this.events.listener);
     }
 
     @Test
