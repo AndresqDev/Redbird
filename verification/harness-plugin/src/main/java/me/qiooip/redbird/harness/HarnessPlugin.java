@@ -19,14 +19,12 @@ import org.bukkit.entity.Item;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.block.SignChangeEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
-import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
@@ -63,7 +61,6 @@ import java.util.UUID;
 public final class HarnessPlugin extends JavaPlugin implements Listener {
 
     private final Map<UUID, List<PermissionAttachment>> attachments = new HashMap<>();
-    private final Map<String, String> lastDeath = new HashMap<>();
 
     @Override
     public void onEnable() {
@@ -73,7 +70,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|block|setblock|recipes|signlines|skull|nearby|worlditems|deathinfo|holo|world|dragonhit>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|block|setblock|recipes|signlines|skull|nearby|worlditems|holo|world|dragonhit>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -236,46 +233,9 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             handleWorldItems(sender, args);
             return true;
         }
-        if (args[0].equalsIgnoreCase("deathinfo")) {
-            handleDeathInfo(sender, args);
-            return true;
-        }
+
         sender.sendMessage("Unknown harness command: " + args[0]);
         return true;
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void onDebugPlayerDeath(PlayerDeathEvent event) {
-        Player player = event.getEntity();
-        int count = player.getWorld().getEntitiesByClass(Item.class).size();
-        String flags = "?";
-        try {
-            Class<?> config = Bukkit.getPluginManager().getPlugin("Lazarus").getClass().getClassLoader()
-                .loadClass("me.qiooip.lazarus.config.Config");
-            java.lang.reflect.Field enabled = config.getDeclaredField("HEAD_DROP_ENABLED");
-            enabled.setAccessible(true);
-            java.lang.reflect.Field format = config.getDeclaredField("HEAD_DROP_NAME_FORMAT");
-            format.setAccessible(true);
-            flags = "enabled=" + enabled.get(null) + " format=" + format.get(null);
-        } catch (ReflectiveOperationException error) {
-            flags = "reflection=" + error;
-        }
-        String debugDrop = "-";
-        if (player.getName().equals("VictimTwo")) {
-            Item spawned = player.getLocation().getWorld().dropItemNaturally(player.getLocation(),
-                new ItemStack(Material.DIAMOND));
-            debugDrop = spawned == null ? "null" : ("valid=" + spawned.isValid()
-                + " at=" + describeLocation(spawned.getLocation()));
-            Bukkit.getScheduler().runTaskLater(this, () -> {
-                int later = player.getWorld().getEntitiesByClass(Item.class).size();
-                this.lastDeath.put("later", "count=" + later);
-            }, 5L);
-        }
-        int afterDrop = player.getWorld().getEntitiesByClass(Item.class).size();
-        this.lastDeath.put(player.getName(), "debugDrop=" + debugDrop + " afterDebugDrop=" + afterDrop + " killer="
-            + (player.getKiller() == null ? "-" : player.getKiller().getName())
-            + " perm=" + (player.getKiller() == null ? "-" : player.getKiller().hasPermission("lazarus.headdrop"))
-            + " items=" + count + " dead=" + player.isDead() + " " + flags);
     }
 
     @EventHandler
@@ -1215,14 +1175,52 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         Skull skull = (Skull) state;
         boolean applied = skull.setOwner(owner);
-        boolean updated = skull.update();
+        boolean persisted = false;
+        try {
+            java.lang.reflect.Field profileField = skull.getClass().getDeclaredField("profile");
+            profileField.setAccessible(true);
+            Object profile = profileField.get(skull);
+            Object tileEntity = block.getWorld().getClass()
+                .getMethod("getTileEntityAt", int.class, int.class, int.class)
+                .invoke(block.getWorld(), coordinates[0], coordinates[1], coordinates[2]);
+            if (profile != null && tileEntity != null) {
+                invokeMethod(tileEntity.getClass(), tileEntity, "setGameProfile", profile);
+                invokeMethod(tileEntity.getClass(), tileEntity, "update");
+                persisted = true;
+            }
+        } catch(ReflectiveOperationException error) {
+            persisted = false;
+        }
+        if (!persisted) {
+            skull.update();
+        }
         BlockState refreshed = block.getState();
         String refreshedOwner = refreshed instanceof Skull ? ((Skull) refreshed).getOwner() : "-";
-        boolean refreshedHasOwner = refreshed instanceof Skull && ((Skull) refreshed).hasOwner();
         sender.sendMessage("skull " + coordinates[0] + " " + coordinates[1] + " " + coordinates[2]
-            + " owner=" + skull.getOwner() + " hasOwner=" + skull.hasOwner() + " applied=" + applied
-            + " updated=" + updated + " refreshedOwner=" + refreshedOwner
-            + " refreshedHasOwner=" + refreshedHasOwner);
+            + " owner=" + skull.getOwner() + " applied=" + applied + " persisted=" + persisted
+            + " refreshedOwner=" + refreshedOwner);
+    }
+
+    private Object invokeMethod(Class<?> type, Object target, String name, Object... arguments)
+        throws ReflectiveOperationException {
+        for(Class<?> current = type; current != null; current = current.getSuperclass()) {
+            try {
+                Method method = current.getDeclaredMethod(name, argumentTypes(arguments));
+                method.setAccessible(true);
+                return method.invoke(target, arguments);
+            } catch(NoSuchMethodException ignored) {
+            }
+        }
+        throw new NoSuchMethodException(type.getName() + "." + name);
+    }
+
+    private Class<?>[] argumentTypes(Object[] arguments) {
+        Class<?>[] types = new Class<?>[arguments.length];
+        for(int index = 0; index < arguments.length; index++) {
+            Object argument = arguments[index];
+            types[index] = argument == null ? Object.class : argument.getClass();
+        }
+        return types;
     }
 
     private void handleNearby(CommandSender sender, String[] args) {
@@ -1268,15 +1266,6 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         for (String line : lines) {
             sender.sendMessage("item " + line);
         }
-    }
-
-    private void handleDeathInfo(CommandSender sender, String[] args) {
-        if (args.length < 2) {
-            sender.sendMessage("Usage: /rbh deathinfo <player>");
-            return;
-        }
-        sender.sendMessage("deathinfo " + args[1] + " " + this.lastDeath.get(args[1]));
-        sender.sendMessage("deathinfo-later " + this.lastDeath.get("later"));
     }
 
     private void handleWorldItems(CommandSender sender, String[] args) {

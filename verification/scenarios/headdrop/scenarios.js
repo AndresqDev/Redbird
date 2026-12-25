@@ -52,17 +52,19 @@ const list = [
       interact('interact-left-click-owned-skull', 'Player', 1150, 70, 1100, 'left'),
       setblock('setblock-stone', 1151, 70, 1100, 'STONE'),
       interact('interact-stone-ignored', 'Player', 1151, 70, 1100),
+      block('load-skull-chunk-before-break', 1150, 70, 1100),
       breakBlock('break-owned-skull-protected', 'Player', 1150, 70, 1100),
       block('query-skull-air', 1150, 70, 1100),
       tp('tp-victim-one', 'VictimOne', 1100, 4, 1100),
+      block('load-victim-one-chunk', 1100, 4, 1100),
       attack('attack-without-head-drop-permission', 'Player', 'VictimOne'),
       nearby('nearby-victim-one-no-drop', 'VictimOne', 5),
       grant('grant-player-headdrop', 'Player', 'lazarus.headdrop'),
       rcon('has-player-headdrop', 'rbh has Player lazarus.headdrop'),
       tp('tp-victim-two', 'VictimTwo', 1200, 4, 1100),
+      block('load-victim-two-chunk', 1200, 4, 1100),
       attack('attack-with-head-drop-permission', 'Player', 'VictimTwo'),
       nearby('nearby-victim-two-skull-drop', 'VictimTwo', 5),
-      rcon('deathinfo-victim-two', 'rbh deathinfo VictimTwo'),
       rcon('worlditems-after-head-drop', 'rbh worlditems Admin'),
       rcon('where-victim-two-dead', 'rbh where VictimTwo'),
       stop()
@@ -82,8 +84,10 @@ const list = [
       block('query-disabled-skull-air', 1150, 70, 1100),
       grant('grant-player-headdrop-disabled', 'Player', 'lazarus.headdrop'),
       tp('tp-victim-one-disabled', 'VictimOne', 1200, 4, 1100),
+      block('load-victim-one-disabled-chunk', 1200, 4, 1100),
       attack('attack-disabled-no-drop', 'Player', 'VictimOne'),
       nearby('nearby-victim-one-disabled', 'VictimOne', 5),
+      rcon('worlditems-disabled', 'rbh worlditems Player'),
       stop()
     ]
   })
