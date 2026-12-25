@@ -1,0 +1,243 @@
+{
+  "scenario": "combattag-restrictions-command-break-place-enderchest-and-respawn",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMBAT_TAG.BREAK_BLOCKS": false,
+    "COMBAT_TAG.DISABLE_ENDERCHESTS": true,
+    "COMBAT_TAG.DISABLE_END_ENTRY": true,
+    "COMBAT_TAG.PLACE_BLOCKS": false,
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-victim",
+      "action": "connect",
+      "player": "Victim",
+      "messages": {
+        "Player": [],
+        "Victim": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Victim to §r§6HCF §r§emap 1",
+            "plain": " Welcome Victim to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "setblock-enderchest",
+      "action": "rcon",
+      "command": "rbh setblock 1150 5 1100 ENDER_CHEST",
+      "output": "setblock 1150 5 1100 type=ENDER_CHEST",
+      "messages": {
+        "Player": [],
+        "Victim": []
+      }
+    },
+    {
+      "id": "setblock-stone",
+      "action": "rcon",
+      "command": "rbh setblock 1151 5 1100 STONE",
+      "output": "setblock 1151 5 1100 type=STONE",
+      "messages": {
+        "Player": [],
+        "Victim": []
+      }
+    },
+    {
+      "id": "attack-tags-both",
+      "action": "rcon",
+      "command": "rbh attack Player Victim",
+      "output": "attack attacker=Player target=Victim",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§cVictim§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§41§r§8]§r§7.",
+            "plain": "Victim[0] was slain by Player[1]."
+          }
+        ],
+        "Victim": [
+          {
+            "formatted": "§cVictim§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§41§r§8]§r§7.",
+            "plain": "Victim[0] was slain by Player[1]."
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-player-not-tagged",
+      "action": "rcon",
+      "command": "rbh interact Player 1150 5 1100",
+      "output": "interact Player 1150 5 1100 block=ENDER_CHEST cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou cannot use §r§cenderchest §r§ewhile in combat!",
+            "plain": "You cannot use enderchest while in combat!"
+          }
+        ],
+        "Victim": []
+      }
+    },
+    {
+      "id": "respawn-victim-clears-tag",
+      "action": "rcon",
+      "command": "rbh respawn Victim",
+      "output": "respawned Victim",
+      "messages": {
+        "Player": [],
+        "Victim": []
+      }
+    },
+    {
+      "id": "interact-victim-after-respawn-allowed",
+      "action": "rcon",
+      "command": "rbh interact Victim 1150 5 1100",
+      "output": "interact Victim 1150 5 1100 block=ENDER_CHEST cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Player": [],
+        "Victim": []
+      }
+    },
+    {
+      "id": "interact-enderchest-tagged-denied",
+      "action": "rcon",
+      "command": "rbh interact Player 1150 5 1100",
+      "output": "interact Player 1150 5 1100 block=ENDER_CHEST cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou cannot use §r§cenderchest §r§ewhile in combat!",
+            "plain": "You cannot use enderchest while in combat!"
+          }
+        ],
+        "Victim": []
+      }
+    },
+    {
+      "id": "break-block-tagged-denied",
+      "action": "rcon",
+      "command": "rbh break Player 1151 5 1100",
+      "output": "break Player 1151 5 1100 block=STONE cancelled=true after=STONE",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou cannot §r§cbreak blocks §r§ewhile in combat!",
+            "plain": "You cannot break blocks while in combat!"
+          }
+        ],
+        "Victim": []
+      }
+    },
+    {
+      "id": "place-block-tagged-denied",
+      "action": "rcon",
+      "command": "rbh place Player 1152 5 1100 STONE placed",
+      "output": "place player=Player 1152 5 1100 material=STONE cancelled=true after=AIR",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou cannot §r§cplace blocks §r§ewhile in combat!",
+            "plain": "You cannot place blocks while in combat!"
+          }
+        ],
+        "Victim": []
+      }
+    },
+    {
+      "id": "command-spawn-tagged-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/spawn",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eThis command is §r§cdisabled §r§eduring pvp!",
+            "plain": "This command is disabled during pvp!"
+          }
+        ],
+        "Victim": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Player",
+        "Victim"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
