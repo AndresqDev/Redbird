@@ -24,8 +24,9 @@ public final class TestFoundOreWorld {
             when(block.getType()).thenAnswer(invocation -> this.ores.contains(key)
                 ? Material.DIAMOND_ORE : Material.AIR);
             when(block.getRelative(anyInt(), anyInt(), anyInt())).thenAnswer(invocation ->
-                this.blockAt(x + invocation.getArgument(0), y + invocation.getArgument(1),
-                    z + invocation.getArgument(2)));
+                this.blockAt(x + (Integer) invocation.getArgument(0),
+                    y + (Integer) invocation.getArgument(1),
+                    z + (Integer) invocation.getArgument(2)));
             return block;
         });
     }
