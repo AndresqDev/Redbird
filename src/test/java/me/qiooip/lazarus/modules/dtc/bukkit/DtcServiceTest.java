@@ -212,6 +212,7 @@ class DtcServiceTest {
     void onBlockBreakIgnoresDifferentLocation() {
         this.service.start();
         this.service.startDtc(new TestConsoleSender(), 3);
+        this.broadcasts.messages.clear();
         Block other = mock(Block.class);
         Location otherLocation = TestDtcLocation.create(1, 2, 3, other);
         when(other.getLocation()).thenReturn(otherLocation);
