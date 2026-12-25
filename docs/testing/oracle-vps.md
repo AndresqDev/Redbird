@@ -197,6 +197,26 @@ node verification/scenarios/runner.js --suite dragon \
 
 El arnés `RedbirdHarness` debe recompilarse en la VPS (`mvn -q -B -f verification/harness-plugin/pom.xml package`) antes de correr la suite. Dorados del legado: 8/8 GOLDEN (4 escenarios por servidor; trazas idénticas entre Paper 1.8.8 y Spigot 1.7.10, `cross-server-diffs: []`; Paper 71,4 s, Spigot 74,0 s, total 145,4 s). Control legado: 8/8 PASS en 147,0 s (Paper 72,8 s, Spigot 74,2 s). Redbird con el JAR del corte (`sha256 c4b884085c0fa61b872450ee79cd0fe765f42f0ae88f01330fe78f37983222b6`): 8/8 PASS en 148,4 s (Paper 73,4 s, Spigot 75,0 s). `mvn test` en la VPS: 854/854.
 
+## Suite `leaderboard`
+
+```bash
+node verification/scenarios/runner.js --suite leaderboard \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+El arnés `RedbirdHarness` debe recompilarse en la VPS (`mvn -q -B -f verification/harness-plugin/pom.xml package`) antes de correr la suite. Dorados del legado: 6/6 GOLDEN (3 escenarios por servidor; trazas idénticas entre Paper 1.8.8 y Spigot 1.7.10, `cross-server-diffs: []`; Paper 75,1 s, Spigot 78,0 s, total 153,1 s). Control legado: 6/6 PASS en 153,3 s (Paper 74,6 s, Spigot 78,6 s). Redbird con el JAR del corte (`sha256 f02226c365d0904ae7ffd1f2aea7c16b49468d0e6a9ba4568a1c838f9775ab3b`): 6/6 PASS en 154,1 s (Paper 74,9 s, Spigot 79,2 s). Regresión de `hologram` con Redbird: 14/14 PASS en 223,8 s (Paper 109,9 s, Spigot 113,9 s). `mvn test` en la VPS: 911/911.
+
+## Suite `stats`
+
+```bash
+node verification/scenarios/runner.js --suite stats \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+El arnés `RedbirdHarness` debe recompilarse en la VPS (`mvn -q -B -f verification/harness-plugin/pom.xml package`) antes de correr la suite. Dorados, control legado, Redbird y `mvn test`: pendientes de la pasada en curso.
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).

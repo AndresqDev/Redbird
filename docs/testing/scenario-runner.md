@@ -25,8 +25,8 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
 | `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
 | `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
-| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest y Dragon. |
-| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2). |
+| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard y Stats. |
+| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
 | `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `armor`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `click`, `hold`, `place`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `attack`, `block`, `setblock`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
@@ -756,6 +756,61 @@ node verification/scenarios/runner.js --suite dragon \
   --server all --scenario all --startup-timeout-ms 20000
 
 node verification/scenarios/runner.js --suite dragon \
+  --plugin-jar target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `leaderboard`
+
+La suite `verification/scenarios/leaderboard/scenarios.js` contiene 3 escenarios centrados en `LeaderboardHandler`/`LeaderboardService`, los comandos `/leaderboard` y `top*`, `/f top`, las cachés `plugins/Lazarus/leaderboards/{players,factions}.json` y los eventos de perfil/hologramas. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false`, `VANISH.VANISH_ON_JOIN_ENABLED: false`, `PVP_PROTECTION.DURATION: 0`, `DEATHBAN.ENABLED: false` y `KITMAP_MODE.ENABLED: false`; el escenario de fixture activa kitmap y aporta cachés con empates/valores negativos y dos `PlayerFaction` para `/f top`. El motor añade `state` con `kind: "leaderboard"` (`summarizeLeaderboardJson` resume `topKills`, `topDeaths`, `topBalance`, `topHighestKillstreak`, `topPoints` y `topKothsCapped` como `{key,name,value}` sin timestamp). El arnés no requiere cambios: `rbh holo update` sigue usando `updateCacheValue` declarado en `LeaderboardModule`.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `leaderboard-commands-permissions` | Uso, alias, permisos, consola, tabulación y kitmap | Admin (op), Player (no op); sin fixture: denegaciones de los cinco comandos, usos/alias `/leaderboard`/`/lb`, tipo desconocido, listas vacías, `killstreak`/`topkillstreak` con kitmap desactivado, tabulación sin/con permiso, fallback de jugadores con argumentos extra en `leaderboard` y `topkills`, RCON de todos los comandos, grants sucesivos y repetición de comandos/tabulación. |
+| `leaderboard-fixture-lists-faction-top-and-persistence` | Listas con fixture, empates, `/f top` y persistencia | Admin (op), Player (no op); fixture `players.json` (Alice, Bob/Carol empatados 50, Rich 250, Poor -5, Streaker 7), `factions.json` (FactionOne/FactionTwo empatadas 42) y `factions.json` de facciones: listas de jugador por comando y `top*`, `/f top points/kills/balance/koths/unknown/usage`, grants a Player, RCON, estados iniciales/tras stop/tras restart y listas tras reinicio. |
+| `leaderboard-kill-events-holograms-and-persistence` | Eventos reales de kill/death/killstreak, hologramas y persistencia | Admin (op), Player (no op); config kitmap activo: creación de hologramas `playerKills`/`playerDeaths`, `dump` inicial, `rbh attack Admin Player` dos veces con `rbh respawn`, listas de kills/deaths/killstreak antes/después, `dump` de hologramas actualizado, snapshot de jugadores antes/después de stop y tras restart, listas persistidas. |
+
+Notas de la suite `leaderboard`:
+
+- **Estado y formato**: `plugins/Lazarus/leaderboards/*.json` se crea vacío al arrancar el módulo; el snapshot previo a `stop` en kill puede ser `null` (archivo de 0 bytes) y se versiona así. Los timestamps se excluyen del resumen para no fijar milisegundos de altas nuevas; los empates del fixture usan timestamps fijos.
+- **Resultados VPS y formato confirmado**: 6 dorados del legado generados sin diferencias entre servidores (Paper 75,1 s; Spigot 78,0 s; total 153,1 s; `cross-server-diffs: []`). Control del legado: 6/6 PASS (Paper 74,6 s; Spigot 78,6 s; total 153,3 s). Redbird: 6/6 PASS (Paper 74,9 s; Spigot 79,2 s; total 154,1 s). El primer intento de dorados en Paper mostró la tabulación con fallback de Bukkit (`/lb kills ` y `/topkills ` devuelven jugadores online) y la actualización real de hologramas por eventos de kill; se añadieron pasos de tabulación de fallback y se regeneraron los dorados. La regresión de la suite `hologram` con el JAR de Redbird dio 14/14 PASS (Paper 109,9 s; Spigot 113,9 s; total 223,8 s).
+- **Estado de dorados**: 6 dorados versionados en `verification/scenarios/leaderboard/golden/` (3 por servidor). Comandos:
+
+```bash
+node verification/scenarios/runner.js --suite leaderboard --list
+
+node verification/scenarios/runner.js --suite leaderboard \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite leaderboard \
+  --plugin-jar target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `stats`
+
+La suite `verification/scenarios/stats/scenarios.js` contiene 2 escenarios centrados en `StatsHandler`/`StatsService` y `/stats` (`ores`): apertura de inventarios propios y de objetivo, nombres/valores de `Userdata`, slots de minerales y cancelación de clics. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false`, `VANISH.VANISH_ON_JOIN_ENABLED: false`, `PVP_PROTECTION.DURATION: 0` y `DEATHBAN.ENABLED: false`; el escenario de fixture aporta `Userdata` de Player (kills 7, deaths 3, balance 450) y sobrescribe `STATS_COMMAND.INVENTORY_NAME`.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `stats-commands-permissions-and-inventory` | Permisos, alias, apertura propia/ajena, clics y tabulación | Admin (op), Player (no op); denegaciones de Player, `/stats` propio de Admin con `openinv`/clics en slots de kills/deaths/outside, `/stats Ghost extra`, `/stats Player extra`, `openinv` del inventario de Player, clic de Player sin estar viendo, tabulación, grant de `lazarus.stats`, estadísticas propias de Player, alias `/ores`, salida/reentrada y reapertura. |
+| `stats-fixture-values-and-target-cache` | Valores de fixture, nombre customizable y caché por objetivo | Admin (op), Player (no op), Target (no op); fixture de perfil de Player y `STATS_COMMAND.INVENTORY_NAME`: `/stats Player` de Admin con `openinv` y clics en slots 12/14/33/44, `/stats` de Player, `/stats` de Target, `/stats Target` de Admin, salida de Target, `/stats Target` offline y reentrada con nueva apertura. |
+
+Notas de la suite `stats`:
+
+- **Arnés y motor**: no requiere cambios de motor ni del arnés; se reutilizan `rbh openinv`, `rbh click`, `rbh perm` y los comandos de chat existentes.
+- **Resultados VPS y formato confirmado**: pendiente de la pasada en curso.
+- **Estado de dorados**: pendiente de cierre en la VPS. Comandos:
+
+```bash
+node verification/scenarios/runner.js --suite stats --list
+
+node verification/scenarios/runner.js --suite stats \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite stats \
   --plugin-jar target/Lazarus.jar \
   --server all --scenario all --startup-timeout-ms 20000
 ```
