@@ -1,0 +1,374 @@
+{
+  "scenario": "purge-command-permissions-usage-start-already-and-stop",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-purge-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/purge",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-player-purge-denied",
+      "action": "tab",
+      "player": "Player",
+      "text": "/purge ",
+      "matches": []
+    },
+    {
+      "id": "admin-purge-usage-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/purge",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lPurge management",
+            "plain": " Purge management"
+          },
+          {
+            "formatted": "  §e/purge start <initialDelay> <duration>",
+            "plain": "  /purge start <initialDelay> <duration>"
+          },
+          {
+            "formatted": "  §e/purge stop",
+            "plain": "  /purge stop"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-purge-usage-short-start",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/purge start 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lPurge management",
+            "plain": " Purge management"
+          },
+          {
+            "formatted": "  §e/purge start <initialDelay> <duration>",
+            "plain": "  /purge start <initialDelay> <duration>"
+          },
+          {
+            "formatted": "  §e/purge stop",
+            "plain": "  /purge stop"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-purge-stop-not-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/purge stop",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPurge §r§eis currently not active!",
+            "plain": "Purge is currently not active!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-purge-invalid-initial",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/purge start nope 3600",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlease use a valid §r§ctime duration§r§e.",
+            "plain": "Please use a valid time duration."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-purge-invalid-duration",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/purge start 3600 nope",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlease use a valid §r§ctime duration§r§e.",
+            "plain": "Please use a valid time duration."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-player-purge",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.purge",
+      "output": "grant lazarus.purge for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tab-player-purge-granted",
+      "action": "tab",
+      "player": "Player",
+      "text": "/purge ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-player-purge-start-prefix",
+      "action": "tab",
+      "player": "Player",
+      "text": "/purge start Pl",
+      "matches": [
+        "Player"
+      ]
+    },
+    {
+      "id": "player-purge-start",
+      "action": "chat",
+      "player": "Player",
+      "command": "/purge START 3600 3600",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c!§r§8] §r§4Purge §r§ewill start in §r§c1 hour§r§e! §r§8[§r§c!§r§8]",
+            "plain": "[!] Purge will start in 1 hour! [!]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§c!§r§8] §r§4Purge §r§ewill start in §r§c1 hour§r§e! §r§8[§r§c!§r§8]",
+            "plain": "[!] Purge will start in 1 hour! [!]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-purge-start-already-running",
+      "action": "chat",
+      "player": "Player",
+      "command": "/purge start 10 10",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cPurge §r§eis already active!",
+            "plain": "Purge is already active!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-purge-stop-active",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/purge STOP",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPurge §r§ehas been canceled.",
+            "plain": "Purge has been canceled."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cPurge §r§ehas been canceled.",
+            "plain": "Purge has been canceled."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-purge-stop-not-running-again",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/purge stop",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPurge §r§eis currently not active!",
+            "plain": "Purge is currently not active!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-purge-start-compound",
+      "action": "rcon",
+      "command": "purge start 1h 1m",
+      "output": "",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c!§r§8] §r§4Purge §r§ewill start in §r§c1 hour§r§e! §r§8[§r§c!§r§8]",
+            "plain": "[!] Purge will start in 1 hour! [!]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§c!§r§8] §r§4Purge §r§ewill start in §r§c1 hour§r§e! §r§8[§r§c!§r§8]",
+            "plain": "[!] Purge will start in 1 hour! [!]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-purge-stop",
+      "action": "rcon",
+      "command": "purge stop",
+      "output": "",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPurge §r§ehas been canceled.",
+            "plain": "Purge has been canceled."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cPurge §r§ehas been canceled.",
+            "plain": "Purge has been canceled."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
