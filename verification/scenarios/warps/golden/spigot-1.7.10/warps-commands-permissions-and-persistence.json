@@ -1,0 +1,734 @@
+{
+  "scenario": "warps-commands-permissions-and-persistence",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-warp-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/warp",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-setwarp-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/setwarp arena",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-deletewarp-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/delwarp arena",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-warp-list-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/warp",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eList of warps§r§7: ",
+            "plain": "List of warps: "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-warps-alias-list-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/warps extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eWarp with name §r§cextra §r§edoes not exist.",
+            "plain": "Warp with name extra does not exist."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-warp-missing-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/warp missing",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eWarp with name §r§cmissing §r§edoes not exist.",
+            "plain": "Warp with name missing does not exist."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-setwarp-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setwarp",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /setwarp <name>",
+            "plain": "Usage: /setwarp <name>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-setwarp-arena",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setwarp Arena",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eWarp §r§cArena §r§ecreated at: §r§cWorld§r§e, §r§c193§r§e, §r§c4§r§e, §r§c-387§r§e.",
+            "plain": "Warp Arena created at: World, 193, 4, -387."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-setwarp-arena-exists",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setwarp arena extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eWarp with name §r§carena §r§ealready exists!",
+            "plain": "Warp with name arena already exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-setwarp-ffa",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setwarp FFA",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eWarp §r§cFFA §r§ecreated at: §r§cWorld§r§e, §r§c193§r§e, §r§c4§r§e, §r§c-387§r§e.",
+            "plain": "Warp FFA created at: World, 193, 4, -387."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-warps-list",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/warps",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eList of warps§r§7: §r§bArena, Ffa",
+            "plain": "List of warps: Arena, Ffa"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-warp-arena",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/warp arena",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eTeleported to warp §r§cArena§r§e.",
+            "plain": "Teleported to warp Arena."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "where-admin-after-arena",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:193.000,4.000,-387.000",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-warp-ffa-case",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/warp FFA",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eTeleported to warp §r§cFFA§r§e.",
+            "plain": "Teleported to warp FFA."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-deletewarp-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/deletewarp",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /delwarp <name>",
+            "plain": "Usage: /delwarp <name>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-deletewarp-missing",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/deletewarp Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eWarp with name §r§cGhost §r§edoes not exist.",
+            "plain": "Warp with name Ghost does not exist."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-deletewarp-arena-case",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/delwarp ARENA extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou successfully deleted warp §r§cARENA§r§e.",
+            "plain": "You successfully deleted warp ARENA."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-warps-list-after-delete",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/warp",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eList of warps§r§7: §r§bFfa",
+            "plain": "List of warps: Ffa"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "tab-admin-warp-all",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/warp ",
+      "matches": [
+        "FFA"
+      ]
+    },
+    {
+      "id": "tab-admin-warp-prefix",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/warp f",
+      "matches": [
+        "FFA"
+      ]
+    },
+    {
+      "id": "tab-admin-warp-prefix-upper",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/warp F",
+      "matches": [
+        "FFA"
+      ]
+    },
+    {
+      "id": "tab-admin-warp-extra-arg",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/warp ffa ",
+      "matches": []
+    },
+    {
+      "id": "tab-admin-setwarp-all",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/setwarp ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-admin-setwarp-prefix",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/setwarp A",
+      "matches": [
+        "Admin"
+      ]
+    },
+    {
+      "id": "tab-player-warp-denied",
+      "action": "tab",
+      "player": "Player",
+      "text": "/warp ",
+      "matches": []
+    },
+    {
+      "id": "tab-player-setwarp-denied",
+      "action": "tab",
+      "player": "Player",
+      "text": "/setwarp ",
+      "matches": []
+    },
+    {
+      "id": "console-warp-list",
+      "action": "rcon",
+      "command": "warp",
+      "output": "§eList of warps§7: §bFfa",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-warp-missing",
+      "action": "rcon",
+      "command": "warp Ghost",
+      "output": "§eWarp with name §cGhost §edoes not exist.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-setwarp-usage",
+      "action": "rcon",
+      "command": "setwarp",
+      "output": "§cUsage: /setwarp <name>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-deletewarp-usage",
+      "action": "rcon",
+      "command": "deletewarp",
+      "output": "§cUsage: /delwarp <name>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-deletewarp-missing",
+      "action": "rcon",
+      "command": "delwarp Ghost",
+      "output": "§eWarp with name §cGhost §edoes not exist.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-warp",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.warp",
+      "output": "grant lazarus.warp for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-setwarp",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.setwarp",
+      "output": "grant lazarus.setwarp for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-delwarp",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.delwarp",
+      "output": "grant lazarus.delwarp for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-warp-list-granted",
+      "action": "chat",
+      "player": "Player",
+      "command": "/warp",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eList of warps§r§7: §r§bFfa",
+            "plain": "List of warps: Ffa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-setwarp-persist",
+      "action": "chat",
+      "player": "Player",
+      "command": "/setwarp Persist",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eWarp §r§cPersist §r§ecreated at: §r§cWorld§r§e, §r§c193§r§e, §r§c4§r§e, §r§c-387§r§e.",
+            "plain": "Warp Persist created at: World, 193, 4, -387."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-setwarp-persist-duplicate",
+      "action": "chat",
+      "player": "Player",
+      "command": "/setwarp persist",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eWarp with name §r§cpersist §r§ealready exists!",
+            "plain": "Warp with name persist already exists!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-warp-persist",
+      "action": "chat",
+      "player": "Player",
+      "command": "/warp persist",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eTeleported to warp §r§cPersist§r§e.",
+            "plain": "Teleported to warp Persist."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-player-warp-granted",
+      "action": "tab",
+      "player": "Player",
+      "text": "/warp ",
+      "matches": [
+        "FFA",
+        "Persist"
+      ]
+    },
+    {
+      "id": "tab-player-warp-extra-granted",
+      "action": "tab",
+      "player": "Player",
+      "text": "/warp persist ",
+      "matches": []
+    },
+    {
+      "id": "tab-player-setwarp-granted",
+      "action": "tab",
+      "player": "Player",
+      "text": "/setwarp ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-player-deletewarp-granted",
+      "action": "tab",
+      "player": "Player",
+      "text": "/delwarp ",
+      "matches": [
+        "FFA",
+        "Persist"
+      ]
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "rejoin-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-warp-list-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/warp",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eList of warps§r§7: §r§bFfa, Persist",
+            "plain": "List of warps: Ffa, Persist"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-warp-persist-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/warp persist",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eTeleported to warp §r§cPersist§r§e.",
+            "plain": "Teleported to warp Persist."
+          }
+        ]
+      }
+    },
+    {
+      "id": "where-admin-after-persist-restart",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:193.000,4.000,-387.000",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "admin-deletewarp-persist-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/deletewarp persist",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou successfully deleted warp §r§cpersist§r§e.",
+            "plain": "You successfully deleted warp persist."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-warp-list-final",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/warp",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eList of warps§r§7: §r§bFfa",
+            "plain": "List of warps: Ffa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

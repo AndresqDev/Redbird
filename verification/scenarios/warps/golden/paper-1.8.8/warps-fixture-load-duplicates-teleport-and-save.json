@@ -1,0 +1,365 @@
+{
+  "scenario": "warps-fixture-load-duplicates-teleport-and-save",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-warp-list-fixture",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/warp",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eList of warps§r§7: §r§bArena, Spawn",
+            "plain": "List of warps: Arena, Spawn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-warp-arena-upper",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/warp ARENA",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eTeleported to warp §r§cARENA§r§e.",
+            "plain": "Teleported to warp ARENA."
+          }
+        ]
+      }
+    },
+    {
+      "id": "where-admin-arena",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:200.500,64.000,200.500",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "admin-warp-spawn",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/warp spawn",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eTeleported to warp §r§cSpawn§r§e.",
+            "plain": "Teleported to warp Spawn."
+          }
+        ]
+      }
+    },
+    {
+      "id": "where-admin-spawn",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:100.500,64.000,100.500",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "tab-admin-fixture-all",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/warp ",
+      "matches": [
+        "Arena",
+        "Spawn"
+      ]
+    },
+    {
+      "id": "tab-admin-fixture-prefix",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/warp a",
+      "matches": [
+        "Arena"
+      ]
+    },
+    {
+      "id": "tab-admin-fixture-miss",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/warp z",
+      "matches": []
+    },
+    {
+      "id": "admin-delete-spawn",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/deletewarp Spawn",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou successfully deleted warp §r§cSpawn§r§e.",
+            "plain": "You successfully deleted warp Spawn."
+          }
+        ]
+      }
+    },
+    {
+      "id": "move-admin-new-spawn",
+      "action": "rcon",
+      "command": "rbh tp Admin 150 4 150",
+      "output": "teleport Admin 150 4 150",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "admin-setwarp-spawn-new",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setwarp Spawn",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eWarp §r§cSpawn §r§ecreated at: §r§cWorld§r§e, §r§c150§r§e, §r§c4§r§e, §r§c150§r§e.",
+            "plain": "Warp Spawn created at: World, 150, 4, 150."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-setwarp-arena-exists",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setwarp ARENA",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eWarp with name §r§cARENA §r§ealready exists!",
+            "plain": "Warp with name ARENA already exists!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-warp-list-updated",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/warp",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eList of warps§r§7: §r§bArena, Spawn",
+            "plain": "List of warps: Arena, Spawn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-warp-arena-before-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/warp Arena",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eTeleported to warp §r§cArena§r§e.",
+            "plain": "Teleported to warp Arena."
+          }
+        ]
+      }
+    },
+    {
+      "id": "where-admin-arena-before-restart",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:200.500,64.000,200.500",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "rejoin-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-warp-list-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/warp",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eList of warps§r§7: §r§bArena, Spawn",
+            "plain": "List of warps: Arena, Spawn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-warp-spawn-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/warp Spawn",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eTeleported to warp §r§cSpawn§r§e.",
+            "plain": "Teleported to warp Spawn."
+          }
+        ]
+      }
+    },
+    {
+      "id": "where-admin-spawn-after-restart",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:150.500,4.000,150.500",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "admin-warp-arena-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/warp arena",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eTeleported to warp §r§cArena§r§e.",
+            "plain": "Teleported to warp Arena."
+          }
+        ]
+      }
+    },
+    {
+      "id": "where-admin-arena-after-restart",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:200.500,64.000,200.500",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "tab-admin-after-restart-all",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/warp ",
+      "matches": [
+        "Arena",
+        "Spawn"
+      ]
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
