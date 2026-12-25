@@ -1,0 +1,111 @@
+{
+  "scenario": "mobstack-disabled-leaves-entities-separate",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "MOB_STACK.ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "spawn-first-cow",
+      "action": "rcon",
+      "command": "rbh spawn COW 194 4 -387 keep",
+      "output": "spawn type=COW entity=COW alive=true kept=true",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "spawn-second-cow-without-stacking",
+      "action": "rcon",
+      "command": "rbh stack COW 195 4 -387",
+      "output": "stack type=COW cancelled=false spawnedAlive=true",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "living-two-cows",
+      "action": "rcon",
+      "command": "rbh living Player 5",
+      "output": "living player=Player count=2\nliving type=COW;name=-;visible=false;dead=false\nliving type=COW;name=-;visible=false;dead=false",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "kill-one-cow",
+      "action": "rcon",
+      "command": "rbh killliving Player 5 COW",
+      "output": "killliving type=COW found=true dead=true",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "living-after-death-no-unstack",
+      "action": "rcon",
+      "command": "rbh living Player 5",
+      "output": "living player=Player count=2\nliving type=COW;name=-;visible=false;dead=false\nliving type=COW;name=-;visible=false;dead=true",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
