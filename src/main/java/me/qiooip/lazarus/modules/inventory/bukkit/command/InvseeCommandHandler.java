@@ -40,21 +40,20 @@ public final class InvseeCommandHandler implements CommandHandler {
             return true;
         }
 
-        Player player = (Player) sender;
-
         if(args.length == 0) {
-            player.sendMessage(this.messages.prefix() + this.messages.message(InventoryMessage.INVSEE_USAGE));
+            sender.sendMessage(this.messages.prefix() + this.messages.message(InventoryMessage.INVSEE_USAGE));
             return true;
         }
 
         Player target = this.server.getPlayer(args[0]);
 
         if(target == null) {
-            player.sendMessage(this.messages.prefix() + this.messages.message(
+            sender.sendMessage(this.messages.prefix() + this.messages.message(
                 InventoryMessage.COMMANDS_PLAYER_NOT_ONLINE).replace("<player>", args[0]));
             return true;
         }
 
+        Player player = (Player) sender;
         this.api.openInvseeInventory(player, target);
         return true;
     }
