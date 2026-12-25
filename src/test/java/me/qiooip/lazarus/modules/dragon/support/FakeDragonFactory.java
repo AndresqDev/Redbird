@@ -29,13 +29,13 @@ public final class FakeDragonFactory implements DragonFactory {
 
     @Override
     public EnderDragon spawn(Location location, LootData loot, String name, int health) {
-        if(this.spawnFailure != null) {
-            throw this.spawnFailure;
-        }
         this.spawnLocations.add(location);
         this.spawnLoots.add(loot);
         this.spawnNames.add(name);
         this.spawnHealths.add(health);
+        if(this.spawnFailure != null) {
+            throw this.spawnFailure;
+        }
         return this.spawned;
     }
 }

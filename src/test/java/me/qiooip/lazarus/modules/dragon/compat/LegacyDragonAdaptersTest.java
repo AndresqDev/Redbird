@@ -29,14 +29,40 @@ import static org.mockito.Mockito.when;
 class LegacyDragonAdaptersTest {
 
     @Test
-    void broadcastsDelegateToLegacyMessages() {
-        try(TestBukkitServer server = TestBukkitServer.install()) {
-            TestConsoleSender console = new TestConsoleSender();
-            when(server.server().getConsoleSender()).thenReturn(console);
+    void broadcastsDelegateToLegacyMessages() throws Exception {
+        Field field = org.bukkit.Bukkit.class.getDeclaredField("server");
+        field.setAccessible(true);
+        Object old = field.get(null);
+        TestConsoleSender console = new TestConsoleSender();
+        org.bukkit.Server server = (org.bukkit.Server) java.lang.reflect.Proxy.newProxyInstance(
+            org.bukkit.Server.class.getClassLoader(), new Class<?>[] {org.bukkit.Server.class},
+            (proxy, method, args) -> {
+                if(method.getName().equals("getConsoleSender")) {
+                    return console;
+                }
+                if(method.getName().equals("getOnlinePlayers")) {
+                    if(method.getReturnType().isArray()) {
+                        return java.lang.reflect.Array.newInstance(method.getReturnType().getComponentType(), 0);
+                    }
+                    return Collections.emptyList();
+                }
+                if(method.getReturnType() == boolean.class) {
+                    return false;
+                }
+                if(method.getReturnType() == int.class) {
+                    return 0;
+                }
+                return null;
+            });
+
+        try {
+            field.set(null, server);
 
             new LegacyDragonBroadcasts().sendMessage("hello");
 
             assertEquals(Collections.singletonList("hello"), console.getMessages());
+        } finally {
+            field.set(null, old);
         }
     }
 

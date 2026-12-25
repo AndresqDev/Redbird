@@ -90,6 +90,7 @@ class DragonServiceTest {
         when(dragon.getDragonBukkitEntity()).thenReturn(entity);
         this.factory.spawned = dragon;
         this.service.startEnderDragon(mock(CommandSender.class));
+        this.broadcasts.messages.clear();
         return dragon;
     }
 
