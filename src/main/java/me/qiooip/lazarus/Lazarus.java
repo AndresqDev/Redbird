@@ -48,6 +48,8 @@ import me.qiooip.lazarus.compat.lazarus.LegacyStatsInventories;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyBlockedCommandsMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyBlockedCommandsSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyChatControlBroadcasts;
 import me.qiooip.lazarus.compat.lazarus.LegacyChatControlCooldowns;
 import me.qiooip.lazarus.compat.lazarus.LegacyChatControlFormatter;
@@ -166,6 +168,7 @@ import me.qiooip.lazarus.modules.leaderboard.LeaderboardModule;
 import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
 import me.qiooip.lazarus.modules.leaderboard.storage.JsonLeaderboardRepository;
 import me.qiooip.lazarus.modules.stats.StatsModule;
+import me.qiooip.lazarus.modules.blockedcommands.BlockedCommandsModule;
 import me.qiooip.lazarus.modules.chatcontrol.ChatControlModule;
 import me.qiooip.lazarus.modules.chatcontrol.api.ChatControlApi;
 import me.qiooip.lazarus.modules.staffchat.StaffChatModule;
@@ -321,6 +324,7 @@ public class Lazarus extends JavaPlugin {
     @Setter private TabManager tabManager;
     private ChatControlApi chatControlHandler;
     private ChatControlModule chatControlModule;
+    private BlockedCommandsModule blockedCommandsModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -478,6 +482,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("freeze");
         this.core.stop("staffchat");
         this.core.stop("chatcontrol");
+        this.core.stop("blockedcommands");
         this.glassManager.disable();
         this.core.stop("restore");
         this.core.stop("kits");
@@ -579,6 +584,10 @@ public class Lazarus extends JavaPlugin {
         for(Field field : this.getClass().getDeclaredFields()) {
             if(field.getType() == ChatControlModule.class) {
                 this.startChatControlModule();
+                continue;
+            }
+            if(field.getType() == BlockedCommandsModule.class) {
+                this.startBlockedCommandsModule();
                 continue;
             }
             if(field.getType() == DeathbanModule.class) {
@@ -802,6 +811,17 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.freezeModule = module;
         this.freezeHandler = module;
+    }
+
+    private void startBlockedCommandsModule() {
+        BlockedCommandsModule module = new BlockedCommandsModule(
+            new LegacyBlockedCommandsSettings(),
+            new LegacyBlockedCommandsMessages(),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.blockedCommandsModule = module;
     }
 
     private void startChatControlModule() {
