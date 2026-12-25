@@ -28,6 +28,7 @@ Fork of Lazarus HCF Core under a behavior-preserving architectural refactor.
 - Inventory restore cut complete: inventory restore manager, preview listener, command, per-UUID JSON persistence and legacy adapters moved to `modules/restore`; the JSON adapter is now `LegacyRestoreTypeAdapter`. 686 unit/architecture tests green; 4 restore scenarios pass on both servers (8/8), and the legacy control is 8/8.
 - KoTH cut complete: koth manager, capzone lifecycle, capped-sign listener, commands, JSON persistence and legacy adapters moved to `modules/koth`; the `KothData`/`RunningKoth`/`Capzone` models and public koth events remain frozen. 751 unit/architecture tests green; 4 koth scenarios pass on both servers (8/8), and the legacy control is 8/8.
 - Conquest cut complete: conquest manager, running capzone lifecycle, capped-sign listener, commands, JSON persistence and legacy adapters moved to `modules/conquest`; the `ConquestData`/`RunningConquest`/`ZoneType` models and public conquest events remain frozen. 801 unit/architecture tests green; 4 conquest scenarios pass on both servers (8/8), and the legacy control is 8/8.
+- EnderDragon cut complete: dragon manager, death/reward handling, capped listener hooks, commands, NMS factory and legacy adapters moved to `modules/dragon`; the `EnderDragon` interface and NMS entity classes remain frozen. 854 unit/architecture tests green; 4 dragon scenarios pass on both servers (8/8), and the legacy control is 8/8.
 
 ## Build and tests
 
@@ -45,10 +46,10 @@ The reproducible build needs `PEX_JAR` or the local PermissionsEx 1.23.4 path do
 - `docs/decisions/0001-refactor-rules.md`: scope, naming, no-comment rule and module rules.
 - `docs/decisions/0002-testing-stack.md` and `0003-mockbukkit-spike-result.md`: testing decisions.
 - `docs/baseline/`: toolchain, artifacts, compile repairs and verified baseline.
-- `docs/decisions/0004-kits-vertical-slice.md` to `0019-conquest-vertical-slice.md`: vertical slice decisions (Kits, Profiles, Economy/SignShop, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH and Conquest) with real-server evidence.
+- `docs/decisions/0004-kits-vertical-slice.md` to `0020-dragon-vertical-slice.md`: vertical slice decisions (Kits, Profiles, Economy/SignShop, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest and EnderDragon) with real-server evidence.
 - `docs/inventory/`: commands, configuration keys, persistence formats, events and tasks.
 - `docs/systems/`: system sheets for kits, factions, claims, profiles, timers, economy and games.
-- `docs/testing/`: real-server harness, differential scenario suites (Kits, Profiles, Economy, SignShops, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest) and Oracle VPS workflow.
+- `docs/testing/`: real-server harness, differential scenario suites (Kits, Profiles, Economy, SignShops, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon) and Oracle VPS workflow.
 
 ## Refactor rules
 

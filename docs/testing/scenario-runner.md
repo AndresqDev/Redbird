@@ -25,8 +25,8 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
 | `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
 | `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
-| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH y Conquest. |
-| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2). |
+| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest y Dragon. |
+| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
 | `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `armor`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `click`, `hold`, `place`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `attack`, `block`, `setblock`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
@@ -726,6 +726,36 @@ node verification/scenarios/runner.js --suite conquest \
   --server all --scenario all --startup-timeout-ms 20000
 
 node verification/scenarios/runner.js --suite conquest \
+  --plugin-jar target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `dragon`
+
+La suite `verification/scenarios/dragon/scenarios.js` contiene 4 escenarios centrados en `EnderDragonManager`/`DragonService`, `EnderDragon_1_7`/`1_8`, `/dragon`, el spawn en `utilities.yml` y la muerte/recompensa del dragón. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false`, `VANISH.VANISH_ON_JOIN_ENABLED: false`, `PVP_PROTECTION.DURATION: 0` y `DEATHBAN.ENABLED: false`. El fixture de spawn usa `utilities.yml` completo con `ENDER_DRAGON_SPAWN: "world|1100.5|10.0|1100.5|0.0|0.0"`; el escenario de spawn en el End usa coordenadas fijas `world_the_end 0 100 0` y el arnés activa vuelo para que la localización no varíe por la altura del spawn de la plantilla entre servidores. El arnés añade `rbh world <player> <world> [x y z]` (teletransporte de mundo con vuelo activado) y `rbh dragonhit <player> <amount>` (busca el `ENDER_DRAGON` vivo del mundo del atacante y golpea su parte de cabeza vía reflexión NMS con `DamageSource.playerAttack`). El runner descubre la suite automáticamente y lee dorados en `verification/scenarios/dragon/golden/<servidor>/<escenario>.json`.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `dragon-commands-permissions` | Uso, alias, permisos, consola, tabulación y loot | Admin (op), Player (no op); sin fixture: usos de `/dragon` y `/enderdragon`, subcomando desconocido, `info` sin spawn, tabulación con/sin permisos y prefijos, denegaciones de los 6 subcomandos restringidos, `loot` para ambos con `openinv`, usos/estados `sethealth`/`setspawn`/`start`/`stop`/`tp` en Admin y consola RCON, grants sucesivos a Player y repetición de comandos/tabulación. |
+| `dragon-info-start-stop-and-persistence` | Fixture de spawn, info, start/stop, sethealth, teleport y reinicio | Admin (op), Player (no op); fixture `utilities.yml` y config `HEALTH: 777`, `NAME: "&5&lTest Dragon"`: `info` de ambos, carga de chunk y salida de Admin, `start`, `start` repetido, `sethealth` sin args/abc/100/900/-5/consola 700, `/dragon tp`, `stop`/repetido, `start`/`stop` y `restart` con `info` persistido. |
+| `dragon-kill-broadcast-loot-and-auto-stop` | Daño de jugador, muerte NMS, top damagers, loot y parada automática | Admin (op), Player (no op); fixture `utilities.yml`, config `HEALTH: 10`, `LOOT.DEFAULT_REWARD_AMOUNT: 1`: carga de chunk/salida de Admin, `start`, espera de entidad, `rbh dragonhit Player 1000` con captura del broadcast `ENDER_DRAGON_ENDED`, espera de recompensa, `inventory Player` con `COOKIE`, `stop` no en ejecución e `info` posterior. |
+| `dragon-setspawn-end-and-persistence` | Setspawn real en el End y persistencia | Admin (op); `info` sin spawn, `rbh world Admin world_the_end 0 100 0`, `/dragon setspawn`, `info` con `0, 100, 0 (End)`, salida volando a `world_the_end 100 100 100`, `start` con `End 0, 0`, `stop`, `restart`, rejoin e `info` persistido. |
+
+Notas de la suite `dragon`:
+
+- **Arnés y motor**: no se añadieron estados nuevos al motor ni normalizadores; las salidas son deterministas con los fixtures y coordenadas fijas. `rbh world` activa vuelo (`setAllowFlight`/`setFlying`) para fijar la altura en el End.
+- **Daño NMS**: `rbh dragonhit` obtiene el handle del jugador y del dragón, construye `DamageSource.playerAttack` y llama a `EntityEnderDragon.a(children[0], source, amount)` reflejando el nombre de paquete NMS de la superclase, de modo que funciona igual en `v1_7_R4` y `v1_8_R3`.
+- **Resultados VPS y formato confirmado**: 8 dorados del legado generados sin diferencias entre servidores (Paper 71,4 s; Spigot 74,0 s; total 145,4 s; `cross-server-diffs: []`). El primer intento con spawn de End `0,0,0`/`0,50,0` mostró la única diferencia de altura de plantilla y se corrigió con coordenadas fijas y vuelo. Control del legado: 8/8 PASS (Paper 72,8 s; Spigot 74,2 s; total 147,0 s). Redbird: 8/8 PASS (Paper 73,4 s; Spigot 75,0 s; total 148,4 s). El broadcast de muerte, los top damagers, el loot por defecto y la parada automática se confirmaron en ambas versiones NMS `1.7.10` y `1.8.8`.
+- **Estado de dorados**: 8 dorados versionados en `verification/scenarios/dragon/golden/` (4 por servidor). Comandos:
+
+```bash
+node verification/scenarios/runner.js --suite dragon --list
+
+node verification/scenarios/runner.js --suite dragon \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite dragon \
   --plugin-jar target/Lazarus.jar \
   --server all --scenario all --startup-timeout-ms 20000
 ```
