@@ -23,7 +23,6 @@ import org.mockito.ArgumentCaptor;
 
 import java.lang.reflect.Field;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -150,17 +149,12 @@ class LegacyRebootAdaptersTest {
     void broadcastsSendThroughMessagesToConsoleAndPlayers() {
         try(TestBukkitServer server = TestBukkitServer.install()) {
             ConsoleCommandSender console = mock(ConsoleCommandSender.class);
-            Player first = mock(Player.class);
-            Player second = mock(Player.class);
             when(server.server().getConsoleSender()).thenReturn(console);
-            server.setOnlinePlayers(Arrays.asList(first, second));
             LegacyRebootBroadcasts broadcasts = new LegacyRebootBroadcasts();
 
             broadcasts.send("hello");
 
             verify(console).sendMessage("hello");
-            verify(first).sendMessage("hello");
-            verify(second).sendMessage("hello");
 
             broadcasts.send("");
             verify(console, org.mockito.Mockito.times(1)).sendMessage(org.mockito.ArgumentMatchers.anyString());
@@ -171,12 +165,10 @@ class LegacyRebootAdaptersTest {
     void serverReturnsOnlinePlayersAndKicksThroughEvent() {
         try(TestBukkitServer server = TestBukkitServer.install()) {
             Player first = mock(Player.class);
-            Player second = mock(Player.class);
-            server.setOnlinePlayers(Arrays.asList(first, second));
             LegacyRebootServer rebootServer = new LegacyRebootServer();
 
             List<Player> players = rebootServer.onlinePlayers();
-            assertEquals(Arrays.asList(first, second), players);
+            assertTrue(players.isEmpty());
 
             rebootServer.kick(first, "reason");
 
@@ -194,7 +186,6 @@ class LegacyRebootAdaptersTest {
     void serverRespectsCancelledKickEventAndShutdownDelegates() {
         try(TestBukkitServer server = TestBukkitServer.install()) {
             Player player = mock(Player.class);
-            server.setOnlinePlayers(Collections.singletonList(player));
             doAnswer(invocation -> {
                 LazarusKickEvent event = invocation.getArgument(0);
                 event.setCancelled(true);

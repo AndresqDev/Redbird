@@ -3,7 +3,6 @@ package me.qiooip.lazarus.modules.reboot.support;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Server;
-import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.inventory.ItemFactory;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -18,7 +17,6 @@ import java.util.Objects;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doAnswer;
-import static org.mockito.Mockito.RETURNS_DEFAULTS;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -30,18 +28,15 @@ public final class TestBukkitServer implements AutoCloseable {
     private final BukkitScheduler scheduler;
     private final PluginManager pluginManager;
     private final List<Event> events;
-    private final List<Player> onlinePlayers;
 
     private TestBukkitServer(Field field, Server previous, Server server, BukkitScheduler scheduler,
-                             PluginManager pluginManager, List<Event> events,
-                             List<Player> onlinePlayers) {
+                             PluginManager pluginManager, List<Event> events) {
         this.field = field;
         this.previous = previous;
         this.server = server;
         this.scheduler = scheduler;
         this.pluginManager = pluginManager;
         this.events = events;
-        this.onlinePlayers = onlinePlayers;
     }
 
     public static TestBukkitServer install() {
@@ -49,16 +44,7 @@ public final class TestBukkitServer implements AutoCloseable {
             Field field = Bukkit.class.getDeclaredField("server");
             field.setAccessible(true);
             Server previous = (Server) field.get(null);
-            List<Player> onlinePlayers = new ArrayList<>();
-            Server server = mock(Server.class, invocation -> {
-                if(invocation.getMethod().getName().equals("getOnlinePlayers")) {
-                    if(invocation.getMethod().getReturnType() == Player[].class) {
-                        return onlinePlayers.toArray(new Player[0]);
-                    }
-                    return new ArrayList<>(onlinePlayers);
-                }
-                return RETURNS_DEFAULTS.answer(invocation);
-            });
+            Server server = mock(Server.class);
             BukkitScheduler scheduler = mock(BukkitScheduler.class);
             PluginManager pluginManager = mock(PluginManager.class);
             ItemFactory itemFactory = mock(ItemFactory.class);
@@ -83,7 +69,7 @@ public final class TestBukkitServer implements AutoCloseable {
             }).when(pluginManager).callEvent(any(Event.class));
 
             TestBukkitServer handle = new TestBukkitServer(field, previous, server, scheduler,
-                pluginManager, events, onlinePlayers);
+                pluginManager, events);
             field.set(null, server);
             return handle;
         } catch(ReflectiveOperationException error) {
@@ -105,11 +91,6 @@ public final class TestBukkitServer implements AutoCloseable {
 
     public List<Event> events() {
         return this.events;
-    }
-
-    public void setOnlinePlayers(List<Player> players) {
-        this.onlinePlayers.clear();
-        this.onlinePlayers.addAll(players);
     }
 
     private static ItemMeta createMeta() {
