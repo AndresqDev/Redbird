@@ -29,6 +29,7 @@ import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.player.PlayerDropItemEvent;
+import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.Inventory;
@@ -63,7 +64,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|attack|block|setblock|signlines|holo|world|dragonhit>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|block|setblock|signlines|holo|world|dragonhit>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -132,6 +133,10 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("food")) {
             handleFood(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("consume")) {
+            handleConsume(sender, args);
             return true;
         }
         if (args[0].equalsIgnoreCase("attack")) {
@@ -885,6 +890,37 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         sender.sendMessage("food player=" + player.getName() + " level=" + level
             + " cancelled=" + event.isCancelled() + " result=" + event.getFoodLevel());
+    }
+
+    private void handleConsume(CommandSender sender, String[] args) {
+        if (args.length < 3) {
+            sender.sendMessage("Usage: /rbh consume <player> <material> [data]");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        Material material = parseMaterial(args[2]);
+        if (material == null) {
+            sender.sendMessage("Unknown material: " + args[2]);
+            return;
+        }
+        int data = 0;
+        if (args.length >= 4) {
+            try {
+                data = Integer.parseInt(args[3]);
+            } catch (NumberFormatException error) {
+                sender.sendMessage("Invalid data: " + args[3]);
+                return;
+            }
+        }
+        ItemStack item = new ItemStack(material, 1, (short) data);
+        PlayerItemConsumeEvent event = new PlayerItemConsumeEvent(player, item);
+        Bukkit.getPluginManager().callEvent(event);
+        sender.sendMessage("consume player=" + player.getName() + " material=" + material.name()
+            + " data=" + data + " cancelled=" + event.isCancelled());
     }
 
     private void handleAttack(CommandSender sender, String[] args) {
