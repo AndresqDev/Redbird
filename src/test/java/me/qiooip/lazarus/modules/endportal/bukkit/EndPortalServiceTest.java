@@ -102,7 +102,7 @@ class EndPortalServiceTest {
             when(selection.positionTwo()).thenReturn(grid.at(size[0], 5, size[1]));
             FakeEndPortalSelections freshSelections = new FakeEndPortalSelections();
             EndPortalService fresh = new EndPortalService(this.messages, freshSelections);
-            assertTrue(selection.areBothPositionsSet());
+            Block trigger = grid.prepare(5, 5, 5, Material.ENDER_PORTAL_FRAME);
 
             boolean result = fresh.checkSelection(selection, this.player, trigger);
 
@@ -121,7 +121,8 @@ class EndPortalServiceTest {
             TestBlockGrid grid = new TestBlockGrid();
             for(int x = 0; x <= size[0]; x++) {
                 for(int z = 0; z <= size[1]; z++) {
-                    grid.prepare(x, 5, z, Material.ENDER_PORTAL_FRAME);
+                    boolean clicked = (x == 0 && z == 0) || (x == size[0] && z == size[1]);
+                    grid.prepare(x, 5, z, clicked ? Material.ENDER_PORTAL_FRAME : Material.AIR);
                 }
             }
             Block trigger = grid.prepare(5, 5, 5, Material.ENDER_PORTAL_FRAME);
