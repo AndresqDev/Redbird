@@ -71,7 +71,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit|portal|spawn|entitycount>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit|portal|spawn|entitycount|vehicle>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -120,6 +120,10 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("entitycount")) {
             handleEntityCount(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("vehicle")) {
+            handleVehicle(sender, args);
             return true;
         }
         if (args[0].equalsIgnoreCase("staffstate")) {
@@ -1714,6 +1718,67 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         sender.sendMessage("entitycount player=" + player.getName() + " type=" + type.name()
             + " count=" + count);
+    }
+
+    private void handleVehicle(CommandSender sender, String[] args) {
+        if (args.length < 6) {
+            sender.sendMessage("Usage: /rbh vehicle <player> <enter|exit> <x> <y> <z>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        String action = args[2].toLowerCase(java.util.Locale.ROOT);
+        if (!action.equals("enter") && !action.equals("exit")) {
+            sender.sendMessage("Invalid action: " + args[2]);
+            return;
+        }
+        int[] coordinates = new int[3];
+        try {
+            coordinates[0] = Integer.parseInt(args[3]);
+            coordinates[1] = Integer.parseInt(args[4]);
+            coordinates[2] = Integer.parseInt(args[5]);
+        } catch (NumberFormatException error) {
+            sender.sendMessage("Invalid coordinates");
+            return;
+        }
+        World world = Bukkit.getWorld("world");
+        if (world == null) {
+            sender.sendMessage("World not found: world");
+            return;
+        }
+        Location location = new Location(world, coordinates[0] + 0.5D, coordinates[1],
+            coordinates[2] + 0.5D);
+        Entity spawned = world.spawnEntity(location, EntityType.MINECART);
+        if (!(spawned instanceof org.bukkit.entity.Minecart)) {
+            if (spawned != null) {
+                spawned.remove();
+            }
+            sender.sendMessage("vehicle action=" + action + " vehicle=null alive=false");
+            return;
+        }
+        org.bukkit.entity.Minecart minecart = (org.bukkit.entity.Minecart) spawned;
+        boolean wasSneaking = player.isSneaking();
+        boolean cancelled;
+        if (action.equals("enter")) {
+            player.setSneaking(true);
+            org.bukkit.event.vehicle.VehicleEnterEvent event =
+                new org.bukkit.event.vehicle.VehicleEnterEvent(minecart, player);
+            Bukkit.getPluginManager().callEvent(event);
+            player.setSneaking(wasSneaking);
+            cancelled = event.isCancelled();
+        } else {
+            org.bukkit.event.vehicle.VehicleExitEvent event =
+                new org.bukkit.event.vehicle.VehicleExitEvent(minecart, player);
+            Bukkit.getPluginManager().callEvent(event);
+            cancelled = event.isCancelled();
+        }
+        minecart.remove();
+        sender.sendMessage("vehicle action=" + action + " player=" + player.getName()
+            + " vehicle=MINECART alive=true cancelled=" + cancelled
+            + " where=" + describeLocation(player.getLocation()));
     }
 
     private void handlePortal(CommandSender sender, String[] args) {

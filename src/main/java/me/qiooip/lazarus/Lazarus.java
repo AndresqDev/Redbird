@@ -185,6 +185,11 @@ import me.qiooip.lazarus.compat.lazarus.LegacyEndPortalMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyEndPortalSelections;
 import me.qiooip.lazarus.compat.lazarus.LegacyEntityLimiterSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyEntityLimits;
+import me.qiooip.lazarus.compat.lazarus.LegacyMinecartElevatorClaims;
+import me.qiooip.lazarus.compat.lazarus.LegacyMinecartElevatorMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyMinecartElevatorScheduler;
+import me.qiooip.lazarus.compat.lazarus.LegacyMinecartElevatorSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyMinecartElevatorTimers;
 import me.qiooip.lazarus.compat.lazarus.LegacyFilterMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyBlockedCommandsMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyBlockedCommandsSettings;
@@ -351,6 +356,7 @@ import me.qiooip.lazarus.modules.messaging.MessagingModule;
 import me.qiooip.lazarus.modules.messaging.api.MessagingApi;
 import me.qiooip.lazarus.modules.endportal.EndPortalModule;
 import me.qiooip.lazarus.modules.entitylimiter.EntityLimiterModule;
+import me.qiooip.lazarus.modules.minecartelevator.MinecartElevatorModule;
 import me.qiooip.lazarus.modules.filter.FilterModule;
 import me.qiooip.lazarus.modules.filter.api.FilterApi;
 import me.qiooip.lazarus.modules.blockedcommands.BlockedCommandsModule;
@@ -527,6 +533,7 @@ public class Lazarus extends JavaPlugin {
     private PotionLimiterModule potionLimiterModule;
     private PortalModule portalModule;
     private EntityLimiterModule entityLimiterModule;
+    private MinecartElevatorModule minecartElevatorModule;
     private HandlerManager handlerManager;
     private KitmapModule kitmapModule;
     private LeaderboardApi leaderboardHandler;
@@ -717,6 +724,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("potionlimiter");
         this.core.stop("portal");
         this.core.stop("entitylimiter");
+        this.core.stop("minecartelevator");
         this.core.stop("kitmap");
         this.core.stop("filter");
         this.core.stop("foundore");
@@ -941,6 +949,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == EntityLimiterModule.class) {
                 this.startEntityLimiterModule();
+                continue;
+            }
+            if(field.getType() == MinecartElevatorModule.class) {
+                this.startMinecartElevatorModule();
                 continue;
             }
             if(field.getType() == KitmapModule.class) {
@@ -1317,6 +1329,20 @@ public class Lazarus extends JavaPlugin {
         this.core.register(module);
         this.core.start();
         this.kitmapModule = module;
+    }
+
+    private void startMinecartElevatorModule() {
+        MinecartElevatorModule module = new MinecartElevatorModule(
+            new LegacyMinecartElevatorSettings(),
+            new LegacyMinecartElevatorClaims(),
+            new LegacyMinecartElevatorTimers(),
+            new LegacyMinecartElevatorMessages(),
+            new LegacyMinecartElevatorScheduler(),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.minecartElevatorModule = module;
     }
 
     private void startEntityLimiterModule() {
