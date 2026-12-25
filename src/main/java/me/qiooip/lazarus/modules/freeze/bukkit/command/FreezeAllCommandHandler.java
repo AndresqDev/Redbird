@@ -6,6 +6,7 @@ import me.qiooip.lazarus.modules.freeze.api.FreezeMessages;
 import me.qiooip.lazarus.platform.bukkit.commands.CommandHandler;
 import org.bukkit.command.CommandSender;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public final class FreezeAllCommandHandler implements CommandHandler {
@@ -32,6 +33,10 @@ public final class FreezeAllCommandHandler implements CommandHandler {
 
     @Override
     public List<String> tabComplete(CommandSender sender, String alias, String[] args) {
-        return null;
+        if(!sender.hasPermission("lazarus.freezeall")) {
+            return new ArrayList<>();
+        }
+
+        return FreezeTabCompletion.completePlayers(sender, args);
     }
 }

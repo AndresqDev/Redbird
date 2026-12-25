@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Collections;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -95,14 +95,13 @@ class FreezeCommandTest {
     }
 
     @Test
-    void tabCompletionFallsBackToBukkitDefault() {
+    void tabCompletionRequiresPermissionAndHandlesNoArguments() {
         TestConsoleSender denied = new TestConsoleSender();
-        assertNull(this.freeze.tabComplete(denied, "freeze", new String[]{""}));
-        assertNull(this.freezeAll.tabComplete(denied, "freezeall", new String[]{""}));
-        assertNull(this.freeze.tabComplete(this.sender, "freeze", new String[0]));
-        assertNull(this.freezeAll.tabComplete(this.sender, "freezeall", new String[0]));
-        assertNull(this.freeze.tabComplete(this.sender, "freeze", new String[]{"T"}));
-        assertNull(this.freezeAll.tabComplete(this.sender, "freezeall", new String[]{"T"}));
+        assertTrue(this.freeze.tabComplete(denied, "freeze", new String[]{""}).isEmpty());
+        assertTrue(this.freezeAll.tabComplete(denied, "freezeall", new String[]{""}).isEmpty());
+        assertTrue(this.freeze.tabComplete(this.sender, "freeze", new String[0]).isEmpty());
+        assertTrue(this.freezeAll.tabComplete(this.sender, "freezeall", new String[0]).isEmpty());
+        assertTrue(this.sender.getMessages().isEmpty());
     }
 
 }
