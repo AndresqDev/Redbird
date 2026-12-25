@@ -1,0 +1,172 @@
+{
+  "scenario": "kitmap-safezone-item-drop-denied-and-outside-allowed",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITMAP_CLEAR_ITEMS.ENABLED": false,
+    "KITMAP_KILLSTREAK.ENABLED": false,
+    "KITMAP_MODE.ENABLED": true,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "where-player-join-spawn",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "where Player world:193.000,4.000,-387.000",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "teleport-inside-safezone",
+      "action": "rcon",
+      "command": "rbh tp Player 16 4 16",
+      "output": "teleport Player 16 4 16",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§aSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering Spawn (Non-Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "give-player-stone",
+      "action": "rcon",
+      "command": "rbh give Player STONE 1",
+      "output": "gave Player STONE amount=1 data=0 leftover=0",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-player-stone",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=STONE name=-",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "drop-player-inside-safezone",
+      "action": "rcon",
+      "command": "rbh drop Player",
+      "output": "drop player=Player item=STONE cancelled=true",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou cannot drop items in §r§csafezone §r§eduring kitmap mode!",
+            "plain": "You cannot drop items in safezone during kitmap mode!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-player-after-denied-drop",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=STONE;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "teleport-outside-claim",
+      "action": "rcon",
+      "command": "rbh tp Player 2000 4 2000",
+      "output": "teleport Player 2000 4 2000",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eLeaving §r§aSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Leaving Spawn (Non-Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drop-player-outside-safezone",
+      "action": "rcon",
+      "command": "rbh drop Player",
+      "output": "drop player=Player item=STONE cancelled=false",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "inventory-player-after-allowed-drop",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=0",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

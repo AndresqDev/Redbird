@@ -1,0 +1,270 @@
+{
+  "scenario": "kitmap-first-join-spawn-drop-flag-off-and-kill-reward",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITMAP_CLEAR_ITEMS.ENABLED": false,
+    "KITMAP_KILLSTREAK.ENABLED": false,
+    "KITMAP_KILL_REWARD.COMMANDS": [
+      "give <player> 1"
+    ],
+    "KITMAP_KILL_REWARD.ENABLED": true,
+    "KITMAP_MODE.DISABLE_ITEM_DROP_IN_SAFEZONE": false,
+    "KITMAP_MODE.ENABLED": true,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§aSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering Spawn (Non-Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-victim",
+      "action": "connect",
+      "player": "Victim",
+      "messages": {
+        "Player": [],
+        "Victim": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Victim to §r§6HCF §r§emap 1",
+            "plain": " Welcome Victim to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§aSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering Spawn (Non-Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "where-player-configured-spawn",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "where Player world:16.500,4.000,16.500",
+      "messages": {
+        "Player": [],
+        "Victim": []
+      }
+    },
+    {
+      "id": "where-victim-configured-spawn",
+      "action": "rcon",
+      "command": "rbh where Victim",
+      "output": "where Victim world:16.500,4.000,16.500",
+      "messages": {
+        "Player": [],
+        "Victim": []
+      }
+    },
+    {
+      "id": "give-player-stone",
+      "action": "rcon",
+      "command": "rbh give Player STONE 1",
+      "output": "gave Player STONE amount=1 data=0 leftover=0",
+      "messages": {
+        "Player": [],
+        "Victim": []
+      }
+    },
+    {
+      "id": "hold-player-stone",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=STONE name=-",
+      "messages": {
+        "Player": [],
+        "Victim": []
+      }
+    },
+    {
+      "id": "drop-player-inside-safezone-allowed-by-flag",
+      "action": "rcon",
+      "command": "rbh drop Player",
+      "output": "drop player=Player item=STONE cancelled=false",
+      "messages": {
+        "Player": [],
+        "Victim": []
+      }
+    },
+    {
+      "id": "inventory-player-after-drop",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=0",
+      "messages": {
+        "Player": [],
+        "Victim": []
+      }
+    },
+    {
+      "id": "teleport-player-outside-safezone",
+      "action": "rcon",
+      "command": "rbh tp Player 2000 4 2000",
+      "output": "teleport Player 2000 4 2000",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eLeaving §r§aSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Leaving Spawn (Non-Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ],
+        "Victim": []
+      }
+    },
+    {
+      "id": "teleport-victim-outside-safezone",
+      "action": "rcon",
+      "command": "rbh tp Victim 2000 4 2002",
+      "output": "teleport Victim 2000 4 2002",
+      "messages": {
+        "Player": [],
+        "Victim": [
+          {
+            "formatted": "§eLeaving §r§aSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Leaving Spawn (Non-Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kill-player-attacks-victim",
+      "action": "rcon",
+      "command": "rbh attack Player Victim",
+      "output": "attack attacker=Player target=Victim",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§cVictim§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§41§r§8]§r§7.",
+            "plain": "Victim[0] was slain by Player[1]."
+          },
+          {
+            "formatted": "§eYou have been given §r§b64x §r§cStone §r§eby §r§cCONSOLE§r§e.",
+            "plain": "You have been given 64x Stone by CONSOLE."
+          }
+        ],
+        "Victim": [
+          {
+            "formatted": "§cVictim§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§41§r§8]§r§7.",
+            "plain": "Victim[0] was slain by Player[1]."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-player-after-kill-reward",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=STONE;data=0;amount=64;name=-;enchants=-",
+      "messages": {
+        "Player": [],
+        "Victim": []
+      }
+    },
+    {
+      "id": "inventory-victim-after-death",
+      "action": "rcon",
+      "command": "rbh inventory Victim",
+      "output": "inventory Victim count=0",
+      "messages": {
+        "Player": [],
+        "Victim": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Player",
+        "Victim"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
