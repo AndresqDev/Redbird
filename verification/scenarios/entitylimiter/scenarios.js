@@ -182,11 +182,9 @@ function scenario(id, description, spec) {
 
 const connect = (id, player, options = {}) => Object.assign({ id, action: 'connect', player }, options);
 const rcon = (id, command, options = {}) => Object.assign({ id, action: 'rcon', command }, options);
-const teleport = (id, x, y, z) => rcon(id, `rbh tp Player ${x} ${y} ${z}`);
 const spawn = (id, type, x, y, z, keep) => rcon(id,
   `rbh spawn ${type} ${x} ${y} ${z}${keep ? ' keep' : ''}`);
 const count = (id, type) => rcon(id, `rbh entitycount Player 5 ${type}`);
-const wait = (id, ms) => ({ id, action: 'wait', ms });
 const stop = (id = 'stop') => ({ id, action: 'stop' });
 
 const list = [
@@ -194,11 +192,9 @@ const list = [
     players: [PLAYER],
     steps: [
       connect('join-player', 'Player'),
-      teleport('teleport-chunk', 100, 4, 100),
-      wait('wait-chunk-load', 1000),
-      spawn('spawn-cow', 'COW', 101, 4, 100, true),
-      spawn('spawn-chicken', 'CHICKEN', 102, 4, 100, true),
-      spawn('spawn-boat', 'BOAT', 103, 4, 100, true),
+      spawn('spawn-cow', 'COW', 194, 4, -387, true),
+      spawn('spawn-chicken', 'CHICKEN', 195, 4, -387, true),
+      spawn('spawn-boat', 'BOAT', 196, 4, -387, true),
       count('count-cows', 'COW'),
       count('count-chickens', 'CHICKEN'),
       count('count-boats', 'BOAT'),
@@ -212,11 +208,9 @@ const list = [
     players: [PLAYER],
     steps: [
       connect('join-player', 'Player'),
-      teleport('teleport-chunk', 100, 4, 100),
-      wait('wait-chunk-load', 1000),
-      spawn('spawn-cow', 'COW', 101, 4, 100, true),
-      spawn('spawn-chicken-disabled', 'CHICKEN', 102, 4, 100, true),
-      spawn('spawn-boat-disabled', 'BOAT', 103, 4, 100, true),
+      spawn('spawn-cow', 'COW', 194, 4, -387, true),
+      spawn('spawn-chicken-disabled', 'CHICKEN', 195, 4, -387, true),
+      spawn('spawn-boat-disabled', 'BOAT', 196, 4, -387, true),
       count('count-cows', 'COW'),
       count('count-chickens', 'CHICKEN'),
       count('count-boats', 'BOAT'),
