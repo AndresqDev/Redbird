@@ -48,6 +48,7 @@ class EntityLimiterServiceTest {
     @Test
     void constructorLoadsOnceAndStartStopRegistersAndClearsDisabledEntities() {
         this.limits.disabled.add(EntityType.CHICKEN);
+        this.limits.loadCalls = 0;
         this.service = new EntityLimiterService(this.limits, this.settings, this.listeners);
         assertEquals(1, this.limits.loadCalls);
         EntitySpawnEvent event = entitySpawn(EntityType.CHICKEN);
