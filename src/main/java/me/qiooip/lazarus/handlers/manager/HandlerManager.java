@@ -9,7 +9,6 @@ import me.qiooip.lazarus.handlers.block.CrowbarHandler;
 import me.qiooip.lazarus.handlers.block.SubclaimHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
-import me.qiooip.lazarus.handlers.death.DeathSignHandler;
 import me.qiooip.lazarus.handlers.death.HeadDropHandler;
 import me.qiooip.lazarus.handlers.death.StattrakHandler;
 import me.qiooip.lazarus.handlers.elevator.MinecartElevatorHandler;
@@ -49,7 +48,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new CombatTagHandler());
         this.handlers.add(new CrowbarHandler());
         this.handlers.add(new DeathMessageHandler());
-        this.handlers.add(new DeathSignHandler());
         this.handlers.add(new DynamicEventHandler());
         this.handlers.add(new EnchantLimiterHandler());
         this.handlers.add(new EnderPearlHandler());

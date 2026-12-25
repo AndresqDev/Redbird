@@ -1,9 +1,10 @@
-package me.qiooip.lazarus.handlers.death;
+package me.qiooip.lazarus.modules.deathsign.bukkit;
 
-import me.qiooip.lazarus.config.Config;
-import me.qiooip.lazarus.handlers.manager.Handler;
-import me.qiooip.lazarus.utils.item.ItemBuilder;
-import org.apache.commons.lang.time.FastDateFormat;
+import me.qiooip.lazarus.modules.deathsign.api.DeathSignClock;
+import me.qiooip.lazarus.modules.deathsign.api.DeathSignDateFormatter;
+import me.qiooip.lazarus.modules.deathsign.api.DeathSignItems;
+import me.qiooip.lazarus.modules.deathsign.api.DeathSignSettings;
+import me.qiooip.lazarus.platform.bukkit.events.ListenerRegistrar;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.Sign;
@@ -18,11 +19,44 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.Locale;
+import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-public class DeathSignHandler extends Handler implements Listener {
+public final class DeathSignService implements Listener {
+
+    private final DeathSignSettings settings;
+    private final DeathSignItems items;
+    private final DeathSignClock clock;
+    private final DeathSignDateFormatter dateFormatter;
+    private final ListenerRegistrar listenerRegistrar;
+    private boolean listenerRegistered;
+
+    public DeathSignService(
+        DeathSignSettings settings,
+        DeathSignItems items,
+        DeathSignClock clock,
+        DeathSignDateFormatter dateFormatter,
+        ListenerRegistrar listenerRegistrar
+    ) {
+        this.settings = Objects.requireNonNull(settings, "settings");
+        this.items = Objects.requireNonNull(items, "items");
+        this.clock = Objects.requireNonNull(clock, "clock");
+        this.dateFormatter = Objects.requireNonNull(dateFormatter, "dateFormatter");
+        this.listenerRegistrar = Objects.requireNonNull(listenerRegistrar, "listenerRegistrar");
+    }
+
+    public void start() {
+        this.listenerRegistrar.register(this);
+        this.listenerRegistered = true;
+    }
+
+    public void stop() {
+        if(this.listenerRegistered) {
+            this.listenerRegistrar.unregister(this);
+            this.listenerRegistered = false;
+        }
+    }
 
     private boolean isDeathSign(Block block) {
         if(!(block.getState() instanceof Sign)) return false;
@@ -32,22 +66,18 @@ public class DeathSignHandler extends Handler implements Listener {
 
         return lines.length > 0
             && lines[1] != null
-            && lines[1].equals(Config.DEATH_SIGN_LORE.get(1));
+            && lines[1].equals(this.settings.lore().get(1));
     }
 
     private ItemStack getDeathSign(Player player, Player killer) {
-        FastDateFormat dateFormat = FastDateFormat.getInstance(Config
-            .DATE_FORMAT, Config.TIMEZONE, Locale.ENGLISH);
-
-        ItemBuilder deathSign = new ItemBuilder(Material.SIGN, 1)
-            .setName(Config.DEATH_SIGN_NAME)
-            .setLore(Config.DEATH_SIGN_LORE.stream().map(line -> line
+        String name = this.settings.name();
+        List<String> lore = this.settings.lore().stream().map(line -> line
             .replace("<killer>", killer.getName())
             .replace("<victim>", player.getName())
-            .replace("<date>", dateFormat.format(System.currentTimeMillis())))
-            .collect(Collectors.toList()));
+            .replace("<date>", this.dateFormatter.format(this.clock.now())))
+            .collect(Collectors.toList());
 
-        return deathSign.build();
+        return this.items.create(name, lore);
     }
 
     @EventHandler
@@ -59,7 +89,7 @@ public class DeathSignHandler extends Handler implements Listener {
 
     @EventHandler
     public void onPlayerDeath(PlayerDeathEvent event) {
-        if(!Config.DEATH_SIGN_ENABLED) return;
+        if(!this.settings.enabled()) return;
 
         Player player = event.getEntity();
         Player killer = player.getKiller();
@@ -78,8 +108,8 @@ public class DeathSignHandler extends Handler implements Listener {
 
         Sign sign = (Sign) block.getState();
 
-        block.getWorld().dropItemNaturally(block.getLocation(), new ItemBuilder(Material.SIGN, 1)
-        .setName(Config.DEATH_SIGN_NAME).setLore(Arrays.asList(sign.getLines())).build());
+        block.getWorld().dropItemNaturally(block.getLocation(), this.items.create(
+            this.settings.name(), Arrays.asList(sign.getLines())));
 
         block.setType(Material.AIR);
     }
@@ -91,7 +121,7 @@ public class DeathSignHandler extends Handler implements Listener {
 
         if(!(block.getState() instanceof Sign)) return;
         if(!item.hasItemMeta() || !item.getItemMeta().hasDisplayName()) return;
-        if(!item.getItemMeta().getDisplayName().equals(Config.DEATH_SIGN_NAME)) return;
+        if(!item.getItemMeta().getDisplayName().equals(this.settings.name())) return;
 
         Sign sign = (Sign) block.getState();
 

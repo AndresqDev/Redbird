@@ -58,6 +58,10 @@ import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltRandom;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltSotw;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltStatistics;
+import me.qiooip.lazarus.compat.lazarus.LegacyDeathSignClock;
+import me.qiooip.lazarus.compat.lazarus.LegacyDeathSignDateFormatter;
+import me.qiooip.lazarus.compat.lazarus.LegacyDeathSignItems;
+import me.qiooip.lazarus.compat.lazarus.LegacyDeathSignSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyMapkitCodec;
 import me.qiooip.lazarus.compat.lazarus.LegacyMapkitInventoryFactory;
 import me.qiooip.lazarus.compat.lazarus.LegacyMapkitMessages;
@@ -250,6 +254,7 @@ import me.qiooip.lazarus.modules.stats.StatsModule;
 import me.qiooip.lazarus.modules.logout.LogoutModule;
 import me.qiooip.lazarus.modules.autosmelt.AutoSmeltModule;
 import me.qiooip.lazarus.modules.autosmelt.api.AutoSmeltApi;
+import me.qiooip.lazarus.modules.deathsign.DeathSignModule;
 import me.qiooip.lazarus.modules.mapkit.MapkitModule;
 import me.qiooip.lazarus.modules.mapkit.api.MapkitApi;
 import me.qiooip.lazarus.modules.salvage.SalvageModule;
@@ -438,6 +443,7 @@ public class Lazarus extends JavaPlugin {
     private AutoSmeltModule autoSmeltModule;
     private SalvageModule salvageModule;
     private MapkitModule mapkitModule;
+    private DeathSignModule deathSignModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -616,6 +622,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("autosmelt");
         this.core.stop("salvage");
         this.core.stop("mapkit");
+        this.core.stop("deathsign");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -783,6 +790,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == MapkitModule.class) {
                 this.startMapkitModule();
+                continue;
+            }
+            if(field.getType() == DeathSignModule.class) {
+                this.startDeathSignModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1139,6 +1150,19 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.autoSmeltModule = module;
         this.autoSmeltHandler = module;
+    }
+
+    private void startDeathSignModule() {
+        DeathSignModule module = new DeathSignModule(
+            new LegacyDeathSignSettings(),
+            new LegacyDeathSignItems(),
+            new LegacyDeathSignClock(),
+            new LegacyDeathSignDateFormatter(),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.deathSignModule = module;
     }
 
     private void startMapkitModule() {
