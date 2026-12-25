@@ -23,6 +23,7 @@ import org.mockito.ArgumentCaptor;
 
 import java.lang.reflect.Field;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -149,12 +150,17 @@ class LegacyRebootAdaptersTest {
     void broadcastsSendThroughMessagesToConsoleAndPlayers() {
         try(TestBukkitServer server = TestBukkitServer.install()) {
             ConsoleCommandSender console = mock(ConsoleCommandSender.class);
-            when(server.server().getConsoleSender()).thenReturn(console);
+            Player first = mock(Player.class);
+            Player second = mock(Player.class);
+            server.setConsoleSender(console);
+            server.setOnlinePlayers(Arrays.asList(first, second));
             LegacyRebootBroadcasts broadcasts = new LegacyRebootBroadcasts();
 
             broadcasts.send("hello");
 
             verify(console).sendMessage("hello");
+            verify(first).sendMessage("hello");
+            verify(second).sendMessage("hello");
 
             broadcasts.send("");
             verify(console, org.mockito.Mockito.times(1)).sendMessage(org.mockito.ArgumentMatchers.anyString());
@@ -165,10 +171,12 @@ class LegacyRebootAdaptersTest {
     void serverReturnsOnlinePlayersAndKicksThroughEvent() {
         try(TestBukkitServer server = TestBukkitServer.install()) {
             Player first = mock(Player.class);
+            Player second = mock(Player.class);
+            server.setOnlinePlayers(Arrays.asList(first, second));
             LegacyRebootServer rebootServer = new LegacyRebootServer();
 
             List<Player> players = rebootServer.onlinePlayers();
-            assertTrue(players.isEmpty());
+            assertEquals(Arrays.asList(first, second), players);
 
             rebootServer.kick(first, "reason");
 
@@ -186,6 +194,7 @@ class LegacyRebootAdaptersTest {
     void serverRespectsCancelledKickEventAndShutdownDelegates() {
         try(TestBukkitServer server = TestBukkitServer.install()) {
             Player player = mock(Player.class);
+            server.setOnlinePlayers(Collections.singletonList(player));
             doAnswer(invocation -> {
                 LazarusKickEvent event = invocation.getArgument(0);
                 event.setCancelled(true);
@@ -198,9 +207,9 @@ class LegacyRebootAdaptersTest {
             rebootServer.shutdown();
 
             verify(player, never()).kickPlayer(org.mockito.ArgumentMatchers.anyString());
-            verify(server.server()).shutdown();
+            assertEquals(1, server.shutdownCalls());
             assertTrue(((LazarusKickEvent) server.events().get(0)).isCancelled());
-            assertTrue(server.events().size() == 1);
+            assertEquals(1, server.events().size());
         }
     }
 }
