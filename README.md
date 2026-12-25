@@ -33,6 +33,7 @@ Fork of Lazarus HCF Core under a behavior-preserving architectural refactor.
 - Stats cut complete: stats handler, command, inventory templates/click cancellation and legacy adapters moved to `modules/stats`. 966 unit/architecture tests green (30 new Stats, 25 new Warps); 2 stats scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4.
 - Warps cut complete: warp handler, commands, utilities persistence, tab completion and legacy adapters moved to `modules/warps`. 2 warps scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
 - Notes cut complete: notes handler, command, tab completion and legacy adapters moved to `modules/notes`. 990 unit/architecture tests green (24 new Notes); 2 notes scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
+- Freeze cut complete: freeze handler, commands (`/freeze`/`/ss`, `/freezeall`/`/ssall`), tab completion and legacy adapters moved to `modules/freeze`. 1025 unit/architecture tests green (35 new Freeze); 2 freeze scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
 
 ## Build and tests
 
@@ -50,10 +51,10 @@ The reproducible build needs `PEX_JAR` or the local PermissionsEx 1.23.4 path do
 - `docs/decisions/0001-refactor-rules.md`: scope, naming, no-comment rule and module rules.
 - `docs/decisions/0002-testing-stack.md` and `0003-mockbukkit-spike-result.md`: testing decisions.
 - `docs/baseline/`: toolchain, artifacts, compile repairs and verified baseline.
-- `docs/decisions/0004-kits-vertical-slice.md` to `0024-notes-vertical-slice.md`: vertical slice decisions (Kits, Profiles, Economy/SignShop, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps and Notes) with real-server evidence.
+- `docs/decisions/0004-kits-vertical-slice.md` to `0025-freeze-vertical-slice.md`: vertical slice decisions (Kits, Profiles, Economy/SignShop, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes and Freeze) with real-server evidence.
 - `docs/inventory/`: commands, configuration keys, persistence formats, events and tasks.
 - `docs/systems/`: system sheets for kits, factions, claims, profiles, timers, economy and games.
-- `docs/testing/`: real-server harness, differential scenario suites (Kits, Profiles, Economy, SignShops, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes) and Oracle VPS workflow.
+- `docs/testing/`: real-server harness, differential scenario suites (Kits, Profiles, Economy, SignShops, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes, Freeze) and Oracle VPS workflow.
 
 ## Refactor rules
 

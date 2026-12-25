@@ -25,8 +25,8 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
 | `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
 | `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
-| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps y Notes. |
-| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2). |
+| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js`, `freeze/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps, Notes y Freeze. |
+| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2, Freeze 2×2). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
 | `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `armor`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `click`, `hold`, `place`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `attack`, `block`, `setblock`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
@@ -865,6 +865,33 @@ node verification/scenarios/runner.js --suite notes \
   --server all --scenario all --startup-timeout-ms 20000
 
 node verification/scenarios/runner.js --suite notes \
+  --plugin-jar target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `freeze`
+
+La suite `verification/scenarios/freeze/scenarios.js` contiene 2 escenarios centrados en `FreezeHandler`/`FreezeService`, los comandos `/freeze`/`/ss` y `/freezeall`/`/ssall`, los mensajes y las restricciones de congelado. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false`, `VANISH.VANISH_ON_JOIN_ENABLED: false`, `PVP_PROTECTION.DURATION: 0`, `DEATHBAN.ENABLED: false` y `FREEZE.MESSAGE_INTERVAL: 3600` para que la tarea asíncrona de retardo 0 envíe una sola vez el mensaje de congelado durante el escenario.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `freeze-commands-permissions-messages-and-restrictions` | Comandos, permisos, mensajes, restricciones, bypass, consola y salida | Admin (op), Player (no op); denegaciones de `/freeze`, `/ss`, `/freezeall` y `/ssall`, uso, offline, tabulación con/sin permiso y con argumentos extra; `/ss Player` con difusión a staff y mensaje inicial de congelado; comandos deshabilitados `/f home`, `/F HoMe` y `/logout`; rotura/colocación/interacción/drop/click cancelados e inventario conservado; ataques con atacante y víctima congelados y mensajes a atacante; desbloqueo tras `/freeze`; grants de `lazarus.freeze` y `lazarus.freeze.bypass`, autoconngelado/autodescongelado, bloqueo de bypass a terceros, RCON `freeze`, salida estando congelado con aviso a staff, reentrada no congelada y rotura permitida. |
+| `freezeall-lifecycle-staff-bypass-console-and-restart` | Ciclo de `/freezeall`, omisión de staff, entrada/salida, permisos, consola y reinicio | Admin (op), Player, Staff (con `lazarus.staff`), Late; denegaciones sin permiso, `/ssall extra` y `/freezeall`, difusión a todos, bloqueo de Player y omisión de Staff con rotura/colocación, `/freeze` ignorado durante `freezeAll`, entrada de Late congelado, salida de Late congelado con aviso a staff, reentrada congelada y descongelado general; grant de `lazarus.freezeall` a Player con `/freezeall` y `/ssall`, ciclo por RCON `freezeall`, congelado previo al `stop`/`restart` y comprobación de estado limpio tras reiniciar. |
+
+Notas de la suite `freeze`:
+
+- **Arnés y motor**: sin cambios; se usan `rbh perm`, `rbh setblock`/`break`/`place`/`interact`/`drop`/`click`/`attack`/`inventory`/`block`/`online` y chats existentes. La tarea asíncrona de retardo 0 entrega el mensaje inicial de congelado dentro de los pasos `quietChat`/`quietRcon`; con `FREEZE.MESSAGE_INTERVAL: 3600` no hay repeticiones durante el escenario.
+- **Resultados VPS y formato confirmado**: 4 dorados del legado generados sin diferencias entre servidores (Paper 51,0 s; Spigot 52,2 s; total 103,2 s; `cross-server-diffs: []`). Se confirmaron los mensajes de staff con prefijo y los broadcasts `FREEZE_ALL`/`UNFREEZE_ALL` sin prefijo, el nombre `Rcon` de consola, la tabulación filtrada por permiso con jugadores visibles y las restricciones canceladas. Control del legado: 4/4 PASS (Paper 51,1 s; Spigot 52,1 s; total 103,2 s). Redbird: 4/4 PASS (Paper 51,2 s; Spigot 77,7 s; total 128,9 s).
+- **Estado de dorados**: 4 dorados versionados en `verification/scenarios/freeze/golden/` (2 por servidor). Comandos:
+
+```bash
+node verification/scenarios/runner.js --suite freeze --list
+
+node verification/scenarios/runner.js --suite freeze \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite freeze \
   --plugin-jar target/Lazarus.jar \
   --server all --scenario all --startup-timeout-ms 20000
 ```
