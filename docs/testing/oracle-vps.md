@@ -657,6 +657,16 @@ node verification/scenarios/runner.js --suite rankannouncer \
 
 El arnés `RedbirdHarness` debe recompilarse en la VPS (`mvn -q -B -f verification/harness-plugin/pom.xml package`) antes de correr la suite; incorpora `rbh rankannounce`. Dorados del legado: 6/6 GOLDEN (Paper 20,6 s, Spigot 22,3 s, total 42,9 s; `cross-server-diffs: []`). Control legado: 6/6 PASS en 69,5 s (Paper 21,7 s, Spigot 47,7 s por arranque lento). Redbird con el JAR del corte (`sha256 c46f8edd2a3fb8e14c3263473d7ee7b21f7ac82760441e38d0c51c7e9c124776`): 6/6 PASS en 45,1 s (Paper 22,1 s, Spigot 23,0 s). `mvn test` en la VPS: 1864/1864 (12 nuevas de RankAnnouncer).
 
+## Suite `eotw`
+
+```bash
+node verification/scenarios/runner.js --suite eotw \\
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \\
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+El arnés `RedbirdHarness` debe recompilarse en la VPS (`mvn -q -B -f verification/harness-plugin/pom.xml package`) antes de correr la suite; incorpora `rbh eotw`, `rbh console` y `rbh eotwstart`. Dorados del legado: 6/6 GOLDEN (Paper 39,5 s, Spigot 40,7 s, total 80,2 s; `cross-server-diffs: []`). Control legado: 6/6 PASS en 80,5 s (Paper 39,5 s, Spigot 41,1 s). Redbird con el JAR del corte (`sha256 a97de5a4d28ba648fddf41c0236b13a50fe404b81bd6f52330ea1038752051bd`): 6/6 PASS en 81,3 s (Paper 40,2 s, Spigot 41,1 s). `mvn test` en la VPS: 1899/1899 (35 nuevas de EOTW).
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).
