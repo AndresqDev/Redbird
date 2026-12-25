@@ -1048,6 +1048,8 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             target.setPitch(0.0F);
         }
         player.teleport(target);
+        player.setAllowFlight(true);
+        player.setFlying(true);
         sender.sendMessage("world " + player.getName() + " " + world.getName() + " "
             + target.getX() + " " + target.getY() + " " + target.getZ());
     }

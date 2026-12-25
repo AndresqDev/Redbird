@@ -178,9 +178,10 @@ const list = [
     steps: [
       connect('join-admin', 'Admin'),
       chat('admin-info-before-setspawn', 'Admin', '/dragon info'),
-      world('teleport-to-end', 'Admin', 'world_the_end'),
+      world('teleport-to-end', 'Admin', 'world_the_end', 0, 100, 0),
       chat('admin-setspawn', 'Admin', '/dragon setspawn'),
       chat('admin-info-after-setspawn', 'Admin', '/dragon info'),
+      world('move-admin-away', 'Admin', 'world_the_end', 100, 100, 100),
       chat('admin-start', 'Admin', '/dragon start'),
       wait('wait-start', 500),
       chat('admin-stop', 'Admin', '/dragon stop'),
