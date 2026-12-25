@@ -196,10 +196,29 @@
       }
     },
     {
+      "id": "tp-player-near-area",
+      "action": "rcon",
+      "command": "rbh tp Player 1160 4 1100",
+      "output": "teleport Player 1160 4 1100",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ]
+      }
+    },
+    {
       "id": "spawner-pig",
       "action": "rcon",
-      "command": "rbh spawner Player 1150 70 1100 PIG",
-      "output": "spawner 1150 70 1100 type=PIG",
+      "command": "rbh spawner Player 1150 5 1100 PIG",
+      "output": "spawner 1150 5 1100 type=PIG",
       "messages": {
         "Admin": [],
         "Player": []
@@ -208,8 +227,8 @@
     {
       "id": "setblock-portal-frame",
       "action": "rcon",
-      "command": "rbh setblock 1151 70 1100 ENDER_PORTAL_FRAME",
-      "output": "setblock 1151 70 1100 type=ENDER_PORTAL_FRAME",
+      "command": "rbh setblock 1151 5 1100 ENDER_PORTAL_FRAME",
+      "output": "setblock 1151 5 1100 type=ENDER_PORTAL_FRAME",
       "messages": {
         "Admin": [],
         "Player": []
@@ -218,8 +237,8 @@
     {
       "id": "setblock-grass",
       "action": "rcon",
-      "command": "rbh setblock 1152 70 1100 GRASS",
-      "output": "setblock 1152 70 1100 type=GRASS",
+      "command": "rbh setblock 1152 5 1100 GRASS",
+      "output": "setblock 1152 5 1100 type=GRASS",
       "messages": {
         "Admin": [],
         "Player": []
@@ -228,8 +247,8 @@
     {
       "id": "setblock-stone",
       "action": "rcon",
-      "command": "rbh setblock 1153 70 1100 STONE",
-      "output": "setblock 1153 70 1100 type=STONE",
+      "command": "rbh setblock 1153 5 1100 STONE",
+      "output": "setblock 1153 5 1100 type=STONE",
       "messages": {
         "Admin": [],
         "Player": []
@@ -238,8 +257,8 @@
     {
       "id": "interact-spawner-left",
       "action": "rcon",
-      "command": "rbh interact Player 1150 70 1100 left",
-      "output": "interact Player 1150 70 1100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "command": "rbh interact Player 1150 5 1100 left",
+      "output": "interact Player 1150 5 1100 block=AIR cancelled=true useInteractedBlock=DENY",
       "messages": {
         "Admin": [],
         "Player": []
@@ -248,8 +267,8 @@
     {
       "id": "query-spawner-air",
       "action": "rcon",
-      "command": "rbh block 1150 70 1100",
-      "output": "block 1150 70 1100 type=AIR",
+      "command": "rbh block 1150 5 1100",
+      "output": "block 1150 5 1100 type=AIR",
       "messages": {
         "Admin": [],
         "Player": []
@@ -268,8 +287,8 @@
     {
       "id": "spawner-second",
       "action": "rcon",
-      "command": "rbh spawner Player 1154 70 1100 ZOMBIE",
-      "output": "spawner 1154 70 1100 type=ZOMBIE",
+      "command": "rbh spawner Player 1154 5 1100 ZOMBIE",
+      "output": "spawner 1154 5 1100 type=ZOMBIE",
       "messages": {
         "Admin": [],
         "Player": []
@@ -278,8 +297,8 @@
     {
       "id": "interact-second-spawner-zero-uses",
       "action": "rcon",
-      "command": "rbh interact Player 1154 70 1100 left",
-      "output": "interact Player 1154 70 1100 block=MOB_SPAWNER cancelled=true useInteractedBlock=DENY",
+      "command": "rbh interact Player 1154 5 1100 left",
+      "output": "interact Player 1154 5 1100 block=MOB_SPAWNER cancelled=true useInteractedBlock=DENY",
       "messages": {
         "Admin": [],
         "Player": [
@@ -293,8 +312,8 @@
     {
       "id": "query-second-spawner-unchanged",
       "action": "rcon",
-      "command": "rbh block 1154 70 1100",
-      "output": "block 1154 70 1100 type=MOB_SPAWNER",
+      "command": "rbh block 1154 5 1100",
+      "output": "block 1154 5 1100 type=MOB_SPAWNER",
       "messages": {
         "Admin": [],
         "Player": []
@@ -303,8 +322,8 @@
     {
       "id": "interact-portal-frame",
       "action": "rcon",
-      "command": "rbh interact Player 1151 70 1100",
-      "output": "interact Player 1151 70 1100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "command": "rbh interact Player 1151 5 1100",
+      "output": "interact Player 1151 5 1100 block=AIR cancelled=true useInteractedBlock=DENY",
       "messages": {
         "Admin": [],
         "Player": []
@@ -313,8 +332,8 @@
     {
       "id": "query-portal-frame-air",
       "action": "rcon",
-      "command": "rbh block 1151 70 1100",
-      "output": "block 1151 70 1100 type=AIR",
+      "command": "rbh block 1151 5 1100",
+      "output": "block 1151 5 1100 type=AIR",
       "messages": {
         "Admin": [],
         "Player": []
@@ -333,8 +352,8 @@
     {
       "id": "interact-grass-left-cancelled",
       "action": "rcon",
-      "command": "rbh interact Player 1152 70 1100 left",
-      "output": "interact Player 1152 70 1100 block=GRASS cancelled=true useInteractedBlock=DENY",
+      "command": "rbh interact Player 1152 5 1100 left",
+      "output": "interact Player 1152 5 1100 block=GRASS cancelled=true useInteractedBlock=DENY",
       "messages": {
         "Admin": [],
         "Player": []
@@ -343,8 +362,8 @@
     {
       "id": "query-grass-unchanged",
       "action": "rcon",
-      "command": "rbh block 1152 70 1100",
-      "output": "block 1152 70 1100 type=GRASS",
+      "command": "rbh block 1152 5 1100",
+      "output": "block 1152 5 1100 type=GRASS",
       "messages": {
         "Admin": [],
         "Player": []
@@ -353,8 +372,8 @@
     {
       "id": "interact-stone-right-allowed",
       "action": "rcon",
-      "command": "rbh interact Player 1153 70 1100",
-      "output": "interact Player 1153 70 1100 block=STONE cancelled=false useInteractedBlock=ALLOW",
+      "command": "rbh interact Player 1153 5 1100",
+      "output": "interact Player 1153 5 1100 block=STONE cancelled=false useInteractedBlock=ALLOW",
       "messages": {
         "Admin": [],
         "Player": []
@@ -363,30 +382,11 @@
     {
       "id": "query-stone-unchanged",
       "action": "rcon",
-      "command": "rbh block 1153 70 1100",
-      "output": "block 1153 70 1100 type=STONE",
+      "command": "rbh block 1153 5 1100",
+      "output": "block 1153 5 1100 type=STONE",
       "messages": {
         "Admin": [],
         "Player": []
-      }
-    },
-    {
-      "id": "tp-player-near-drops",
-      "action": "rcon",
-      "command": "rbh tp Player 1160 70 1100",
-      "output": "teleport Player 1160 70 1100",
-      "messages": {
-        "Admin": [],
-        "Player": [
-          {
-            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
-            "plain": "Leaving Warzone (Deathban)"
-          },
-          {
-            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
-            "plain": "Entering Wilderness (Deathban)"
-          }
-        ]
       }
     },
     {

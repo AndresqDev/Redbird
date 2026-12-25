@@ -98,10 +98,28 @@
       }
     },
     {
+      "id": "tp-admin-near-area",
+      "action": "rcon",
+      "command": "rbh tp Admin 1170 4 1100",
+      "output": "teleport Admin 1170 4 1100",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ]
+      }
+    },
+    {
       "id": "spawner-one",
       "action": "rcon",
-      "command": "rbh spawner Admin 1160 70 1100 ZOMBIE",
-      "output": "spawner 1160 70 1100 type=ZOMBIE",
+      "command": "rbh spawner Admin 1160 5 1100 ZOMBIE",
+      "output": "spawner 1160 5 1100 type=ZOMBIE",
       "messages": {
         "Admin": []
       }
@@ -109,8 +127,8 @@
     {
       "id": "break-spawner-one",
       "action": "rcon",
-      "command": "rbh interact Admin 1160 70 1100 left",
-      "output": "interact Admin 1160 70 1100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "command": "rbh interact Admin 1160 5 1100 left",
+      "output": "interact Admin 1160 5 1100 block=AIR cancelled=true useInteractedBlock=DENY",
       "messages": {
         "Admin": []
       }
@@ -127,8 +145,8 @@
     {
       "id": "setblock-frame-one",
       "action": "rcon",
-      "command": "rbh setblock 1161 70 1100 ENDER_PORTAL_FRAME",
-      "output": "setblock 1161 70 1100 type=ENDER_PORTAL_FRAME",
+      "command": "rbh setblock 1161 5 1100 ENDER_PORTAL_FRAME",
+      "output": "setblock 1161 5 1100 type=ENDER_PORTAL_FRAME",
       "messages": {
         "Admin": []
       }
@@ -136,8 +154,8 @@
     {
       "id": "break-frame-one",
       "action": "rcon",
-      "command": "rbh interact Admin 1161 70 1100",
-      "output": "interact Admin 1161 70 1100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "command": "rbh interact Admin 1161 5 1100",
+      "output": "interact Admin 1161 5 1100 block=AIR cancelled=true useInteractedBlock=DENY",
       "messages": {
         "Admin": []
       }
@@ -154,8 +172,8 @@
     {
       "id": "spawner-two",
       "action": "rcon",
-      "command": "rbh spawner Admin 1162 70 1100 SKELETON",
-      "output": "spawner 1162 70 1100 type=SKELETON",
+      "command": "rbh spawner Admin 1162 5 1100 SKELETON",
+      "output": "spawner 1162 5 1100 type=SKELETON",
       "messages": {
         "Admin": []
       }
@@ -163,8 +181,8 @@
     {
       "id": "break-spawner-two",
       "action": "rcon",
-      "command": "rbh interact Admin 1162 70 1100 left",
-      "output": "interact Admin 1162 70 1100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "command": "rbh interact Admin 1162 5 1100 left",
+      "output": "interact Admin 1162 5 1100 block=AIR cancelled=true useInteractedBlock=DENY",
       "messages": {
         "Admin": []
       }
@@ -181,8 +199,8 @@
     {
       "id": "setblock-frame-two",
       "action": "rcon",
-      "command": "rbh setblock 1163 70 1100 ENDER_PORTAL_FRAME",
-      "output": "setblock 1163 70 1100 type=ENDER_PORTAL_FRAME",
+      "command": "rbh setblock 1163 5 1100 ENDER_PORTAL_FRAME",
+      "output": "setblock 1163 5 1100 type=ENDER_PORTAL_FRAME",
       "messages": {
         "Admin": []
       }
@@ -190,8 +208,8 @@
     {
       "id": "break-frame-two",
       "action": "rcon",
-      "command": "rbh interact Admin 1163 70 1100",
-      "output": "interact Admin 1163 70 1100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "command": "rbh interact Admin 1163 5 1100",
+      "output": "interact Admin 1163 5 1100 block=AIR cancelled=true useInteractedBlock=DENY",
       "messages": {
         "Admin": []
       }
@@ -208,8 +226,8 @@
     {
       "id": "setblock-frame-three",
       "action": "rcon",
-      "command": "rbh setblock 1164 70 1100 ENDER_PORTAL_FRAME",
-      "output": "setblock 1164 70 1100 type=ENDER_PORTAL_FRAME",
+      "command": "rbh setblock 1164 5 1100 ENDER_PORTAL_FRAME",
+      "output": "setblock 1164 5 1100 type=ENDER_PORTAL_FRAME",
       "messages": {
         "Admin": []
       }
@@ -217,8 +235,8 @@
     {
       "id": "break-frame-three-depletes",
       "action": "rcon",
-      "command": "rbh interact Admin 1164 70 1100",
-      "output": "interact Admin 1164 70 1100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "command": "rbh interact Admin 1164 5 1100",
+      "output": "interact Admin 1164 5 1100 block=AIR cancelled=true useInteractedBlock=DENY",
       "messages": {
         "Admin": []
       }
@@ -235,8 +253,8 @@
     {
       "id": "query-frame-three-air",
       "action": "rcon",
-      "command": "rbh block 1164 70 1100",
-      "output": "block 1164 70 1100 type=AIR",
+      "command": "rbh block 1164 5 1100",
+      "output": "block 1164 5 1100 type=AIR",
       "messages": {
         "Admin": []
       }
@@ -244,8 +262,8 @@
     {
       "id": "spawner-three",
       "action": "rcon",
-      "command": "rbh spawner Admin 1165 70 1100 PIG",
-      "output": "spawner 1165 70 1100 type=PIG",
+      "command": "rbh spawner Admin 1165 5 1100 PIG",
+      "output": "spawner 1165 5 1100 type=PIG",
       "messages": {
         "Admin": []
       }
@@ -253,28 +271,10 @@
     {
       "id": "break-spawner-three-after-depletion",
       "action": "rcon",
-      "command": "rbh interact Admin 1165 70 1100 left",
-      "output": "interact Admin 1165 70 1100 block=MOB_SPAWNER cancelled=false useInteractedBlock=ALLOW",
+      "command": "rbh interact Admin 1165 5 1100 left",
+      "output": "interact Admin 1165 5 1100 block=MOB_SPAWNER cancelled=false useInteractedBlock=ALLOW",
       "messages": {
         "Admin": []
-      }
-    },
-    {
-      "id": "tp-admin-near-drops",
-      "action": "rcon",
-      "command": "rbh tp Admin 1170 70 1100",
-      "output": "teleport Admin 1170 70 1100",
-      "messages": {
-        "Admin": [
-          {
-            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
-            "plain": "Leaving Warzone (Deathban)"
-          },
-          {
-            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
-            "plain": "Entering Wilderness (Deathban)"
-          }
-        ]
       }
     },
     {
