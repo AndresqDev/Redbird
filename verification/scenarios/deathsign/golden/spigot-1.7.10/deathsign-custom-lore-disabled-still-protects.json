@@ -1,0 +1,147 @@
+{
+  "scenario": "deathsign-custom-lore-disabled-still-protects",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "DEATH_SIGN.LORE": [
+      "l0",
+      "slain",
+      "l2",
+      "l3"
+    ],
+    "DEATH_SIGN.NAME": "&cCustomSign",
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sign-create-custom-death-lines",
+      "action": "rcon",
+      "command": "rbh sign Admin 1110 70 1100 a|slain|c|d",
+      "output": "sign 1110 70 1100 cancelled=false lines=a|slain|c|d",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "sign-change-custom-death-sign",
+      "action": "rcon",
+      "command": "rbh sign Admin 1110 70 1100 x|y|z|w",
+      "output": "sign 1110 70 1100 cancelled=true lines=x|y|z|w",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "sign-reset-custom-death-line",
+      "action": "rcon",
+      "command": "rbh sign Admin 1110 70 1100 a|slain|c|d",
+      "output": "sign 1110 70 1100 cancelled=false lines=a|slain|c|d",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "break-custom-death-sign-protected",
+      "action": "rcon",
+      "command": "rbh break Admin 1110 70 1100",
+      "output": "break Admin 1110 70 1100 block=SIGN_POST cancelled=true after=AIR",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "query-custom-death-air",
+      "action": "rcon",
+      "command": "rbh block 1110 70 1100",
+      "output": "block 1110 70 1100 type=AIR",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "sign-create-default-lore-word",
+      "action": "rcon",
+      "command": "rbh sign Admin 1111 70 1100 a|killed|c|d",
+      "output": "sign 1111 70 1100 cancelled=false lines=a|killed|c|d",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "break-default-lore-word-allowed",
+      "action": "rcon",
+      "command": "rbh break Admin 1111 70 1100",
+      "output": "break Admin 1111 70 1100 block=SIGN_POST cancelled=false after=AIR",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "query-default-lore-word-air",
+      "action": "rcon",
+      "command": "rbh block 1111 70 1100",
+      "output": "block 1111 70 1100 type=AIR",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "scenario": "deathsign-sign-change-cancel-and-break-protection",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "sign-create-death-lines",
+      "action": "rcon",
+      "command": "rbh sign Player 1100 70 1100 &aKiller|killed|&cVictim|01.01 00:00:00",
+      "output": "sign 1100 70 1100 cancelled=false lines=§aKiller|killed|§cVictim|01.01 00:00:00",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "sign-change-existing-death-sign",
+      "action": "rcon",
+      "command": "rbh sign Player 1100 70 1100 changed|other|x|y",
+      "output": "sign 1100 70 1100 cancelled=true lines=changed|other|x|y",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "sign-reset-to-death-line",
+      "action": "rcon",
+      "command": "rbh sign Player 1100 70 1100 new|killed|v|d",
+      "output": "sign 1100 70 1100 cancelled=false lines=new|killed|v|d",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "break-death-sign-protected",
+      "action": "rcon",
+      "command": "rbh break Player 1100 70 1100",
+      "output": "break Player 1100 70 1100 block=SIGN_POST cancelled=true after=AIR",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "query-break-death-sign-air",
+      "action": "rcon",
+      "command": "rbh block 1100 70 1100",
+      "output": "block 1100 70 1100 type=AIR",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "sign-create-case-mismatch",
+      "action": "rcon",
+      "command": "rbh sign Player 1101 70 1100 k|Killed|v|d",
+      "output": "sign 1101 70 1100 cancelled=false lines=k|Killed|v|d",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "sign-change-case-mismatch-allowed",
+      "action": "rcon",
+      "command": "rbh sign Player 1101 70 1100 k|other|v|d",
+      "output": "sign 1101 70 1100 cancelled=false lines=k|other|v|d",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "sign-reset-case-mismatch-line",
+      "action": "rcon",
+      "command": "rbh sign Player 1101 70 1100 k|Killed|v|d",
+      "output": "sign 1101 70 1100 cancelled=false lines=k|Killed|v|d",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "break-non-death-sign-allowed",
+      "action": "rcon",
+      "command": "rbh break Player 1101 70 1100",
+      "output": "break Player 1101 70 1100 block=SIGN_POST cancelled=false after=AIR",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "query-break-non-death-air",
+      "action": "rcon",
+      "command": "rbh block 1101 70 1100",
+      "output": "block 1101 70 1100 type=AIR",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
