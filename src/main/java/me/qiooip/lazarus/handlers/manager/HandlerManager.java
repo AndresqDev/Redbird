@@ -8,7 +8,6 @@ import me.qiooip.lazarus.handlers.block.SubclaimHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
 import me.qiooip.lazarus.handlers.elevator.MinecartElevatorHandler;
-import me.qiooip.lazarus.handlers.kitmap.KitmapHandler;
 import me.qiooip.lazarus.handlers.limiter.EnchantLimiterHandler;
 import me.qiooip.lazarus.handlers.limiter.EntityLimiterHandler;
 import me.qiooip.lazarus.handlers.logger.CombatLoggerHandler;
@@ -46,7 +45,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new SotwHandler());
         this.handlers.add(new SubclaimHandler());
 
-        if(Config.KITMAP_MODE_ENABLED) this.handlers.add(new KitmapHandler());
         if(Config.MOB_STACK_ENABLED) this.handlers.add(new MobStackHandler());
         if(Config.ONLINE_RANK_ANNOUNCER_ENABLED) this.handlers.add(new RankAnnouncerHandler());
 

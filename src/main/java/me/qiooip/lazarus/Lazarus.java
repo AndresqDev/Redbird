@@ -86,6 +86,13 @@ import me.qiooip.lazarus.compat.lazarus.LegacyRebootMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyRebootScheduler;
 import me.qiooip.lazarus.compat.lazarus.LegacyRebootServer;
 import me.qiooip.lazarus.compat.lazarus.LegacyRebootTime;
+import me.qiooip.lazarus.compat.lazarus.LegacyKitmapClaims;
+import me.qiooip.lazarus.compat.lazarus.LegacyKitmapCommands;
+import me.qiooip.lazarus.compat.lazarus.LegacyKitmapMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyKitmapScheduler;
+import me.qiooip.lazarus.compat.lazarus.LegacyKitmapSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyKitmapTimers;
+import me.qiooip.lazarus.compat.lazarus.LegacyKitmapWorlds;
 import me.qiooip.lazarus.compat.lazarus.LegacyPotionLimiterMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyPotionLimiterPotions;
 import me.qiooip.lazarus.compat.lazarus.LegacyPotionLimiterScheduler;
@@ -393,6 +400,7 @@ import me.qiooip.lazarus.modules.loot.api.LootApi;
 import me.qiooip.lazarus.modules.loot.storage.JsonLootRepository;
 import me.qiooip.lazarus.modules.reboot.RebootModule;
 import me.qiooip.lazarus.modules.reboot.api.RebootApi;
+import me.qiooip.lazarus.modules.kitmap.KitmapModule;
 import me.qiooip.lazarus.modules.potionlimiter.PotionLimiterModule;
 import me.qiooip.lazarus.modules.profiles.ProfilesModule;
 import me.qiooip.lazarus.modules.profiles.api.ProfilesApi;
@@ -511,6 +519,7 @@ public class Lazarus extends JavaPlugin {
     private EndPortalModule endPortalModule;
     private RebootModule rebootModule;
     private PotionLimiterModule potionLimiterModule;
+    private KitmapModule kitmapModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -698,6 +707,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("endportal");
         this.core.stop("reboot");
         this.core.stop("potionlimiter");
+        this.core.stop("kitmap");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -913,6 +923,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == PotionLimiterModule.class) {
                 this.startPotionLimiterModule();
+                continue;
+            }
+            if(field.getType() == KitmapModule.class) {
+                this.startKitmapModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1269,6 +1283,22 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.autoSmeltModule = module;
         this.autoSmeltHandler = module;
+    }
+
+    private void startKitmapModule() {
+        KitmapModule module = new KitmapModule(
+            new LegacyKitmapSettings(),
+            new LegacyKitmapTimers(),
+            new LegacyKitmapClaims(),
+            new LegacyKitmapCommands(),
+            new LegacyKitmapMessages(),
+            new LegacyKitmapScheduler(this),
+            new LegacyKitmapWorlds(),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.kitmapModule = module;
     }
 
     private void startPotionLimiterModule() {
