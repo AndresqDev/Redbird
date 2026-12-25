@@ -1,0 +1,228 @@
+{
+  "scenario": "endportal-valid-selection-converts-region-and-removes-wand",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-endportal-selector",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/endportal",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eEnd portal §r§cselector §r§ehas been added to your inventory.",
+            "plain": "End portal selector has been added to your inventory."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-admin-selector",
+      "action": "rcon",
+      "command": "rbh hold Admin 0",
+      "output": "hold player=Admin slot=0 type=GOLD_HOE name=\\u00A7cSelection Wand",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "setblock-frame-one",
+      "action": "rcon",
+      "command": "rbh setblock 1200 5 1200 ENDER_PORTAL_FRAME",
+      "output": "setblock 1200 5 1200 type=ENDER_PORTAL_FRAME",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "setblock-frame-two",
+      "action": "rcon",
+      "command": "rbh setblock 1202 5 1202 ENDER_PORTAL_FRAME",
+      "output": "setblock 1202 5 1202 type=ENDER_PORTAL_FRAME",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "setblock-center-stone",
+      "action": "rcon",
+      "command": "rbh setblock 1201 5 1201 STONE",
+      "output": "setblock 1201 5 1201 type=STONE",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "setblock-outside-stone",
+      "action": "rcon",
+      "command": "rbh setblock 1203 5 1200 STONE",
+      "output": "setblock 1203 5 1200 type=STONE",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "select-position-one",
+      "action": "rcon",
+      "command": "rbh interact Admin 1200 5 1200 left",
+      "output": "interact Admin 1200 5 1200 block=ENDER_PORTAL_FRAME cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eLocation §r§cone §r§ehas been set.",
+            "plain": "Location one has been set."
+          }
+        ]
+      }
+    },
+    {
+      "id": "select-position-two-creates-portal",
+      "action": "rcon",
+      "command": "rbh interact Admin 1202 5 1202",
+      "output": "interact Admin 1202 5 1202 block=ENDER_PORTAL_FRAME cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eLocation §r§ctwo §r§ehas been set.",
+            "plain": "Location two has been set."
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-corner-one-frame",
+      "action": "rcon",
+      "command": "rbh block 1200 5 1200",
+      "output": "block 1200 5 1200 type=ENDER_PORTAL_FRAME",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "block-corner-two-frame",
+      "action": "rcon",
+      "command": "rbh block 1202 5 1202",
+      "output": "block 1202 5 1202 type=ENDER_PORTAL_FRAME",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "block-center-converted",
+      "action": "rcon",
+      "command": "rbh block 1201 5 1201",
+      "output": "block 1201 5 1201 type=ENDER_PORTAL",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "block-top-edge-converted",
+      "action": "rcon",
+      "command": "rbh block 1201 5 1200",
+      "output": "block 1201 5 1200 type=ENDER_PORTAL",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "block-left-edge-converted",
+      "action": "rcon",
+      "command": "rbh block 1200 5 1202",
+      "output": "block 1200 5 1202 type=ENDER_PORTAL",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "block-outside-untouched",
+      "action": "rcon",
+      "command": "rbh block 1203 5 1200",
+      "output": "block 1203 5 1200 type=STONE",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "inventory-admin-after-creation",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "interact-after-selection-removed",
+      "action": "rcon",
+      "command": "rbh interact Admin 1200 5 1200 left",
+      "output": "interact Admin 1200 5 1200 block=ENDER_PORTAL_FRAME cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "scenario": "endportal-command-permissions-and-invalid-selections",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-endportal-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/endportal",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-endportal-players-only",
+      "action": "rcon",
+      "command": "endportal",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-endportal-selector",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/endportal",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eEnd portal §r§cselector §r§ehas been added to your inventory.",
+            "plain": "End portal selector has been added to your inventory."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "inventory-admin-selector",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=1\nslot=0;type=GOLD_HOE;data=0;amount=1;name=§cSelection Wand;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-admin-selector",
+      "action": "rcon",
+      "command": "rbh hold Admin 0",
+      "output": "hold player=Admin slot=0 type=GOLD_HOE name=\\u00A7cSelection Wand",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "setblock-stone",
+      "action": "rcon",
+      "command": "rbh setblock 1150 5 1150 STONE",
+      "output": "setblock 1150 5 1150 type=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "interact-stone-not-frame",
+      "action": "rcon",
+      "command": "rbh interact Admin 1150 5 1150 left",
+      "output": "interact Admin 1150 5 1150 block=STONE cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou must select an §r§cend portal §r§eframe!",
+            "plain": "You must select an end portal frame!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "setblock-frame-one",
+      "action": "rcon",
+      "command": "rbh setblock 1160 5 1160 ENDER_PORTAL_FRAME",
+      "output": "setblock 1160 5 1160 type=ENDER_PORTAL_FRAME",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "select-position-one",
+      "action": "rcon",
+      "command": "rbh interact Admin 1160 5 1160 left",
+      "output": "interact Admin 1160 5 1160 block=ENDER_PORTAL_FRAME cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eLocation §r§cone §r§ehas been set.",
+            "plain": "Location one has been set."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "setblock-frame-too-small",
+      "action": "rcon",
+      "command": "rbh setblock 1161 5 1160 ENDER_PORTAL_FRAME",
+      "output": "setblock 1161 5 1160 type=ENDER_PORTAL_FRAME",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "select-too-small-rollback",
+      "action": "rcon",
+      "command": "rbh interact Admin 1161 5 1160",
+      "output": "interact Admin 1161 5 1160 block=ENDER_PORTAL_FRAME cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYour §r§cselection §r§eis too big or too small!",
+            "plain": "Your selection is too big or too small!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "setblock-frame-wrong-y",
+      "action": "rcon",
+      "command": "rbh setblock 1160 6 1160 ENDER_PORTAL_FRAME",
+      "output": "setblock 1160 6 1160 type=ENDER_PORTAL_FRAME",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "select-wrong-elevation-rollback",
+      "action": "rcon",
+      "command": "rbh interact Admin 1160 6 1160",
+      "output": "interact Admin 1160 6 1160 block=ENDER_PORTAL_FRAME cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlease use same block §r§celevation§r§e.",
+            "plain": "Please use same block elevation."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-endportal-retoggle",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/endportal",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eEnd portal §r§cselector §r§ehas been added to your inventory.",
+            "plain": "End portal selector has been added to your inventory."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "inventory-admin-after-retoggle",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=1\nslot=0;type=GOLD_HOE;data=0;amount=1;name=§cSelection Wand;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-player-endportal",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.endportal",
+      "output": "grant lazarus.endportal for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-endportal-granted",
+      "action": "chat",
+      "player": "Player",
+      "command": "/endportal",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eEnd portal §r§cselector §r§ehas been added to your inventory.",
+            "plain": "End portal selector has been added to your inventory."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-player-granted",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=GOLD_HOE;data=0;amount=1;name=§cSelection Wand;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
