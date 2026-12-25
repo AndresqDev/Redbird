@@ -308,6 +308,7 @@ class PotionLimiterServiceTest {
         ItemStack item = mock(ItemStack.class);
         when(item.getType()).thenReturn(material);
         when(item.getDurability()).thenReturn((short) durability);
+        when(item.clone()).thenReturn(item);
         return item;
     }
 
