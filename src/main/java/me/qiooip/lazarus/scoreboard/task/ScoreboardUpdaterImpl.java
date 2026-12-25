@@ -11,7 +11,7 @@ import me.qiooip.lazarus.games.conquest.RunningConquest;
 import me.qiooip.lazarus.games.conquest.ZoneType;
 import me.qiooip.lazarus.games.dragon.EnderDragonManager;
 import me.qiooip.lazarus.modules.dtc.api.DtcApi;
-import me.qiooip.lazarus.games.king.KillTheKingManager;
+import me.qiooip.lazarus.modules.king.api.KingApi;
 import me.qiooip.lazarus.games.koth.RunningKoth;
 import me.qiooip.lazarus.handlers.staff.RebootHandler;
 import me.qiooip.lazarus.scoreboard.PlayerScoreboard;
@@ -174,7 +174,7 @@ public class ScoreboardUpdaterImpl implements ScoreboardUpdater {
     }
 
     private void applyGamesPlaceholders(Player player, PlayerScoreboard scoreboard) {
-        KillTheKingManager killTheKing = Lazarus.getInstance().getKillTheKingManager();
+        KingApi killTheKing = Lazarus.getInstance().getKillTheKingManager();
 
         if(killTheKing.isActive()) {
             scoreboard.add(Config.KING_TITLE_PLACEHOLDER, "");

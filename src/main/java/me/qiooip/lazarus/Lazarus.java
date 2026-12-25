@@ -22,6 +22,13 @@ import me.qiooip.lazarus.compat.lazarus.LegacyDtcMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyDtcRewards;
 import me.qiooip.lazarus.compat.lazarus.LegacyDtcSelection;
 import me.qiooip.lazarus.compat.lazarus.LegacyDtcSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyKingBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyKingEvents;
+import me.qiooip.lazarus.compat.lazarus.LegacyKingFormatter;
+import me.qiooip.lazarus.compat.lazarus.LegacyKingMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyKingPlayers;
+import me.qiooip.lazarus.compat.lazarus.LegacyKingRewards;
+import me.qiooip.lazarus.compat.lazarus.LegacyKingSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyEconomyMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyEconomySettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyHologramEvents;
@@ -83,8 +90,8 @@ import me.qiooip.lazarus.games.dragon.commands.EnderDragonCommandExecutor;
 import me.qiooip.lazarus.modules.dtc.DtcModule;
 import me.qiooip.lazarus.modules.dtc.api.DtcApi;
 import me.qiooip.lazarus.modules.dtc.storage.JsonDtcRepository;
-import me.qiooip.lazarus.games.king.KillTheKingManager;
-import me.qiooip.lazarus.games.king.commands.KillTheKingCommandExecutor;
+import me.qiooip.lazarus.modules.king.KingModule;
+import me.qiooip.lazarus.modules.king.api.KingApi;
 import me.qiooip.lazarus.games.koth.KothManager;
 import me.qiooip.lazarus.games.koth.commands.KothCommandExecutor;
 import me.qiooip.lazarus.games.mountain.MountainManager;
@@ -233,7 +240,8 @@ public class Lazarus extends JavaPlugin {
     private EnderDragonManager enderDragonManager;
     private DtcApi dtcManager;
     private DtcModule dtcModule;
-    private KillTheKingManager killTheKingManager;
+    private KingApi killTheKingManager;
+    private KingModule killTheKingModule;
     private KothManager kothManager;
     private MountainManager mountainManager;
     private LootApi lootManager;
@@ -244,7 +252,6 @@ public class Lazarus extends JavaPlugin {
     private ConquestCommandExecutor conquestCommandExecutor;
     private EnderDragonCommandExecutor enderDragonCommandExecutor;
     private FactionsCommandExecutor factionsCommandExecutor;
-    private KillTheKingCommandExecutor killTheKingCommandExecutor;
     private KothCommandExecutor kothCommandExecutor;
     private MountainCommandExecutor mountainCommandExecutor;
 
@@ -389,7 +396,7 @@ public class Lazarus extends JavaPlugin {
         this.conquestManager.disable();
         this.enderDragonManager.disable();
         this.core.stop("dtc");
-        this.killTheKingManager.disable();
+        this.core.stop("king");
         this.kothManager.disable();
         this.mountainManager.disable();
         this.core.stop("loot");
@@ -401,7 +408,6 @@ public class Lazarus extends JavaPlugin {
         this.conquestCommandExecutor.disable();
         this.enderDragonCommandExecutor.disable();
         this.factionsCommandExecutor.disable();
-        this.killTheKingCommandExecutor.disable();
         this.kothCommandExecutor.disable();
         this.mountainCommandExecutor.disable();
     }
@@ -508,6 +514,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == DtcModule.class) {
                 this.startDtcModule();
+                continue;
+            }
+            if(field.getType() == KingModule.class) {
+                this.startKingModule();
                 continue;
             }
             if(!ManagerEnabler.class.isAssignableFrom(field.getType()) && field.getType().getSuperclass() != SubCommandExecutor.class) continue;
@@ -650,6 +660,26 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.dtcModule = module;
         this.dtcManager = module;
+    }
+
+    private void startKingModule() {
+        KingModule module = new KingModule(
+            this.kitsApi,
+            new LegacyKingSettings(),
+            new LegacyKingMessages(),
+            new LegacyKingBroadcasts(),
+            new LegacyKingFormatter(),
+            new LegacyKingRewards(),
+            new LegacyKingEvents(new BukkitListenerRegistrar(this)),
+            new LegacyKingPlayers(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS),
+            Clock.systemUTC());
+
+        this.core.register(module);
+        this.core.start();
+        this.killTheKingModule = module;
+        this.killTheKingManager = module;
     }
 
     private void startLootModule() {
