@@ -48,6 +48,10 @@ import me.qiooip.lazarus.compat.lazarus.LegacyStatsInventories;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyFoundOreBlocks;
+import me.qiooip.lazarus.compat.lazarus.LegacyFoundOreMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyFoundOrePlayers;
+import me.qiooip.lazarus.compat.lazarus.LegacyFoundOreSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacySettingsConfig;
 import me.qiooip.lazarus.compat.lazarus.LegacySettingsInventories;
 import me.qiooip.lazarus.compat.lazarus.LegacySettingsMessages;
@@ -179,6 +183,7 @@ import me.qiooip.lazarus.modules.leaderboard.LeaderboardModule;
 import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
 import me.qiooip.lazarus.modules.leaderboard.storage.JsonLeaderboardRepository;
 import me.qiooip.lazarus.modules.stats.StatsModule;
+import me.qiooip.lazarus.modules.foundore.FoundOreModule;
 import me.qiooip.lazarus.modules.settings.SettingsModule;
 import me.qiooip.lazarus.modules.settings.api.SettingsApi;
 import me.qiooip.lazarus.modules.messaging.MessagingModule;
@@ -373,6 +378,7 @@ public class Lazarus extends JavaPlugin {
     private EotwHandler eotwHandler;
     private FilterApi filterHandler;
     private FilterModule filterModule;
+    private FoundOreModule foundOreModule;
     private FreezeApi freezeHandler;
     private FreezeModule freezeModule;
     private InventoryHandler inventoryHandler;
@@ -501,6 +507,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("chatcontrol");
         this.core.stop("blockedcommands");
         this.core.stop("filter");
+        this.core.stop("foundore");
         this.core.stop("messaging");
         this.core.stop("settings");
         this.glassManager.disable();
@@ -612,6 +619,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == FilterModule.class) {
                 this.startFilterModule();
+                continue;
+            }
+            if(field.getType() == FoundOreModule.class) {
+                this.startFoundOreModule();
                 continue;
             }
             if(field.getType() == MessagingModule.class) {
@@ -876,6 +887,21 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.messagingModule = module;
         this.messagingHandler = module;
+    }
+
+    private void startFoundOreModule() {
+        FoundOreModule module = new FoundOreModule(
+            this.userdataManager,
+            this.chatControlHandler,
+            new LegacyFoundOreSettings(),
+            new LegacyFoundOreMessages(),
+            new LegacyFoundOreBlocks(),
+            new LegacyFoundOrePlayers(),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.foundOreModule = module;
     }
 
     private void startFilterModule() {

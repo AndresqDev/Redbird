@@ -202,7 +202,6 @@ class ChatControlModuleTest {
         assertThrows(ClassNotFoundException.class,
             () -> Class.forName("me.qiooip.lazarus.commands.staff.ChatControlCommand"));
         ClassLoader loader = Lazarus.class.getClassLoader();
-        assertNotNull(Class.forName("me.qiooip.lazarus.handlers.block.FoundOreHandler", false, loader));
         assertNotNull(Class.forName("me.qiooip.lazarus.modules.chatcontrol.api.ChatControlApi", false, loader));
     }
 
