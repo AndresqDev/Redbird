@@ -276,7 +276,7 @@ class MobStackServiceTest {
 
         this.service.onChunkLoad(event);
 
-        verify(second).remove();
-        verify(first).setCustomName("§cx2");
+        verify(first).remove();
+        verify(second).setCustomName("§cx2");
     }
 }
