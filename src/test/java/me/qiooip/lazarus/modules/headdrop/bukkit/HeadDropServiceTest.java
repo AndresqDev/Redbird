@@ -22,7 +22,6 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.InOrder;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -33,7 +32,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -151,9 +149,9 @@ class HeadDropServiceTest {
         assertEquals(1, this.items.calls);
         assertEquals(Collections.singletonList("§bOwner's head"), this.items.names);
         assertEquals(Collections.singletonList("Owner"), this.items.owners);
-        InOrder order = inOrder(this.drops);
-        order.verify(this.drops).dropNaturally(location, this.items.results.get(0));
         assertEquals(1, this.drops.calls);
+        assertSame(location, this.drops.locations.get(0));
+        assertSame(this.items.results.get(0), this.drops.items.get(0));
         verify(block).setType(Material.AIR);
     }
 
