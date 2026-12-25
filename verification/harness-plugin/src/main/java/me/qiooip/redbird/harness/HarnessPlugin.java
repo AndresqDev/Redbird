@@ -70,7 +70,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|block|setblock|recipes|signlines|skull|nearby|holo|world|dragonhit>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|block|setblock|recipes|signlines|skull|nearby|lore|holo|world|dragonhit>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -227,6 +227,10 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("nearby")) {
             handleNearby(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("lore")) {
+            handleLore(sender, args);
             return true;
         }
 
@@ -1245,6 +1249,53 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         for (String line : lines) {
             sender.sendMessage("item " + line);
         }
+    }
+
+    private void handleLore(CommandSender sender, String[] args) {
+        if (args.length < 3) {
+            sender.sendMessage("Usage: /rbh lore <player> <slot>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        int slot;
+        try {
+            slot = Integer.parseInt(args[2]);
+        } catch (NumberFormatException error) {
+            sender.sendMessage("Invalid slot: " + args[2]);
+            return;
+        }
+        if (slot < 0 || slot >= player.getInventory().getSize()) {
+            sender.sendMessage("Invalid slot: " + args[2]);
+            return;
+        }
+        ItemStack item = player.getInventory().getItem(slot);
+        if (item == null || item.getType() == null || item.getType() == Material.AIR) {
+            sender.sendMessage("lore player=" + player.getName() + " slot=" + slot + " type=- lore=-");
+            return;
+        }
+        String displayName = "-";
+        StringBuilder loreText = new StringBuilder("-");
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            if (meta.hasDisplayName()) {
+                displayName = escapeText(meta.getDisplayName());
+            }
+            if (meta.hasLore() && meta.getLore() != null) {
+                List<String> escaped = new ArrayList<>();
+                for (String line : meta.getLore()) {
+                    escaped.add(escapeText(line));
+                }
+                loreText.setLength(0);
+                loreText.append(String.join("|", escaped));
+            }
+        }
+        sender.sendMessage("lore player=" + player.getName() + " slot=" + slot + " type="
+            + item.getType().name() + " data=" + item.getDurability() + " amount=" + item.getAmount()
+            + " name=" + displayName + " lore=" + loreText);
     }
 
     private void handleSetOpen(CommandSender sender, String[] args) {
