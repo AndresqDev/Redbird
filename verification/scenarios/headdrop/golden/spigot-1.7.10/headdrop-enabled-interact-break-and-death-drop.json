@@ -1,0 +1,479 @@
+{
+  "scenario": "headdrop-enabled-interact-break-and-death-drop",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-victim-one",
+      "action": "connect",
+      "player": "VictimOne",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "VictimOne": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome VictimOne to §r§6HCF §r§emap 1",
+            "plain": " Welcome VictimOne to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-victim-two",
+      "action": "connect",
+      "player": "victimtwo",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "VictimOne": [],
+        "victimtwo": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome victimtwo to §r§6HCF §r§emap 1",
+            "plain": " Welcome victimtwo to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "skull-owned",
+      "action": "rcon",
+      "command": "rbh skull Admin 1150 70 1100 Owner",
+      "output": "skull 1150 70 1100 owner=Owner applied=true persisted=true refreshedOwner=Owner",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "VictimOne": [],
+        "victimtwo": []
+      }
+    },
+    {
+      "id": "interact-right-click-owned-skull",
+      "action": "rcon",
+      "command": "rbh interact Player 1150 70 1100",
+      "output": "interact Player 1150 70 1100 block=SKULL cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eThis is §r§cOwner§r§e.",
+            "plain": "This is Owner."
+          }
+        ],
+        "VictimOne": [],
+        "victimtwo": []
+      }
+    },
+    {
+      "id": "interact-left-click-owned-skull",
+      "action": "rcon",
+      "command": "rbh interact Player 1150 70 1100 left",
+      "output": "interact Player 1150 70 1100 block=SKULL cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "VictimOne": [],
+        "victimtwo": []
+      }
+    },
+    {
+      "id": "setblock-stone",
+      "action": "rcon",
+      "command": "rbh setblock 1151 70 1100 STONE",
+      "output": "setblock 1151 70 1100 type=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "VictimOne": [],
+        "victimtwo": []
+      }
+    },
+    {
+      "id": "interact-stone-ignored",
+      "action": "rcon",
+      "command": "rbh interact Player 1151 70 1100",
+      "output": "interact Player 1151 70 1100 block=STONE cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "VictimOne": [],
+        "victimtwo": []
+      }
+    },
+    {
+      "id": "load-skull-chunk-before-break",
+      "action": "rcon",
+      "command": "rbh block 1150 70 1100",
+      "output": "block 1150 70 1100 type=SKULL",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "VictimOne": [],
+        "victimtwo": []
+      }
+    },
+    {
+      "id": "break-owned-skull-protected",
+      "action": "rcon",
+      "command": "rbh break Player 1150 70 1100",
+      "output": "break Player 1150 70 1100 block=SKULL cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "VictimOne": [],
+        "victimtwo": []
+      }
+    },
+    {
+      "id": "query-skull-air",
+      "action": "rcon",
+      "command": "rbh block 1150 70 1100",
+      "output": "block 1150 70 1100 type=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "VictimOne": [],
+        "victimtwo": []
+      }
+    },
+    {
+      "id": "tp-victim-one",
+      "action": "rcon",
+      "command": "rbh tp VictimOne 1100 4 1100",
+      "output": "teleport VictimOne 1100 4 1100",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "VictimOne": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ],
+        "victimtwo": []
+      }
+    },
+    {
+      "id": "load-victim-one-chunk",
+      "action": "rcon",
+      "command": "rbh block 1100 4 1100",
+      "output": "block 1100 4 1100 type=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "VictimOne": [],
+        "victimtwo": []
+      }
+    },
+    {
+      "id": "attack-without-head-drop-permission",
+      "action": "rcon",
+      "command": "rbh attack Player VictimOne",
+      "output": "attack attacker=Player target=VictimOne",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cVictimOne§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§41§r§8]§r§7.",
+            "plain": "VictimOne[0] was slain by Player[1]."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cVictimOne§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§41§r§8]§r§7.",
+            "plain": "VictimOne[0] was slain by Player[1]."
+          }
+        ],
+        "VictimOne": [
+          {
+            "formatted": "§cVictimOne§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§41§r§8]§r§7.",
+            "plain": "VictimOne[0] was slain by Player[1]."
+          }
+        ],
+        "victimtwo": [
+          {
+            "formatted": "§cVictimOne§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§41§r§8]§r§7.",
+            "plain": "VictimOne[0] was slain by Player[1]."
+          }
+        ]
+      }
+    },
+    {
+      "id": "nearby-victim-one-no-drop",
+      "action": "rcon",
+      "command": "rbh nearby VictimOne 5",
+      "output": "nearby VictimOne count=0 dead=true killer=Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "VictimOne": [],
+        "victimtwo": []
+      }
+    },
+    {
+      "id": "grant-player-headdrop",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.headdrop",
+      "output": "grant lazarus.headdrop for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "VictimOne": [],
+        "victimtwo": []
+      }
+    },
+    {
+      "id": "has-player-headdrop",
+      "action": "rcon",
+      "command": "rbh has Player lazarus.headdrop",
+      "output": "has Player lazarus.headdrop true",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "VictimOne": [],
+        "victimtwo": []
+      }
+    },
+    {
+      "id": "tp-victim-two",
+      "action": "rcon",
+      "command": "rbh tp victimtwo 1200 4 1100",
+      "output": "teleport victimtwo 1200 4 1100",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "VictimOne": [],
+        "victimtwo": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "load-victim-two-chunk",
+      "action": "rcon",
+      "command": "rbh block 1200 4 1100",
+      "output": "block 1200 4 1100 type=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "VictimOne": [],
+        "victimtwo": []
+      }
+    },
+    {
+      "id": "attack-with-head-drop-permission",
+      "action": "rcon",
+      "command": "rbh attack Player victimtwo",
+      "output": "attack attacker=Player target=victimtwo",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cvictimtwo§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§42§r§8]§r§7.",
+            "plain": "victimtwo[0] was slain by Player[2]."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cvictimtwo§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§42§r§8]§r§7.",
+            "plain": "victimtwo[0] was slain by Player[2]."
+          }
+        ],
+        "VictimOne": [
+          {
+            "formatted": "§cvictimtwo§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§42§r§8]§r§7.",
+            "plain": "victimtwo[0] was slain by Player[2]."
+          }
+        ],
+        "victimtwo": [
+          {
+            "formatted": "§cvictimtwo§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§42§r§8]§r§7.",
+            "plain": "victimtwo[0] was slain by Player[2]."
+          }
+        ]
+      }
+    },
+    {
+      "id": "nearby-victim-two-skull-drop",
+      "action": "rcon",
+      "command": "rbh nearby victimtwo 5",
+      "output": "nearby victimtwo count=1 dead=true killer=Player\nitem type=SKULL_ITEM;data=3;amount=1;name=\\u00A7bvictimtwo's head;owner=victimtwo",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "VictimOne": [],
+        "victimtwo": []
+      }
+    },
+    {
+      "id": "where-victim-two-dead",
+      "action": "rcon",
+      "command": "rbh where victimtwo",
+      "output": "where victimtwo world:1200.500,4.000,1100.500",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "VictimOne": [],
+        "victimtwo": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player",
+        "VictimOne",
+        "victimtwo"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
