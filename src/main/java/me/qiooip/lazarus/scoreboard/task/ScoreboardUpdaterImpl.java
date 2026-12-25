@@ -13,7 +13,7 @@ import me.qiooip.lazarus.modules.dragon.api.DragonApi;
 import me.qiooip.lazarus.modules.dtc.api.DtcApi;
 import me.qiooip.lazarus.modules.king.api.KingApi;
 import me.qiooip.lazarus.games.koth.RunningKoth;
-import me.qiooip.lazarus.handlers.staff.RebootHandler;
+import me.qiooip.lazarus.modules.reboot.api.RebootApi;
 import me.qiooip.lazarus.scoreboard.PlayerScoreboard;
 import me.qiooip.lazarus.scoreboard.ScoreboardManager;
 import me.qiooip.lazarus.timer.TimerManager;
@@ -143,7 +143,7 @@ public class ScoreboardUpdaterImpl implements ScoreboardUpdater {
 
         TimerManager.getInstance().getCustomTimer().handleScoreboardUpdate(scoreboard);
 
-        RebootHandler reboot = Lazarus.getInstance().getRebootHandler();
+        RebootApi reboot = Lazarus.getInstance().getRebootHandler();
 
         if(reboot.isRebooting()) {
             scoreboard.add(Config.REBOOT_PLACEHOLDER, reboot.getScoreboardEntry());

@@ -36,7 +36,6 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new LastDeathsCommand());
         this.commands.add(new LastKillsCommand());
         this.commands.add(new PlaytimeCommand());
-        this.commands.add(new RebootCommand());
         this.commands.add(new SaleCommand());
         this.commands.add(new SetExitCommand());
         this.commands.add(new SetReclaimCommand());

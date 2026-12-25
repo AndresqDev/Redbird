@@ -81,6 +81,11 @@ import me.qiooip.lazarus.compat.lazarus.LegacyHeadDropDrops;
 import me.qiooip.lazarus.compat.lazarus.LegacyHeadDropItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyHeadDropMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyHeadDropSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyRebootBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyRebootMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyRebootScheduler;
+import me.qiooip.lazarus.compat.lazarus.LegacyRebootServer;
+import me.qiooip.lazarus.compat.lazarus.LegacyRebootTime;
 import me.qiooip.lazarus.compat.lazarus.LegacyRankReviveBroadcasts;
 import me.qiooip.lazarus.compat.lazarus.LegacyRankReviveDeathbans;
 import me.qiooip.lazarus.compat.lazarus.LegacyRankReviveMessages;
@@ -363,7 +368,6 @@ import me.qiooip.lazarus.handlers.limiter.PotionLimiterHandler;
 import me.qiooip.lazarus.handlers.logger.CombatLoggerHandler;
 import me.qiooip.lazarus.handlers.manager.Handler;
 import me.qiooip.lazarus.handlers.manager.HandlerManager;
-import me.qiooip.lazarus.handlers.staff.RebootHandler;
 import me.qiooip.lazarus.handlers.timer.EotwHandler;
 import me.qiooip.lazarus.handlers.timer.SotwHandler;
 import me.qiooip.lazarus.integration.vault.Economy_Lazarus;
@@ -384,6 +388,8 @@ import me.qiooip.lazarus.modules.kits.storage.YamlKitRepository;
 import me.qiooip.lazarus.modules.loot.LootModule;
 import me.qiooip.lazarus.modules.loot.api.LootApi;
 import me.qiooip.lazarus.modules.loot.storage.JsonLootRepository;
+import me.qiooip.lazarus.modules.reboot.RebootModule;
+import me.qiooip.lazarus.modules.reboot.api.RebootApi;
 import me.qiooip.lazarus.modules.profiles.ProfilesModule;
 import me.qiooip.lazarus.modules.profiles.api.ProfilesApi;
 import me.qiooip.lazarus.modules.profiles.storage.JsonProfileStore;
@@ -499,6 +505,7 @@ public class Lazarus extends JavaPlugin {
     private CombatTagModule combatTagModule;
     private SpawnTeleportModule spawnTeleportModule;
     private EndPortalModule endPortalModule;
+    private RebootModule rebootModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -547,7 +554,7 @@ public class Lazarus extends JavaPlugin {
     private PotionLimiterHandler potionLimiterHandler;
     private PurgeApi purgeHandler;
     private RankReviveApi rankReviveHandler;
-    private RebootHandler rebootHandler;
+    private RebootApi rebootHandler;
     private ReclaimApi reclaimHandler;
     private SalvageApi salvageHandler;
     private SettingsApi settingsHandler;
@@ -685,6 +692,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("combattag");
         this.core.stop("spawnteleport");
         this.core.stop("endportal");
+        this.core.stop("reboot");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -892,6 +900,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == EndPortalModule.class) {
                 this.startEndPortalModule();
+                continue;
+            }
+            if(field.getType() == RebootModule.class) {
+                this.startRebootModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1248,6 +1260,22 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.autoSmeltModule = module;
         this.autoSmeltHandler = module;
+    }
+
+    private void startRebootModule() {
+        RebootModule module = new RebootModule(
+            new LegacyRebootMessages(),
+            new LegacyRebootTime(),
+            new LegacyRebootBroadcasts(),
+            new LegacyRebootScheduler(this),
+            new LegacyRebootServer(),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(),
+                () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.rebootModule = module;
+        this.rebootHandler = module;
     }
 
     private void startEndPortalModule() {
