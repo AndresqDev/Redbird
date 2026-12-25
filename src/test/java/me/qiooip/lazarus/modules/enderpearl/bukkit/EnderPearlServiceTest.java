@@ -76,15 +76,10 @@ class EnderPearlServiceTest {
         when(this.player.getUniqueId()).thenReturn(this.uuid);
     }
 
-    private Projectile pearl(Object shooter) {
+    private Projectile pearl(org.bukkit.entity.LivingEntity shooter) {
         Projectile projectile = mock(Projectile.class);
         when(projectile.getType()).thenReturn(EntityType.ENDER_PEARL);
-        if(shooter instanceof Player) {
-            when(projectile.getShooter()).thenReturn((Player) shooter);
-        } else {
-            when(projectile.getShooter()).thenReturn(
-                (org.bukkit.projectiles.ProjectileSource) shooter);
-        }
+        when(projectile.getShooter()).thenReturn(shooter);
         return projectile;
     }
 
@@ -126,7 +121,7 @@ class EnderPearlServiceTest {
         this.service.onProjectileLaunch(new ProjectileLaunchEvent(arrow));
         assertEquals(0, this.abilities.prepareCalls);
 
-        Projectile dispensed = this.pearl(mock(org.bukkit.projectiles.ProjectileSource.class));
+        Projectile dispensed = this.pearl(mock(org.bukkit.entity.LivingEntity.class));
         this.service.onProjectileLaunch(new ProjectileLaunchEvent(dispensed));
         assertEquals(0, this.abilities.prepareCalls);
         assertTrue(this.timers.activations.isEmpty());
@@ -307,7 +302,7 @@ class EnderPearlServiceTest {
         doReturn(this.player).when(arrow).getShooter();
         this.service.onProjectileHit(new ProjectileHitEvent(arrow));
 
-        this.service.onProjectileHit(new ProjectileHitEvent(this.pearl(mock(org.bukkit.projectiles.ProjectileSource.class))));
+        this.service.onProjectileHit(new ProjectileHitEvent(this.pearl(mock(org.bukkit.entity.LivingEntity.class))));
 
         assertTrue(this.abilities.refundRequests.isEmpty());
         verifyNoInteractions(this.tags);
