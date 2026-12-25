@@ -106,7 +106,7 @@ class CrowbarServiceTest {
     @Test
     void nonBlockActionNoItemAndNonCrowbarAreIgnored() {
         TestCrowbarBlock block = new TestCrowbarBlock(Material.GRASS, World.Environment.NORMAL);
-        PlayerInteractEvent air = this.interact(Action.RIGHT_CLICK_AIR, this.crowbar, null);
+        PlayerInteractEvent air = this.interact(Action.RIGHT_CLICK_AIR, this.crowbar, block.block());
         this.service.onPlayerInteract(air);
         assertFalse(air.isCancelled());
 

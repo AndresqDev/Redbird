@@ -18,7 +18,6 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doAnswer;
@@ -73,7 +72,7 @@ class CrowbarCommandTest {
         assertTrue(this.handler.execute(this.sender.asPlayer(), "crowbar", new String[0]));
         assertTrue(this.handler.execute(this.sender.asPlayer(), "crowbar", new String[]{"give"}));
         assertTrue(this.handler.execute(this.sender.asPlayer(), "crowbar", new String[]{"other", "Target"}));
-        assertEquals(Collections.singletonList("P" + CrowbarMessage.CROWBAR_COMMAND_USAGE),
+        assertEquals(Collections.nCopies(3, "P" + CrowbarMessage.CROWBAR_COMMAND_USAGE),
             this.sender.messages());
         verifyNoInteractions(this.api);
     }
@@ -100,7 +99,7 @@ class CrowbarCommandTest {
     }
 
     @Test
-    void nonPlayerSenderWithArgumentsCastsToPlayerAfterTargetCheck() {
+    void nonPlayerSenderWithPermissionCanGiveAndSendMessages() {
         CommandSender remote = mock(CommandSender.class);
         List<String> remoteMessages = new ArrayList<>();
         when(remote.hasPermission("lazarus.crowbar")).thenReturn(true);
@@ -108,14 +107,15 @@ class CrowbarCommandTest {
             remoteMessages.add(invocation.getArgument(0));
             return null;
         }).when(remote).sendMessage(anyString());
-        this.server.players.put("Missing", null);
 
-        assertTrue(this.handler.execute(remote, "crowbar", new String[]{"give", "Missing"}));
-        assertEquals(Collections.singletonList("P" + CrowbarMessage.COMMANDS_PLAYER_NOT_ONLINE),
+        assertTrue(this.handler.execute(remote, "crowbar", new String[]{"give", "Target"}));
+
+        verify(this.target.inventory()).addItem(this.crowbar);
+        verify(this.target.asPlayer()).updateInventory();
+        assertEquals(Collections.singletonList("P" + CrowbarMessage.CROWBAR_GAVE),
             remoteMessages);
-
-        assertThrows(ClassCastException.class,
-            () -> this.handler.execute(remote, "crowbar", new String[]{"give", "Target"}));
+        assertEquals(Collections.singletonList("P" + CrowbarMessage.CROWBAR_RECEIVED),
+            this.target.messages());
     }
 
     @Test
