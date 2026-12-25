@@ -5,7 +5,6 @@ import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.handlers.DynamicEventHandler;
 import me.qiooip.lazarus.handlers.MobStackHandler;
 import me.qiooip.lazarus.handlers.SpawnTeleportHandler;
-import me.qiooip.lazarus.handlers.block.CrowbarHandler;
 import me.qiooip.lazarus.handlers.block.SubclaimHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
@@ -42,7 +41,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new ChatHandler());
         this.handlers.add(new CombatLoggerHandler());
         this.handlers.add(new CombatTagHandler());
-        this.handlers.add(new CrowbarHandler());
         this.handlers.add(new DeathMessageHandler());
         this.handlers.add(new DynamicEventHandler());
         this.handlers.add(new EnchantLimiterHandler());

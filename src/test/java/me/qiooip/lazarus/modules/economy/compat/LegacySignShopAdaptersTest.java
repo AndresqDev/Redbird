@@ -7,7 +7,7 @@ import me.qiooip.lazarus.compat.lazarus.LegacySignShopScheduler;
 import me.qiooip.lazarus.compat.lazarus.LegacySignShopSettings;
 import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.config.Language;
-import me.qiooip.lazarus.handlers.block.CrowbarHandler;
+import me.qiooip.lazarus.modules.crowbar.api.CrowbarApi;
 import me.qiooip.lazarus.modules.economy.api.Cancellable;
 import me.qiooip.lazarus.modules.economy.api.SignShopMessage;
 import org.bukkit.Bukkit;
@@ -175,7 +175,7 @@ class LegacySignShopAdaptersTest {
     @Test
     void itemsCrowbarDelegatesToLazarusCrowbarHandler() throws ReflectiveOperationException {
         Lazarus plugin = mock(Lazarus.class);
-        CrowbarHandler crowbarHandler = mock(CrowbarHandler.class);
+        CrowbarApi crowbarHandler = mock(CrowbarApi.class);
         ItemStack crowbar = mock(ItemStack.class);
         when(plugin.getCrowbarHandler()).thenReturn(crowbarHandler);
         when(crowbarHandler.getNewCrowbar()).thenReturn(crowbar);

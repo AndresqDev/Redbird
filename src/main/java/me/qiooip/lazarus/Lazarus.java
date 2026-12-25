@@ -58,6 +58,11 @@ import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltRandom;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltSotw;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltStatistics;
+import me.qiooip.lazarus.compat.lazarus.LegacyCrowbarClaims;
+import me.qiooip.lazarus.compat.lazarus.LegacyCrowbarItems;
+import me.qiooip.lazarus.compat.lazarus.LegacyCrowbarMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyCrowbarServer;
+import me.qiooip.lazarus.compat.lazarus.LegacyCrowbarSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyStattrakClock;
 import me.qiooip.lazarus.compat.lazarus.LegacyStattrakDateFormatter;
 import me.qiooip.lazarus.compat.lazarus.LegacyStattrakSettings;
@@ -271,6 +276,8 @@ import me.qiooip.lazarus.modules.stats.StatsModule;
 import me.qiooip.lazarus.modules.logout.LogoutModule;
 import me.qiooip.lazarus.modules.autosmelt.AutoSmeltModule;
 import me.qiooip.lazarus.modules.autosmelt.api.AutoSmeltApi;
+import me.qiooip.lazarus.modules.crowbar.CrowbarModule;
+import me.qiooip.lazarus.modules.crowbar.api.CrowbarApi;
 import me.qiooip.lazarus.modules.stattrak.StattrakModule;
 import me.qiooip.lazarus.modules.headdrop.HeadDropModule;
 import me.qiooip.lazarus.modules.rankrevive.RankReviveModule;
@@ -329,7 +336,6 @@ import me.qiooip.lazarus.modules.mountain.api.MountainApi;
 import me.qiooip.lazarus.modules.mountain.storage.JsonMountainRepository;
 import me.qiooip.lazarus.glass.GlassManager;
 import me.qiooip.lazarus.handlers.SpawnTeleportHandler;
-import me.qiooip.lazarus.handlers.block.CrowbarHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
 import me.qiooip.lazarus.handlers.kitmap.KillstreakHandler;
@@ -469,6 +475,7 @@ public class Lazarus extends JavaPlugin {
     private RankReviveModule rankReviveModule;
     private HeadDropModule headDropModule;
     private StattrakModule stattrakModule;
+    private CrowbarModule crowbarModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -498,7 +505,7 @@ public class Lazarus extends JavaPlugin {
     private BottleApi bottleHandler;
     private BottleModule bottleModule;
     private CombatLoggerHandler combatLoggerHandler;
-    private CrowbarHandler crowbarHandler;
+    private CrowbarApi crowbarHandler;
     private DeathMessageHandler deathMessageHandler;
     private EndPortalHandler endPortalHandler;
     private EotwHandler eotwHandler;
@@ -652,6 +659,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("rankrevive");
         this.core.stop("headdrop");
         this.core.stop("stattrak");
+        this.core.stop("crowbar");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -839,6 +847,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == StattrakModule.class) {
                 this.startStattrakModule();
+                continue;
+            }
+            if(field.getType() == CrowbarModule.class) {
+                this.startCrowbarModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1195,6 +1207,22 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.autoSmeltModule = module;
         this.autoSmeltHandler = module;
+    }
+
+    private void startCrowbarModule() {
+        CrowbarModule module = new CrowbarModule(
+            new LegacyCrowbarSettings(),
+            new LegacyCrowbarItems(),
+            new LegacyCrowbarMessages(),
+            new LegacyCrowbarClaims(),
+            new LegacyCrowbarServer(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.crowbarModule = module;
+        this.crowbarHandler = module;
     }
 
     private void startStattrakModule() {
