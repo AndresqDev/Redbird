@@ -93,6 +93,8 @@ import me.qiooip.lazarus.compat.lazarus.LegacyKitmapScheduler;
 import me.qiooip.lazarus.compat.lazarus.LegacyKitmapSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyKitmapTimers;
 import me.qiooip.lazarus.compat.lazarus.LegacyKitmapWorlds;
+import me.qiooip.lazarus.compat.lazarus.LegacyPortalClaims;
+import me.qiooip.lazarus.compat.lazarus.LegacyPortalSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyPotionLimiterMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyPotionLimiterPotions;
 import me.qiooip.lazarus.compat.lazarus.LegacyPotionLimiterScheduler;
@@ -401,6 +403,7 @@ import me.qiooip.lazarus.modules.loot.storage.JsonLootRepository;
 import me.qiooip.lazarus.modules.reboot.RebootModule;
 import me.qiooip.lazarus.modules.reboot.api.RebootApi;
 import me.qiooip.lazarus.modules.kitmap.KitmapModule;
+import me.qiooip.lazarus.modules.portal.PortalModule;
 import me.qiooip.lazarus.modules.potionlimiter.PotionLimiterModule;
 import me.qiooip.lazarus.modules.profiles.ProfilesModule;
 import me.qiooip.lazarus.modules.profiles.api.ProfilesApi;
@@ -519,6 +522,7 @@ public class Lazarus extends JavaPlugin {
     private EndPortalModule endPortalModule;
     private RebootModule rebootModule;
     private PotionLimiterModule potionLimiterModule;
+    private PortalModule portalModule;
     private HandlerManager handlerManager;
     private KitmapModule kitmapModule;
     private LeaderboardApi leaderboardHandler;
@@ -707,6 +711,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("endportal");
         this.core.stop("reboot");
         this.core.stop("potionlimiter");
+        this.core.stop("portal");
         this.core.stop("kitmap");
         this.core.stop("filter");
         this.core.stop("foundore");
@@ -923,6 +928,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == PotionLimiterModule.class) {
                 this.startPotionLimiterModule();
+                continue;
+            }
+            if(field.getType() == PortalModule.class) {
+                this.startPortalModule();
                 continue;
             }
             if(field.getType() == KitmapModule.class) {
@@ -1299,6 +1308,17 @@ public class Lazarus extends JavaPlugin {
         this.core.register(module);
         this.core.start();
         this.kitmapModule = module;
+    }
+
+    private void startPortalModule() {
+        PortalModule module = new PortalModule(
+            new LegacyPortalSettings(),
+            new LegacyPortalClaims(),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.portalModule = module;
     }
 
     private void startPotionLimiterModule() {

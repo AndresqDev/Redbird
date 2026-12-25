@@ -71,7 +71,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit|portal>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -108,6 +108,10 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("holo")) {
             handleHolograms(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("portal")) {
+            handlePortal(sender, args);
             return true;
         }
         if (args[0].equalsIgnoreCase("staffstate")) {
@@ -1629,6 +1633,53 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             return;
         }
         sender.sendMessage("dragonhit target=" + target.getType().name());
+    }
+
+    private void handlePortal(CommandSender sender, String[] args) {
+        if (args.length < 9) {
+            sender.sendMessage("Usage: /rbh portal <player> <cause> <fromX> <fromY> <fromZ> <toX> <toY> <toZ>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        org.bukkit.event.player.PlayerTeleportEvent.TeleportCause cause;
+        try {
+            cause = org.bukkit.event.player.PlayerTeleportEvent.TeleportCause
+                .valueOf(args[2].toUpperCase(java.util.Locale.ROOT));
+        } catch (IllegalArgumentException error) {
+            sender.sendMessage("Invalid cause: " + args[2]);
+            return;
+        }
+        int[] from = new int[3];
+        int[] to = new int[3];
+        try {
+            from[0] = Integer.parseInt(args[3]);
+            from[1] = Integer.parseInt(args[4]);
+            from[2] = Integer.parseInt(args[5]);
+            to[0] = Integer.parseInt(args[6]);
+            to[1] = Integer.parseInt(args[7]);
+            to[2] = Integer.parseInt(args[8]);
+        } catch (NumberFormatException error) {
+            sender.sendMessage("Invalid coordinates");
+            return;
+        }
+        World world = Bukkit.getWorld("world");
+        if (world == null) {
+            sender.sendMessage("World not found: world");
+            return;
+        }
+        Location fromLocation = new Location(world, from[0], from[1], from[2]);
+        Location toLocation = new Location(world, to[0], to[1], to[2]);
+        org.bukkit.event.player.PlayerPortalEvent event =
+            new org.bukkit.event.player.PlayerPortalEvent(player, fromLocation, toLocation,
+                null, cause);
+        Bukkit.getPluginManager().callEvent(event);
+        sender.sendMessage("portal player=" + player.getName() + " cause=" + cause.name()
+            + " cancelled=" + event.isCancelled() + " travelAgent=" + event.useTravelAgent()
+            + " to=" + describeLocation(event.getTo()));
     }
 
     private void handleHolograms(CommandSender sender, String[] args) {
