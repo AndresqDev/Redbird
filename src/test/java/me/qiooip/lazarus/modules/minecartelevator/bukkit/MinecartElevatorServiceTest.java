@@ -55,7 +55,9 @@ class MinecartElevatorServiceTest {
         this.service = new MinecartElevatorService(this.settings, this.claims, this.timers,
             this.messages, this.scheduler, this.listeners);
         this.player = mock(Player.class);
-        when(this.player.getLocation()).thenReturn(mock(Location.class));
+        Location playerLocation = mock(Location.class);
+        when(playerLocation.getDirection()).thenReturn(new org.bukkit.util.Vector(0, 0, 0));
+        when(this.player.getLocation()).thenReturn(playerLocation);
     }
 
     @Test
