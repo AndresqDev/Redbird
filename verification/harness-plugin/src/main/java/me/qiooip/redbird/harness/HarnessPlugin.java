@@ -13,6 +13,7 @@ import org.bukkit.block.Sign;
 import org.bukkit.block.Skull;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.command.ConsoleCommandSender;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
@@ -47,6 +48,7 @@ import org.bukkit.permissions.PermissionAttachment;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Proxy;
 import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -71,7 +73,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit|portal|spawn|entitycount|vehicle|stack|living|killliving|rankannounce|eotw>");
+            sender.sendMessage("Usage: /rbh <perm|run|console|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit|portal|spawn|entitycount|vehicle|stack|living|killliving|rankannounce|eotw>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -84,6 +86,10 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("run")) {
             handleRun(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("console")) {
+            handleConsole(sender, args);
             return true;
         }
         if (args[0].equalsIgnoreCase("inventory")) {
@@ -340,6 +346,51 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         String commandLine = String.join(" ", Arrays.copyOfRange(args, 2, args.length));
         boolean handled = Bukkit.dispatchCommand(player, commandLine);
         sender.sendMessage("dispatch " + player.getName() + " /" + commandLine + " handled=" + handled);
+    }
+
+    private void handleConsole(CommandSender sender, String[] args) {
+        if (args.length < 2) {
+            sender.sendMessage("Usage: /rbh console <command...>");
+            return;
+        }
+        String commandLine = String.join(" ", Arrays.copyOfRange(args, 1, args.length));
+        List<String> messages = new ArrayList<>();
+        ConsoleCommandSender console = (ConsoleCommandSender) Proxy.newProxyInstance(
+            ConsoleCommandSender.class.getClassLoader(),
+            new Class<?>[] { ConsoleCommandSender.class },
+            (proxy, method, methodArgs) -> {
+                String name = method.getName();
+                if (name.equals("sendMessage")) {
+                    if (methodArgs != null && methodArgs.length == 1) {
+                        Object value = methodArgs[0];
+                        if (value instanceof String) {
+                            messages.add((String) value);
+                        } else if (value instanceof String[]) {
+                            Collections.addAll(messages, (String[]) value);
+                        }
+                    }
+                    return null;
+                }
+                if (name.equals("getName")) return "Console";
+                if (name.equals("getServer")) return Bukkit.getServer();
+                if (name.equals("hasPermission") || name.equals("isPermissionSet")
+                    || name.equals("isOp")) {
+                    return true;
+                }
+                if (name.equals("getEffectivePermissions")) return Collections.emptySet();
+                if (name.equals("getUniqueId")) return new UUID(0L, 0L);
+                if (name.equals("toString")) return "HarnessConsole";
+                if (name.equals("hashCode")) return System.identityHashCode(proxy);
+                if (name.equals("equals")) return proxy == methodArgs[0];
+                Class<?> returnType = method.getReturnType();
+                if (returnType == boolean.class) return false;
+                if (returnType == int.class) return 0;
+                return null;
+            });
+        Bukkit.dispatchCommand(console, commandLine);
+        for (String message : messages) {
+            sender.sendMessage(message);
+        }
     }
 
     private void handleInventory(CommandSender sender, String[] args) {
