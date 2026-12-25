@@ -1,0 +1,36 @@
+# ADR 0040: corte de GoldenApple
+
+- Estado: aceptada, verificada en servidor real
+- Fecha: 2026-12-25
+
+## Contexto
+
+`GoldenAppleHandler` (en `handlers/timer`, registrado por `HandlerManager`) escuchaba `PlayerItemConsumeEvent` con `ignoreCancelled = true` y prioridad normal. Si el ítem no era `Material.GOLDEN_APPLE` retornaba; para durabilidad `0` usaba `AppleTimer` y para `1` `GAppleTimer`: si el temporizador estaba activo cancelaba el evento, enviaba `PREFIX + NORMAL/ENCHANTED_APPLE_COOLDOWN_DENY` reemplazando `<time>` por `getDynamicTimeLeft` y llamaba `player.updateInventory()`; si no estaba activo y la configuración `NORMAL/ENCHANTED_GOLDEN_APPLE_COOLDOWN` era distinta de `0`, activaba el temporizador y enviaba `PREFIX + NORMAL/ENCHANTED_APPLE_COOLDOWN_STARTED` con `StringUtils.formatTime(Config.*_COOLDOWN, SECONDS_TO_MINUTES/SECONDS_TO_HOURS)`. Otras durabilidades se ignoraban. `GoldenAppleCommand` extendía `BaseCommand("goldenapple", ["gapple"], "lazarus.goldenapple", true)`: `BaseCommand` rechazaba `ConsoleCommandSender` antes del permiso y permiso ausente; el comando hacía `(Player) sender`, si ninguno de los dos temporizadores estaba activo enviaba `GOLDEN_APPLE_NO_COOLDOWNS`, si `AppleTimer` estaba activo enviaba `NORMAL_APPLE_COMMAND_MESSAGE` con `getTimeLeft`, y si `GAppleTimer` estaba activo enviaba `ENCHANTED_APPLE_COMMAND_MESSAGE` con `getDynamicTimeLeft`; ignoraba argumentos extra. Su tabulación heredaba el completado de jugadores de `Command.tabComplete`, filtrado por el permiso del comando en el servidor. `CommandManager` registraba el comando y `HandlerManager` el handler; los temporizadores `AppleTimer` y `GAppleTimer` (persistencia y scoreboard) no cambian.
+
+## Decisión
+
+- `modules/goldenapple` contiene `GoldenAppleSettings`, `GoldenAppleFormatter`, `GoldenAppleMessage`/`GoldenAppleMessages`, `GoldenAppleTimers` y `GoldenAppleServer`; `GoldenAppleService` (implementa `Listener`); `GoldenAppleCommandHandler`/`GoldenAppleTabCompletion`; y `GoldenAppleModule`.
+- `GoldenAppleService` conserva la anotación `ignoreCancelled = true` y prioridad normal, el orden tipo -> durabilidad -> temporizador/activo, la cancelación antes del mensaje de denegación, `updateInventory()` sólo en denegación, las lecturas de configuración antes de activar y al formatear, los mensajes de inicio/denegación y el registro/desregistro único del listener con tolerancia a fallos.
+- `GoldenAppleCommandHandler` reproduce las comprobaciones de `BaseCommand` (consola antes de permiso; permiso antes de castear; emisor no consola con permiso alcanza `(Player)`), el orden de consultas a temporizadores, los mensajes con `normalTimeLeft`/`enchantedDynamicTimeLeft`, el alias `gapple`, los argumentos ignorados y el tab completion con filtro de permiso y completado de jugadores en línea.
+- Adaptadores: `LegacyGoldenAppleSettings` lee en vivo `Config.NORMAL_GOLDEN_APPLE_COOLDOWN` y `Config.ENCHANTED_GOLDEN_APPLE_COOLDOWN`; `LegacyGoldenAppleFormatter` usa `StringUtils.formatTime(..., SECONDS_TO_MINUTES/SECONDS_TO_HOURS)`; `LegacyGoldenAppleMessages` lee `Language.PREFIX` y los campos `GOLDEN_APPLE_*`, `*_APPLE_*`, `COMMANDS_NO_PERMISSION` y `COMMANDS_FOR_PLAYERS_ONLY`; `LegacyGoldenAppleTimers` resuelve `TimerManager.getInstance().getAppleTimer()/getGAppleTimer()` en cada operación y delega `isActive`, `activate`, `getTimeLeft` y `getDynamicTimeLeft`; `LegacyGoldenAppleServer` devuelve `new ArrayList<>(Bukkit.getOnlinePlayers())`.
+- `GoldenAppleModule` arranca el servicio y registra `goldenapple` con alias `gapple` mediante `CommandRegistrar`; `stop()` desregistra el listener sin tocar los temporizadores (los gestiona `TimerManager`). `Lazarus` declara `goldenAppleModule` tras `expAmplifierModule` y antes de `handlerManager`, lo construye en `startGoldenAppleModule()` y detiene `core.stop("goldenapple")` tras `expamplifier`. Se eliminan `GoldenAppleHandler` de `HandlerManager` y `GoldenAppleCommand` de `CommandManager`, y se borran las clases legadas.
+- El arnés añade `rbh consume <jugador> <material> [data]` para disparar `PlayerItemConsumeEvent` con un `ItemStack` real; se usa en los escenarios. El normalizador de trazas añade patrones específicos para las duraciones dinámicas de denegación (`golden apple`/`super golden apple` `cooldown for:`) y de los mensajes de `/goldenapple`/`/gapple` (`Normal/Enchanted golden apple cooldown: <time>`), sin normalizar los mensajes de inicio que usan la duración fija de configuración (`Starting cooldown at ...`).
+
+## Rarezas preservadas
+
+- La denegación sólo se produce con el temporizador correspondiente activo y durabilidad `0` (normal) o `1` (encantada); durabilidades distintas y otros materiales se ignoran sin cancelar. Un cooldown configurado en `0` no activa temporizador ni envía mensaje de inicio.
+- Los mensajes de inicio formatean el valor crudo de configuración en segundos como `MM:SS` (normal) o `HH:MM:SS` (encantada), p. ej. `120 -> 02:00` y `7200 -> 02:00:00`; el valor se lee dos veces en el legado (condición y formato) y el adaptador conserva la lectura en vivo. La denegación usa `getDynamicTimeLeft` y el comando normal `getTimeLeft` (formato `MILLIS_TO_MINUTES` de `AppleTimer`), mientras el comando encantado usa `getDynamicTimeLeft`.
+- `/goldenapple` y `/gapple` ignoran argumentos extra; consola recibe `COMMANDS_FOR_PLAYERS_ONLY` antes de permiso; un emisor no consola ni jugador con permiso alcanza el cast `(Player)` (RCON) como en el legado; sin permiso responde `COMMANDS_NO_PERMISSION`. La tabulación vacía sin permiso y completa jugadores visibles ordenados alfabéticamente sin distinguir mayúsculas tras el grant, usando el último argumento como prefijo.
+- `AppleTimer` y `GAppleTimer` no se modifican; siguen gestionando persistencia, scoreboard, Lunar y mensajes de expiración.
+
+## Verificación
+
+- `mvn test` en la VPS: **1345/1345** pruebas verdes (29 nuevas de GoldenApple sobre las 1316 previas).
+- JAR de Redbird probado: `sha256 9271ebe2c6da789c7a07f3e3737cc157c9114d05c69ac09c5ee1d8e6bb62e948`.
+- Suite `goldenapple` (2 escenarios): dorados del legado 4/4 GOLDEN en 39,6 s (Paper 19,6 s, Spigot 19,9 s), con trazas idénticas entre servidores (`cross-server-diffs: []`).
+- Control legado en la VPS: 4/4 PASS en 64,8 s (Paper 44,5 s por reintento de arranque RCON de Paper, Spigot 20,3 s).
+- Redbird en la VPS: 4/4 PASS en 40,7 s (Paper 20,2 s, Spigot 20,5 s), sin diferencias frente a los dorados. Los escenarios confirman `Starting cooldown at 02:00`/`02:00:00`, denegaciones con `<duration>` normalizado, cancelación de consumo, ítems/durabilidades ignorados, permisos, tabulación, alias y ambos mensajes de comando; el normalizador sólo sustituye las duraciones dinámicas y conserva las de inicio fijas.
+
+## Límites conocidos
+
+- Los escenarios reales cubren activación/denegación normal y encantada con `updateInventory`, cancelación del consumo, ítems/durabilidades ignorados, permisos, tabulación denegada/concedida, alias, mensajes de comando con ambos temporizadores y configuración en `0`; la consola/RCON, el orden de formateo y valores límite, las lecturas en vivo de adaptadores y las anotaciones se cubren en unitarias. No se prueba el mensaje de expiración asíncrono ni la persistencia de temporizadores, que pertenecen a `TimerManager` sin cambios.

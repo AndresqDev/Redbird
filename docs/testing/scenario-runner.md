@@ -25,10 +25,10 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
 | `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
 | `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
-| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js`, `freeze/scenarios.js`, `staffchat/scenarios.js`, `chatcontrol/scenarios.js`, `blockedcommands/scenarios.js`, `filter/scenarios.js`, `messaging/scenarios.js`, `settings/scenarios.js`, `foundore/scenarios.js`, `bottle/scenarios.js`, `inventory/scenarios.js`, `border/scenarios.js`, `logout/scenarios.js`, `disabledblocks/scenarios.js`, `disenchant/scenarios.js`, `expamplifier/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border, Logout, DisabledBlocks, Disenchant y ExpAmplifier. |
-| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2, Freeze 2×2, StaffChat 2×2, ChatControl 2×2, BlockedCommands 2×2, Filter 2×2, Messaging 2×2, Settings 2×2, FoundOre 2×2, Bottle 2×2, Inventory 2×2, Border 2×2, Logout 2×2, DisabledBlocks 2×2, Disenchant 2×2, ExpAmplifier 2×2). |
+| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js`, `freeze/scenarios.js`, `staffchat/scenarios.js`, `chatcontrol/scenarios.js`, `blockedcommands/scenarios.js`, `filter/scenarios.js`, `messaging/scenarios.js`, `settings/scenarios.js`, `foundore/scenarios.js`, `bottle/scenarios.js`, `inventory/scenarios.js`, `border/scenarios.js`, `logout/scenarios.js`, `disabledblocks/scenarios.js`, `disenchant/scenarios.js`, `expamplifier/scenarios.js`, `goldenapple/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border, Logout, DisabledBlocks, Disenchant, ExpAmplifier y GoldenApple. |
+| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2, Freeze 2×2, StaffChat 2×2, ChatControl 2×2, BlockedCommands 2×2, Filter 2×2, Messaging 2×2, Settings 2×2, FoundOre 2×2, Bottle 2×2, Inventory 2×2, Border 2×2, Logout 2×2, DisabledBlocks 2×2, Disenchant 2×2, ExpAmplifier 2×2, GoldenApple 2×2). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
-| `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `armor`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `click`, `hold`, `place` (con modo opcional `placed` para fijar el tipo del bloque antes del evento), `interact` (con modo opcional `left` para `LEFT_CLICK_BLOCK`), `breakexp`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `attack`, `block`, `setblock`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
+| `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `armor`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `click`, `hold`, `place` (con modo opcional `placed` para fijar el tipo del bloque antes del evento), `interact` (con modo opcional `left` para `LEFT_CLICK_BLOCK`), `breakexp`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `consume`, `attack`, `block`, `setblock`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
 Flujo de `runner.js`:
 
@@ -99,7 +99,7 @@ Existe un único normalizador explícito en `verification/scenarios/lib/normaliz
   -> $1<duration>
 ```
 
-- **Qué normaliza**: solo el sufijo de duración restante en el mensaje `KITS.EXCEPTION.COOLDOWN` (`You cannot use kit <kit> for: <time>`), conservando el prefijo, el nombre del kit y los códigos de color. Ejemplo: `§eYou cannot use kit §r§cSlowKit §r§efor: §r§c59 minutes 59 seconds` pasa a `§eYou cannot use kit §r§cSlowKit §r§efor: §r§c<duration>` y `You cannot use kit SlowKit for: <duration>`.
+- **Qué normaliza**: el sufijo de duración restante en el mensaje `KITS.EXCEPTION.COOLDOWN` (`You cannot use kit <kit> for: <time>`), las duraciones dinámicas de denegación de manzana (`You are on golden apple cooldown for: <time>` / `You are on super golden apple cooldown for: <time>`) y de los mensajes de comando `/goldenapple`/`/gapple` (`Normal golden apple cooldown: <time>` / `Enchanted golden apple cooldown: <time>`), conservando prefijos, colores y el resto del texto. Los mensajes de inicio de cooldown (`Starting cooldown at ...`) usan valores fijos de configuración y no se normalizan.
 - **Por qué es necesario**: el legado calcula `<time>` con `DurationFormatUtils.formatDurationWords(availableAt - System.currentTimeMillis(), true, true)`. Aunque el kit `SlowKit` tenga demora fija de 3600 s, el tiempo restante real varía con milisegundos/segundos transcurridos entre el uso y el mensaje y puede cruzar de `59 minutes 59 seconds` a `59 minutes 58 seconds` o `1 hour` según la carga del host. Sin este normalizador la traza sería flaky.
 - **Qué no se normaliza**: los mensajes de `/kit delay` imprimen duraciones derivadas de un valor de entrada fijo (`0 seconds`, `1 second`, `59 minutes 59 seconds`, `1 hour`, `30 minutes`, `1 day`, `1 hour 30 minutes`, `-1 seconds`, etc.) y se comparan literalmente. Tampoco se normalizan nombres de kits, colores, orden de listas, contenidos de inventarios, respuestas RCON ni diferencias entre servidores. Cualquier diferencia semántica restante debe fallar.
 
@@ -1270,6 +1270,33 @@ node verification/scenarios/runner.js --suite expamplifier \
   --server all --scenario all --startup-timeout-ms 20000
 
 node verification/scenarios/runner.js --suite expamplifier \
+  --plugin-jar target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `goldenapple`
+
+La suite `verification/scenarios/goldenapple/scenarios.js` contiene 2 escenarios centrados en `GoldenAppleHandler`/`GoldenAppleService`, `/goldenapple`/`/gapple` y los temporizadores de manzanas. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false`, `VANISH.VANISH_ON_JOIN_ENABLED: false`, `PVP_PROTECTION.DURATION: 0` y `DEATHBAN.ENABLED: false`.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `goldenapple-consume-cooldowns-deny-and-command` | Consumo normal/encantado, denegación, ítems ignorados y comando con alias y tabulación | Admin (op), Player; `GOLDEN_APPLE.NORMAL.COOLDOWN: 120` y `ENCHANTED.COOLDOWN: 7200`; `rbh consume` normal inicia con `02:00`, segundo consumo cancela con mensaje de denegación normalizado; encantada inicia con `02:00:00`, segundo consumo cancela con denegación normalizada; `APPLE` y `GOLDEN_APPLE` data 2 ignorados; `/goldenapple` sin permiso, tabulación vacía, grant de `lazarus.goldenapple`, tabulación del prefijo, `/goldenapple extra` y `/gapple` muestran ambos mensajes normalizados, Admin op sin cooldowns. |
+| `goldenapple-zero-cooldowns-permissions-and-tab` | Configuración en cero, permisos, alias y tabulación | Admin (op), Player; cooldowns `0/0`; denegación de `/goldenapple`, tabulación vacía, grant, tabulación con ambos jugadores, `/goldenapple` sin cooldowns, consumos normal/encantado sin activar temporizador ni mensaje, `/gapple` y Admin sin cooldowns. |
+
+Notas de la suite `goldenapple`:
+
+- **Arnés y motor**: se añade `rbh consume <jugador> <material> [data]` que dispara un `PlayerItemConsumeEvent` real con `ItemStack` del material/data indicados. Se reutilizan `rbh perm` y `tab`. El normalizador añade duraciones dinámicas específicas para las denegaciones de manzana y los mensajes de comando; los mensajes de inicio conservan la duración fija de configuración.
+- **Resultados VPS y formato confirmado**: pendiente de la pasada en curso.
+- **Estado de dorados**: pendiente de cierre en la VPS. Comandos:
+
+```bash
+node verification/scenarios/runner.js --suite goldenapple --list
+
+node verification/scenarios/runner.js --suite goldenapple \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite goldenapple \
   --plugin-jar target/Lazarus.jar \
   --server all --scenario all --startup-timeout-ms 20000
 ```
