@@ -71,7 +71,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit|portal|spawn|entitycount|vehicle|stack|living|killliving>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit|portal|spawn|entitycount|vehicle|stack|living|killliving|rankannounce>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -136,6 +136,10 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("killliving")) {
             handleKillLiving(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("rankannounce")) {
+            handleRankAnnounce(sender);
             return true;
         }
         if (args[0].equalsIgnoreCase("staffstate")) {
@@ -1730,6 +1734,41 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         sender.sendMessage("entitycount player=" + player.getName() + " type=" + type.name()
             + " count=" + count);
+    }
+
+    private void handleRankAnnounce(CommandSender sender) {
+        try {
+            Object plugin = Class.forName("me.qiooip.lazarus.Lazarus")
+                .getMethod("getInstance").invoke(null);
+            try {
+                Class<?> legacyClass = Class.forName(
+                    "me.qiooip.lazarus.handlers.rank.RankAnnouncerHandler");
+                Object manager = getField(plugin, "handlerManager");
+                Object handler = manager.getClass().getMethod("getHandler", Class.class)
+                    .invoke(manager, legacyClass);
+                if (handler != null) {
+                    java.lang.reflect.Method method = handler.getClass()
+                        .getDeclaredMethod("sendRankAnnouncementMessage");
+                    method.setAccessible(true);
+                    method.invoke(handler);
+                    sender.sendMessage("rankannounce active=true result=sent");
+                } else {
+                    sender.sendMessage("rankannounce active=false result=skipped");
+                }
+                return;
+            } catch(ClassNotFoundException legacyMissing) {
+                Object module = getField(plugin, "rankAnnouncerModule");
+                boolean active = (Boolean) module.getClass().getMethod("isActive")
+                    .invoke(module);
+                if (active) {
+                    module.getClass().getMethod("announceNow").invoke(module);
+                }
+                sender.sendMessage("rankannounce active=" + active
+                    + " result=" + (active ? "sent" : "skipped"));
+            }
+        } catch(Exception error) {
+            sender.sendMessage("rankannounce error=" + error.getClass().getSimpleName());
+        }
     }
 
     private void handleStack(CommandSender sender, String[] args) {

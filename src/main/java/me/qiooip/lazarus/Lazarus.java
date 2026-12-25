@@ -193,6 +193,11 @@ import me.qiooip.lazarus.compat.lazarus.LegacyMinecartElevatorTimers;
 import me.qiooip.lazarus.compat.lazarus.LegacyMobStackLoggers;
 import me.qiooip.lazarus.compat.lazarus.LegacyMobStackSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyMobStackWorlds;
+import me.qiooip.lazarus.compat.lazarus.LegacyRankAnnouncements;
+import me.qiooip.lazarus.compat.lazarus.LegacyRankAnnouncerMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyRankAnnouncerPlayers;
+import me.qiooip.lazarus.compat.lazarus.LegacyRankAnnouncerScheduler;
+import me.qiooip.lazarus.compat.lazarus.LegacyRankAnnouncerSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyFilterMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyBlockedCommandsMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyBlockedCommandsSettings;
@@ -361,6 +366,7 @@ import me.qiooip.lazarus.modules.endportal.EndPortalModule;
 import me.qiooip.lazarus.modules.entitylimiter.EntityLimiterModule;
 import me.qiooip.lazarus.modules.minecartelevator.MinecartElevatorModule;
 import me.qiooip.lazarus.modules.mobstack.MobStackModule;
+import me.qiooip.lazarus.modules.rankannouncer.RankAnnouncerModule;
 import me.qiooip.lazarus.modules.filter.FilterModule;
 import me.qiooip.lazarus.modules.filter.api.FilterApi;
 import me.qiooip.lazarus.modules.blockedcommands.BlockedCommandsModule;
@@ -541,6 +547,7 @@ public class Lazarus extends JavaPlugin {
     private HandlerManager handlerManager;
     private KitmapModule kitmapModule;
     private MobStackModule mobStackModule;
+    private RankAnnouncerModule rankAnnouncerModule;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
     private HologramApi hologramManager;
@@ -732,6 +739,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("minecartelevator");
         this.core.stop("kitmap");
         this.core.stop("mobstack");
+        this.core.stop("rankannouncer");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -967,6 +975,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == MobStackModule.class) {
                 this.startMobStackModule();
+                continue;
+            }
+            if(field.getType() == RankAnnouncerModule.class) {
+                this.startRankAnnouncerModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1323,6 +1335,19 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.autoSmeltModule = module;
         this.autoSmeltHandler = module;
+    }
+
+    private void startRankAnnouncerModule() {
+        RankAnnouncerModule module = new RankAnnouncerModule(
+            new LegacyRankAnnouncerSettings(),
+            new LegacyRankAnnouncements(),
+            new LegacyRankAnnouncerScheduler(),
+            new LegacyRankAnnouncerPlayers(),
+            new LegacyRankAnnouncerMessages());
+
+        this.core.register(module);
+        this.core.start();
+        this.rankAnnouncerModule = module;
     }
 
     private void startMobStackModule() {

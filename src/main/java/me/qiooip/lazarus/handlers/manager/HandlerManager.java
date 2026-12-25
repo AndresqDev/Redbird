@@ -8,7 +8,6 @@ import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
 import me.qiooip.lazarus.handlers.limiter.EnchantLimiterHandler;
 import me.qiooip.lazarus.handlers.logger.CombatLoggerHandler;
-import me.qiooip.lazarus.handlers.rank.RankAnnouncerHandler;
 import me.qiooip.lazarus.handlers.timer.EnderPearlHandler;
 import me.qiooip.lazarus.handlers.timer.EotwHandler;
 import me.qiooip.lazarus.handlers.timer.PvpProtHandler;
@@ -38,7 +37,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new SotwHandler());
         this.handlers.add(new SubclaimHandler());
 
-        if(Config.ONLINE_RANK_ANNOUNCER_ENABLED) this.handlers.add(new RankAnnouncerHandler());
 
         this.handlers.stream().filter(handler -> handler instanceof Listener).forEach(handler ->
             Bukkit.getPluginManager().registerEvents((Listener) handler, Lazarus.getInstance()));
