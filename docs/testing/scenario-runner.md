@@ -25,8 +25,8 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
 | `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
 | `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
-| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js`, `freeze/scenarios.js`, `staffchat/scenarios.js`, `chatcontrol/scenarios.js`, `blockedcommands/scenarios.js`, `filter/scenarios.js`, `messaging/scenarios.js`, `settings/scenarios.js`, `foundore/scenarios.js`, `bottle/scenarios.js`, `inventory/scenarios.js`, `border/scenarios.js`, `logout/scenarios.js`, `disabledblocks/scenarios.js`, `disenchant/scenarios.js`, `expamplifier/scenarios.js`, `goldenapple/scenarios.js`, `netherportaltrap/scenarios.js`, `recipes/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border, Logout, DisabledBlocks, Disenchant, ExpAmplifier, GoldenApple, NetherPortalTrap y Recipes. |
-| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2, Freeze 2×2, StaffChat 2×2, ChatControl 2×2, BlockedCommands 2×2, Filter 2×2, Messaging 2×2, Settings 2×2, FoundOre 2×2, Bottle 2×2, Inventory 2×2, Border 2×2, Logout 2×2, DisabledBlocks 2×2, Disenchant 2×2, ExpAmplifier 2×2, GoldenApple 2×2, NetherPortalTrap 2×2, Recipes 2×2). |
+| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js`, `freeze/scenarios.js`, `staffchat/scenarios.js`, `chatcontrol/scenarios.js`, `blockedcommands/scenarios.js`, `filter/scenarios.js`, `messaging/scenarios.js`, `settings/scenarios.js`, `foundore/scenarios.js`, `bottle/scenarios.js`, `inventory/scenarios.js`, `border/scenarios.js`, `logout/scenarios.js`, `disabledblocks/scenarios.js`, `disenchant/scenarios.js`, `expamplifier/scenarios.js`, `goldenapple/scenarios.js`, `netherportaltrap/scenarios.js`, `recipes/scenarios.js`, `cobwebremover/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border, Logout, DisabledBlocks, Disenchant, ExpAmplifier, GoldenApple, NetherPortalTrap, Recipes y CobwebRemover. |
+| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2, Freeze 2×2, StaffChat 2×2, ChatControl 2×2, BlockedCommands 2×2, Filter 2×2, Messaging 2×2, Settings 2×2, FoundOre 2×2, Bottle 2×2, Inventory 2×2, Border 2×2, Logout 2×2, DisabledBlocks 2×2, Disenchant 2×2, ExpAmplifier 2×2, GoldenApple 2×2, NetherPortalTrap 2×2, Recipes 2×2, CobwebRemover 2×2). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
 | `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `armor`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `click`, `hold`, `place` (con modo opcional `placed` para fijar el tipo del bloque antes del evento), `interact` (con modo opcional `left` para `LEFT_CLICK_BLOCK`), `breakexp`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `consume`, `attack`, `block`, `setblock` (con modo opcional `raw`), `recipes`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
@@ -1351,6 +1351,33 @@ node verification/scenarios/runner.js --suite recipes \
   --server all --scenario all --startup-timeout-ms 20000
 
 node verification/scenarios/runner.js --suite recipes \
+  --plugin-jar target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `cobwebremover`
+
+La suite `verification/scenarios/cobwebremover/scenarios.js` contiene 2 escenarios centrados en `CobwebRemoveHandler`/`CobwebRemoverService`, la expiración de telarañas y la cancelación al romper. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false`, `VANISH.VANISH_ON_JOIN_ENABLED: false`, `PVP_PROTECTION.DURATION: 0` y `DEATHBAN.ENABLED: false`.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `cobwebremover-removes-expired-web-and-break-cancels` | Expiración de telaraña y cancelación al romper/reemplazar | Admin (op); `COBWEB_REMOVER.REMOVE_AFTER: 1`; `rbh place ... WEB placed` en 1100 y 1101, consultas `WEB`, rotura de 1101, colocación de `STONE` en 1101, espera de 2500 ms y consultas: 1100 pasa a `AIR`, 1101 permanece `STONE`. |
+| `cobwebremover-disabled-at-startup-leaves-web` | Deshabilitado al arranque | Admin (op); `COBWEB_REMOVER.ENABLED: false` y `REMOVE_AFTER: 1`; `WEB` en 1102 permanece `WEB` tras 2500 ms, rotura normal a `AIR`. |
+
+Notas de la suite `cobwebremover`:
+
+- **Arnés y motor**: sin cambios en este corte; se usan `rbh place ... placed` (modo introducido en DisabledBlocks), `rbh break`, `rbh block` y `wait`. La tarea asíncrona de periodo 20 ticks puede ejecutarse hasta ~1 s después de expirar; la espera de 2500 ms cubre la ventana.
+- **Resultados VPS y formato confirmado**: pendiente de la pasada en curso.
+- **Estado de dorados**: pendiente de cierre en la VPS. Comandos:
+
+```bash
+node verification/scenarios/runner.js --suite cobwebremover --list
+
+node verification/scenarios/runner.js --suite cobwebremover \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite cobwebremover \
   --plugin-jar target/Lazarus.jar \
   --server all --scenario all --startup-timeout-ms 20000
 ```
