@@ -1,0 +1,215 @@
+{
+  "scenario": "goldenapple-zero-cooldowns-permissions-and-tab",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "GOLDEN_APPLE.ENCHANTED.COOLDOWN": 0,
+    "GOLDEN_APPLE.NORMAL.COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-goldenapple-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/goldenapple",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-player-goldenapple-denied",
+      "action": "tab",
+      "player": "Player",
+      "text": "/goldenapple ",
+      "matches": []
+    },
+    {
+      "id": "grant-player-goldenapple",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.goldenapple",
+      "output": "grant lazarus.goldenapple for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tab-player-goldenapple-granted",
+      "action": "tab",
+      "player": "Player",
+      "text": "/goldenapple ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "player-goldenapple-no-cooldowns",
+      "action": "chat",
+      "player": "Player",
+      "command": "/goldenapple",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cgolden apple §r§ecooldowns.",
+            "plain": "You have no golden apple cooldowns."
+          }
+        ]
+      }
+    },
+    {
+      "id": "consume-normal-zero-cooldown",
+      "action": "rcon",
+      "command": "rbh consume Player GOLDEN_APPLE 0",
+      "output": "consume player=Player material=GOLDEN_APPLE data=0 cancelled=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "consume-enchanted-zero-cooldown",
+      "action": "rcon",
+      "command": "rbh consume Player GOLDEN_APPLE 1",
+      "output": "consume player=Player material=GOLDEN_APPLE data=1 cancelled=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-gapple-alias-no-cooldowns",
+      "action": "chat",
+      "player": "Player",
+      "command": "/gapple",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cgolden apple §r§ecooldowns.",
+            "plain": "You have no golden apple cooldowns."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-goldenapple-no-cooldowns",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/goldenapple",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have no §r§cgolden apple §r§ecooldowns.",
+            "plain": "You have no golden apple cooldowns."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

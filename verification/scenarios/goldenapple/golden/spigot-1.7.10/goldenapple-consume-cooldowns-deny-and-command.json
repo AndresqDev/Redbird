@@ -1,0 +1,292 @@
+{
+  "scenario": "goldenapple-consume-cooldowns-deny-and-command",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "GOLDEN_APPLE.ENCHANTED.COOLDOWN": 7200,
+    "GOLDEN_APPLE.NORMAL.COOLDOWN": 120,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "consume-normal-first",
+      "action": "rcon",
+      "command": "rbh consume Player GOLDEN_APPLE 0",
+      "output": "consume player=Player material=GOLDEN_APPLE data=0 cancelled=false",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have used §r§cgolden apple§r§e. Starting cooldown at §r§b02:00§r§e.",
+            "plain": "You have used golden apple. Starting cooldown at 02:00."
+          }
+        ]
+      }
+    },
+    {
+      "id": "consume-normal-on-cooldown",
+      "action": "rcon",
+      "command": "rbh consume Player GOLDEN_APPLE 0",
+      "output": "consume player=Player material=GOLDEN_APPLE data=0 cancelled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou are on §r§cgolden apple §r§ecooldown for: §r§b<duration>§r§e.",
+            "plain": "You are on golden apple cooldown for: <duration>."
+          }
+        ]
+      }
+    },
+    {
+      "id": "consume-enchanted-first",
+      "action": "rcon",
+      "command": "rbh consume Player GOLDEN_APPLE 1",
+      "output": "consume player=Player material=GOLDEN_APPLE data=1 cancelled=false",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have used §r§csuper golden apple§r§e. Starting cooldown at §r§b02:00:00§r§e.",
+            "plain": "You have used super golden apple. Starting cooldown at 02:00:00."
+          }
+        ]
+      }
+    },
+    {
+      "id": "consume-enchanted-on-cooldown",
+      "action": "rcon",
+      "command": "rbh consume Player GOLDEN_APPLE 1",
+      "output": "consume player=Player material=GOLDEN_APPLE data=1 cancelled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou are on §r§csuper golden apple §r§ecooldown for: §r§b<duration>§r§e.",
+            "plain": "You are on super golden apple cooldown for: <duration>."
+          }
+        ]
+      }
+    },
+    {
+      "id": "consume-other-material-ignored",
+      "action": "rcon",
+      "command": "rbh consume Player APPLE 0",
+      "output": "consume player=Player material=APPLE data=0 cancelled=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "consume-other-data-ignored",
+      "action": "rcon",
+      "command": "rbh consume Player GOLDEN_APPLE 2",
+      "output": "consume player=Player material=GOLDEN_APPLE data=2 cancelled=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-goldenapple-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/goldenapple",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-player-goldenapple-denied",
+      "action": "tab",
+      "player": "Player",
+      "text": "/goldenapple ",
+      "matches": []
+    },
+    {
+      "id": "grant-player-goldenapple",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.goldenapple",
+      "output": "grant lazarus.goldenapple for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tab-player-goldenapple-granted",
+      "action": "tab",
+      "player": "Player",
+      "text": "/goldenapple ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-player-goldenapple-prefix",
+      "action": "tab",
+      "player": "Player",
+      "text": "/goldenapple Pl",
+      "matches": [
+        "Player"
+      ]
+    },
+    {
+      "id": "player-goldenapple-both-cooldowns",
+      "action": "chat",
+      "player": "Player",
+      "command": "/goldenapple extra",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eNormal golden apple cooldown: §r§b<duration>",
+            "plain": "Normal golden apple cooldown: <duration>"
+          },
+          {
+            "formatted": "§cEnchanted golden apple cooldown§r§e: §r§b<duration>",
+            "plain": "Enchanted golden apple cooldown: <duration>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-gapple-alias-both-cooldowns",
+      "action": "chat",
+      "player": "Player",
+      "command": "/gapple",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eNormal golden apple cooldown: §r§b<duration>",
+            "plain": "Normal golden apple cooldown: <duration>"
+          },
+          {
+            "formatted": "§cEnchanted golden apple cooldown§r§e: §r§b<duration>",
+            "plain": "Enchanted golden apple cooldown: <duration>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-goldenapple-no-cooldowns",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/goldenapple",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have no §r§cgolden apple §r§ecooldowns.",
+            "plain": "You have no golden apple cooldowns."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
