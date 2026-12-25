@@ -1,0 +1,206 @@
+{
+  "scenario": "disabledblocks-denial-allow-and-break",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-command-denied",
+      "action": "rcon",
+      "command": "rbh place Player 1100 70 1100 COMMAND placed",
+      "output": "place player=Player 1100 70 1100 material=COMMAND cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou are not allowed to place §r§cCommandBlock§r§e!",
+            "plain": "You are not allowed to place CommandBlock!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "query-denied-air",
+      "action": "rcon",
+      "command": "rbh block 1100 70 1100",
+      "output": "block 1100 70 1100 type=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-stone-allowed",
+      "action": "rcon",
+      "command": "rbh place Player 1101 70 1100 STONE placed",
+      "output": "place player=Player 1101 70 1100 material=STONE cancelled=false after=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-command-op-bypass",
+      "action": "rcon",
+      "command": "rbh place Admin 1102 70 1100 COMMAND placed",
+      "output": "place player=Admin 1102 70 1100 material=COMMAND cancelled=false after=COMMAND",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "query-admin-command",
+      "action": "rcon",
+      "command": "rbh block 1102 70 1100",
+      "output": "block 1102 70 1100 type=COMMAND",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-replace-stone-with-denied-command",
+      "action": "rcon",
+      "command": "rbh place Player 1101 70 1100 COMMAND placed",
+      "output": "place player=Player 1101 70 1100 material=COMMAND cancelled=true after=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou are not allowed to place §r§cCommandBlock§r§e!",
+            "plain": "You are not allowed to place CommandBlock!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "query-stone-preserved",
+      "action": "rcon",
+      "command": "rbh block 1101 70 1100",
+      "output": "block 1101 70 1100 type=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-break-command-allowed",
+      "action": "rcon",
+      "command": "rbh break Player 1102 70 1100",
+      "output": "break Player 1102 70 1100 block=COMMAND cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "query-after-break",
+      "action": "rcon",
+      "command": "rbh block 1102 70 1100",
+      "output": "block 1102 70 1100 type=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "scenario": "disabledblocks-creative-and-op-matrix",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-set-player-creative",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/gamemode 1 Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have set §r§cPlayer's §r§egamemode to §r§acreative§r§e.",
+            "plain": "You have set Player's gamemode to creative."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour gamemode has been updated to §r§ccreative§r§e.",
+            "plain": "Your gamemode has been updated to creative."
+          }
+        ]
+      }
+    },
+    {
+      "id": "creative-player-command-denied",
+      "action": "rcon",
+      "command": "rbh place Player 1110 70 1100 COMMAND placed",
+      "output": "place player=Player 1110 70 1100 material=COMMAND cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou are not allowed to place §r§cCommandBlock§r§e!",
+            "plain": "You are not allowed to place CommandBlock!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "creative-player-bedrock-allowed",
+      "action": "rcon",
+      "command": "rbh place Player 1111 70 1100 BEDROCK placed",
+      "output": "place player=Player 1111 70 1100 material=BEDROCK cancelled=false after=BEDROCK",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-set-player-survival",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/gamemode 0 Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have set §r§cPlayer's §r§egamemode to §r§asurvival§r§e.",
+            "plain": "You have set Player's gamemode to survival."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour gamemode has been updated to §r§csurvival§r§e.",
+            "plain": "Your gamemode has been updated to survival."
+          }
+        ]
+      }
+    },
+    {
+      "id": "survival-player-command-denied",
+      "action": "rcon",
+      "command": "rbh place Player 1112 70 1100 COMMAND placed",
+      "output": "place player=Player 1112 70 1100 material=COMMAND cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou are not allowed to place §r§cCommandBlock§r§e!",
+            "plain": "You are not allowed to place CommandBlock!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "survival-player-stone-allowed",
+      "action": "rcon",
+      "command": "rbh place Player 1113 70 1100 STONE placed",
+      "output": "place player=Player 1113 70 1100 material=STONE cancelled=false after=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "op-command-allowed",
+      "action": "rcon",
+      "command": "rbh place Admin 1114 70 1100 COMMAND placed",
+      "output": "place player=Admin 1114 70 1100 material=COMMAND cancelled=false after=COMMAND",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "op-bedrock-allowed",
+      "action": "rcon",
+      "command": "rbh place Admin 1115 70 1100 BEDROCK placed",
+      "output": "place player=Admin 1115 70 1100 material=BEDROCK cancelled=false after=BEDROCK",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
