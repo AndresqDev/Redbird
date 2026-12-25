@@ -22,6 +22,10 @@ import me.qiooip.lazarus.compat.lazarus.LegacyDtcMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyDtcRewards;
 import me.qiooip.lazarus.compat.lazarus.LegacyDtcSelection;
 import me.qiooip.lazarus.compat.lazarus.LegacyDtcSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyCombatLoggerEvents;
+import me.qiooip.lazarus.compat.lazarus.LegacyCombatLoggerMetadata;
+import me.qiooip.lazarus.compat.lazarus.LegacyCombatLoggerProtections;
+import me.qiooip.lazarus.compat.lazarus.LegacyCombatLoggers;
 import me.qiooip.lazarus.compat.lazarus.LegacyConquestBroadcasts;
 import me.qiooip.lazarus.compat.lazarus.LegacyConquestEvents;
 import me.qiooip.lazarus.compat.lazarus.LegacyConquestFactions;
@@ -393,6 +397,8 @@ import me.qiooip.lazarus.modules.notes.api.NotesApi;
 import me.qiooip.lazarus.modules.stats.api.StatsApi;
 import me.qiooip.lazarus.modules.warps.WarpModule;
 import me.qiooip.lazarus.modules.warps.api.WarpsApi;
+import me.qiooip.lazarus.modules.combatlogger.CombatLoggerModule;
+import me.qiooip.lazarus.modules.combatlogger.api.CombatLoggerApi;
 import me.qiooip.lazarus.modules.dtc.DtcModule;
 import me.qiooip.lazarus.modules.eotw.EotwModule;
 import me.qiooip.lazarus.modules.eotw.api.EotwApi;
@@ -409,7 +415,6 @@ import me.qiooip.lazarus.modules.mountain.storage.JsonMountainRepository;
 import me.qiooip.lazarus.glass.GlassManager;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
-import me.qiooip.lazarus.handlers.logger.CombatLoggerHandler;
 import me.qiooip.lazarus.handlers.manager.Handler;
 import me.qiooip.lazarus.handlers.manager.HandlerManager;
 import me.qiooip.lazarus.handlers.timer.SotwHandler;
@@ -556,6 +561,7 @@ public class Lazarus extends JavaPlugin {
     private PortalModule portalModule;
     private EntityLimiterModule entityLimiterModule;
     private MinecartElevatorModule minecartElevatorModule;
+    private CombatLoggerModule combatLoggerModule;
     private HandlerManager handlerManager;
     private KitmapModule kitmapModule;
     private MobStackModule mobStackModule;
@@ -588,7 +594,7 @@ public class Lazarus extends JavaPlugin {
     private AutoSmeltApi autoSmeltHandler;
     private BottleApi bottleHandler;
     private BottleModule bottleModule;
-    private CombatLoggerHandler combatLoggerHandler;
+    private CombatLoggerApi combatLoggerHandler;
     private CrowbarApi crowbarHandler;
     private DeathMessageHandler deathMessageHandler;
     private EotwApi eotwHandler;
@@ -712,6 +718,7 @@ public class Lazarus extends JavaPlugin {
 
     private void disableManagers() {
         this.core.stop("deathban");
+        this.core.stop("combatlogger");
         this.handlerManager.disable();
         this.core.stop("leaderboard");
         this.core.stop("stats");
@@ -993,6 +1000,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == RankAnnouncerModule.class) {
                 this.startRankAnnouncerModule();
+                continue;
+            }
+            if(field.getType() == CombatLoggerModule.class) {
+                this.startCombatLoggerModule();
                 continue;
             }
             if(field.getType() == EotwModule.class) {
@@ -1366,6 +1377,20 @@ public class Lazarus extends JavaPlugin {
         this.core.register(module);
         this.core.start();
         this.rankAnnouncerModule = module;
+    }
+
+    private void startCombatLoggerModule() {
+        CombatLoggerModule module = new CombatLoggerModule(
+            new LegacyCombatLoggers(),
+            new LegacyCombatLoggerEvents(),
+            new LegacyCombatLoggerProtections(),
+            new LegacyCombatLoggerMetadata(),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.combatLoggerModule = module;
+        this.combatLoggerHandler = module;
     }
 
     private void startEotwModule() {
