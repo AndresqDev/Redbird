@@ -114,9 +114,9 @@ class LegacyRankAnnouncerAdaptersTest {
             BukkitTask timerTask = mock(BukkitTask.class);
             Runnable laterAction = mock(Runnable.class);
             Runnable timerAction = mock(Runnable.class);
-            when(server.scheduler().runTaskLater(plugin, any(Runnable.class), eq(10L)))
+            when(server.scheduler().runTaskLater(eq(plugin), any(Runnable.class), eq(10L)))
                 .thenReturn(laterTask);
-            when(server.scheduler().runTaskTimerAsynchronously(plugin, any(Runnable.class),
+            when(server.scheduler().runTaskTimerAsynchronously(eq(plugin), any(Runnable.class),
                 eq(0L), eq(40L))).thenReturn(timerTask);
             LegacyRankAnnouncerScheduler scheduler = new LegacyRankAnnouncerScheduler();
 

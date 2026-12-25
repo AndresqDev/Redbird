@@ -111,7 +111,8 @@ class RankAnnouncerServiceTest {
         this.scheduler.later.get(0).action.run();
         this.scheduler.timers.get(0).action.run();
 
-        verify(admin, never()).sendMessage(anyString());
+        verify(admin).sendMessage("Online: §5Supreme Alice, §cRuby Bob");
+        verify(admin).sendMessage("second");
         verify(alice).sendMessage("Online: §5Supreme Alice, §cRuby Bob");
         verify(alice).sendMessage("second");
         verify(bob).sendMessage("Online: §5Supreme Alice, §cRuby Bob");
@@ -133,8 +134,8 @@ class RankAnnouncerServiceTest {
         when(player.hasPermission("perm.ruby")).thenReturn(true);
         when(player.getName()).thenReturn("Ruby");
         this.service.announceNow();
-        verify(player, times(2)).sendMessage("Online: §cRuby Ruby");
-        verify(player, times(2)).sendMessage("second");
+        verify(player).sendMessage("Online: §cRuby Ruby");
+        verify(player).sendMessage("second");
         this.service.stop();
         when(player.hasPermission("perm.ruby")).thenReturn(false);
         this.service.announceNow();
@@ -160,6 +161,6 @@ class RankAnnouncerServiceTest {
         verify(first).sendMessage("b:R:A, R:B");
         verify(second).sendMessage("a:R:A, R:B");
         verify(second).sendMessage("b:R:A, R:B");
-        assertEquals(4, this.players.calls);
+        assertEquals(3, this.players.calls);
     }
 }
