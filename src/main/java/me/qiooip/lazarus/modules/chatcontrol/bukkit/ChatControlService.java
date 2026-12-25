@@ -115,8 +115,7 @@ public final class ChatControlService implements ChatControlApi, Listener {
             if(player.hasPermission("lazarus.chatcontrol.clear.bypass")) continue;
 
             for(int i = 0; i < 100; i++) {
-                player.sendMessage("
-");
+                player.sendMessage("\n");
             }
         }
 
