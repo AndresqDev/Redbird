@@ -146,7 +146,7 @@ class ConquestCommandTest {
 
         assertEquals(Arrays.asList("F:INFO <red_location>", "F:CAP <captime>", "F:WIN <points>"),
             this.player.messages());
-        assertEquals(Collections.singletonList(full), this.formatter.formattedData);
+        assertEquals(Arrays.asList(full, full, full), this.formatter.formattedData);
 
         TestConsoleSender console = new TestConsoleSender();
         this.execute(console, "info");
