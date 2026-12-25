@@ -66,7 +66,7 @@ const list = [
       block('load-victim-two-chunk', 1200, 4, 1100),
       attack('attack-with-head-drop-permission', 'Player', 'victimtwo'),
       nearby('nearby-victim-two-skull-drop', 'victimtwo', 5),
-      rcon('where-victim-two-dead', 'rbh where VictimTwo'),
+      rcon('where-victim-two-dead', 'rbh where victimtwo'),
       stop()
     ]
   }),
