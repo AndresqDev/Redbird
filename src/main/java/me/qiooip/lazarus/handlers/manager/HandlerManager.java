@@ -3,7 +3,6 @@ package me.qiooip.lazarus.handlers.manager;
 import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.handlers.DynamicEventHandler;
-import me.qiooip.lazarus.handlers.MapkitHandler;
 import me.qiooip.lazarus.handlers.MobStackHandler;
 import me.qiooip.lazarus.handlers.SpawnTeleportHandler;
 import me.qiooip.lazarus.handlers.block.CrowbarHandler;
@@ -59,7 +58,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new EotwHandler());
         this.handlers.add(new HeadDropHandler());
         this.handlers.add(new KillstreakHandler());
-        this.handlers.add(new MapkitHandler());
         this.handlers.add(new MinecartElevatorHandler());
         this.handlers.add(new PortalHandler());
         this.handlers.add(new PotionLimiterHandler());

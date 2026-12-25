@@ -54,7 +54,6 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new LazarusCommand());
         this.commands.add(new LffCommand());
         this.commands.add(new ListCommand());
-        this.commands.add(new MapkitCommand());
         this.commands.add(new MinerEffectsCommand());
         this.commands.add(new PvpCommand());
         this.commands.add(new RankReviveCommand());

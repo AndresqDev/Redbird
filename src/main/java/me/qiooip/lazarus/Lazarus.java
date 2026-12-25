@@ -58,6 +58,12 @@ import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltRandom;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltSotw;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltStatistics;
+import me.qiooip.lazarus.compat.lazarus.LegacyMapkitCodec;
+import me.qiooip.lazarus.compat.lazarus.LegacyMapkitInventoryFactory;
+import me.qiooip.lazarus.compat.lazarus.LegacyMapkitMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyMapkitServer;
+import me.qiooip.lazarus.compat.lazarus.LegacyMapkitSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyMapkitStorage;
 import me.qiooip.lazarus.compat.lazarus.LegacySalvageDrops;
 import me.qiooip.lazarus.compat.lazarus.LegacySalvageItems;
 import me.qiooip.lazarus.compat.lazarus.LegacySalvageMessages;
@@ -244,6 +250,8 @@ import me.qiooip.lazarus.modules.stats.StatsModule;
 import me.qiooip.lazarus.modules.logout.LogoutModule;
 import me.qiooip.lazarus.modules.autosmelt.AutoSmeltModule;
 import me.qiooip.lazarus.modules.autosmelt.api.AutoSmeltApi;
+import me.qiooip.lazarus.modules.mapkit.MapkitModule;
+import me.qiooip.lazarus.modules.mapkit.api.MapkitApi;
 import me.qiooip.lazarus.modules.salvage.SalvageModule;
 import me.qiooip.lazarus.modules.salvage.api.SalvageApi;
 import me.qiooip.lazarus.modules.reclaim.ReclaimModule;
@@ -293,7 +301,6 @@ import me.qiooip.lazarus.modules.mountain.MountainModule;
 import me.qiooip.lazarus.modules.mountain.api.MountainApi;
 import me.qiooip.lazarus.modules.mountain.storage.JsonMountainRepository;
 import me.qiooip.lazarus.glass.GlassManager;
-import me.qiooip.lazarus.handlers.MapkitHandler;
 import me.qiooip.lazarus.handlers.SpawnTeleportHandler;
 import me.qiooip.lazarus.handlers.block.CrowbarHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
@@ -430,6 +437,7 @@ public class Lazarus extends JavaPlugin {
     private ReclaimModule reclaimModule;
     private AutoSmeltModule autoSmeltModule;
     private SalvageModule salvageModule;
+    private MapkitModule mapkitModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -471,7 +479,7 @@ public class Lazarus extends JavaPlugin {
     private InventoryApi inventoryHandler;
     private InventoryModule inventoryModule;
     private KillstreakHandler killstreakHandler;
-    private MapkitHandler mapkitHandler;
+    private MapkitApi mapkitHandler;
     private MessagingApi messagingHandler;
     private MessagingModule messagingModule;
     private NotesApi notesHandler;
@@ -607,6 +615,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("reclaim");
         this.core.stop("autosmelt");
         this.core.stop("salvage");
+        this.core.stop("mapkit");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -770,6 +779,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == SalvageModule.class) {
                 this.startSalvageModule();
+                continue;
+            }
+            if(field.getType() == MapkitModule.class) {
+                this.startMapkitModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1126,6 +1139,23 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.autoSmeltModule = module;
         this.autoSmeltHandler = module;
+    }
+
+    private void startMapkitModule() {
+        MapkitModule module = new MapkitModule(
+            new LegacyMapkitSettings(),
+            new LegacyMapkitStorage(),
+            new LegacyMapkitCodec(),
+            new LegacyMapkitInventoryFactory(),
+            new LegacyMapkitMessages(),
+            new LegacyMapkitServer(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.mapkitModule = module;
+        this.mapkitHandler = module;
     }
 
     private void startSalvageModule() {
