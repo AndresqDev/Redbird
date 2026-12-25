@@ -44,14 +44,12 @@ class ArchitectureTest {
             "me.qiooip.lazarus.deathban.event..",
             "me.qiooip.lazarus.economy..",
             "me.qiooip.lazarus.factions..",
-            "me.qiooip.lazarus.games",
             "me.qiooip.lazarus.games.conquest..",
             "me.qiooip.lazarus.games.dragon..",
             "me.qiooip.lazarus.games.dtc.event..",
             "me.qiooip.lazarus.games.king.event..",
             "me.qiooip.lazarus.games.koth..",
             "me.qiooip.lazarus.games.loot.commands..",
-            "me.qiooip.lazarus.games.mountain..",
             "me.qiooip.lazarus.games.schedule..",
             "me.qiooip.lazarus.glass..",
             "me.qiooip.lazarus.handlers..",
@@ -65,6 +63,11 @@ class ArchitectureTest {
             "me.qiooip.lazarus.timer..",
             "me.qiooip.lazarus.utils.."
         );
+
+    @ArchTest
+    static final ArchRule modulesDoNotDependOnLegacyPlaceholder = noClasses()
+        .that().resideInAPackage("..modules..")
+        .should().dependOnClassesThat().haveFullyQualifiedName("me.qiooip.lazarus.games.Placeholder");
 
     @ArchTest
     static final ArchRule modulesDoNotDependOnUserdataEvents = noClasses()

@@ -22,6 +22,14 @@ import me.qiooip.lazarus.compat.lazarus.LegacyDtcMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyDtcRewards;
 import me.qiooip.lazarus.compat.lazarus.LegacyDtcSelection;
 import me.qiooip.lazarus.compat.lazarus.LegacyDtcSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyMountainBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyMountainClaims;
+import me.qiooip.lazarus.compat.lazarus.LegacyMountainFormatter;
+import me.qiooip.lazarus.compat.lazarus.LegacyMountainJsonCodec;
+import me.qiooip.lazarus.compat.lazarus.LegacyMountainMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyMountainScheduler;
+import me.qiooip.lazarus.compat.lazarus.LegacyMountainSelection;
+import me.qiooip.lazarus.compat.lazarus.LegacyMountainSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyKingBroadcasts;
 import me.qiooip.lazarus.compat.lazarus.LegacyKingEvents;
 import me.qiooip.lazarus.compat.lazarus.LegacyKingFormatter;
@@ -94,8 +102,9 @@ import me.qiooip.lazarus.modules.king.KingModule;
 import me.qiooip.lazarus.modules.king.api.KingApi;
 import me.qiooip.lazarus.games.koth.KothManager;
 import me.qiooip.lazarus.games.koth.commands.KothCommandExecutor;
-import me.qiooip.lazarus.games.mountain.MountainManager;
-import me.qiooip.lazarus.games.mountain.commands.MountainCommandExecutor;
+import me.qiooip.lazarus.modules.mountain.MountainModule;
+import me.qiooip.lazarus.modules.mountain.api.MountainApi;
+import me.qiooip.lazarus.modules.mountain.storage.JsonMountainRepository;
 import me.qiooip.lazarus.glass.GlassManager;
 import me.qiooip.lazarus.handlers.BottleHandler;
 import me.qiooip.lazarus.handlers.InventoryHandler;
@@ -243,7 +252,8 @@ public class Lazarus extends JavaPlugin {
     private KingApi killTheKingManager;
     private KingModule killTheKingModule;
     private KothManager kothManager;
-    private MountainManager mountainManager;
+    private MountainApi mountainManager;
+    private MountainModule mountainModule;
     private LootApi lootManager;
     private LootModule lootModule;
     private ScheduleModule scheduleModule;
@@ -253,7 +263,6 @@ public class Lazarus extends JavaPlugin {
     private EnderDragonCommandExecutor enderDragonCommandExecutor;
     private FactionsCommandExecutor factionsCommandExecutor;
     private KothCommandExecutor kothCommandExecutor;
-    private MountainCommandExecutor mountainCommandExecutor;
 
     private AutoSmeltHandler autoSmeltHandler;
     private BottleHandler bottleHandler;
@@ -398,7 +407,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("dtc");
         this.core.stop("king");
         this.kothManager.disable();
-        this.mountainManager.disable();
+        this.core.stop("mountain");
         this.core.stop("loot");
         this.core.stop("schedule");
     }
@@ -409,7 +418,6 @@ public class Lazarus extends JavaPlugin {
         this.enderDragonCommandExecutor.disable();
         this.factionsCommandExecutor.disable();
         this.kothCommandExecutor.disable();
-        this.mountainCommandExecutor.disable();
     }
 
     private void beforeInit() {
@@ -518,6 +526,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == KingModule.class) {
                 this.startKingModule();
+                continue;
+            }
+            if(field.getType() == MountainModule.class) {
+                this.startMountainModule();
                 continue;
             }
             if(!ManagerEnabler.class.isAssignableFrom(field.getType()) && field.getType().getSuperclass() != SubCommandExecutor.class) continue;
@@ -680,6 +692,26 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.killTheKingModule = module;
         this.killTheKingManager = module;
+    }
+
+    private void startMountainModule() {
+        MountainModule module = new MountainModule(
+            new JsonMountainRepository(new File(Config.GAMES_DIR, "mountains.json"), new LegacyMountainJsonCodec()),
+            new LegacyMountainSettings(),
+            new LegacyMountainMessages(),
+            new LegacyMountainBroadcasts(),
+            new LegacyMountainFormatter(),
+            new LegacyMountainSelection(),
+            new LegacyMountainClaims(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS),
+            new LegacyMountainScheduler(this),
+            Clock.systemUTC());
+
+        this.core.register(module);
+        this.core.start();
+        this.mountainModule = module;
+        this.mountainManager = module;
     }
 
     private void startLootModule() {

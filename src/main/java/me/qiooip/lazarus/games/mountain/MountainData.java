@@ -36,7 +36,7 @@ public class MountainData implements Listener {
 
     private Map<Location, Material> materials;
 
-    MountainData(int id, MountainType type, UUID factionId, Cuboid cuboid) {
+    public MountainData(int id, MountainType type, UUID factionId, Cuboid cuboid) {
         this.id = id;
         this.type = type;
         this.factionId = factionId;
