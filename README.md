@@ -24,6 +24,7 @@ Fork of Lazarus HCF Core under a behavior-preserving architectural refactor.
 - Deathban cut complete: deathban/lives commands, login confirmation flow, ban-time rules, JSON persistence and legacy adapters moved to `modules/deathban`; the `Deathban` model and `PlayerDeathbanEvent` remain frozen. 524 unit/architecture tests green; 6 deathban scenarios pass on both servers (12/12), and the legacy control is 12/12.
 - DTC cut complete: DTC core lifecycle, break rewards, JSON persistence, commands and legacy adapters moved to `modules/dtc`; the `DtcData` model and DTC events remain frozen. 572 unit/architecture tests green; 3 DTC scenarios pass on both servers (6/6), and the legacy control is 6/6.
 - KillTheKing cut complete: king lifecycle, drop/food restrictions, kill rewards, commands and legacy adapters moved to `modules/king`; the `KingKilledEvent` remains frozen. 605 unit/architecture tests green; 3 king scenarios pass on both servers (6/6), and the legacy control is 6/6.
+- Mountain cut complete: mountain manager, respawn task, commands, JSON persistence and legacy adapters moved to `modules/mountain`; the `MountainData`/`MountainType` models and the shared `Cuboid` remain frozen. 646 unit/architecture tests green; 2 mountain scenarios pass on both servers (4/4), and the legacy control is 4/4.
 
 ## Build and tests
 
@@ -41,10 +42,10 @@ The reproducible build needs `PEX_JAR` or the local PermissionsEx 1.23.4 path do
 - `docs/decisions/0001-refactor-rules.md`: scope, naming, no-comment rule and module rules.
 - `docs/decisions/0002-testing-stack.md` and `0003-mockbukkit-spike-result.md`: testing decisions.
 - `docs/baseline/`: toolchain, artifacts, compile repairs and verified baseline.
-- `docs/decisions/0004-kits-vertical-slice.md` to `0015-kill-the-king-vertical-slice.md`: vertical slice decisions (Kits, Profiles, Economy/SignShop, Schedule, Loot, Hologram, Staff, Deathban, DTC and KillTheKing) with real-server evidence.
+- `docs/decisions/0004-kits-vertical-slice.md` to `0016-mountain-vertical-slice.md`: vertical slice decisions (Kits, Profiles, Economy/SignShop, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing and Mountain) with real-server evidence.
 - `docs/inventory/`: commands, configuration keys, persistence formats, events and tasks.
 - `docs/systems/`: system sheets for kits, factions, claims, profiles, timers, economy and games.
-- `docs/testing/`: real-server harness, differential scenario suites (Kits, Profiles, Economy, SignShops, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing) and Oracle VPS workflow.
+- `docs/testing/`: real-server harness, differential scenario suites (Kits, Profiles, Economy, SignShops, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain) and Oracle VPS workflow.
 
 ## Refactor rules
 

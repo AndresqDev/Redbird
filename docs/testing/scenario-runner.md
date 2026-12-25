@@ -25,10 +25,10 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
 | `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
 | `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
-| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC y King. |
-| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2). |
+| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King y Mountain. |
+| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
-| `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `hold`, `place`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `attack`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
+| `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `hold`, `place`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `attack`, `block`, `setblock`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
 Flujo de `runner.js`:
 
@@ -592,6 +592,38 @@ node verification/scenarios/runner.js --suite king \
   --server all --scenario all --write-golden --startup-timeout-ms 20000
 
 node verification/scenarios/runner.js --suite king \
+  --plugin-jar /ruta/al/lazarus-refactorizado.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `mountain`
+
+La suite `verification/scenarios/mountain/scenarios.js` contiene 2 escenarios centrados en `MountainManager`, `games/mountains.json`, `MountainData` y el comando `/mountain`, ejecutados con el mismo motor, fixture aislado y contrato diferencial. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false` y `VANISH.VANISH_ON_JOIN_ENABLED: false`; los escenarios incluyen un fixture de facciones `MountainFaction` para `Glowstone` y `Ore` con UUID fijos (necesario para que `MountainData.getFaction()` resuelva al cargar) y el escenario de runtime aporta `mountains.json` con una montaña GLOWSTONE y otra ORE con `materials` vacío. El runner descubre la suite automáticamente y lee sus dorados por defecto en `verification/scenarios/mountain/golden/<servidor>/<escenario>.json`.
+
+Alcance cubierto: usos de `/mountain` para admin (`lazarus.mountain.admin`) y jugador; subcomando desconocido; permisos `lazarus.mountain.{create,delete,respawn,tp,time,update}` y listado sin permiso; concesiones individuales; tab completion con y sin permisos, prefijos y `list`; creación con tipo inválido, inicio de selección, segundos puntos faltantes; aliases `new`, `remove`, `tp`; validaciones de número entero, uso e id inexistente; respuestas RCON síncronas y rareza de `playerOnly` desde RCON; `list` admin/jugador ordenado por tipo; `time` vacío y con tiempo restante normalizado; `teleport` al centro del cúbico (verificado con `rbh where`); `update` con bloques reales colocados por `rbh setblock`; `respawn` restaurando bloques (`rbh block`); `delete` con renumeración y conservación de bloques; persistencia: archivo vacío -> `[]`, guardado sólo al `stop` del servidor, materiales serializados como `LocationString -> Material`, carga tras `restart` y conservación de bloques del mundo.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `mountain-usage-permissions` | Comandos, permisos, aliases, consola, tab completion y persistencia vacía | Admin (op), Player (no op); fixture de facciones; `mountains.json` se crea vacío: `/mountain` de Player (uso capturado de "no mountains") y Admin; tab con permisos (`list`) y admin (todos), prefijos `t`/`re`; subcomando desconocido; denegaciones de `create`, `delete`, `respawn`, `tp`, `time`, `update`; `list` vacío; `create` sin args, tipo inválido, inicio de selección y posiciones faltantes; alias `new`; `delete`/`remove`, `respawn`, `update`, `teleport`/`tp` con usos, números inválidos e ids inexistentes; `time` y `list` vacíos; RCON `mountain`, `mountain bogus`, `mountain create`, `mountain new ore`, `mountain tp 9`, `mountain list`, `mountain time`, `mountain delete`, `mountain delete abc`, `mountain delete 9`, `mountain respawn 9`, `mountain update 9`; grants sucesivos a Player de `create`, `delete`, `respawn`, `tp`, `update` y `time` con comandos sobre selección/inexistentes; tab con todos los permisos; `stop` y snapshot `[]`; `restart`, snapshot y `list` vacío. |
+| `mountain-runtime-and-persistence` | Listado, tiempo, teletransporte, update, respawn, borrado y persistencia | Admin (op), Player (no op); `mountains.json` con GLOWSTONE id 1 (`1100..1101`, `4..5`, `1100..1100`) y ORE id 2 (`1102..1102`, `4..5`, `1102..1102`), `materials:{}`: snapshot inicial, `rbh block` AIR, `list` admin/jugador, `time` normalizado, `tp 1` + `rbh where`; `rbh setblock` GLOWSTONE en dos bloques, `update 1`, snapshot sin guardar aún, reemplazo por STONE, `respawn 1` con broadcast y dos `rbh block` restaurados; `stop`/snapshot con `materials` serializados y `restart`; rejoin de Admin y bloque restaurado por la tarea; `delete 1` con mensaje, `list` mostrando ORE renumerada a id 1 y bloque GLOWSTONE conservado; `tp 1` + `where` al centro ORE; `respawn 1` y `update 1`; snapshots antes/después del `stop` final; `restart`, snapshot, rejoin de Admin, `list`, `rbh block` del bloque GLOWSTONE persistido y del ORE AIR, `time` normalizado y `respawn 1`. |
+
+Notas de la suite `mountain`:
+
+- **Arnés y motor nuevos**: `HarnessPlugin` añade `rbh block <x> <y> <z>` (consulta el tipo de bloque en el mundo `world` sin disparar eventos) y `rbh setblock <x> <y> <z> <material>` (fija el bloque directamente para preparar `update`/`respawn`). `engine.js` añade `state` con `kind: "mountain"` y `summarizeMountainJson` (entradas ordenadas por id, cúbico y `materials` como pares clave/valor ordenados); `lib/normalize.js` añade `MOUNTAIN_NEXT_RESPAWN` para normalizar el tiempo restante de `mountain time`.
+- **Fixture de facciones**: `FACTION_FILES` declara `MountainFaction` `Glowstone` (UUID `...0011`, color `&6`) y `Ore` (UUID `...0012`, color `&b`); sin esas facciones `MountainManager.loadMountains()` elimina las montañas por `getFaction()==null`.
+- **Tiempo y tarea**: al haber montañas cargadas, la tarea asíncrona hace su primera pasada antes de que los bots se conecten y fija el próximo respawn; los mensajes de tiempo restante se normalizan a `<duration>`. La línea `MOUNTAIN_RESPAWNED` con los minutos configurados no es variable y se conserva.
+- **Exclusiones**: no se cubre la creación completa con dos posiciones de selección en servidor real (sí el puerto falso y el adaptador en unitarias), ni la rotura de bloques del listener congelado `MountainData` (auto smelt, drops NMS, SOTW, toque de seda); los escenarios verifican bloques con `rbh block`/`rbh setblock`. No se prueba `MountainTypeAdapter` ni un archivo con `null`.
+- **Dorados y resultados VPS (2026-12-24)**: 4/4 dorados generados con el JAR legado en `verification/scenarios/mountain/golden/paper-1.8.8/` y `verification/scenarios/mountain/golden/spigot-1.7.10/` (Paper 90,7 s, Spigot 73,2 s, total 163,9 s), con trazas idénticas entre servidores (`cross-server-diffs: []`). Control legado 4/4 PASS en 156,9 s (Paper 64,7 s, Spigot 92,2 s). Redbird con el JAR del corte de Mountain (`sha256 de02d5629cfcc1d9d3bac098cefec64e206d3fffa90718d0342d3356595ed8a1`): 4/4 PASS en 157,3 s (Paper 64,6 s, Spigot 92,7 s), sin diferencias frente a los dorados.
+- **Estado de dorados**: 4 dorados versionados en `verification/scenarios/mountain/golden/` (2 por servidor). Comandos:
+
+```bash
+node verification/scenarios/runner.js --suite mountain --list
+
+node verification/scenarios/runner.js --suite mountain \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --write-golden --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite mountain \
   --plugin-jar /ruta/al/lazarus-refactorizado.jar \
   --server all --scenario all --startup-timeout-ms 20000
 ```

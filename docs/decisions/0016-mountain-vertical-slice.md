@@ -1,0 +1,44 @@
+# ADR 0016: corte de Mountain
+
+- Estado: aceptada, verificada en servidor real
+- Fecha: 2026-12-24
+
+## Contexto
+
+`MountainManager` gestionaba la lista de `MountainData`, la persistencia `games/mountains.json`, el alta/baja/renumeración, el listado con placeholders, el respawn manual y la tarea asíncrona `MountainRespawnTask` que respawnea todas las montañas y anuncia el tiempo restante. `MountainData` (modelo con `id`, `type`, `factionId`, `cuboid` y `materials`) implementaba el listener de rotura de bloques, el cálculo de materiales por tipo y el respawn de bloques; `MountainTypeAdapter` y `Placeholder.MountainReplacer` forman parte de la superficie legada. Los comandos `/mountain` (`create`/`new`, `delete`/`remove`, `list`, `respawn`, `teleport`/`tp`, `time`, `update`) colaboraban con `SelectionManager`, `ClaimManager`, `FactionsManager`, `Messages` y `StringUtils`.
+
+## Decisión
+
+- `modules/mountain` contiene la API `MountainApi`, los puertos `MountainMessages`/`MountainMessage`, `MountainSettings`, `MountainBroadcasts`, `MountainFormatter`, `MountainScheduler`/`MountainTask`, `MountainSelection` y `MountainClaims`, el almacenamiento `MountainRepository`/`MountainJsonCodec`/`JsonMountainRepository`, el servicio `MountainService`, los comandos Bukkit y `MountainModule`.
+- `MountainData` y `MountainType` permanecen congelados en `me.qiooip.lazarus.games.mountain`; el constructor de `MountainData` pasa a público para que el módulo pueda crear instancias y su listener de bloques continúa en el modelo congelado, como `LootData`. El `Cuboid` compartido permanece en `me.qiooip.lazarus.games` como modelo geométrico congelado; la regla ArchUnit de módulos deja de prohibir el paquete raíz `games` y añade una regla explícita que prohíbe depender de `me.qiooip.lazarus.games.Placeholder`.
+- `Lazarus.getMountainManager()` pasa a devolver `MountainApi` y `Lazarus.getMountainModule()` expone el módulo. El bootstrap crea `MountainModule` con `JsonMountainRepository` sobre `Config.GAMES_DIR/mountains.json`, `LegacyMountainJsonCodec`, `LegacyMountainSettings`, `LegacyMountainMessages`, `LegacyMountainBroadcasts`, `LegacyMountainFormatter`, `LegacyMountainSelection`, `LegacyMountainClaims`, `BukkitListenerRegistrar`, `BukkitCommandRegistrar`, `LegacyMountainScheduler` y `Clock.systemUTC()`.
+- `MountainService` carga y filtra montañas sin facción, registra el listener de cada `MountainData`, programa la tarea asíncrona 0/20 ticks, guarda al detenerse, cancela la tarea, desregistra listeners y conserva las operaciones de alta, baja, renumeración, listado, respawn y tiempo con las mismas comprobaciones y mensajes.
+- `LegacyMountainJsonCodec` usa el Gson del plugin y `GsonUtils.MOUNTAIN_TYPE`; `LegacyMountainFormatter` delega en `StringUtils.formatTime` y `Placeholder.MountainReplacer`; `LegacyMountainClaims` replica la retirada del claim del centro; `LegacyMountainSelection` replica el flujo de selección `SYSTEM_CLAIM`, solapamiento, facción `Glowstone`/`Ore`, alta de claim, creación y retirada del proceso de selección; `LegacyMountainScheduler` usa `runTaskTimerAsynchronously` y `runTask`.
+- Los comandos se registran desde `MountainModule` como `mountain` sin aliases de comando; conservan subcomandos, aliases (`new`, `remove`, `tp`), permisos (`lazarus.mountain.{admin,create,delete,respawn,tp,time,update}`), reglas `playerOnly`, orden de validaciones, prefijo capturado en comprobaciones generales y prefijo vivo en mensajes directos.
+- `MountainModule` se arranca en la posición del antiguo `mountainManager` (después de `KothManager` y antes de `LootModule`) y se detiene con `core.stop("mountain")` en `disableGameManagers`; se eliminan `MountainManager`, `games/mountain/commands/*` y `games/mountain/task/*`.
+
+## Rarezas preservadas
+
+- El archivo `games/mountains.json` se crea vacío al cargar; un archivo vacío produce una lista nueva; un contenido `null` deserializa a `null` y provoca el mismo NPE al filtrar facciones. Al cargar se eliminan montañas cuya facción no exista y se registra el listener de cada una; sólo se guarda al deshabilitar el módulo: crear, borrar, actualizar, respawnear o listar no escriben el archivo.
+- `MountainData` serializa `id`, `type`, `factionId`, `cuboid` y `materials` (mapa `LocationString -> Material`); `center` es `transient`. Al cargar desde JSON no se recalcula `cacheMaterials()`; `update` reemplaza el mapa escaneando el cubo y `respawn` coloca los materiales guardados; borrar una montaña no elimina los bloques.
+- `deleteMountain` busca el claim en el centro del cúbico y, si existe y `removeClaim` falla, retorna en silencio sin quitar, renumerar ni desregistrar; el comando igualmente responde `REMOVED` porque no comprueba el resultado. Si continúa, elimina la montaña, decrementa el `id` de todas las posteriores y desregistra el listener.
+- La tarea de respawn corre asíncrona con retardo 0 y periodo 20 ticks; con lista vacía no hace nada. En la primera pasada con montañas fija `nextRespawn = ahora + intervalo*1000`, difunde las líneas `MOUNTAIN_RESPAWNED` con `<time>` = intervalo/60 y programa el respawn síncrono de todas; en pasadas posteriores difunde `nextRespawnString` cuando `messageInterval != 0` y `segundosRestantes % messageInterval == 0`.
+- `nextRespawnString` devuelve prefijo + `LIST_NO_MOUNTAINS` si no hay montañas; si hay, devuelve `MOUNTAIN_NEXT_RESPAWN` sin prefijo con el tiempo formateado por `StringUtils.formatTime(segundos, SECONDS_TO_MINUTES)` (mm:ss, redondeo/truncado heredado de `secondsToMinutes`). El primer `rango` de la tarea parte de `nextRespawn = 0`, por lo que antes de la primera pasada los segundos son negativos y el texto puede ser raro, como en el legado.
+- El uso de jugador de `/mountain` se captura una sola vez al construir el ejecutor con `nextRespawnString()`; con el archivo vacío queda fijado al mensaje de "no mountains", y con montañas cargadas captura el valor negativo inicial dependiente del arranque (no se usa en escenarios con montañas). El uso de administrador lee `MOUNTAIN_COMMAND_USAGE_ADMIN` en vivo.
+- `create` es `playerOnly`, comprueba primero argumentos y tipo (`valueOf(args[0].toUpperCase())`), luego el flujo de selección: sin selección o tipo distinto de `SYSTEM_CLAIM` activa el proceso y pide selección; ambos puntos obligatorios; solapamiento de claims; facción `Glowstone`/`Ore`; si `addClaim` falla retorna en silencio; si crea, registra el listener, retira el proceso de selección e informa el id. El puerto `MountainSelection` conserva ese orden.
+- `delete/respawn/update/tp/time` validan número entero con el prefijo capturado y usan el prefijo vivo para los mensajes de uso/éxito/inexistente; los argumentos extra se ignoran. `tp` teletransporta al centro del cúbico (`+0.5` por dimensión según `Cuboid.getCenter`) ignorando argumentos tras el id. `list` ordena por `MountainType` (GLOWSTONE antes que ORE) y elige formato admin (`lazarus.mountain.admin`) o jugador.
+- `tabComplete` sólo responde con un argumento y filtra por prefijo y permiso del subcomando, incluyendo `list` sin permiso; los aliases no se ofrecen como completions. El ejecutor comprueba `playerOnly` con `sender instanceof ConsoleCommandSender`; un emisor RCON no implementa esa interfaz y puede alcanzar casts a `Player` en subcomandos de jugador, rareza heredada.
+
+## Verificación
+
+- `mvn test` en la VPS: **646/646** pruebas verdes (40 nuevas de Mountain más la regla ArchUnit de `games.Placeholder`; incluye servicio, tarea, comandos, almacenamiento, módulo y adaptadores legados).
+- JAR de Redbird probado: `sha256 de02d5629cfcc1d9d3bac098cefec64e206d3fffa90718d0342d3356595ed8a1`.
+- Suite `mountain` (2 escenarios): dorados del legado 4/4 GOLDEN (Paper 90,7 s, Spigot 73,2 s, total 163,9 s), con trazas idénticas entre servidores (`cross-server-diffs: []`).
+- Control legado en la VPS: 4/4 PASS en 156,9 s (Paper 64,7 s, Spigot 92,2 s).
+- Redbird en la VPS con el JAR anterior: 4/4 PASS en 157,3 s (Paper 64,6 s, Spigot 92,7 s), sin diferencias frente a los dorados.
+
+## Límites conocidos
+
+- La creación completa de una montaña requiere dos posiciones de selección; los escenarios reales cubren el inicio del proceso y la falta de posiciones, y las ramas restantes (`OVERLAPPING`, `CLAIM_FAILED`, `CREATED`) se cubren con dobles del puerto y del adaptador de selección.
+- La rotura de bloques del listener congelado `MountainData` (auto smelt, drops NMS, SOTW, toque de seda) no se ejercita en servidor real; los escenarios verifican el estado del mundo con `rbh block`/`rbh setblock`, `update`, `respawn` y la persistencia. `MountainData` queda congelado sin cambios de comportamiento.
+- No se cubre `MountainTypeAdapter` (no registrado en el Gson del plugin) ni mundos ausentes al deserializar `Location`; se mantiene el comportamiento legado.
