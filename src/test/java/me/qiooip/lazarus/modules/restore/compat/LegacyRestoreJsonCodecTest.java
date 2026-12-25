@@ -42,7 +42,7 @@ class LegacyRestoreJsonCodecTest {
             JsonObject parsed = new JsonParser().parse(serialized).getAsJsonObject();
             assertEquals("", parsed.get("contents").getAsString());
             assertEquals("", parsed.get("armor").getAsString());
-            assertEquals(2, parsed.size());
+            assertEquals(2, parsed.entrySet().size());
 
             InventoryData decoded = codec.deserialize("{\"contents\":\"\",\"armor\":\"\"}");
             assertNotNull(decoded);
