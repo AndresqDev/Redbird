@@ -789,7 +789,12 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             return;
         }
         Block block = world.getBlockAt(coordinates[0], coordinates[1], coordinates[2]);
-        block.setType(material);
+        boolean raw = args.length >= 6 && args[5].equalsIgnoreCase("raw");
+        if (raw) {
+            block.setType(material, false);
+        } else {
+            block.setType(material);
+        }
         sender.sendMessage("setblock " + coordinates[0] + " " + coordinates[1] + " " + coordinates[2]
             + " type=" + block.getType().name());
     }
