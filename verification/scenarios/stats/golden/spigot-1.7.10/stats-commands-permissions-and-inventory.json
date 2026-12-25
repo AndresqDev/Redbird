@@ -1,0 +1,430 @@
+{
+  "scenario": "stats-commands-permissions-and-inventory",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-stats-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/stats",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-ores-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/ores Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-stats-self",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/stats",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "openinv-admin-self",
+      "action": "rcon",
+      "command": "rbh openinv Admin",
+      "output": "openinv player=Admin name=§cStats §7- §6Admin size=45\n  slot=12 type=DIAMOND data=0 amount=1 name=\\u00A7aKills: \\u00A770\n  slot=13 type=INK_SACK data=1 amount=1 name=\\u00A7cDeaths: \\u00A770\n  slot=14 type=PAPER data=0 amount=1 name=\\u00A76Balance: \\u00A77$200\n  slot=28 type=DIAMOND_ORE data=0 amount=1 name=\\u00A7bDiamonds: \\u00A7c0\n  slot=29 type=EMERALD_ORE data=0 amount=1 name=\\u00A72Emeralds: \\u00A7c0\n  slot=30 type=GOLD_ORE data=0 amount=1 name=\\u00A76Gold: \\u00A7c0\n  slot=31 type=IRON_ORE data=0 amount=1 name=\\u00A77Iron: \\u00A7c0\n  slot=32 type=LAPIS_ORE data=0 amount=1 name=\\u00A79Lapis: \\u00A7c0\n  slot=33 type=REDSTONE_ORE data=0 amount=1 name=\\u00A74Redstone: \\u00A7c0\n  slot=34 type=COAL_ORE data=0 amount=1 name=\\u00A78Coal: \\u00A7c0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "click-admin-kills-slot",
+      "action": "rcon",
+      "command": "rbh click Admin 12",
+      "output": "click Admin slot=12 slotType=CONTAINER cancelled=true item=DIAMOND name=\\u00A7aKills: \\u00A770",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "click-admin-deaths-slot",
+      "action": "rcon",
+      "command": "rbh click Admin 13",
+      "output": "click Admin slot=13 slotType=CONTAINER cancelled=true item=INK_SACK name=\\u00A7cDeaths: \\u00A770",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "click-admin-outside",
+      "action": "rcon",
+      "command": "rbh click Admin outside",
+      "output": "click Admin slot=outside slotType=OUTSIDE cancelled=true item=- name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-stats-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/stats Ghost extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-stats-other",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/stats Player extra",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "openinv-admin-player",
+      "action": "rcon",
+      "command": "rbh openinv Admin",
+      "output": "openinv player=Admin name=§cStats §7- §6Player size=45\n  slot=12 type=DIAMOND data=0 amount=1 name=\\u00A7aKills: \\u00A770\n  slot=13 type=INK_SACK data=1 amount=1 name=\\u00A7cDeaths: \\u00A770\n  slot=14 type=PAPER data=0 amount=1 name=\\u00A76Balance: \\u00A77$200\n  slot=28 type=DIAMOND_ORE data=0 amount=1 name=\\u00A7bDiamonds: \\u00A7c0\n  slot=29 type=EMERALD_ORE data=0 amount=1 name=\\u00A72Emeralds: \\u00A7c0\n  slot=30 type=GOLD_ORE data=0 amount=1 name=\\u00A76Gold: \\u00A7c0\n  slot=31 type=IRON_ORE data=0 amount=1 name=\\u00A77Iron: \\u00A7c0\n  slot=32 type=LAPIS_ORE data=0 amount=1 name=\\u00A79Lapis: \\u00A7c0\n  slot=33 type=REDSTONE_ORE data=0 amount=1 name=\\u00A74Redstone: \\u00A7c0\n  slot=34 type=COAL_ORE data=0 amount=1 name=\\u00A78Coal: \\u00A7c0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "click-admin-player-kills",
+      "action": "rcon",
+      "command": "rbh click Admin 12",
+      "output": "click Admin slot=12 slotType=CONTAINER cancelled=false item=DIAMOND name=\\u00A7aKills: \\u00A770",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-stats-other-no-permission",
+      "action": "chat",
+      "player": "Player",
+      "command": "/stats Admin",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "click-player-not-viewing",
+      "action": "rcon",
+      "command": "rbh click Player 0",
+      "output": "click Player slot=0 slotType=CONTAINER cancelled=false item=AIR name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tab-player-denied",
+      "action": "tab",
+      "player": "Player",
+      "text": "/stats ",
+      "matches": []
+    },
+    {
+      "id": "tab-admin-empty",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/stats ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "grant-stats",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.stats",
+      "output": "grant lazarus.stats for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-stats-self",
+      "action": "chat",
+      "player": "Player",
+      "command": "/stats",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "openinv-player-self",
+      "action": "rcon",
+      "command": "rbh openinv Player",
+      "output": "openinv player=Player name=§cStats §7- §6Player size=45\n  slot=12 type=DIAMOND data=0 amount=1 name=\\u00A7aKills: \\u00A770\n  slot=13 type=INK_SACK data=1 amount=1 name=\\u00A7cDeaths: \\u00A770\n  slot=14 type=PAPER data=0 amount=1 name=\\u00A76Balance: \\u00A77$200\n  slot=28 type=DIAMOND_ORE data=0 amount=1 name=\\u00A7bDiamonds: \\u00A7c0\n  slot=29 type=EMERALD_ORE data=0 amount=1 name=\\u00A72Emeralds: \\u00A7c0\n  slot=30 type=GOLD_ORE data=0 amount=1 name=\\u00A76Gold: \\u00A7c0\n  slot=31 type=IRON_ORE data=0 amount=1 name=\\u00A77Iron: \\u00A7c0\n  slot=32 type=LAPIS_ORE data=0 amount=1 name=\\u00A79Lapis: \\u00A7c0\n  slot=33 type=REDSTONE_ORE data=0 amount=1 name=\\u00A74Redstone: \\u00A7c0\n  slot=34 type=COAL_ORE data=0 amount=1 name=\\u00A78Coal: \\u00A7c0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "click-player-kills-slot",
+      "action": "rcon",
+      "command": "rbh click Player 12",
+      "output": "click Player slot=12 slotType=CONTAINER cancelled=true item=DIAMOND name=\\u00A7aKills: \\u00A770",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "click-player-outside",
+      "action": "rcon",
+      "command": "rbh click Player outside",
+      "output": "click Player slot=outside slotType=OUTSIDE cancelled=true item=- name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-ores-alias-other",
+      "action": "chat",
+      "player": "Player",
+      "command": "/ores Admin",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "openinv-player-admin",
+      "action": "rcon",
+      "command": "rbh openinv Player",
+      "output": "openinv player=Player name=§cStats §7- §6Admin size=45\n  slot=12 type=DIAMOND data=0 amount=1 name=\\u00A7aKills: \\u00A770\n  slot=13 type=INK_SACK data=1 amount=1 name=\\u00A7cDeaths: \\u00A770\n  slot=14 type=PAPER data=0 amount=1 name=\\u00A76Balance: \\u00A77$200\n  slot=28 type=DIAMOND_ORE data=0 amount=1 name=\\u00A7bDiamonds: \\u00A7c0\n  slot=29 type=EMERALD_ORE data=0 amount=1 name=\\u00A72Emeralds: \\u00A7c0\n  slot=30 type=GOLD_ORE data=0 amount=1 name=\\u00A76Gold: \\u00A7c0\n  slot=31 type=IRON_ORE data=0 amount=1 name=\\u00A77Iron: \\u00A7c0\n  slot=32 type=LAPIS_ORE data=0 amount=1 name=\\u00A79Lapis: \\u00A7c0\n  slot=33 type=REDSTONE_ORE data=0 amount=1 name=\\u00A74Redstone: \\u00A7c0\n  slot=34 type=COAL_ORE data=0 amount=1 name=\\u00A78Coal: \\u00A7c0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-stats-unknown",
+      "action": "chat",
+      "player": "Player",
+      "command": "/stats Missing",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cMissing §r§eis not online!",
+            "plain": "Player Missing is not online!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quit-player",
+      "action": "disconnect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "rejoin-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-stats-self-after-rejoin",
+      "action": "chat",
+      "player": "Player",
+      "command": "/stats",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "openinv-player-after-rejoin",
+      "action": "rcon",
+      "command": "rbh openinv Player",
+      "output": "openinv player=Player name=container.crafting size=5",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
