@@ -1,4 +1,4 @@
-package me.qiooip.lazarus.modules.koth.support;
+package me.qiooip.lazarus.modules.conquest.support;
 
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
