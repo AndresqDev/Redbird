@@ -15,6 +15,7 @@ public final class FakeInventoryMessages implements InventoryMessages {
         for(InventoryMessage message : InventoryMessage.values()) {
             this.messages.put(message, message.name());
         }
+        this.put(InventoryMessage.COMMANDS_PLAYER_NOT_ONLINE, "OFFLINE <player>");
         this.put(InventoryMessage.FILL_BOTTLE_FILLED, "FILLED <amount>");
     }
 
