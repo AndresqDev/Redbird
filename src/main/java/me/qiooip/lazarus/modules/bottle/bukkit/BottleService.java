@@ -1,6 +1,5 @@
 package me.qiooip.lazarus.modules.bottle.bukkit;
 
-import me.qiooip.lazarus.modules.bottle.api.BottleApi;
 import me.qiooip.lazarus.modules.bottle.api.BottleItems;
 import me.qiooip.lazarus.modules.bottle.api.BottleMessages;
 import me.qiooip.lazarus.modules.bottle.api.BottleSettings;
@@ -23,7 +22,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-public final class BottleService implements BottleApi, Listener {
+public final class BottleService implements Listener {
 
     private final BottleSettings settings;
     private final BottleMessages messages;
@@ -56,7 +55,6 @@ public final class BottleService implements BottleApi, Listener {
         }
     }
 
-    @Override
     public ItemStack getBottle(Player player, int level) {
         if(player.getLevel() == 0 || player.getLevel() < level) return null;
 
