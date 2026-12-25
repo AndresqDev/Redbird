@@ -6,6 +6,7 @@ import me.qiooip.lazarus.modules.bottle.support.FakeBottleSettings;
 import me.qiooip.lazarus.modules.bottle.support.FakeListenerRegistrar;
 import me.qiooip.lazarus.modules.bottle.support.TestBottlePlayer;
 import org.bukkit.Material;
+import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.PlayerDeathEvent;
@@ -25,6 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -149,17 +151,18 @@ class BottleServiceTest {
 
     @Test
     void interactIgnoresDeniedActionsWrongItemsAndWrongNames() {
+        Block block = mock(Block.class);
         ItemStack bottle = this.bottleItem("Bottle", "Contains: 5");
         this.player.itemInHand(bottle);
         PlayerInteractEvent denied = new PlayerInteractEvent(this.player.asPlayer(), Action.RIGHT_CLICK_AIR,
-            bottle, null, BlockFace.SELF);
+            bottle, block, BlockFace.SELF);
         denied.setCancelled(true);
         this.service.onPlayerInteract(denied);
         assertTrue(this.items.removed.isEmpty());
         assertEquals(0, this.player.givenLevels());
 
         PlayerInteractEvent leftClick = new PlayerInteractEvent(this.player.asPlayer(), Action.LEFT_CLICK_AIR,
-            bottle, null, BlockFace.SELF);
+            bottle, block, BlockFace.SELF);
         this.service.onPlayerInteract(leftClick);
         assertFalse(leftClick.isCancelled());
         assertTrue(this.items.removed.isEmpty());
@@ -167,7 +170,7 @@ class BottleServiceTest {
         ItemStack wrongName = this.bottleItem("Other", "Contains: 5");
         this.player.itemInHand(wrongName);
         PlayerInteractEvent wrongNameEvent = new PlayerInteractEvent(this.player.asPlayer(),
-            Action.RIGHT_CLICK_BLOCK, wrongName, null, BlockFace.SELF);
+            Action.RIGHT_CLICK_BLOCK, wrongName, block, BlockFace.SELF);
         this.service.onPlayerInteract(wrongNameEvent);
         assertFalse(wrongNameEvent.isCancelled());
         assertTrue(this.items.removed.isEmpty());
@@ -176,13 +179,13 @@ class BottleServiceTest {
         when(wrongType.getType()).thenReturn(Material.STONE);
         this.player.itemInHand(wrongType);
         PlayerInteractEvent wrongTypeEvent = new PlayerInteractEvent(this.player.asPlayer(),
-            Action.RIGHT_CLICK_AIR, wrongType, null, BlockFace.SELF);
+            Action.RIGHT_CLICK_AIR, wrongType, block, BlockFace.SELF);
         this.service.onPlayerInteract(wrongTypeEvent);
         assertFalse(wrongTypeEvent.isCancelled());
 
         this.player.itemInHand(null);
         PlayerInteractEvent nullItem = new PlayerInteractEvent(this.player.asPlayer(), Action.RIGHT_CLICK_AIR,
-            null, null, BlockFace.SELF);
+            null, block, BlockFace.SELF);
         this.service.onPlayerInteract(nullItem);
         assertFalse(nullItem.isCancelled());
         assertTrue(this.items.removed.isEmpty());
@@ -190,13 +193,24 @@ class BottleServiceTest {
 
     @Test
     void interactRequiresDisplayNameAndHandlesNullLoreAsLegacyNpe() {
+        Block block = mock(Block.class);
         ItemStack noName = this.bottleItem("Bottle", "Contains: 5");
         ItemMeta noNameMeta = noName.getItemMeta();
         when(noNameMeta.hasDisplayName()).thenReturn(false);
         PlayerInteractEvent noNameEvent = new PlayerInteractEvent(this.player.asPlayer(), Action.RIGHT_CLICK_AIR,
-            noName, null, BlockFace.SELF);
+            noName, block, BlockFace.SELF);
         this.service.onPlayerInteract(noNameEvent);
         assertFalse(noNameEvent.isCancelled());
         assertTrue(this.items.removed.isEmpty());
+
+        ItemStack nullLore = this.bottleItem("Bottle");
+        ItemMeta nullLoreMeta = nullLore.getItemMeta();
+        when(nullLoreMeta.getLore()).thenReturn(null);
+        this.player.itemInHand(nullLore);
+        PlayerInteractEvent nullLoreEvent = new PlayerInteractEvent(this.player.asPlayer(), Action.RIGHT_CLICK_AIR,
+            nullLore, block, BlockFace.SELF);
+        assertThrows(NullPointerException.class, () -> this.service.onPlayerInteract(nullLoreEvent));
+        assertTrue(this.items.removed.isEmpty());
+        assertEquals(0, this.player.givenLevels());
     }
 }
