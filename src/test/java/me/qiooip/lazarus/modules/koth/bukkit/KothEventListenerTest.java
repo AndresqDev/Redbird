@@ -167,13 +167,19 @@ class KothEventListenerTest {
 
         org.junit.jupiter.api.Assertions.assertFalse(other.isCancelled());
 
-        when(sign.getLines()).thenReturn(new String[]{"capped by"});
+        when(sign.getLines()).thenReturn(new String[0]);
         SignChangeEvent empty = new SignChangeEvent(block, mock(Player.class),
             new String[]{"zero", "one", "two", "three"});
 
         this.listener.onSignChange(empty);
 
         org.junit.jupiter.api.Assertions.assertFalse(empty.isCancelled());
+
+        when(sign.getLines()).thenReturn(new String[]{"capped by"});
+        SignChangeEvent oneLine = new SignChangeEvent(block, mock(Player.class),
+            new String[]{"zero", "one", "two", "three"});
+
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> this.listener.onSignChange(oneLine));
     }
 
     @Test
