@@ -808,7 +808,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
 
     private void handleRecipes(CommandSender sender, String[] args) {
         if (args.length < 2) {
-            sender.sendMessage("Usage: /rbh recipes <material> [data]");
+            sender.sendMessage("Usage: /rbh recipes <material> [data] [ingredient]");
             return;
         }
         Material material = parseMaterial(args[1]);
@@ -825,9 +825,20 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
                 return;
             }
         }
+        Material ingredientFilter = null;
+        if (args.length >= 4) {
+            ingredientFilter = parseMaterial(args[3]);
+            if (ingredientFilter == null) {
+                sender.sendMessage("Unknown ingredient: " + args[3]);
+                return;
+            }
+        }
         ItemStack target = new ItemStack(material, 1, (short) data);
         List<String> lines = new ArrayList<>();
         for (Recipe recipe : Bukkit.getRecipesFor(target)) {
+            if (ingredientFilter != null && !this.recipeContainsIngredient(recipe, ingredientFilter)) {
+                continue;
+            }
             lines.add(this.describeRecipe(recipe));
         }
         java.util.Collections.sort(lines);
@@ -835,6 +846,24 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         for (String line : lines) {
             sender.sendMessage(line);
         }
+    }
+
+    private boolean recipeContainsIngredient(Recipe recipe, Material ingredient) {
+        if (recipe instanceof ShapedRecipe) {
+            for (ItemStack item : ((ShapedRecipe) recipe).getIngredientMap().values()) {
+                if (item != null && item.getType() == ingredient) {
+                    return true;
+                }
+            }
+        }
+        if (recipe instanceof ShapelessRecipe) {
+            for (ItemStack item : ((ShapelessRecipe) recipe).getIngredientList()) {
+                if (item != null && item.getType() == ingredient) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     private String describeRecipe(Recipe recipe) {
