@@ -1,0 +1,375 @@
+{
+  "scenario": "blockedcommands-default-colon-and-permissions",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-op",
+      "action": "chat",
+      "player": "Player",
+      "command": "/op",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eThis command is §r§cdisabled§r§e!",
+            "plain": "This command is disabled!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-op-case-extra",
+      "action": "chat",
+      "player": "Player",
+      "command": "/OP extra",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eThis command is §r§cdisabled§r§e!",
+            "plain": "This command is disabled!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-reload",
+      "action": "chat",
+      "player": "Player",
+      "command": "/reload",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eThis command is §r§cdisabled§r§e!",
+            "plain": "This command is disabled!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-rl",
+      "action": "chat",
+      "player": "Player",
+      "command": "/rl",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eThis command is §r§cdisabled§r§e!",
+            "plain": "This command is disabled!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-restart",
+      "action": "chat",
+      "player": "Player",
+      "command": "/restart",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eThis command is §r§cdisabled§r§e!",
+            "plain": "This command is disabled!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-plugins",
+      "action": "chat",
+      "player": "Player",
+      "command": "/plugins",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eThis command is §r§cdisabled§r§e!",
+            "plain": "This command is disabled!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-pl",
+      "action": "chat",
+      "player": "Player",
+      "command": "/pl",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eThis command is §r§cdisabled§r§e!",
+            "plain": "This command is disabled!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-icanhasbukkit",
+      "action": "chat",
+      "player": "Player",
+      "command": "/icanhasbukkit",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eThis command is §r§cdisabled§r§e!",
+            "plain": "This command is disabled!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-allowed-chat",
+      "action": "chat",
+      "player": "Player",
+      "command": "/chat",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-colon-minecraft-op",
+      "action": "chat",
+      "player": "Player",
+      "command": "/minecraft:op",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlease refrain from §r§cusing colon §r§ein commands!",
+            "plain": "Please refrain from using colon in commands!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-colon-lazarus-chat",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lazarus:chat",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlease refrain from §r§cusing colon §r§ein commands!",
+            "plain": "Please refrain from using colon in commands!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-colon-weird",
+      "action": "chat",
+      "player": "Player",
+      "command": "/:weird",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlease refrain from §r§cusing colon §r§ein commands!",
+            "plain": "Please refrain from using colon in commands!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-colon-lazarus-chat",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lazarus:chat",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lChat management",
+            "plain": " Chat management"
+          },
+          {
+            "formatted": "  §e/chat mute",
+            "plain": "  /chat mute"
+          },
+          {
+            "formatted": "  §e/chat clear",
+            "plain": "  /chat clear"
+          },
+          {
+            "formatted": "  §e/chat delay <amount>",
+            "plain": "  /chat delay <amount>"
+          },
+          {
+            "formatted": "  §e/chat toggle foundore",
+            "plain": "  /chat toggle foundore"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-player-bypass",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.blockedcommands.bypass",
+      "output": "grant lazarus.blockedcommands.bypass for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-bypass-colon-lazarus-chat",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lazarus:chat",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "revoke-player-bypass",
+      "action": "rcon",
+      "command": "rbh perm Player revoke lazarus.blockedcommands.bypass",
+      "output": "revoke lazarus.blockedcommands.bypass for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-colon-after-revoke",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lazarus:chat",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlease refrain from §r§cusing colon §r§ein commands!",
+            "plain": "Please refrain from using colon in commands!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
