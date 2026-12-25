@@ -1170,9 +1170,14 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         Skull skull = (Skull) state;
         boolean applied = skull.setOwner(owner);
-        skull.update();
+        boolean updated = skull.update();
+        BlockState refreshed = block.getState();
+        String refreshedOwner = refreshed instanceof Skull ? ((Skull) refreshed).getOwner() : "-";
+        boolean refreshedHasOwner = refreshed instanceof Skull && ((Skull) refreshed).hasOwner();
         sender.sendMessage("skull " + coordinates[0] + " " + coordinates[1] + " " + coordinates[2]
-            + " owner=" + skull.getOwner() + " hasOwner=" + skull.hasOwner() + " applied=" + applied);
+            + " owner=" + skull.getOwner() + " hasOwner=" + skull.hasOwner() + " applied=" + applied
+            + " updated=" + updated + " refreshedOwner=" + refreshedOwner
+            + " refreshedHasOwner=" + refreshedHasOwner);
     }
 
     private void handleNearby(CommandSender sender, String[] args) {
@@ -1213,7 +1218,8 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
                 + ";amount=" + item.getAmount() + ";name=" + displayName + ";owner=" + owner);
         }
         Collections.sort(lines);
-        sender.sendMessage("nearby " + player.getName() + " count=" + lines.size());
+        sender.sendMessage("nearby " + player.getName() + " count=" + lines.size() + " dead=" + player.isDead()
+            + " killer=" + (player.getKiller() == null ? "-" : player.getKiller().getName()));
         for (String line : lines) {
             sender.sendMessage("item " + line);
         }
