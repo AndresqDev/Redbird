@@ -4,7 +4,8 @@ const DEFAULT_CONFIG = {
   'KITS.FIRST_JOIN_KIT_ENABLED': false,
   'VANISH.VANISH_ON_JOIN_ENABLED': false,
   'PVP_PROTECTION.DURATION': 0,
-  'DEATHBAN.ENABLED': false
+  'DEATHBAN.ENABLED': false,
+  'DEATH_SIGN.ENABLED': false
 };
 
 const ADMIN = { name: 'Admin', op: true };
@@ -65,7 +66,6 @@ const list = [
       block('load-victim-two-chunk', 1200, 4, 1100),
       attack('attack-with-head-drop-permission', 'Player', 'VictimTwo'),
       nearby('nearby-victim-two-skull-drop', 'VictimTwo', 5),
-      rcon('worlditems-after-head-drop', 'rbh worlditems Admin'),
       rcon('where-victim-two-dead', 'rbh where VictimTwo'),
       stop()
     ]
@@ -87,7 +87,6 @@ const list = [
       block('load-victim-one-disabled-chunk', 1200, 4, 1100),
       attack('attack-disabled-no-drop', 'Player', 'VictimOne'),
       nearby('nearby-victim-one-disabled', 'VictimOne', 5),
-      rcon('worlditems-disabled', 'rbh worlditems Player'),
       stop()
     ]
   })

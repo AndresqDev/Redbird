@@ -70,7 +70,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|block|setblock|recipes|signlines|skull|nearby|worlditems|holo|world|dragonhit>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|block|setblock|recipes|signlines|skull|nearby|holo|world|dragonhit>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -227,10 +227,6 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("nearby")) {
             handleNearby(sender, args);
-            return true;
-        }
-        if (args[0].equalsIgnoreCase("worlditems")) {
-            handleWorldItems(sender, args);
             return true;
         }
 
@@ -1176,7 +1172,6 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         Skull skull = (Skull) state;
         boolean applied = skull.setOwner(owner);
         boolean persisted = false;
-        String debug = "";
         try {
             java.lang.reflect.Field profileField = skull.getClass().getDeclaredField("profile");
             profileField.setAccessible(true);
@@ -1184,17 +1179,17 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             Object tileEntity = block.getWorld().getClass()
                 .getMethod("getTileEntityAt", int.class, int.class, int.class)
                 .invoke(block.getWorld(), coordinates[0], coordinates[1], coordinates[2]);
-            debug = "profile=" + (profile == null ? "null" : profile) + " te="
-                + (tileEntity == null ? "null" : tileEntity.getClass().getName());
             if (profile != null && tileEntity != null) {
-                invokeMethod(tileEntity.getClass(), tileEntity, "setGameProfile", profile);
-                invokeMethod(tileEntity.getClass(), tileEntity, "update");
-                Object readBack = invokeMethod(tileEntity.getClass(), tileEntity, "getGameProfile");
-                debug += " readBack=" + readBack;
-                persisted = true;
+                for(java.lang.reflect.Field field : tileEntity.getClass().getDeclaredFields()) {
+                    if(field.getType().isInstance(profile)) {
+                        field.setAccessible(true);
+                        field.set(tileEntity, profile);
+                        persisted = true;
+                        break;
+                    }
+                }
             }
         } catch(ReflectiveOperationException error) {
-            debug = "error=" + error;
             persisted = false;
         }
         if (!persisted) {
@@ -1204,29 +1199,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         String refreshedOwner = refreshed instanceof Skull ? ((Skull) refreshed).getOwner() : "-";
         sender.sendMessage("skull " + coordinates[0] + " " + coordinates[1] + " " + coordinates[2]
             + " owner=" + skull.getOwner() + " applied=" + applied + " persisted=" + persisted
-            + " refreshedOwner=" + refreshedOwner + " debug=" + debug);
-    }
-
-    private Object invokeMethod(Class<?> type, Object target, String name, Object... arguments)
-        throws ReflectiveOperationException {
-        for(Class<?> current = type; current != null; current = current.getSuperclass()) {
-            try {
-                Method method = current.getDeclaredMethod(name, argumentTypes(arguments));
-                method.setAccessible(true);
-                return method.invoke(target, arguments);
-            } catch(NoSuchMethodException ignored) {
-            }
-        }
-        throw new NoSuchMethodException(type.getName() + "." + name);
-    }
-
-    private Class<?>[] argumentTypes(Object[] arguments) {
-        Class<?>[] types = new Class<?>[arguments.length];
-        for(int index = 0; index < arguments.length; index++) {
-            Object argument = arguments[index];
-            types[index] = argument == null ? Object.class : argument.getClass();
-        }
-        return types;
+            + " refreshedOwner=" + refreshedOwner);
     }
 
     private void handleNearby(CommandSender sender, String[] args) {
@@ -1269,41 +1242,6 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         Collections.sort(lines);
         sender.sendMessage("nearby " + player.getName() + " count=" + lines.size() + " dead=" + player.isDead()
             + " killer=" + (player.getKiller() == null ? "-" : player.getKiller().getName()));
-        for (String line : lines) {
-            sender.sendMessage("item " + line);
-        }
-    }
-
-    private void handleWorldItems(CommandSender sender, String[] args) {
-        if (args.length < 2) {
-            sender.sendMessage("Usage: /rbh worlditems <player>");
-            return;
-        }
-        Player player = Bukkit.getPlayerExact(args[1]);
-        if (player == null) {
-            sender.sendMessage("Player not online: " + args[1]);
-            return;
-        }
-        List<String> lines = new ArrayList<>();
-        for (Item itemEntity : player.getWorld().getEntitiesByClass(Item.class)) {
-            ItemStack item = itemEntity.getItemStack();
-            String displayName = "-";
-            String owner = "-";
-            ItemMeta meta = item.getItemMeta();
-            if (meta != null) {
-                if (meta.hasDisplayName()) {
-                    displayName = escapeText(meta.getDisplayName());
-                }
-                if (meta instanceof SkullMeta && ((SkullMeta) meta).hasOwner()) {
-                    owner = ((SkullMeta) meta).getOwner();
-                }
-            }
-            lines.add("type=" + item.getType().name() + ";data=" + item.getDurability()
-                + ";amount=" + item.getAmount() + ";name=" + displayName + ";owner=" + owner
-                + ";at=" + describeLocation(itemEntity.getLocation()));
-        }
-        Collections.sort(lines);
-        sender.sendMessage("worlditems " + player.getName() + " count=" + lines.size());
         for (String line : lines) {
             sender.sendMessage("item " + line);
         }
