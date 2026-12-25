@@ -1,0 +1,430 @@
+{
+  "scenario": "bottle-commands-permissions-and-interact",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-bottle-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/bottle",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-bottle-arg-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/bottle 5",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-fillbottle-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/fillbottle",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-admin-bottle",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/bottle ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-player-bottle-denied",
+      "action": "tab",
+      "player": "Player",
+      "text": "/bottle ",
+      "matches": []
+    },
+    {
+      "id": "tab-admin-fillbottle",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/fillbottle ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-player-fillbottle-denied",
+      "action": "tab",
+      "player": "Player",
+      "text": "/fillbottle ",
+      "matches": []
+    },
+    {
+      "id": "console-bottle",
+      "action": "rcon",
+      "command": "bottle",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-bottle-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/bottle",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /bottle <exp>",
+            "plain": "Usage: /bottle <exp>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-bottle-invalid-number",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/bottle abc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-bottle-not-enough-zero-level",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/bottle 5",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou do not have §r§c5 §r§eexp levels!",
+            "plain": "You do not have 5 exp levels!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-bottle-zero-level",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/bottle 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou do not have §r§c0 §r§eexp levels!",
+            "plain": "You do not have 0 exp levels!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-experience-add",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/experience add Admin 10",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou added §r§c10 §r§elevels to §r§cAdmin's §r§eexperience.",
+            "plain": "You added 10 levels to Admin's experience."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-bottle-four",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/bottle 4",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-bottle-six",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/bottle 6",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "inventory-after-bottles",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=2\nslot=0;type=EXP_BOTTLE;data=0;amount=1;name=§6§lExp Bottle;enchants=-\nslot=1;type=EXP_BOTTLE;data=0;amount=1;name=§6§lExp Bottle;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-bottle-four",
+      "action": "rcon",
+      "command": "rbh hold Admin 0",
+      "output": "hold player=Admin slot=0 type=EXP_BOTTLE name=\\u00A76\\u00A7lExp Bottle",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "interact-bottle-four",
+      "action": "rcon",
+      "command": "rbh interact Admin 10 70 10",
+      "output": "interact Admin 10 70 10 block=AIR cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "inventory-after-interact",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=1\nslot=1;type=EXP_BOTTLE;data=0;amount=1;name=§6§lExp Bottle;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-bottle-five-after-interact",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/bottle 5",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou do not have §r§c5 §r§eexp levels!",
+            "plain": "You do not have 5 exp levels!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-bottle-four-after-interact",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/bottle 4",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-fillbottle-no-glass",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/fillbottle",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou must hold §r§cglass bottles §r§ein your hand.",
+            "plain": "You must hold glass bottles in your hand."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-experience-add-death",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/experience add Admin 7",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou added §r§c7 §r§elevels to §r§cAdmin's §r§eexperience.",
+            "plain": "You added 7 levels to Admin's experience."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "kill-admin",
+      "action": "rcon",
+      "command": "rbh kill Admin",
+      "output": "killed Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cAdmin§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Admin[0] died."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cAdmin§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Admin[0] died."
+          }
+        ]
+      }
+    },
+    {
+      "id": "respawn-admin",
+      "action": "rcon",
+      "command": "rbh respawn Admin",
+      "output": "respawned Admin",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-bottle-after-death",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/bottle 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou do not have §r§c1 §r§eexp levels!",
+            "plain": "You do not have 1 exp levels!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

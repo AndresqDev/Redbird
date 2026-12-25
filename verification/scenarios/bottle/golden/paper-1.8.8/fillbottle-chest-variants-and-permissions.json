@@ -1,0 +1,320 @@
+{
+  "scenario": "fillbottle-chest-variants-and-permissions",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-fillbottle",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.fillbottle",
+      "output": "grant lazarus.fillbottle for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-fillbottle-no-glass",
+      "action": "chat",
+      "player": "Player",
+      "command": "/fillbottle",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou must hold §r§cglass bottles §r§ein your hand.",
+            "plain": "You must hold glass bottles in your hand."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-player-fillbottle-granted",
+      "action": "tab",
+      "player": "Player",
+      "text": "/fillbottle ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "admin-fillbottle-no-glass",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/fillbottle",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou must hold §r§cglass bottles §r§ein your hand.",
+            "plain": "You must hold glass bottles in your hand."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "give-admin-two-bottles",
+      "action": "rcon",
+      "command": "rbh give Admin GLASS_BOTTLE 2",
+      "output": "gave Admin GLASS_BOTTLE amount=2 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-fillbottle-not-chest",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/fillbottle",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou are not looking at a §r§cchest§r§e.",
+            "plain": "You are not looking at a chest."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "place-chest",
+      "action": "rcon",
+      "command": "rbh place Admin 1100 70 1100 CHEST",
+      "output": "place player=Admin 1100 70 1100 material=CHEST cancelled=false after=CHEST",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tp-admin-near-chest",
+      "action": "rcon",
+      "command": "rbh tp Admin 1100 70 1098",
+      "output": "teleport Admin 1100 70 1098",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "lookat-chest",
+      "action": "rcon",
+      "command": "rbh lookat Admin 1100 70 1100",
+      "output": "lookat Admin 1100 70 1100",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-fillbottle-two",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/fillbottle",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou filled §r§c2 §r§eempty slots with §r§cwater bottles§r§e.",
+            "plain": "You filled 2 empty slots with water bottles."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "give-admin-25-bottles",
+      "action": "rcon",
+      "command": "rbh give Admin GLASS_BOTTLE 25",
+      "output": "gave Admin GLASS_BOTTLE amount=25 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-fillbottle-25",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/fillbottle",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou filled §r§c25 §r§eempty slots with §r§cwater bottles§r§e.",
+            "plain": "You filled 25 empty slots with water bottles."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "give-admin-extra-bottle",
+      "action": "rcon",
+      "command": "rbh give Admin GLASS_BOTTLE 1",
+      "output": "gave Admin GLASS_BOTTLE amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-fillbottle-full",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/fillbottle",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eThis §r§cchest §r§eis already full.",
+            "plain": "This chest is already full."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "clear-admin",
+      "action": "rcon",
+      "command": "rbh clear Admin",
+      "output": "cleared Admin",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "give-admin-stone",
+      "action": "rcon",
+      "command": "rbh give Admin STONE 1",
+      "output": "gave Admin STONE amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-fillbottle-stone",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/fillbottle",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou must hold §r§cglass bottles §r§ein your hand.",
+            "plain": "You must hold glass bottles in your hand."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
