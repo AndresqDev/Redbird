@@ -186,6 +186,7 @@ const teleport = (id, x, y, z) => rcon(id, `rbh tp Player ${x} ${y} ${z}`);
 const spawn = (id, type, x, y, z, keep) => rcon(id,
   `rbh spawn ${type} ${x} ${y} ${z}${keep ? ' keep' : ''}`);
 const count = (id, type) => rcon(id, `rbh entitycount Player 5 ${type}`);
+const wait = (id, ms) => ({ id, action: 'wait', ms });
 const stop = (id = 'stop') => ({ id, action: 'stop' });
 
 const list = [
@@ -194,6 +195,7 @@ const list = [
     steps: [
       connect('join-player', 'Player'),
       teleport('teleport-chunk', 100, 4, 100),
+      wait('wait-chunk-load', 1000),
       spawn('spawn-cow', 'COW', 101, 4, 100, true),
       spawn('spawn-chicken', 'CHICKEN', 102, 4, 100, true),
       spawn('spawn-boat', 'BOAT', 103, 4, 100, true),
@@ -211,6 +213,7 @@ const list = [
     steps: [
       connect('join-player', 'Player'),
       teleport('teleport-chunk', 100, 4, 100),
+      wait('wait-chunk-load', 1000),
       spawn('spawn-cow', 'COW', 101, 4, 100, true),
       spawn('spawn-chicken-disabled', 'CHICKEN', 102, 4, 100, true),
       spawn('spawn-boat-disabled', 'BOAT', 103, 4, 100, true),
