@@ -1,0 +1,271 @@
+{
+  "scenario": "settings-commands-inventory-and-clicks",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-settings-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/settings",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-settings",
+      "action": "rcon",
+      "command": "settings",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-settings-open",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/settings extra",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "open-inventory-admin",
+      "action": "rcon",
+      "command": "rbh openinv Admin",
+      "output": "openinv player=Admin name=§4§lYour settings size=45\n  slot=10 type=BOOK_AND_QUILL data=0 amount=1 name=\\u00A73\\u00A7lToggle messages\n  slot=12 type=NOTE_BLOCK data=0 amount=1 name=\\u00A73\\u00A7lToggle message sounds\n  slot=14 type=PAPER data=0 amount=1 name=\\u00A73\\u00A7lToggle public chat\n  slot=16 type=DIAMOND_ORE data=0 amount=1 name=\\u00A73\\u00A7lToggle found ore\n  slot=28 type=INK_SACK data=1 amount=1 name=\\u00A73\\u00A7lToggle death messages\n  slot=30 type=COBBLESTONE data=0 amount=1 name=\\u00A73\\u00A7lToggle cobble pickup\n  slot=32 type=BLAZE_ROD data=0 amount=1 name=\\u00A73\\u00A7lToggle death lightning\n  slot=34 type=NETHER_STAR data=0 amount=1 name=\\u00A73\\u00A7lToggle scoreboard",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "click-outside",
+      "action": "rcon",
+      "command": "rbh click Admin outside",
+      "output": "click Admin slot=outside slotType=OUTSIDE cancelled=false item=- name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "click-empty-slot",
+      "action": "rcon",
+      "command": "rbh click Admin 0",
+      "output": "click Admin slot=0 slotType=CONTAINER cancelled=true item=AIR name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "click-messages-off",
+      "action": "rcon",
+      "command": "rbh click Admin 10",
+      "output": "click Admin slot=10 slotType=CONTAINER cancelled=true item=BOOK_AND_QUILL name=\\u00A73\\u00A7lToggle messages",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have toggled §r§coff §r§eyour §r§cmessages§r§e.",
+            "plain": "You have toggled off your messages."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "click-messages-on",
+      "action": "rcon",
+      "command": "rbh click Admin 10",
+      "output": "click Admin slot=10 slotType=CONTAINER cancelled=true item=BOOK_AND_QUILL name=\\u00A73\\u00A7lToggle messages",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have toggled §r§aon §r§eyour §r§cmessages§r§e.",
+            "plain": "You have toggled on your messages."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "click-deathmessages-off",
+      "action": "rcon",
+      "command": "rbh click Admin 28",
+      "output": "click Admin slot=28 slotType=CONTAINER cancelled=true item=INK_SACK name=\\u00A73\\u00A7lToggle death messages",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have toggled §r§coff death messages§r§e.",
+            "plain": "You have toggled off death messages."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "click-cobble-off",
+      "action": "rcon",
+      "command": "rbh click Admin 30",
+      "output": "click Admin slot=30 slotType=CONTAINER cancelled=true item=COBBLESTONE name=\\u00A73\\u00A7lToggle cobble pickup",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§cdisabled cobblestone §r§epickup.",
+            "plain": "You have disabled cobblestone pickup."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "click-lightning-off",
+      "action": "rcon",
+      "command": "rbh click Admin 32",
+      "output": "click Admin slot=32 slotType=CONTAINER cancelled=true item=BLAZE_ROD name=\\u00A73\\u00A7lToggle death lightning",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have toggled §r§coff §r§edeath §r§clightning effect§r§e.",
+            "plain": "You have toggled off death lightning effect."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "click-scoreboard-off",
+      "action": "rcon",
+      "command": "rbh click Admin 34",
+      "output": "click Admin slot=34 slotType=CONTAINER cancelled=true item=NETHER_STAR name=\\u00A73\\u00A7lToggle scoreboard",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have toggled §r§coff §r§eyour §r§cscoreboard§r§e.",
+            "plain": "You have toggled off your scoreboard."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "open-inventory-after-clicks",
+      "action": "rcon",
+      "command": "rbh openinv Admin",
+      "output": "openinv player=Admin name=§4§lYour settings size=45\n  slot=10 type=BOOK_AND_QUILL data=0 amount=1 name=\\u00A73\\u00A7lToggle messages\n  slot=12 type=NOTE_BLOCK data=0 amount=1 name=\\u00A73\\u00A7lToggle message sounds\n  slot=14 type=PAPER data=0 amount=1 name=\\u00A73\\u00A7lToggle public chat\n  slot=16 type=DIAMOND_ORE data=0 amount=1 name=\\u00A73\\u00A7lToggle found ore\n  slot=28 type=INK_SACK data=1 amount=1 name=\\u00A73\\u00A7lToggle death messages\n  slot=30 type=COBBLESTONE data=0 amount=1 name=\\u00A73\\u00A7lToggle cobble pickup\n  slot=32 type=BLAZE_ROD data=0 amount=1 name=\\u00A73\\u00A7lToggle death lightning\n  slot=34 type=NETHER_STAR data=0 amount=1 name=\\u00A73\\u00A7lToggle scoreboard",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
