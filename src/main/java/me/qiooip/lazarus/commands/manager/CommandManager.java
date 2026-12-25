@@ -49,9 +49,7 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new TimerCommand());
         this.commands.add(new ViewDistanceCommand());
 
-        this.commands.add(new BottleCommand());
         this.commands.add(new CoordsCommand());
-        this.commands.add(new FillBottleCommand());
         this.commands.add(new FocusCommand());
         this.commands.add(new GoldenAppleCommand());
         this.commands.add(new HelpCommand());

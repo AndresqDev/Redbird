@@ -48,6 +48,11 @@ import me.qiooip.lazarus.compat.lazarus.LegacyStatsInventories;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyBottleFilling;
+import me.qiooip.lazarus.compat.lazarus.LegacyBottleFormatter;
+import me.qiooip.lazarus.compat.lazarus.LegacyBottleItems;
+import me.qiooip.lazarus.compat.lazarus.LegacyBottleMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyBottleSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyFoundOreBlocks;
 import me.qiooip.lazarus.compat.lazarus.LegacyFoundOreMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyFoundOrePlayers;
@@ -183,6 +188,8 @@ import me.qiooip.lazarus.modules.leaderboard.LeaderboardModule;
 import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
 import me.qiooip.lazarus.modules.leaderboard.storage.JsonLeaderboardRepository;
 import me.qiooip.lazarus.modules.stats.StatsModule;
+import me.qiooip.lazarus.modules.bottle.BottleModule;
+import me.qiooip.lazarus.modules.bottle.api.BottleApi;
 import me.qiooip.lazarus.modules.foundore.FoundOreModule;
 import me.qiooip.lazarus.modules.settings.SettingsModule;
 import me.qiooip.lazarus.modules.settings.api.SettingsApi;
@@ -214,7 +221,6 @@ import me.qiooip.lazarus.modules.mountain.MountainModule;
 import me.qiooip.lazarus.modules.mountain.api.MountainApi;
 import me.qiooip.lazarus.modules.mountain.storage.JsonMountainRepository;
 import me.qiooip.lazarus.glass.GlassManager;
-import me.qiooip.lazarus.handlers.BottleHandler;
 import me.qiooip.lazarus.handlers.InventoryHandler;
 import me.qiooip.lazarus.handlers.MapkitHandler;
 import me.qiooip.lazarus.handlers.SpawnTeleportHandler;
@@ -370,7 +376,8 @@ public class Lazarus extends JavaPlugin {
     private FactionsCommandExecutor factionsCommandExecutor;
 
     private AutoSmeltHandler autoSmeltHandler;
-    private BottleHandler bottleHandler;
+    private BottleApi bottleHandler;
+    private BottleModule bottleModule;
     private CombatLoggerHandler combatLoggerHandler;
     private CrowbarHandler crowbarHandler;
     private DeathMessageHandler deathMessageHandler;
@@ -508,6 +515,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("blockedcommands");
         this.core.stop("filter");
         this.core.stop("foundore");
+        this.core.stop("bottle");
         this.core.stop("messaging");
         this.core.stop("settings");
         this.glassManager.disable();
@@ -615,6 +623,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == BlockedCommandsModule.class) {
                 this.startBlockedCommandsModule();
+                continue;
+            }
+            if(field.getType() == BottleModule.class) {
+                this.startBottleModule();
                 continue;
             }
             if(field.getType() == FilterModule.class) {
@@ -887,6 +899,22 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.messagingModule = module;
         this.messagingHandler = module;
+    }
+
+    private void startBottleModule() {
+        BottleModule module = new BottleModule(
+            new LegacyBottleSettings(),
+            new LegacyBottleMessages(),
+            new LegacyBottleItems(),
+            new LegacyBottleFormatter(),
+            new LegacyBottleFilling(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.bottleModule = module;
+        this.bottleHandler = module;
     }
 
     private void startFoundOreModule() {
