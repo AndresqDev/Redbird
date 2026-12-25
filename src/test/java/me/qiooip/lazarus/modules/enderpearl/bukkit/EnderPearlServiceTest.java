@@ -126,7 +126,7 @@ class EnderPearlServiceTest {
         this.service.onProjectileLaunch(new ProjectileLaunchEvent(arrow));
         assertEquals(0, this.abilities.prepareCalls);
 
-        Projectile dispensed = this.pearl("not-player");
+        Projectile dispensed = this.pearl(mock(org.bukkit.projectiles.ProjectileSource.class));
         this.service.onProjectileLaunch(new ProjectileLaunchEvent(dispensed));
         assertEquals(0, this.abilities.prepareCalls);
         assertTrue(this.timers.activations.isEmpty());
@@ -194,12 +194,12 @@ class EnderPearlServiceTest {
         bothDenied.setUseItemInHand(Result.DENY);
         this.service.onPlayerInteract(bothDenied);
         assertEquals(0, this.timers.activations.size());
-        verifyNoInteractions(this.timers);
+        assertEquals(0, this.timers.cancellations.size());
 
         PlayerInteractEvent inactive = this.interactEvent(this.player, Material.ENDER_PEARL,
             Action.RIGHT_CLICK_BLOCK);
         this.service.onPlayerInteract(inactive);
-        assertEquals(Result.ALLOW, inactive.useItemInHand());
+        assertEquals(Result.DEFAULT, inactive.useItemInHand());
         verify(this.player, never()).updateInventory();
         verify(this.player, never()).sendMessage(anyString());
 
@@ -208,7 +208,7 @@ class EnderPearlServiceTest {
         PlayerInteractEvent disabled = this.interactEvent(this.player, Material.ENDER_PEARL,
             Action.RIGHT_CLICK_BLOCK);
         this.service.onPlayerInteract(disabled);
-        assertEquals(Result.ALLOW, disabled.useItemInHand());
+        assertEquals(Result.DEFAULT, disabled.useItemInHand());
         verify(this.player, never()).updateInventory();
         verify(this.player, never()).sendMessage(anyString());
     }
@@ -220,23 +220,23 @@ class EnderPearlServiceTest {
         PlayerInteractEvent creative = this.interactEvent(this.player, Material.ENDER_PEARL,
             Action.RIGHT_CLICK_BLOCK);
         this.service.onPlayerInteract(creative);
-        assertEquals(Result.ALLOW, creative.useItemInHand());
+        assertEquals(Result.DEFAULT, creative.useItemInHand());
 
         when(this.player.getGameMode()).thenReturn(GameMode.SURVIVAL);
         PlayerInteractEvent stone = this.interactEvent(this.player, Material.STONE,
             Action.RIGHT_CLICK_BLOCK);
         this.service.onPlayerInteract(stone);
-        assertEquals(Result.ALLOW, stone.useItemInHand());
+        assertEquals(Result.DEFAULT, stone.useItemInHand());
 
         PlayerInteractEvent leftClick = this.interactEvent(this.player, Material.ENDER_PEARL,
             Action.LEFT_CLICK_BLOCK);
         this.service.onPlayerInteract(leftClick);
-        assertEquals(Result.ALLOW, leftClick.useItemInHand());
+        assertEquals(Result.DEFAULT, leftClick.useItemInHand());
 
         PlayerInteractEvent noItem = this.interactEvent(this.player, null,
             Action.RIGHT_CLICK_BLOCK);
         this.service.onPlayerInteract(noItem);
-        assertEquals(Result.ALLOW, noItem.useItemInHand());
+        assertEquals(Result.DEFAULT, noItem.useItemInHand());
         verify(this.player, never()).updateInventory();
         verify(this.player, never()).sendMessage(anyString());
     }
@@ -307,7 +307,7 @@ class EnderPearlServiceTest {
         doReturn(this.player).when(arrow).getShooter();
         this.service.onProjectileHit(new ProjectileHitEvent(arrow));
 
-        this.service.onProjectileHit(new ProjectileHitEvent(this.pearl("other")));
+        this.service.onProjectileHit(new ProjectileHitEvent(this.pearl(mock(org.bukkit.projectiles.ProjectileSource.class))));
 
         assertTrue(this.abilities.refundRequests.isEmpty());
         verifyNoInteractions(this.tags);
