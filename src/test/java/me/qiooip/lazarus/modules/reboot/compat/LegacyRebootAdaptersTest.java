@@ -32,6 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -153,7 +154,7 @@ class LegacyRebootAdaptersTest {
             Player first = mock(Player.class);
             Player second = mock(Player.class);
             when(server.server().getConsoleSender()).thenReturn(console);
-            when(server.server().getOnlinePlayers()).thenReturn(Arrays.asList(first, second));
+            doReturn(Arrays.asList(first, second)).when(server.server()).getOnlinePlayers();
             LegacyRebootBroadcasts broadcasts = new LegacyRebootBroadcasts();
 
             broadcasts.send("hello");
@@ -172,7 +173,7 @@ class LegacyRebootAdaptersTest {
         try(TestBukkitServer server = TestBukkitServer.install()) {
             Player first = mock(Player.class);
             Player second = mock(Player.class);
-            when(server.server().getOnlinePlayers()).thenReturn(Arrays.asList(first, second));
+            doReturn(Arrays.asList(first, second)).when(server.server()).getOnlinePlayers();
             LegacyRebootServer rebootServer = new LegacyRebootServer();
 
             List<Player> players = rebootServer.onlinePlayers();
@@ -183,7 +184,7 @@ class LegacyRebootAdaptersTest {
             assertEquals(1, server.events().size());
             assertTrue(server.events().get(0) instanceof LazarusKickEvent);
             LazarusKickEvent event = (LazarusKickEvent) server.events().get(0);
-            assertSame(first, event.getEntity());
+            assertSame(first, event.getPlayer());
             assertEquals(KickType.REBOOT, event.getKickReason());
             assertEquals("reason", event.getKickMessage());
             verify(first).kickPlayer("reason");
@@ -194,7 +195,7 @@ class LegacyRebootAdaptersTest {
     void serverRespectsCancelledKickEventAndShutdownDelegates() {
         try(TestBukkitServer server = TestBukkitServer.install()) {
             Player player = mock(Player.class);
-            when(server.server().getOnlinePlayers()).thenReturn(Collections.singletonList(player));
+            doReturn(Collections.singletonList(player)).when(server.server()).getOnlinePlayers();
             doAnswer(invocation -> {
                 LazarusKickEvent event = invocation.getArgument(0);
                 event.setCancelled(true);
