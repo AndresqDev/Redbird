@@ -67,7 +67,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|block|setblock|recipes|signlines|holo|world|dragonhit>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|block|setblock|recipes|signlines|holo|world|dragonhit>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -160,6 +160,14 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("openinv")) {
             handleOpenInventory(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("setopen")) {
+            handleSetOpen(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("closeinv")) {
+            handleCloseInventory(sender, args);
             return true;
         }
         if (args[0].equalsIgnoreCase("hold")) {
@@ -1124,6 +1132,81 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
                 + " data=" + item.getDurability() + " amount=" + item.getAmount()
                 + " name=" + escapeText(displayName));
         }
+    }
+
+    private void handleSetOpen(CommandSender sender, String[] args) {
+        if (args.length < 4) {
+            sender.sendMessage("Usage: /rbh setopen <player> <slot> <material> [amount] [data]");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        int slot;
+        try {
+            slot = Integer.parseInt(args[2]);
+        } catch (NumberFormatException error) {
+            sender.sendMessage("Invalid slot: " + args[2]);
+            return;
+        }
+        Material material = parseMaterial(args[3]);
+        if (material == null || material == Material.AIR) {
+            sender.sendMessage("Unknown material: " + args[3]);
+            return;
+        }
+        int amount = 1;
+        if (args.length >= 5) {
+            try {
+                amount = Integer.parseInt(args[4]);
+            } catch (NumberFormatException error) {
+                sender.sendMessage("Invalid amount: " + args[4]);
+                return;
+            }
+            if (amount <= 0) {
+                sender.sendMessage("Invalid amount: " + args[4]);
+                return;
+            }
+        }
+        int data = 0;
+        if (args.length >= 6) {
+            try {
+                data = Integer.parseInt(args[5]);
+            } catch (NumberFormatException error) {
+                sender.sendMessage("Invalid data: " + args[5]);
+                return;
+            }
+            if (data < 0 || data > Short.MAX_VALUE) {
+                sender.sendMessage("Invalid data: " + args[5]);
+                return;
+            }
+        }
+        Inventory inventory = player.getOpenInventory().getTopInventory();
+        if (slot < 0 || slot >= inventory.getSize()) {
+            sender.sendMessage("Invalid slot: " + args[2]);
+            return;
+        }
+        inventory.setItem(slot, new ItemStack(material, amount, (short) data));
+        player.updateInventory();
+        sender.sendMessage("setopen player=" + player.getName() + " slot=" + slot + " type="
+            + material.name() + " amount=" + amount + " data=" + data);
+    }
+
+    private void handleCloseInventory(CommandSender sender, String[] args) {
+        if (args.length < 2) {
+            sender.sendMessage("Usage: /rbh closeinv <player>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        Inventory inventory = player.getOpenInventory().getTopInventory();
+        String name = inventory.getName();
+        player.closeInventory();
+        sender.sendMessage("closeinv player=" + player.getName() + " name=" + name);
     }
 
     private void handleHold(CommandSender sender, String[] args) {
