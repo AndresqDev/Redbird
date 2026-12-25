@@ -172,18 +172,18 @@ class DragonCommandTest {
         this.execute(this.player.asPlayer(), "sethealth", "-7", "ignored");
         assertEquals(Collections.emptyList(), this.player.messages());
         verify(this.api).changeDragonHealth(7);
-        assertEquals(Collections.singletonList("LIVESET_HEALTH_CHANGED 7"), this.broadcasts.messages());
+        assertEquals(Collections.singletonList("LIVESET_HEALTH_CHANGED 7"), this.broadcasts.messages);
 
         this.broadcasts.messages.clear();
         this.execute(this.player.asPlayer(), "sethealth", "+005");
         verify(this.api).changeDragonHealth(5);
-        assertEquals(Collections.singletonList("LIVESET_HEALTH_CHANGED 5"), this.broadcasts.messages());
+        assertEquals(Collections.singletonList("LIVESET_HEALTH_CHANGED 5"), this.broadcasts.messages);
 
         this.broadcasts.messages.clear();
         this.execute(this.player.asPlayer(), "sethealth", "-2147483648");
         verify(this.api).changeDragonHealth(-2147483648);
         assertEquals(Collections.singletonList("LIVESET_HEALTH_CHANGED -2147483648"),
-            this.broadcasts.messages());
+            this.broadcasts.messages);
 
         this.broadcasts.messages.clear();
         this.execute(this.player.asPlayer(), "sethealth", "2147483648");
@@ -246,7 +246,7 @@ class DragonCommandTest {
         this.execute(this.player.asPlayer(), "stop", "ignored");
 
         verify(this.api).stopEnderDragon(true);
-        assertEquals(Collections.singletonList("LIVESTOPPED"), this.broadcasts.messages());
+        assertEquals(Collections.singletonList("LIVESTOPPED"), this.broadcasts.messages);
         assertTrue(this.player.messages().isEmpty());
     }
 
