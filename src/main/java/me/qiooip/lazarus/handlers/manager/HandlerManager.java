@@ -9,7 +9,6 @@ import me.qiooip.lazarus.handlers.block.SubclaimHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
 import me.qiooip.lazarus.handlers.elevator.MinecartElevatorHandler;
-import me.qiooip.lazarus.handlers.kitmap.KillstreakHandler;
 import me.qiooip.lazarus.handlers.kitmap.KitmapHandler;
 import me.qiooip.lazarus.handlers.limiter.EnchantLimiterHandler;
 import me.qiooip.lazarus.handlers.limiter.EntityLimiterHandler;
@@ -48,7 +47,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new EndPortalHandler());
         this.handlers.add(new EntityLimiterHandler());
         this.handlers.add(new EotwHandler());
-        this.handlers.add(new KillstreakHandler());
         this.handlers.add(new MinecartElevatorHandler());
         this.handlers.add(new PortalHandler());
         this.handlers.add(new PotionLimiterHandler());

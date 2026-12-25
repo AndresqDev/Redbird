@@ -58,6 +58,12 @@ import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltRandom;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltSotw;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltStatistics;
+import me.qiooip.lazarus.compat.lazarus.LegacyKillstreakBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyKillstreakCommands;
+import me.qiooip.lazarus.compat.lazarus.LegacyKillstreakMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyKillstreakProfiles;
+import me.qiooip.lazarus.compat.lazarus.LegacyKillstreakRewards;
+import me.qiooip.lazarus.compat.lazarus.LegacyKillstreakSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyCrowbarClaims;
 import me.qiooip.lazarus.compat.lazarus.LegacyCrowbarItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyCrowbarMessages;
@@ -276,6 +282,8 @@ import me.qiooip.lazarus.modules.stats.StatsModule;
 import me.qiooip.lazarus.modules.logout.LogoutModule;
 import me.qiooip.lazarus.modules.autosmelt.AutoSmeltModule;
 import me.qiooip.lazarus.modules.autosmelt.api.AutoSmeltApi;
+import me.qiooip.lazarus.modules.killstreak.KillstreakModule;
+import me.qiooip.lazarus.modules.killstreak.api.KillstreakApi;
 import me.qiooip.lazarus.modules.crowbar.CrowbarModule;
 import me.qiooip.lazarus.modules.crowbar.api.CrowbarApi;
 import me.qiooip.lazarus.modules.stattrak.StattrakModule;
@@ -338,7 +346,6 @@ import me.qiooip.lazarus.glass.GlassManager;
 import me.qiooip.lazarus.handlers.SpawnTeleportHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
-import me.qiooip.lazarus.handlers.kitmap.KillstreakHandler;
 import me.qiooip.lazarus.handlers.limiter.PotionLimiterHandler;
 import me.qiooip.lazarus.handlers.logger.CombatLoggerHandler;
 import me.qiooip.lazarus.handlers.manager.Handler;
@@ -476,6 +483,7 @@ public class Lazarus extends JavaPlugin {
     private HeadDropModule headDropModule;
     private StattrakModule stattrakModule;
     private CrowbarModule crowbarModule;
+    private KillstreakModule killstreakModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -516,7 +524,7 @@ public class Lazarus extends JavaPlugin {
     private FreezeModule freezeModule;
     private InventoryApi inventoryHandler;
     private InventoryModule inventoryModule;
-    private KillstreakHandler killstreakHandler;
+    private KillstreakApi killstreakHandler;
     private MapkitApi mapkitHandler;
     private MessagingApi messagingHandler;
     private MessagingModule messagingModule;
@@ -660,6 +668,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("headdrop");
         this.core.stop("stattrak");
         this.core.stop("crowbar");
+        this.core.stop("killstreak");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -851,6 +860,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == CrowbarModule.class) {
                 this.startCrowbarModule();
+                continue;
+            }
+            if(field.getType() == KillstreakModule.class) {
+                this.startKillstreakModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1207,6 +1220,22 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.autoSmeltModule = module;
         this.autoSmeltHandler = module;
+    }
+
+    private void startKillstreakModule() {
+        KillstreakModule module = new KillstreakModule(
+            new LegacyKillstreakSettings(),
+            new LegacyKillstreakRewards(),
+            new LegacyKillstreakProfiles(),
+            new LegacyKillstreakCommands(),
+            new LegacyKillstreakBroadcasts(),
+            new LegacyKillstreakMessages(),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.killstreakModule = module;
+        this.killstreakHandler = module;
     }
 
     private void startCrowbarModule() {
