@@ -205,7 +205,7 @@ class SignElevatorServiceTest {
         this.service.onPlayerInteract(event);
 
         assertSame(Result.DENY, event.useInteractedBlock());
-        assertFalse(event.isCancelled());
+        assertTrue(event.isCancelled());
         assertEquals(1, this.player.teleports().size());
         Location target = this.player.teleports().get(0);
         assertSame(this.blocks.world(), target.getWorld());
