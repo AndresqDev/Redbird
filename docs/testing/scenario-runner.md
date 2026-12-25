@@ -25,10 +25,10 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
 | `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
 | `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
-| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js`, `freeze/scenarios.js`, `staffchat/scenarios.js`, `chatcontrol/scenarios.js`, `blockedcommands/scenarios.js`, `filter/scenarios.js`, `messaging/scenarios.js`, `settings/scenarios.js`, `foundore/scenarios.js`, `bottle/scenarios.js`, `inventory/scenarios.js`, `border/scenarios.js`, `logout/scenarios.js`, `disabledblocks/scenarios.js`, `disenchant/scenarios.js`, `expamplifier/scenarios.js`, `goldenapple/scenarios.js`, `netherportaltrap/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border, Logout, DisabledBlocks, Disenchant, ExpAmplifier, GoldenApple y NetherPortalTrap. |
-| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2, Freeze 2×2, StaffChat 2×2, ChatControl 2×2, BlockedCommands 2×2, Filter 2×2, Messaging 2×2, Settings 2×2, FoundOre 2×2, Bottle 2×2, Inventory 2×2, Border 2×2, Logout 2×2, DisabledBlocks 2×2, Disenchant 2×2, ExpAmplifier 2×2, GoldenApple 2×2, NetherPortalTrap 2×2). |
+| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js`, `freeze/scenarios.js`, `staffchat/scenarios.js`, `chatcontrol/scenarios.js`, `blockedcommands/scenarios.js`, `filter/scenarios.js`, `messaging/scenarios.js`, `settings/scenarios.js`, `foundore/scenarios.js`, `bottle/scenarios.js`, `inventory/scenarios.js`, `border/scenarios.js`, `logout/scenarios.js`, `disabledblocks/scenarios.js`, `disenchant/scenarios.js`, `expamplifier/scenarios.js`, `goldenapple/scenarios.js`, `netherportaltrap/scenarios.js`, `recipes/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border, Logout, DisabledBlocks, Disenchant, ExpAmplifier, GoldenApple, NetherPortalTrap y Recipes. |
+| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2, Freeze 2×2, StaffChat 2×2, ChatControl 2×2, BlockedCommands 2×2, Filter 2×2, Messaging 2×2, Settings 2×2, FoundOre 2×2, Bottle 2×2, Inventory 2×2, Border 2×2, Logout 2×2, DisabledBlocks 2×2, Disenchant 2×2, ExpAmplifier 2×2, GoldenApple 2×2, NetherPortalTrap 2×2, Recipes 2×2). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
-| `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `armor`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `click`, `hold`, `place` (con modo opcional `placed` para fijar el tipo del bloque antes del evento), `interact` (con modo opcional `left` para `LEFT_CLICK_BLOCK`), `breakexp`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `consume`, `attack`, `block`, `setblock`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
+| `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `armor`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `click`, `hold`, `place` (con modo opcional `placed` para fijar el tipo del bloque antes del evento), `interact` (con modo opcional `left` para `LEFT_CLICK_BLOCK`), `breakexp`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `consume`, `attack`, `block`, `setblock` (con modo opcional `raw`), `recipes`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
 Flujo de `runner.js`:
 
@@ -1324,6 +1324,33 @@ node verification/scenarios/runner.js --suite netherportaltrap \
   --server all --scenario all --startup-timeout-ms 20000
 
 node verification/scenarios/runner.js --suite netherportaltrap \
+  --plugin-jar target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `recipes`
+
+La suite `verification/scenarios/recipes/scenarios.js` contiene 2 escenarios centrados en `CustomRecipeHandler`/`GlisteringMelonHandler`/`RecipesService`, el registro de recetas de malla y melón y la actualización al craftear. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false`, `VANISH.VANISH_ON_JOIN_ENABLED: false`, `PVP_PROTECTION.DURATION: 0` y `DEATHBAN.ENABLED: false`.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `recipes-default-chain-armor-and-melon` | Recetas por defecto de melón y ausencia de malla personalizada | Admin (op); `rbh recipes SPECKLED_MELON` muestra `count=2` (vanilla shaped + custom shapeless `GOLD_NUGGET:1;MELON:1`), `rbh recipes CHAINMAIL_HELMET/CHESTPLATE/LEGGINGS/BOOTS 0 IRON_FENCE` devuelve `count=0` en las cuatro, `rbh recipes BEDROCK` `count=0`. |
+| `recipes-melon-disabled-config` | Deshabilitar receta fácil de melón | Admin (op); override `GLISTERING_MELON.EASY_CRAFTING: false`: `SPECKLED_MELON` queda en `count=1` (sólo vanilla shaped) y la consulta de malla filtrada por `IRON_FENCE` sigue en `count=0`. |
+
+Notas de la suite `recipes`:
+
+- **Arnés y motor**: se añade `rbh recipes <material> [data] [ingredient]` con resumen ordenado de recetas de `Bukkit.getRecipesFor` y filtro opcional de ingrediente. Se usa para evitar la receta vanilla de malla con `FIRE` de Spigot 1.7, ausente en Paper 1.8, y para verificar la rareza legada de `CHAIN_ARMOR_RECIPE` (se lee de `classes.yml`, donde falta la sección por defecto). No se simula crafting real.
+- **Resultados VPS y formato confirmado**: pendiente de la pasada en curso.
+- **Estado de dorados**: pendiente de cierre en la VPS. Comandos:
+
+```bash
+node verification/scenarios/runner.js --suite recipes --list
+
+node verification/scenarios/runner.js --suite recipes \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite recipes \
   --plugin-jar target/Lazarus.jar \
   --server all --scenario all --startup-timeout-ms 20000
 ```

@@ -50,6 +50,7 @@ Fork of Lazarus HCF Core under a behavior-preserving architectural refactor.
 - ExpAmplifier cut complete: experience amplifier handler and legacy settings adapter moved to `modules/expamplifier`. 1316 unit/architecture tests green (13 new ExpAmplifier); 2 expamplifier scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
 - GoldenApple cut complete: golden apple handler, `/goldenapple`/`/gapple` command, tab completion, timer/formatter/server ports and legacy adapters moved to `modules/goldenapple`. 1345 unit/architecture tests green (29 new GoldenApple); 2 goldenapple scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
 - NetherPortalTrap cut complete: nether portal trap handler, scheduler/messages ports and legacy adapters moved to `modules/netherportaltrap`. 1359 unit/architecture tests green (14 new NetherPortalTrap); 2 netherportaltrap scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
+- Recipes cut complete: custom chain armor and glistering melon recipe handlers, recipe/updater ports and legacy adapters moved to `modules/recipes`. 1373 unit/architecture tests green (14 new Recipes); 2 recipes scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
 
 ## Build and tests
 
@@ -67,10 +68,10 @@ The reproducible build needs `PEX_JAR` or the local PermissionsEx 1.23.4 path do
 - `docs/decisions/0001-refactor-rules.md`: scope, naming, no-comment rule and module rules.
 - `docs/decisions/0002-testing-stack.md` and `0003-mockbukkit-spike-result.md`: testing decisions.
 - `docs/baseline/`: toolchain, artifacts, compile repairs and verified baseline.
-- `docs/decisions/0004-kits-vertical-slice.md` to `0041-netherportaltrap-vertical-slice.md`: vertical slice decisions (Kits, Profiles, Economy/SignShop, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border, Logout, DisabledBlocks, Disenchant, ExpAmplifier, GoldenApple and NetherPortalTrap) with real-server evidence.
+- `docs/decisions/0004-kits-vertical-slice.md` to `0042-recipes-vertical-slice.md`: vertical slice decisions (Kits, Profiles, Economy/SignShop, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border, Logout, DisabledBlocks, Disenchant, ExpAmplifier, GoldenApple, NetherPortalTrap and Recipes) with real-server evidence.
 - `docs/inventory/`: commands, configuration keys, persistence formats, events and tasks.
 - `docs/systems/`: system sheets for kits, factions, claims, profiles, timers, economy and games.
-- `docs/testing/`: real-server harness, differential scenario suites (Kits, Profiles, Economy, SignShops, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border, Logout, DisabledBlocks, Disenchant, ExpAmplifier, GoldenApple, NetherPortalTrap) and Oracle VPS workflow.
+- `docs/testing/`: real-server harness, differential scenario suites (Kits, Profiles, Economy, SignShops, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border, Logout, DisabledBlocks, Disenchant, ExpAmplifier, GoldenApple, NetherPortalTrap, Recipes) and Oracle VPS workflow.
 
 ## Refactor rules
 
