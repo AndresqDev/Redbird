@@ -189,7 +189,7 @@ class DtcCommandTest {
         when(this.api.isActive()).thenReturn(true);
         this.execute(allowed, "sethealth", "8");
 
-        assertEquals(Collections.singletonList("PCHANGED 8"), allowed.getMessages());
+        assertEquals(Collections.singletonList("PCHANGED 8"), this.broadcasts.messages);
     }
 
     @Test

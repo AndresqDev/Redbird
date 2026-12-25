@@ -213,7 +213,8 @@ class DtcServiceTest {
         this.service.start();
         this.service.startDtc(new TestConsoleSender(), 3);
         Block other = mock(Block.class);
-        when(other.getLocation()).thenReturn(TestDtcLocation.create(1, 2, 3, other));
+        Location otherLocation = TestDtcLocation.create(1, 2, 3, other);
+        when(other.getLocation()).thenReturn(otherLocation);
         BlockBreakEvent event = new BlockBreakEvent(other, this.winner);
 
         this.service.onBlockBreak(event);
