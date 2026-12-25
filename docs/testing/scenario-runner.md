@@ -25,8 +25,8 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
 | `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
 | `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
-| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard y Stats. |
-| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2). |
+| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps y Notes. |
+| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
 | `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `armor`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `click`, `hold`, `place`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `attack`, `block`, `setblock`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
@@ -800,8 +800,8 @@ La suite `verification/scenarios/stats/scenarios.js` contiene 2 escenarios centr
 Notas de la suite `stats`:
 
 - **Arnés y motor**: no requiere cambios de motor ni del arnés; se reutilizan `rbh openinv`, `rbh click`, `rbh perm` y los comandos de chat existentes.
-- **Resultados VPS y formato confirmado**: pendiente de la pasada en curso.
-- **Estado de dorados**: pendiente de cierre en la VPS. Comandos:
+- **Resultados VPS y formato confirmado**: 4 dorados del legado generados sin diferencias entre servidores (Paper 33,2 s; Spigot 34,1 s; total 67,3 s; `cross-server-diffs: []`). El escenario de inventario mostró rarezas legadas: el clic de Admin en el inventario de Player no se cancela porque abrir el nuevo inventario dispara `InventoryCloseEvent` del anterior y saca a Admin de `viewingStats`; además las aperturas con `chat` normal no envían respuesta y se cambió a `silentChat`. Quedan cubiertos los valores por defecto, el fixture de `Userdata`, el nombre customizable y los slots. Control del legado: 4/4 PASS (Paper 33,2 s; Spigot 34,7 s; total 67,9 s). Redbird: 4/4 PASS (Paper 33,6 s; Spigot 34,9 s; total 68,5 s).
+- **Estado de dorados**: 4 dorados versionados en `verification/scenarios/stats/golden/` (2 por servidor). Comandos:
 
 ```bash
 node verification/scenarios/runner.js --suite stats --list
@@ -811,6 +811,60 @@ node verification/scenarios/runner.js --suite stats \
   --server all --scenario all --startup-timeout-ms 20000
 
 node verification/scenarios/runner.js --suite stats \
+  --plugin-jar target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `warps`
+
+La suite `verification/scenarios/warps/scenarios.js` contiene 2 escenarios centrados en `WarpsHandler`/`WarpService`, los comandos `/warp`/`/warps`, `/setwarp` y `/deletewarp`/`/delwarp`, y la sección `WARPS` de `utilities.yml`. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false`, `VANISH.VANISH_ON_JOIN_ENABLED: false`, `PVP_PROTECTION.DURATION: 0` y `DEATHBAN.ENABLED: false`; el segundo escenario aporta un `utilities.yml` con `Spawn`, `Arena` y `arena` duplicado case-insensitive.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `warps-commands-permissions-and-persistence` | Permisos, alias, consola, tabulación, CRUD, teletransporte y persistencia | Admin (op), Player (no op); denegaciones de Player, `/warp`/`/warps` vacío, warp inexistente, `setwarp` sin args/creación/duplicado case-insensitive, listado, `/warp arena`/`/warp FFA`, `rbh where`, borrado case-insensitive, tabulación de `/warp` y `/setwarp` con/sin permiso y con args extra, RCON de listado/inexistente/usos/borrado, grants a Player, creación/duplicado/teleporte de `Persist`, stop/restart, listado y teletransporte persistidos y borrado final. |
+| `warps-fixture-load-duplicates-teleport-and-save` | Fixture `WARPS`, duplicado case-insensitive, coordenadas, sobreescritura y guardado | Admin (op); `utilities.yml` con `Spawn` (100.5,64,100.5), `Arena` (200.5,64,200.5, yaw 45) y `arena` (300.5): listado `Arena, Spawn`, `/warp ARENA` y `/warp spawn` con `rbh where` (el duplicado conserva la primera entrada), tabulación y prefijos, borrado y recreación de `Spawn` en 150,4,150, duplicado de `ARENA`, listado, teletransporte, stop/restart y comprobación de ambos warps persistidos con `rbh where`. |
+
+Notas de la suite `warps`:
+
+- **Arnés y motor**: sin cambios; se usan `rbh where`, `rbh tp`, `rbh perm` y chats existentes. La persistencia se comprueba mediante listados y teletransportes tras reiniciar, sin estado nuevo del motor.
+- **Resultados VPS y formato confirmado**: 4 dorados del legado generados sin diferencias entre servidores (Paper 46,5 s; Spigot 48,2 s; total 94,7 s; `cross-server-diffs: []`). Se confirmaron el listado vacío sin prefijo, los mensajes con nombre crudo/capitalizado, el fallback de jugadores de `/setwarp` y el guardado de `WARPS` en `utilities.yml`. Control del legado: 4/4 PASS (Paper 46,7 s; Spigot 49,4 s; total 96,1 s). Redbird: 4/4 PASS (Paper 46,7 s; Spigot 49,8 s; total 96,5 s).
+- **Estado de dorados**: 4 dorados versionados en `verification/scenarios/warps/golden/` (2 por servidor). Comandos:
+
+```bash
+node verification/scenarios/runner.js --suite warps --list
+
+node verification/scenarios/runner.js --suite warps \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite warps \
+  --plugin-jar target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `notes`
+
+La suite `verification/scenarios/notes/scenarios.js` contiene 2 escenarios centrados en `NotesHandler`/`NotesService` y `/notes`: difusión de notas al entrar, permisos, formas de `check`/`add`/`remove`, RCON, tabulación, notas vacías y persistencia. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false`, `VANISH.VANISH_ON_JOIN_ENABLED: false`, `PVP_PROTECTION.DURATION: 0` y `DEATHBAN.ENABLED: false`; el primer escenario aporta un `Userdata` de Player con notas `first note`/`second note`.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `notes-commands-permissions-broadcasts-and-persistence` | Comandos, permisos, consola, notas y persistencia | Admin (op), Player (no op); fixture de Player con dos notas: difusión al entrar, usos/argumentos `check`/`add`/`remove` inválidos, offline, `add` con palabras extra y nota vacía, `remove` 0/3/negativo/segundo, chequeos sucesivos, permiso denegado a Player, tabulación antes/después de grant, RCON de uso/check/add/remove, `ADD`/`NOTES` mayúsculas, desconexión, stop/restart, reentrada con difusión de notas persistidas y borrado final. |
+| `notes-empty-join-and-console-lifecycle` | Entrada sin notas, ciclo por consola y redifusión | Admin (op), Player (no op); sin fixture: entrada de Player sin notas (sin difusión de notas), `check` vacío, `notes add` por RCON, desconexión/reentrada con difusión de una nota, `notes remove` por RCON, check y reentrada sin notas otra vez. |
+
+Notas de la suite `notes`:
+
+- **Arnés y motor**: sin cambios; se usan chats, `rbh perm` y RCON existentes. La difusión al entrar se captura en los mensajes de Admin (op con `lazarus.staff`) y los comandos RCON ejercitan `add/check/remove`.
+- **Resultados VPS y formato confirmado**: pendiente de la pasada en curso.
+- **Estado de dorados**: pendiente de cierre en la VPS. Comandos:
+
+```bash
+node verification/scenarios/runner.js --suite notes --list
+
+node verification/scenarios/runner.js --suite notes \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite notes \
   --plugin-jar target/Lazarus.jar \
   --server all --scenario all --startup-timeout-ms 20000
 ```
