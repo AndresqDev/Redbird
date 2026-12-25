@@ -539,7 +539,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
 
     private void handleInteract(CommandSender sender, String[] args) {
         if (args.length < 5) {
-            sender.sendMessage("Usage: /rbh interact <player> <x> <y> <z>");
+            sender.sendMessage("Usage: /rbh interact <player> <x> <y> <z> [left]");
             return;
         }
         Player player = Bukkit.getPlayerExact(args[1]);
@@ -553,7 +553,9 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             return;
         }
         Block block = player.getWorld().getBlockAt(coordinates[0], coordinates[1], coordinates[2]);
-        PlayerInteractEvent event = new PlayerInteractEvent(player, Action.RIGHT_CLICK_BLOCK,
+        Action action = args.length >= 6 && args[5].equalsIgnoreCase("left")
+            ? Action.LEFT_CLICK_BLOCK : Action.RIGHT_CLICK_BLOCK;
+        PlayerInteractEvent event = new PlayerInteractEvent(player, action,
             player.getItemInHand(), block, BlockFace.UP);
         Bukkit.getPluginManager().callEvent(event);
         sender.sendMessage("interact " + player.getName() + " " + coordinates[0] + " " + coordinates[1] + " "
