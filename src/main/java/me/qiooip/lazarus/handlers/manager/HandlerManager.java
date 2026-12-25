@@ -26,7 +26,6 @@ import me.qiooip.lazarus.handlers.limiter.EntityLimiterHandler;
 import me.qiooip.lazarus.handlers.limiter.PotionLimiterHandler;
 import me.qiooip.lazarus.handlers.logger.CombatLoggerHandler;
 import me.qiooip.lazarus.handlers.portal.EndPortalHandler;
-import me.qiooip.lazarus.handlers.portal.NetherPortalTrapHandler;
 import me.qiooip.lazarus.handlers.portal.PortalHandler;
 import me.qiooip.lazarus.handlers.rank.RankAnnouncerHandler;
 import me.qiooip.lazarus.handlers.rank.RankReviveHandler;
@@ -72,7 +71,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new KillstreakHandler());
         this.handlers.add(new MapkitHandler());
         this.handlers.add(new MinecartElevatorHandler());
-        this.handlers.add(new NetherPortalTrapHandler());
         this.handlers.add(new PortalHandler());
         this.handlers.add(new PotionLimiterHandler());
         this.handlers.add(new PurgeHandler());
