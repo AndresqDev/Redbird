@@ -127,28 +127,26 @@ class KitmapServiceTest {
 
     @Test
     void dropInSafezoneCancelledWithMessageOnlyWhenEnabled() {
-        PlayerDropItemEvent event = mock(PlayerDropItemEvent.class);
-        when(event.getPlayer()).thenReturn(this.player);
+        PlayerDropItemEvent event = new PlayerDropItemEvent(this.player, mock(Item.class));
         this.claims.safezones.add(this.player);
         this.settings.disableItemDropInSafezone = true;
 
         this.service.onPlayerDropItem(event);
 
-        verify(event).setCancelled(true);
+        assertTrue(event.isCancelled());
         verify(this.player).sendMessage("PDENY");
 
-        PlayerDropItemEvent allowedByFlag = mock(PlayerDropItemEvent.class);
-        when(allowedByFlag.getPlayer()).thenReturn(this.player);
+        PlayerDropItemEvent allowedByFlag = new PlayerDropItemEvent(this.player,
+            mock(Item.class));
         this.settings.disableItemDropInSafezone = false;
         this.service.onPlayerDropItem(allowedByFlag);
-        verify(allowedByFlag, never()).setCancelled(true);
+        assertTrue(!allowedByFlag.isCancelled());
 
         this.settings.disableItemDropInSafezone = true;
         this.claims.safezones.remove(this.player);
-        PlayerDropItemEvent outside = mock(PlayerDropItemEvent.class);
-        when(outside.getPlayer()).thenReturn(this.player);
+        PlayerDropItemEvent outside = new PlayerDropItemEvent(this.player, mock(Item.class));
         this.service.onPlayerDropItem(outside);
-        verify(outside, never()).setCancelled(true);
+        assertTrue(!outside.isCancelled());
     }
 
     @Test
@@ -190,8 +188,7 @@ class KitmapServiceTest {
 
     @Test
     void firstJoinTeleportsToConfiguredSpawnOrWorldSpawnAndReturningSkips() {
-        PlayerJoinEvent event = mock(PlayerJoinEvent.class);
-        when(event.getPlayer()).thenReturn(this.player);
+        PlayerJoinEvent event = new PlayerJoinEvent(this.player, "");
         World world = mock(World.class);
         Location worldSpawn = new Location(world, 1, 2, 3);
         Location configured = new Location(world, 4, 5, 6);
@@ -216,8 +213,7 @@ class KitmapServiceTest {
 
     @Test
     void quitCancelsTeleportTimer() {
-        PlayerQuitEvent event = mock(PlayerQuitEvent.class);
-        when(event.getPlayer()).thenReturn(this.player);
+        PlayerQuitEvent event = new PlayerQuitEvent(this.player, "");
         this.service.onPlayerQuit(event);
         assertEquals(Collections.singletonList(this.player), this.timers.cancelledTeleports);
     }
