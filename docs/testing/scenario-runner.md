@@ -25,10 +25,10 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
 | `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
 | `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
-| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban y DTC. |
-| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2). |
+| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC y King. |
+| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
-| `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `hold`, `place`, `bantime`, `kill`, `respawn`, `lookat`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
+| `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `hold`, `place`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `attack`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
 Flujo de `runner.js`:
 
@@ -558,6 +558,40 @@ node verification/scenarios/runner.js --suite dtc \
   --server all --scenario all --write-golden --startup-timeout-ms 20000
 
 node verification/scenarios/runner.js --suite dtc \
+  --plugin-jar /ruta/al/lazarus-refactorizado.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `king`
+
+La suite `verification/scenarios/king/scenarios.js` contiene 3 escenarios centrados en `KillTheKingManager`, el comando `/killtheking` (`ktk`, `king`) y `KingKilledEvent`, ejecutados con el mismo motor, fixture aislado y contrato diferencial. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false`, `VANISH.VANISH_ON_JOIN_ENABLED: false`, `PVP_PROTECTION.DURATION: 0` y `DEATHBAN.ENABLED: false` para aislar el combate y las recompensas; el escenario de configuración desactiva `KILL_THE_KING.DENY_ITEM_DROP` y `KILL_THE_KING.AUTO_REWARD_ENABLED`. El runner descubre la suite automáticamente y lee sus dorados por defecto en `verification/scenarios/king/golden/<servidor>/<escenario>.json`.
+
+Alcance cubierto: usos de `/killtheking`, `/ktk` y `/king` para admin (`lazarus.killtheking.admin`) y jugador; subcomando desconocido; permisos `lazarus.killtheking.{start,stop}`; respuestas RCON síncronas; tab completion con y sin permisos, prefijos y alias; `start` sin argumentos, jugador desconocido, estado ya activo, comprobación de activo antes de buscar jugador, inicio con kit `King` real y broadcast de ubicación; rareza del uso de jugador capturado en arranque aunque el rey esté activo; `stop` no activo/activo con broadcast y limpieza de inventario/armadura; caída de ítem con `rbh drop` (denegada al rey, permitida a otro jugador y permitida al rey con `DENY_ITEM_DROP=false`); cambio de hambre con `rbh food` (siempre denegado al rey); muerte del rey con `rbh attack` (drops limpiados, `KingKilledEvent`, broadcast `KING_KING_SLAIN`, recompensa por consola con `give` al asesino y `AUTO_REWARD_ENABLED` encendido/apagado).
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `king-usage-permissions` | Comandos, aliases, permisos, consola, tab completion y captura de uso | Admin (op), Player (no op): `/killtheking`, `/ktk`, `/king`; tab completion sin permisos (`[]`), admin (`start`, `stop`), prefijo `s`, alias `/ktk `; subcomando desconocido; denegaciones de `start`/`stop`; `start` sin args, `stop` no activo y `start Ghost`; RCON `killtheking`, `ktk`, `killtheking bogus`, `killtheking start`, `killtheking stop`, `killtheking start Ghost`; grants individuales a Player de `start`, `stop` y `admin`; `start Ghost`, `stop` no activo, uso admin y tab completion con todos los permisos. |
+| `king-lifecycle-events` | Inicio, kit, restricciones, parada, muerte y recompensa | Admin (op), Player (no op); teleport de Player a `1100, 4, 1100`: `start Player` con broadcast y `rbh inventory` del kit `King`; `/king` de Player mostrando el uso capturado "not running"; `start` repetido y `start Ghost` con rey activo; RCON `killtheking start Ghost`; `rbh hold`/`rbh drop` del rey (cancelado con mensaje), de Admin (permitido) con diamante; `rbh food` del rey (cancelado) y de Admin (permitido); `stop` con broadcast e inventario vacío; `stop` repetido; segundo `start`; `rbh attack Admin Player` con mensaje de muerte, recompensa `give Cookie` en inventario de Admin y broadcast de rey asesinado; `stop` final no activo. |
+| `king-config-disabled` | Caída permitida y recompensa automática desactivada | Admin (op), Player (no op); overrides `KILL_THE_KING.DENY_ITEM_DROP: false` y `KILL_THE_KING.AUTO_REWARD_ENABLED: false`: `start Player`; `rbh hold`/`rbh drop` del rey permitido y `rbh inventory` sin el ítem soltado; `rbh food` del rey sigue cancelado; `stop` y `start`; `rbh attack Admin Player` con broadcast de asesinato, sin comando de recompensa y `rbh inventory Admin` vacío; `stop` final no activo. |
+
+Notas de la suite `king`:
+
+- **Arnés nuevo**: `HarnessPlugin` añade `rbh drop <jugador>` (dispara `PlayerDropItemEvent` real con una entidad temporal y quita el ítem de la mano/inventario si no se cancela), `rbh food <jugador> <nivel>` (dispara `FoodLevelChangeEvent` y aplica el nivel si no se cancela) y `rbh attack <atacante> <objetivo>` (limpia la invulnerabilidad de login, aplica `damage(1000, atacante)` y deja el asesino en el evento de muerte). Se reutilizan `rbh tp`, `rbh give`, `rbh hold` y `rbh inventory`.
+- **Aislamiento de combate**: los escenarios fijan `PVP_PROTECTION.DURATION: 0` para que el daño de jugador a jugador no sea cancelado por la protección de join, y `DEATHBAN.ENABLED: false` para que la muerte del rey no dispare deathban/kick. El evento de muerte conserva el flujo real de `KillTheKingManager`/`KingService` sin interferencias de otros sistemas.
+- **Recompensa por defecto**: `KILL_THE_KING.REWARD` incluye un comando `luckperms` y `give <player> COOKIE 1`; sin LuckPerms instalado el primero se registra como desconocido en consola y el segundo entrega la cookie, que queda verificada en `rbh inventory Admin`.
+- **Sin normalizadores nuevos**: ningún mensaje capturado de King depende del reloj; el tiempo del scoreboard no se captura en trazas y el formateo de duración se cubre en unitarias. La única duración potencialmente variable de DTC sigue normalizada por `lib/normalize.js`.
+- **Exclusiones**: no se cubre la muerte sin asesino en escenario real (sí en unitarias), ni el placeholder visual del scoreboard, ni el estado del rey tras reconexión (no hay persistencia), ni el comando `luckperms` real.
+- **Dorados y resultados VPS (2026-12-24)**: 6/6 dorados generados con el JAR legado en `verification/scenarios/king/golden/paper-1.8.8/` y `verification/scenarios/king/golden/spigot-1.7.10/` (Paper 42,4 s, Spigot 74,7 s, total 117,1 s), con trazas idénticas entre servidores (`cross-server-diffs: []`). Control legado 6/6 PASS en 86,2 s (Paper 42,6 s, Spigot 43,6 s). Redbird con el JAR del corte de King (`sha256 b8a0ea3781b6486c10abb24c5c312dd948fceab9d4538273a8f94714cab13209`): 6/6 PASS en 86,4 s (Paper 42,9 s, Spigot 43,6 s), sin diferencias frente a los dorados.
+- **Estado de dorados**: 6 dorados versionados en `verification/scenarios/king/golden/` (3 por servidor). Comandos:
+
+```bash
+node verification/scenarios/runner.js --suite king --list
+
+node verification/scenarios/runner.js --suite king \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --write-golden --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite king \
   --plugin-jar /ruta/al/lazarus-refactorizado.jar \
   --server all --scenario all --startup-timeout-ms 20000
 ```
