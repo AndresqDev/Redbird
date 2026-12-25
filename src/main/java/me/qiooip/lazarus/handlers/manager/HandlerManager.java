@@ -13,7 +13,6 @@ import me.qiooip.lazarus.handlers.limiter.EnchantLimiterHandler;
 import me.qiooip.lazarus.handlers.limiter.EntityLimiterHandler;
 import me.qiooip.lazarus.handlers.limiter.PotionLimiterHandler;
 import me.qiooip.lazarus.handlers.logger.CombatLoggerHandler;
-import me.qiooip.lazarus.handlers.portal.EndPortalHandler;
 import me.qiooip.lazarus.handlers.portal.PortalHandler;
 import me.qiooip.lazarus.handlers.rank.RankAnnouncerHandler;
 import me.qiooip.lazarus.handlers.staff.RebootHandler;
@@ -41,7 +40,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new DynamicEventHandler());
         this.handlers.add(new EnchantLimiterHandler());
         this.handlers.add(new EnderPearlHandler());
-        this.handlers.add(new EndPortalHandler());
         this.handlers.add(new EntityLimiterHandler());
         this.handlers.add(new EotwHandler());
         this.handlers.add(new MinecartElevatorHandler());

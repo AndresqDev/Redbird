@@ -163,6 +163,8 @@ import me.qiooip.lazarus.compat.lazarus.LegacyMessagingPrefix;
 import me.qiooip.lazarus.compat.lazarus.LegacyMessagingServer;
 import me.qiooip.lazarus.compat.lazarus.LegacyMessagingVanish;
 import me.qiooip.lazarus.compat.lazarus.LegacyFilterFormatter;
+import me.qiooip.lazarus.compat.lazarus.LegacyEndPortalMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyEndPortalSelections;
 import me.qiooip.lazarus.compat.lazarus.LegacyFilterMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyBlockedCommandsMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyBlockedCommandsSettings;
@@ -327,6 +329,7 @@ import me.qiooip.lazarus.modules.settings.SettingsModule;
 import me.qiooip.lazarus.modules.settings.api.SettingsApi;
 import me.qiooip.lazarus.modules.messaging.MessagingModule;
 import me.qiooip.lazarus.modules.messaging.api.MessagingApi;
+import me.qiooip.lazarus.modules.endportal.EndPortalModule;
 import me.qiooip.lazarus.modules.filter.FilterModule;
 import me.qiooip.lazarus.modules.filter.api.FilterApi;
 import me.qiooip.lazarus.modules.blockedcommands.BlockedCommandsModule;
@@ -360,7 +363,6 @@ import me.qiooip.lazarus.handlers.limiter.PotionLimiterHandler;
 import me.qiooip.lazarus.handlers.logger.CombatLoggerHandler;
 import me.qiooip.lazarus.handlers.manager.Handler;
 import me.qiooip.lazarus.handlers.manager.HandlerManager;
-import me.qiooip.lazarus.handlers.portal.EndPortalHandler;
 import me.qiooip.lazarus.handlers.staff.RebootHandler;
 import me.qiooip.lazarus.handlers.timer.EotwHandler;
 import me.qiooip.lazarus.handlers.timer.SotwHandler;
@@ -496,6 +498,7 @@ public class Lazarus extends JavaPlugin {
     private KillstreakModule killstreakModule;
     private CombatTagModule combatTagModule;
     private SpawnTeleportModule spawnTeleportModule;
+    private EndPortalModule endPortalModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -527,7 +530,6 @@ public class Lazarus extends JavaPlugin {
     private CombatLoggerHandler combatLoggerHandler;
     private CrowbarApi crowbarHandler;
     private DeathMessageHandler deathMessageHandler;
-    private EndPortalHandler endPortalHandler;
     private EotwHandler eotwHandler;
     private FilterApi filterHandler;
     private FilterModule filterModule;
@@ -682,6 +684,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("killstreak");
         this.core.stop("combattag");
         this.core.stop("spawnteleport");
+        this.core.stop("endportal");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -885,6 +888,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == SpawnTeleportModule.class) {
                 this.startSpawnTeleportModule();
+                continue;
+            }
+            if(field.getType() == EndPortalModule.class) {
+                this.startEndPortalModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1241,6 +1248,18 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.autoSmeltModule = module;
         this.autoSmeltHandler = module;
+    }
+
+    private void startEndPortalModule() {
+        EndPortalModule module = new EndPortalModule(
+            new LegacyEndPortalMessages(),
+            new LegacyEndPortalSelections(),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(),
+                () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.endPortalModule = module;
     }
 
     private void startSpawnTeleportModule() {

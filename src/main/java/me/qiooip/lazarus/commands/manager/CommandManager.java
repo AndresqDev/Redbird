@@ -29,7 +29,6 @@ public class CommandManager implements ManagerEnabler {
 
         this.commands.add(new CopyInventoryCommand());
         this.commands.add(new CustomTimerCommand());
-        this.commands.add(new EndPortalCommand());
         this.commands.add(new EotwCommand());
         this.commands.add(new ExitCommand());
         this.commands.add(new HardResetCommand());
