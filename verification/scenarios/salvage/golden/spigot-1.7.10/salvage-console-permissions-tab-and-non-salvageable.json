@@ -1,0 +1,256 @@
+{
+  "scenario": "salvage-console-permissions-tab-and-non-salvageable",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-salvage-player-only",
+      "action": "rcon",
+      "command": "salvage",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-salvage-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/salvage",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-player-salvage-denied",
+      "action": "tab",
+      "player": "Player",
+      "text": "/salvage ",
+      "matches": []
+    },
+    {
+      "id": "tab-admin-salvage-all",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/salvage ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-admin-salvage-prefix",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/salvage Pl",
+      "matches": [
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-admin-salvage-extra-arg",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/salvage Player ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "grant-player-salvage",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.salvage",
+      "output": "grant lazarus.salvage for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tab-player-salvage-granted",
+      "action": "tab",
+      "player": "Player",
+      "text": "/salvage ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-player-salvage-prefix",
+      "action": "tab",
+      "player": "Player",
+      "text": "/salvage p",
+      "matches": [
+        "Player"
+      ]
+    },
+    {
+      "id": "give-player-stone",
+      "action": "rcon",
+      "command": "rbh give Player STONE 1 0",
+      "output": "gave Player STONE amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-player-stone",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=STONE name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-salvage-stone",
+      "action": "chat",
+      "player": "Player",
+      "command": "/salvage",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eThis item is §r§cnot salvageable§r§e. You can only salvage §r§carmor§r§e, §r§ctools §r§eand §r§cweapons§r§e!",
+            "plain": "This item is not salvageable. You can only salvage armor, tools and weapons!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "clear-player",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-salvage-empty-hand",
+      "action": "chat",
+      "player": "Player",
+      "command": "/salvage",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eThis item is §r§cnot salvageable§r§e. You can only salvage §r§carmor§r§e, §r§ctools §r§eand §r§cweapons§r§e!",
+            "plain": "This item is not salvageable. You can only salvage armor, tools and weapons!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

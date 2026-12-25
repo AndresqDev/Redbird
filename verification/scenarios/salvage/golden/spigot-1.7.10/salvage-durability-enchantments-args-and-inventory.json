@@ -1,0 +1,384 @@
+{
+  "scenario": "salvage-durability-enchantments-args-and-inventory",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "give-full-diamond-sword",
+      "action": "rcon",
+      "command": "rbh give Admin DIAMOND_SWORD 1 0",
+      "output": "gave Admin DIAMOND_SWORD amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "hold-full-diamond-sword",
+      "action": "rcon",
+      "command": "rbh hold Admin 0",
+      "output": "hold player=Admin slot=0 type=DIAMOND_SWORD name=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "inventory-before-full-sword",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=1\nslot=0;type=DIAMOND_SWORD;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "salvage-full-diamond-sword",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/salvage",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou salvaged §r§cDiamondSword §r§7(Durability: §r§c100.0%§r§7)§r§e:",
+            "plain": "You salvaged DiamondSword (Durability: 100.0%):"
+          },
+          {
+            "formatted": " §f● §r§a2§r§7x Diamond",
+            "plain": " ● 2x Diamond"
+          },
+          {
+            "formatted": "§7 §r§f● §r§a1§r§7x Stick",
+            "plain": " ● 1x Stick"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-full-sword",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=2\nslot=0;type=DIAMOND;data=0;amount=2;name=-;enchants=-\nslot=1;type=STICK;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "clear-after-full-sword",
+      "action": "rcon",
+      "command": "rbh clear Admin",
+      "output": "cleared Admin",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "give-damaged-iron-sword",
+      "action": "rcon",
+      "command": "rbh give Admin IRON_SWORD 1 50",
+      "output": "gave Admin IRON_SWORD amount=1 data=50 leftover=0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "hold-damaged-iron-sword",
+      "action": "rcon",
+      "command": "rbh hold Admin 0",
+      "output": "hold player=Admin slot=0 type=IRON_SWORD name=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "salvage-damaged-iron-sword-extra-args",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/salvage extra args",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou salvaged §r§cIronSword §r§7(Durability: §r§c80.0%§r§7)§r§e:",
+            "plain": "You salvaged IronSword (Durability: 80.0%):"
+          },
+          {
+            "formatted": " §f● §r§a2§r§7x IronIngot",
+            "plain": " ● 2x IronIngot"
+          },
+          {
+            "formatted": "§7 §r§f● §r§a1§r§7x Stick",
+            "plain": " ● 1x Stick"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-damaged-iron-sword",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=2\nslot=0;type=IRON_INGOT;data=0;amount=2;name=-;enchants=-\nslot=1;type=STICK;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "clear-after-damaged-iron-sword",
+      "action": "rcon",
+      "command": "rbh clear Admin",
+      "output": "cleared Admin",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "give-near-broken-diamond-sword",
+      "action": "rcon",
+      "command": "rbh give Admin DIAMOND_SWORD 1 1545",
+      "output": "gave Admin DIAMOND_SWORD amount=1 data=1545 leftover=0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "hold-near-broken-diamond-sword",
+      "action": "rcon",
+      "command": "rbh hold Admin 0",
+      "output": "hold player=Admin slot=0 type=DIAMOND_SWORD name=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "salvage-near-broken-diamond-sword",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/salvage",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou salvaged §r§cDiamondSword §r§7(Durability: §r§c1.02%§r§7)§r§e:",
+            "plain": "You salvaged DiamondSword (Durability: 1.02%):"
+          },
+          {
+            "formatted": " §f● §r§a1§r§7x Diamond",
+            "plain": " ● 1x Diamond"
+          },
+          {
+            "formatted": "§7 §r§f● §r§a1§r§7x Stick",
+            "plain": " ● 1x Stick"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-near-broken-diamond-sword",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=2\nslot=0;type=DIAMOND;data=0;amount=1;name=-;enchants=-\nslot=1;type=STICK;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "clear-after-near-broken-diamond-sword",
+      "action": "rcon",
+      "command": "rbh clear Admin",
+      "output": "cleared Admin",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "give-enchanted-diamond-sword",
+      "action": "rcon",
+      "command": "rbh give Admin DIAMOND_SWORD 1 0",
+      "output": "gave Admin DIAMOND_SWORD amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "hold-enchanted-diamond-sword",
+      "action": "rcon",
+      "command": "rbh hold Admin 0",
+      "output": "hold player=Admin slot=0 type=DIAMOND_SWORD name=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "enchant-sharpness-one",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/enchant sharpness 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have enchanted §r§cDiamondSword§r§e.",
+            "plain": "You have enchanted DiamondSword."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-before-enchanted-sword",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=1\nslot=0;type=DIAMOND_SWORD;data=0;amount=1;name=-;enchants=DAMAGE_ALL:1",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "salvage-enchanted-diamond-sword",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/salvage",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou salvaged §r§cDiamondSword §r§7(Durability: §r§c100.0%§r§7)§r§e:",
+            "plain": "You salvaged DiamondSword (Durability: 100.0%):"
+          },
+          {
+            "formatted": " §f● §r§a2§r§7x Diamond",
+            "plain": " ● 2x Diamond"
+          },
+          {
+            "formatted": "§7 §r§f● §r§a1§r§7x Stick",
+            "plain": " ● 1x Stick"
+          },
+          {
+            "formatted": "§7 §r§f● §r§a1§r§7x EnchantedBook",
+            "plain": " ● 1x EnchantedBook"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-enchanted-sword",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=3\nslot=0;type=DIAMOND;data=0;amount=2;name=-;enchants=-\nslot=1;type=STICK;data=0;amount=1;name=-;enchants=-\nslot=2;type=ENCHANTED_BOOK;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "clear-after-enchanted-sword",
+      "action": "rcon",
+      "command": "rbh clear Admin",
+      "output": "cleared Admin",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "give-stacked-diamond-swords",
+      "action": "rcon",
+      "command": "rbh give Admin DIAMOND_SWORD 2 0",
+      "output": "gave Admin DIAMOND_SWORD amount=2 data=0 leftover=0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "hold-stacked-diamond-swords",
+      "action": "rcon",
+      "command": "rbh hold Admin 0",
+      "output": "hold player=Admin slot=0 type=DIAMOND_SWORD name=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "salvage-stacked-diamond-swords",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/salvage",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou salvaged §r§cDiamondSword §r§7(Durability: §r§c100.0%§r§7)§r§e:",
+            "plain": "You salvaged DiamondSword (Durability: 100.0%):"
+          },
+          {
+            "formatted": " §f● §r§a2§r§7x Diamond",
+            "plain": " ● 2x Diamond"
+          },
+          {
+            "formatted": "§7 §r§f● §r§a1§r§7x Stick",
+            "plain": " ● 1x Stick"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-stacked-swords",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=3\nslot=0;type=DIAMOND_SWORD;data=0;amount=1;name=-;enchants=-\nslot=1;type=DIAMOND;data=0;amount=2;name=-;enchants=-\nslot=2;type=STICK;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
