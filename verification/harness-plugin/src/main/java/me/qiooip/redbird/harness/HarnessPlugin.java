@@ -63,7 +63,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|place|hold|openinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|attack|block|setblock|signlines|holo|world|dragonhit>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|attack|block|setblock|signlines|holo|world|dragonhit>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -188,6 +188,10 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("break")) {
             handleBreak(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("breakexp")) {
+            handleBreakExp(sender, args);
             return true;
         }
         if (args[0].equalsIgnoreCase("signlines")) {
@@ -588,6 +592,41 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         sender.sendMessage("break " + player.getName() + " " + coordinates[0] + " " + coordinates[1] + " "
             + coordinates[2] + " block=" + originalType + " cancelled=" + event.isCancelled()
             + " after=" + block.getType().name());
+    }
+
+    private void handleBreakExp(CommandSender sender, String[] args) {
+        if (args.length < 6) {
+            sender.sendMessage("Usage: /rbh breakexp <player> <x> <y> <z> <exp>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        int[] coordinates = parseCoordinates(args, 2);
+        if (coordinates == null) {
+            sender.sendMessage("Invalid coordinates");
+            return;
+        }
+        int initialExp;
+        try {
+            initialExp = Integer.parseInt(args[5]);
+        } catch (NumberFormatException error) {
+            sender.sendMessage("Invalid exp: " + args[5]);
+            return;
+        }
+        Block block = player.getWorld().getBlockAt(coordinates[0], coordinates[1], coordinates[2]);
+        String originalType = block.getType().name();
+        BlockBreakEvent event = new BlockBreakEvent(block, player);
+        event.setExpToDrop(initialExp);
+        Bukkit.getPluginManager().callEvent(event);
+        if (!event.isCancelled()) {
+            block.setType(Material.AIR);
+        }
+        sender.sendMessage("breakexp " + player.getName() + " " + coordinates[0] + " " + coordinates[1] + " "
+            + coordinates[2] + " block=" + originalType + " cancelled=" + event.isCancelled()
+            + " after=" + block.getType().name() + " expToDrop=" + event.getExpToDrop());
     }
 
     private void handleSignLines(CommandSender sender, String[] args) {
