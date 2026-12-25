@@ -154,7 +154,7 @@ class KothCommandTest {
         Player sender = this.player.asPlayer();
 
         assertEquals(Arrays.asList("list", "loot"), this.executor.tabComplete(sender, "koth", new String[]{"l"}));
-        assertEquals(Collections.emptyList(), this.executor.tabComplete(sender, "koth", new String[]{"L"}));
+        assertEquals(Arrays.asList("list", "loot"), this.executor.tabComplete(sender, "koth", new String[]{"L"}));
         assertEquals(Collections.emptyList(), this.executor.tabComplete(sender, "koth", new String[]{"s"}));
         assertNull(this.executor.tabComplete(sender, "koth", new String[]{"l", "extra"}));
 

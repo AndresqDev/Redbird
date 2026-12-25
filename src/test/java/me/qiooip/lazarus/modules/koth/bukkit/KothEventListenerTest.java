@@ -75,7 +75,7 @@ class KothEventListenerTest {
         this.listener.onKothCapped(event);
 
         verify(loot).handleRewards(capper);
-        verify(inventory).addItem(any(ItemStack[].class));
+        verify(inventory).addItem(sign);
         verify(world, never()).dropItemNaturally(any(Location.class), any(ItemStack.class));
         org.junit.jupiter.api.Assertions.assertTrue(this.signs.signLines.isEmpty());
         org.junit.jupiter.api.Assertions.assertEquals(Collections.singletonList(capper),
@@ -151,29 +151,29 @@ class KothEventListenerTest {
         when(block.getType()).thenReturn(Material.WALL_SIGN);
         when(block.getState()).thenReturn(sign);
         when(sign.getLines()).thenReturn(new String[]{"", "capped by", "third", "fourth"});
-        SignChangeEvent matching = mock(SignChangeEvent.class);
-        when(matching.getBlock()).thenReturn(block);
+        SignChangeEvent matching = new SignChangeEvent(block, mock(Player.class),
+            new String[]{"zero", "one", "two", "three"});
 
         this.listener.onSignChange(matching);
 
-        verify(matching).setCancelled(true);
+        org.junit.jupiter.api.Assertions.assertTrue(matching.isCancelled());
 
         when(block.getType()).thenReturn(Material.SIGN_POST);
         when(sign.getLines()).thenReturn(new String[]{"", "other", "third", "fourth"});
-        SignChangeEvent other = mock(SignChangeEvent.class);
-        when(other.getBlock()).thenReturn(block);
+        SignChangeEvent other = new SignChangeEvent(block, mock(Player.class),
+            new String[]{"zero", "one", "two", "three"});
 
         this.listener.onSignChange(other);
 
-        verify(other, never()).setCancelled(true);
+        org.junit.jupiter.api.Assertions.assertFalse(other.isCancelled());
 
         when(sign.getLines()).thenReturn(new String[]{"capped by"});
-        SignChangeEvent empty = mock(SignChangeEvent.class);
-        when(empty.getBlock()).thenReturn(block);
+        SignChangeEvent empty = new SignChangeEvent(block, mock(Player.class),
+            new String[]{"zero", "one", "two", "three"});
 
         this.listener.onSignChange(empty);
 
-        verify(empty, never()).setCancelled(true);
+        org.junit.jupiter.api.Assertions.assertFalse(empty.isCancelled());
     }
 
     @Test
@@ -190,12 +190,11 @@ class KothEventListenerTest {
         when(block.getWorld()).thenReturn(world);
         when(block.getLocation()).thenReturn(location);
         this.signs.signItem = dropped;
-        BlockBreakEvent event = mock(BlockBreakEvent.class);
-        when(event.getBlock()).thenReturn(block);
+        BlockBreakEvent event = new BlockBreakEvent(block, mock(Player.class));
 
         this.listener.onBlockBreak(event);
 
-        verify(event).setCancelled(true);
+        org.junit.jupiter.api.Assertions.assertTrue(event.isCancelled());
         verify(world).dropItemNaturally(location, dropped);
         verify(block).setType(Material.AIR);
         org.junit.jupiter.api.Assertions.assertEquals(Collections.singletonList(Arrays.asList(lines)),
@@ -206,12 +205,11 @@ class KothEventListenerTest {
     void blockBreakIgnoresOtherBlocksAndNonMatchingSigns() {
         Block stone = mock(Block.class);
         when(stone.getType()).thenReturn(Material.STONE);
-        BlockBreakEvent stoneEvent = mock(BlockBreakEvent.class);
-        when(stoneEvent.getBlock()).thenReturn(stone);
+        BlockBreakEvent stoneEvent = new BlockBreakEvent(stone, mock(Player.class));
 
         this.listener.onBlockBreak(stoneEvent);
 
-        verify(stoneEvent, never()).setCancelled(true);
+        org.junit.jupiter.api.Assertions.assertFalse(stoneEvent.isCancelled());
         verify(stone, never()).setType(any(Material.class));
 
         Block signBlock = mock(Block.class);
@@ -219,12 +217,11 @@ class KothEventListenerTest {
         when(signBlock.getType()).thenReturn(Material.WALL_SIGN);
         when(signBlock.getState()).thenReturn(sign);
         when(sign.getLines()).thenReturn(new String[]{"", "not capped", "third", "fourth"});
-        BlockBreakEvent signEvent = mock(BlockBreakEvent.class);
-        when(signEvent.getBlock()).thenReturn(signBlock);
+        BlockBreakEvent signEvent = new BlockBreakEvent(signBlock, mock(Player.class));
 
         this.listener.onBlockBreak(signEvent);
 
-        verify(signEvent, never()).setCancelled(true);
+        org.junit.jupiter.api.Assertions.assertFalse(signEvent.isCancelled());
         verify(signBlock, never()).setType(Material.AIR);
         org.junit.jupiter.api.Assertions.assertTrue(this.signs.signLines.isEmpty());
     }
@@ -246,9 +243,7 @@ class KothEventListenerTest {
         when(meta.getDisplayName()).thenReturn("capped sign");
         when(meta.hasLore()).thenReturn(true);
         when(meta.getLore()).thenReturn(lore);
-        BlockPlaceEvent event = mock(BlockPlaceEvent.class);
-        when(event.getBlock()).thenReturn(block);
-        when(event.getPlayer()).thenReturn(player);
+        BlockPlaceEvent event = placeEvent(block, item, player);
 
         this.listener.onBlockPlace(event);
 
@@ -264,12 +259,12 @@ class KothEventListenerTest {
     void blockPlaceIgnoresNonSignsMissingMetaNameOrLore() {
         Block stone = mock(Block.class);
         when(stone.getType()).thenReturn(Material.STONE);
-        BlockPlaceEvent stoneEvent = mock(BlockPlaceEvent.class);
-        when(stoneEvent.getBlock()).thenReturn(stone);
+        Player stonePlayer = mock(Player.class);
+        BlockPlaceEvent stoneEvent = placeEvent(stone, mock(ItemStack.class), stonePlayer);
 
         this.listener.onBlockPlace(stoneEvent);
 
-        verify(stoneEvent, never()).getPlayer();
+        verify(stonePlayer, never()).getItemInHand();
 
         Block block = mock(Block.class);
         when(block.getType()).thenReturn(Material.WALL_SIGN);
@@ -277,9 +272,7 @@ class KothEventListenerTest {
         ItemStack item = mock(ItemStack.class);
         when(player.getItemInHand()).thenReturn(item);
         when(item.hasItemMeta()).thenReturn(false);
-        BlockPlaceEvent noMeta = mock(BlockPlaceEvent.class);
-        when(noMeta.getBlock()).thenReturn(block);
-        when(noMeta.getPlayer()).thenReturn(player);
+        BlockPlaceEvent noMeta = placeEvent(block, item, player);
 
         this.listener.onBlockPlace(noMeta);
 
@@ -291,9 +284,7 @@ class KothEventListenerTest {
         when(meta.hasDisplayName()).thenReturn(true);
         when(meta.getDisplayName()).thenReturn("other");
         when(meta.hasLore()).thenReturn(true);
-        BlockPlaceEvent otherName = mock(BlockPlaceEvent.class);
-        when(otherName.getBlock()).thenReturn(block);
-        when(otherName.getPlayer()).thenReturn(player);
+        BlockPlaceEvent otherName = placeEvent(block, item, player);
 
         this.listener.onBlockPlace(otherName);
 
@@ -316,10 +307,13 @@ class KothEventListenerTest {
         when(meta.getDisplayName()).thenReturn("capped sign");
         when(meta.hasLore()).thenReturn(true);
         when(meta.getLore()).thenReturn(Arrays.asList("only", "two"));
-        BlockPlaceEvent event = mock(BlockPlaceEvent.class);
-        when(event.getBlock()).thenReturn(block);
-        when(event.getPlayer()).thenReturn(player);
+        BlockPlaceEvent event = placeEvent(block, item, player);
 
         assertThrows(IndexOutOfBoundsException.class, () -> this.listener.onBlockPlace(event));
+    }
+
+    private static BlockPlaceEvent placeEvent(Block block, ItemStack item, Player player) {
+        return new BlockPlaceEvent(block, mock(org.bukkit.block.BlockState.class), mock(Block.class),
+            item, player, true);
     }
 }

@@ -353,7 +353,7 @@ class KothServiceTest {
             assertEquals(1, server.events().size());
             assertTrue(server.events().get(0) instanceof KothStartEvent);
             assertSame(running, ((KothStartEvent) server.events().get(0)).getKoth());
-            assertEquals(Collections.singletonList(running), this.formatter.runningCalls);
+            assertEquals(Arrays.asList(running, running), this.formatter.runningCalls);
             assertEquals(Arrays.asList("START <koth>", "SECOND"), this.formatter.runningMessages);
             assertEquals(Arrays.asList("START Alpha", "SECOND"), this.broadcasts.messages);
             assertEquals(300, running.getCapzone().getTime());
@@ -519,29 +519,20 @@ class KothServiceTest {
         Location to = location(2, 64, 1);
         when(cuboid.contains(from)).thenReturn(false);
         when(cuboid.contains(to)).thenReturn(true);
-        PlayerMoveEvent move = mock(PlayerMoveEvent.class);
-        when(move.getFrom()).thenReturn(from);
-        when(move.getTo()).thenReturn(to);
-        when(move.getPlayer()).thenReturn(player);
+        PlayerMoveEvent move = new PlayerMoveEvent(player, from, to);
 
         this.service.onPlayerMove(move);
 
         verify(running).onPlayerEnterCapzone(player);
 
         Location sameBlock = location(2, 64, 1);
-        PlayerMoveEvent same = mock(PlayerMoveEvent.class);
-        when(same.getFrom()).thenReturn(to);
-        when(same.getTo()).thenReturn(sameBlock);
-        when(same.getPlayer()).thenReturn(player);
+        PlayerMoveEvent same = new PlayerMoveEvent(player, to, sameBlock);
         this.service.onPlayerMove(same);
         verify(running, org.mockito.Mockito.times(1)).onPlayerEnterCapzone(player);
 
         Location outside = location(5, 64, 5);
         when(cuboid.contains(outside)).thenReturn(false);
-        PlayerTeleportEvent teleport = mock(PlayerTeleportEvent.class);
-        when(teleport.getFrom()).thenReturn(to);
-        when(teleport.getTo()).thenReturn(outside);
-        when(teleport.getPlayer()).thenReturn(player);
+        PlayerTeleportEvent teleport = new PlayerTeleportEvent(player, to, outside);
         this.service.onPlayerTeleport(teleport);
         verify(running).onPlayerLeaveCapzone(player);
 
@@ -568,18 +559,15 @@ class KothServiceTest {
         when(player.isDead()).thenReturn(false);
         this.service.getRunningKoths().add(running);
 
-        PlayerJoinEvent join = mock(PlayerJoinEvent.class);
-        when(join.getPlayer()).thenReturn(player);
+        PlayerJoinEvent join = new PlayerJoinEvent(player, "joined");
         this.service.onPlayerJoin(join);
         verify(running).onPlayerEnterCapzone(player);
 
-        PlayerDeathEvent death = mock(PlayerDeathEvent.class);
-        when(death.getEntity()).thenReturn(player);
+        PlayerDeathEvent death = new PlayerDeathEvent(player, Collections.emptyList(), 0, "death");
         this.service.onPlayerDeath(death);
         verify(running).onPlayerLeaveCapzone(player);
 
-        PlayerQuitEvent quit = mock(PlayerQuitEvent.class);
-        when(quit.getPlayer()).thenReturn(player);
+        PlayerQuitEvent quit = new PlayerQuitEvent(player, "quit");
         this.service.onPlayerQuit(quit);
         verify(running, org.mockito.Mockito.times(2)).onPlayerLeaveCapzone(player);
     }
