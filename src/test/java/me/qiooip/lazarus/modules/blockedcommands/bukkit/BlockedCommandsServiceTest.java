@@ -10,6 +10,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.Collections;
+import java.util.HashSet;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -38,7 +39,7 @@ class BlockedCommandsServiceTest {
     }
 
     private PlayerCommandPreprocessEvent event(String message) {
-        return new PlayerCommandPreprocessEvent(this.player.asPlayer(), message);
+        return new PlayerCommandPreprocessEvent(this.player.asPlayer(), message, new HashSet<>());
     }
 
     @Test
