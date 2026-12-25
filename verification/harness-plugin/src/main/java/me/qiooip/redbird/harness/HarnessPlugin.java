@@ -12,7 +12,10 @@ import org.bukkit.block.Sign;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Item;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -60,7 +63,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|place|hold|openinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|attack|block|setblock|signlines|holo>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|place|hold|openinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|attack|block|setblock|signlines|holo|world|dragonhit>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -85,6 +88,14 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("where")) {
             handleWhere(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("world")) {
+            handleWorld(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("dragonhit")) {
+            handleDragonHit(sender, args);
             return true;
         }
         if (args[0].equalsIgnoreCase("holo")) {
@@ -1005,6 +1016,80 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             return;
         }
         sender.sendMessage("where " + player.getName() + " " + describeLocation(player.getLocation()));
+    }
+
+    private void handleWorld(CommandSender sender, String[] args) {
+        if (args.length < 3) {
+            sender.sendMessage("Usage: /rbh world <player> <world> [x y z]");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        World world = Bukkit.getWorld(args[2]);
+        if (world == null) {
+            sender.sendMessage("World not found: " + args[2]);
+            return;
+        }
+        Location target;
+        if (args.length >= 6) {
+            int[] coordinates = parseCoordinates(args, 3);
+            if (coordinates == null) {
+                sender.sendMessage("Invalid coordinates");
+                return;
+            }
+            target = new Location(world, coordinates[0] + 0.5D, coordinates[1],
+                coordinates[2] + 0.5D, 0.0F, 0.0F);
+        } else {
+            target = world.getSpawnLocation().clone();
+            target.setYaw(0.0F);
+            target.setPitch(0.0F);
+        }
+        player.teleport(target);
+        sender.sendMessage("world " + player.getName() + " " + world.getName() + " "
+            + target.getX() + " " + target.getY() + " " + target.getZ());
+    }
+
+    private void handleDragonHit(CommandSender sender, String[] args) {
+        if (args.length < 3) {
+            sender.sendMessage("Usage: /rbh dragonhit <player> <amount>");
+            return;
+        }
+        Player attacker = Bukkit.getPlayerExact(args[1]);
+        if (attacker == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        double amount;
+        try {
+            amount = Double.parseDouble(args[2]);
+        } catch (NumberFormatException error) {
+            sender.sendMessage("Invalid amount: " + args[2]);
+            return;
+        }
+        LivingEntity target = null;
+        double bestDistance = Double.MAX_VALUE;
+        for (World world : Bukkit.getWorlds()) {
+            for (Entity entity : world.getEntities()) {
+                if (entity.getType() != EntityType.ENDER_DRAGON) continue;
+                if (!(entity instanceof LivingEntity)) continue;
+                if (entity.isDead()) continue;
+                double distance = entity.getLocation().distanceSquared(attacker.getLocation());
+                if (target == null || distance < bestDistance
+                    || (distance == bestDistance && entity.getEntityId() < target.getEntityId())) {
+                    target = (LivingEntity) entity;
+                    bestDistance = distance;
+                }
+            }
+        }
+        if (target == null) {
+            sender.sendMessage("dragonhit none");
+            return;
+        }
+        target.damage(amount, attacker);
+        sender.sendMessage("dragonhit target=" + target.getType().name());
     }
 
     private void handleHolograms(CommandSender sender, String[] args) {
