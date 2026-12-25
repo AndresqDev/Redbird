@@ -71,7 +71,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit|portal>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit|portal|spawn|entitycount>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -112,6 +112,14 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("portal")) {
             handlePortal(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("spawn")) {
+            handleSpawn(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("entitycount")) {
+            handleEntityCount(sender, args);
             return true;
         }
         if (args[0].equalsIgnoreCase("staffstate")) {
@@ -1633,6 +1641,79 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             return;
         }
         sender.sendMessage("dragonhit target=" + target.getType().name());
+    }
+
+    private void handleSpawn(CommandSender sender, String[] args) {
+        if (args.length < 5) {
+            sender.sendMessage("Usage: /rbh spawn <type> <x> <y> <z> [keep]");
+            return;
+        }
+        EntityType type;
+        try {
+            type = EntityType.valueOf(args[1].toUpperCase(java.util.Locale.ROOT));
+        } catch (IllegalArgumentException error) {
+            sender.sendMessage("Unknown entity type: " + args[1]);
+            return;
+        }
+        int[] coordinates = new int[3];
+        try {
+            coordinates[0] = Integer.parseInt(args[2]);
+            coordinates[1] = Integer.parseInt(args[3]);
+            coordinates[2] = Integer.parseInt(args[4]);
+        } catch (NumberFormatException error) {
+            sender.sendMessage("Invalid coordinates");
+            return;
+        }
+        World world = Bukkit.getWorld("world");
+        if (world == null) {
+            sender.sendMessage("World not found: world");
+            return;
+        }
+        Location location = new Location(world, coordinates[0] + 0.5D, coordinates[1],
+            coordinates[2] + 0.5D);
+        Entity entity = world.spawnEntity(location, type);
+        boolean alive = entity != null && !entity.isDead();
+        String resultType = entity == null ? "null" : entity.getType().name();
+        boolean keep = args.length >= 6 && args[5].equalsIgnoreCase("keep");
+        if (alive && !keep) {
+            entity.remove();
+        }
+        sender.sendMessage("spawn type=" + type.name() + " entity=" + resultType
+            + " alive=" + alive + " kept=" + (alive && keep));
+    }
+
+    private void handleEntityCount(CommandSender sender, String[] args) {
+        if (args.length < 4) {
+            sender.sendMessage("Usage: /rbh entitycount <player> <radius> <type>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        double radius;
+        try {
+            radius = Double.parseDouble(args[2]);
+        } catch (NumberFormatException error) {
+            sender.sendMessage("Invalid radius: " + args[2]);
+            return;
+        }
+        EntityType type;
+        try {
+            type = EntityType.valueOf(args[3].toUpperCase(java.util.Locale.ROOT));
+        } catch (IllegalArgumentException error) {
+            sender.sendMessage("Unknown entity type: " + args[3]);
+            return;
+        }
+        int count = 0;
+        for (Entity entity : player.getNearbyEntities(radius, radius, radius)) {
+            if (!entity.isDead() && entity.getType() == type) {
+                count++;
+            }
+        }
+        sender.sendMessage("entitycount player=" + player.getName() + " type=" + type.name()
+            + " count=" + count);
     }
 
     private void handlePortal(CommandSender sender, String[] args) {

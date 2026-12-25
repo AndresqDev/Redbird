@@ -183,6 +183,8 @@ import me.qiooip.lazarus.compat.lazarus.LegacyMessagingVanish;
 import me.qiooip.lazarus.compat.lazarus.LegacyFilterFormatter;
 import me.qiooip.lazarus.compat.lazarus.LegacyEndPortalMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyEndPortalSelections;
+import me.qiooip.lazarus.compat.lazarus.LegacyEntityLimiterSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyEntityLimits;
 import me.qiooip.lazarus.compat.lazarus.LegacyFilterMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyBlockedCommandsMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyBlockedCommandsSettings;
@@ -348,6 +350,7 @@ import me.qiooip.lazarus.modules.settings.api.SettingsApi;
 import me.qiooip.lazarus.modules.messaging.MessagingModule;
 import me.qiooip.lazarus.modules.messaging.api.MessagingApi;
 import me.qiooip.lazarus.modules.endportal.EndPortalModule;
+import me.qiooip.lazarus.modules.entitylimiter.EntityLimiterModule;
 import me.qiooip.lazarus.modules.filter.FilterModule;
 import me.qiooip.lazarus.modules.filter.api.FilterApi;
 import me.qiooip.lazarus.modules.blockedcommands.BlockedCommandsModule;
@@ -523,6 +526,7 @@ public class Lazarus extends JavaPlugin {
     private RebootModule rebootModule;
     private PotionLimiterModule potionLimiterModule;
     private PortalModule portalModule;
+    private EntityLimiterModule entityLimiterModule;
     private HandlerManager handlerManager;
     private KitmapModule kitmapModule;
     private LeaderboardApi leaderboardHandler;
@@ -712,6 +716,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("reboot");
         this.core.stop("potionlimiter");
         this.core.stop("portal");
+        this.core.stop("entitylimiter");
         this.core.stop("kitmap");
         this.core.stop("filter");
         this.core.stop("foundore");
@@ -932,6 +937,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == PortalModule.class) {
                 this.startPortalModule();
+                continue;
+            }
+            if(field.getType() == EntityLimiterModule.class) {
+                this.startEntityLimiterModule();
                 continue;
             }
             if(field.getType() == KitmapModule.class) {
@@ -1308,6 +1317,17 @@ public class Lazarus extends JavaPlugin {
         this.core.register(module);
         this.core.start();
         this.kitmapModule = module;
+    }
+
+    private void startEntityLimiterModule() {
+        EntityLimiterModule module = new EntityLimiterModule(
+            new LegacyEntityLimits(),
+            new LegacyEntityLimiterSettings(),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.entityLimiterModule = module;
     }
 
     private void startPortalModule() {
