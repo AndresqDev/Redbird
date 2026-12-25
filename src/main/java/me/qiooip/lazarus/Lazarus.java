@@ -52,6 +52,9 @@ import me.qiooip.lazarus.compat.lazarus.LegacyLogoutMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyLogoutServer;
 import me.qiooip.lazarus.compat.lazarus.LegacyLogoutSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyLogoutTimers;
+import me.qiooip.lazarus.compat.lazarus.LegacyCobwebRemoverClock;
+import me.qiooip.lazarus.compat.lazarus.LegacyCobwebRemoverScheduler;
+import me.qiooip.lazarus.compat.lazarus.LegacyCobwebRemoverSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyRecipesRegistrar;
 import me.qiooip.lazarus.compat.lazarus.LegacyRecipesSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyRecipesUpdater;
@@ -215,6 +218,7 @@ import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
 import me.qiooip.lazarus.modules.leaderboard.storage.JsonLeaderboardRepository;
 import me.qiooip.lazarus.modules.stats.StatsModule;
 import me.qiooip.lazarus.modules.logout.LogoutModule;
+import me.qiooip.lazarus.modules.cobwebremover.CobwebRemoverModule;
 import me.qiooip.lazarus.modules.recipes.RecipesModule;
 import me.qiooip.lazarus.modules.netherportaltrap.NetherPortalTrapModule;
 import me.qiooip.lazarus.modules.goldenapple.GoldenAppleModule;
@@ -393,6 +397,7 @@ public class Lazarus extends JavaPlugin {
     private GoldenAppleModule goldenAppleModule;
     private NetherPortalTrapModule netherPortalTrapModule;
     private RecipesModule recipesModule;
+    private CobwebRemoverModule cobwebRemoverModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -565,6 +570,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("goldenapple");
         this.core.stop("netherportaltrap");
         this.core.stop("recipes");
+        this.core.stop("cobwebremover");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -708,6 +714,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == RecipesModule.class) {
                 this.startRecipesModule();
+                continue;
+            }
+            if(field.getType() == CobwebRemoverModule.class) {
+                this.startCobwebRemoverModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1048,6 +1058,18 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.filterModule = module;
         this.filterHandler = module;
+    }
+
+    private void startCobwebRemoverModule() {
+        CobwebRemoverModule module = new CobwebRemoverModule(
+            new LegacyCobwebRemoverSettings(),
+            new LegacyCobwebRemoverClock(),
+            new LegacyCobwebRemoverScheduler(this),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.cobwebRemoverModule = module;
     }
 
     private void startRecipesModule() {

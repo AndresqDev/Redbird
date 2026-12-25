@@ -7,7 +7,6 @@ import me.qiooip.lazarus.handlers.MapkitHandler;
 import me.qiooip.lazarus.handlers.MobStackHandler;
 import me.qiooip.lazarus.handlers.SpawnTeleportHandler;
 import me.qiooip.lazarus.handlers.block.AutoSmeltHandler;
-import me.qiooip.lazarus.handlers.block.CobwebRemoveHandler;
 import me.qiooip.lazarus.handlers.block.CrowbarHandler;
 import me.qiooip.lazarus.handlers.block.SubclaimHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
@@ -83,7 +82,6 @@ public class HandlerManager implements ManagerEnabler {
 
         if(Config.KITMAP_MODE_ENABLED) this.handlers.add(new KitmapHandler());
         if(Config.MOB_STACK_ENABLED) this.handlers.add(new MobStackHandler());
-        if(Config.COBWEB_REMOVER_ENABLED) this.handlers.add(new CobwebRemoveHandler());
         if(Config.ONLINE_RANK_ANNOUNCER_ENABLED) this.handlers.add(new RankAnnouncerHandler());
 
         this.handlers.stream().filter(handler -> handler instanceof Listener).forEach(handler ->
