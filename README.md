@@ -47,6 +47,7 @@ Fork of Lazarus HCF Core under a behavior-preserving architectural refactor.
 - Logout cut complete: logout handler, `/logout` command, tab completion, timer/server ports and legacy adapters moved to `modules/logout`. 1273 unit/architecture tests green (25 new Logout); 2 logout scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
 - DisabledBlocks cut complete: disabled block placement handler and legacy adapters moved to `modules/disabledblocks`. 1288 unit/architecture tests green (15 new DisabledBlocks); 2 disabledblocks scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
 - Disenchant cut complete: disenchant handler and legacy adapters moved to `modules/disenchant`. 1303 unit/architecture tests green (15 new Disenchant); 2 disenchant scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
+- ExpAmplifier cut complete: experience amplifier handler and legacy settings adapter moved to `modules/expamplifier`. 1316 unit/architecture tests green (13 new ExpAmplifier); 2 expamplifier scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
 
 ## Build and tests
 
@@ -64,10 +65,10 @@ The reproducible build needs `PEX_JAR` or the local PermissionsEx 1.23.4 path do
 - `docs/decisions/0001-refactor-rules.md`: scope, naming, no-comment rule and module rules.
 - `docs/decisions/0002-testing-stack.md` and `0003-mockbukkit-spike-result.md`: testing decisions.
 - `docs/baseline/`: toolchain, artifacts, compile repairs and verified baseline.
-- `docs/decisions/0004-kits-vertical-slice.md` to `0038-disenchant-vertical-slice.md`: vertical slice decisions (Kits, Profiles, Economy/SignShop, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border, Logout, DisabledBlocks and Disenchant) with real-server evidence.
+- `docs/decisions/0004-kits-vertical-slice.md` to `0039-expamplifier-vertical-slice.md`: vertical slice decisions (Kits, Profiles, Economy/SignShop, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border, Logout, DisabledBlocks, Disenchant and ExpAmplifier) with real-server evidence.
 - `docs/inventory/`: commands, configuration keys, persistence formats, events and tasks.
 - `docs/systems/`: system sheets for kits, factions, claims, profiles, timers, economy and games.
-- `docs/testing/`: real-server harness, differential scenario suites (Kits, Profiles, Economy, SignShops, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border, Logout, DisabledBlocks, Disenchant) and Oracle VPS workflow.
+- `docs/testing/`: real-server harness, differential scenario suites (Kits, Profiles, Economy, SignShops, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border, Logout, DisabledBlocks, Disenchant, ExpAmplifier) and Oracle VPS workflow.
 
 ## Refactor rules
 
