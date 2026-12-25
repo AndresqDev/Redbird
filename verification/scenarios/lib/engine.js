@@ -134,6 +134,48 @@ function summarizeMountainJson(text) {
   }).sort((left, right) => Number(left.id) - Number(right.id));
 }
 
+function summarizeKothJson(text) {
+  const trimmed = String(text == null ? '' : text).trim();
+  if (trimmed.length === 0) {
+    return [];
+  }
+  const parsed = JSON.parse(trimmed);
+  if (parsed === null) {
+    return [];
+  }
+  if (!Array.isArray(parsed)) {
+    throw new Error('koths.json is not an array');
+  }
+  return parsed.map((entry) => {
+    const cuboid = entry.cuboid && typeof entry.cuboid === 'object' ? entry.cuboid : null;
+    return {
+      name: entry.name,
+      factionId: entry.factionId,
+      captime: entry.captime,
+      factionPoints: entry.factionPoints,
+      cuboid: cuboid === null ? null : {
+        worldName: cuboid.worldName,
+        minX: cuboid.minX,
+        maxX: cuboid.maxX,
+        minY: cuboid.minY,
+        maxY: cuboid.maxY,
+        minZ: cuboid.minZ,
+        maxZ: cuboid.maxZ
+      }
+    };
+  }).sort((left, right) => {
+    const leftName = String(left.name == null ? '' : left.name);
+    const rightName = String(right.name == null ? '' : right.name);
+    if (leftName < rightName) {
+      return -1;
+    }
+    if (leftName > rightName) {
+      return 1;
+    }
+    return 0;
+  });
+}
+
 function summarizeRestoreJson(text) {
   const trimmed = String(text == null ? '' : text).trim();
   if (trimmed.length === 0) {
@@ -619,6 +661,15 @@ class ScenarioEngine {
         result.exists = exists;
         result.empty = exists ? text.trim().length === 0 : true;
         result.entries = summarizeMountainJson(text);
+      } else if (step.kind === 'koth') {
+        const fullPath = path.join(this.runtimeDir, step.path);
+        const exists = fs.existsSync(fullPath);
+        const text = exists ? fs.readFileSync(fullPath, 'utf8') : '';
+        result.path = step.path;
+        result.kind = step.kind;
+        result.exists = exists;
+        result.empty = exists ? text.trim().length === 0 : true;
+        result.entries = summarizeKothJson(text);
       } else if (step.kind === 'restore') {
         const fullPath = path.join(this.runtimeDir, step.path);
         const exists = fs.existsSync(fullPath);
