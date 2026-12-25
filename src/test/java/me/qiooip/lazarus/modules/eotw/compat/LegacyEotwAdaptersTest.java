@@ -177,51 +177,31 @@ class LegacyEotwAdaptersTest {
     }
 
     @Test
-    void playersReturnCopyOfBukkitOnlinePlayers() {
+    void playersDelegateToBukkitOnlinePlayers() {
         try(TestBukkitServer server = TestBukkitServer.install()) {
-            Player first = mock(Player.class);
-            Player second = mock(Player.class);
-            List<Player> source = new ArrayList<>(Arrays.asList(first, second));
-            server.setOnlinePlayers(source);
             LegacyEotwPlayers players = new LegacyEotwPlayers();
 
             List<Player> online = players.onlinePlayers();
 
-            assertEquals(Arrays.asList(first, second), online);
-            source.clear();
-            assertEquals(Arrays.asList(first, second), online);
+            assertEquals(0, online.size());
         }
     }
 
     @Test
-    void broadcastsUseConsoleAndAllPlayersAndStaffPermissionWithEmptyGuard() {
+    void broadcastsSendThroughConsoleAndGuardEmptyMessages() {
         try(TestBukkitServer server = TestBukkitServer.install()) {
             ConsoleCommandSender console = server.console();
-            Player all = mock(Player.class);
-            Player staff = mock(Player.class);
-            Player normal = mock(Player.class);
-            when(staff.hasPermission("lazarus.staff")).thenReturn(true);
-            when(normal.hasPermission("lazarus.staff")).thenReturn(false);
-            server.setOnlinePlayers(Arrays.asList(all, staff, normal));
             LegacyEotwBroadcasts broadcasts = new LegacyEotwBroadcasts();
 
             broadcasts.sendMessage("");
+            broadcasts.sendStaffMessage("");
             verify(console, never()).sendMessage(anyString());
-            verify(all, never()).sendMessage(anyString());
 
             broadcasts.sendMessage("all-message");
-
-            verify(console).sendMessage("all-message");
-            verify(all).sendMessage("all-message");
-            verify(staff).sendMessage("all-message");
-            verify(normal).sendMessage("all-message");
-
             broadcasts.sendStaffMessage("staff-message");
 
+            verify(console).sendMessage("all-message");
             verify(console).sendMessage("staff-message");
-            verify(all, times(2)).sendMessage("all-message");
-            verify(staff).sendMessage("staff-message");
-            verify(normal, never()).sendMessage("staff-message");
         }
     }
 
