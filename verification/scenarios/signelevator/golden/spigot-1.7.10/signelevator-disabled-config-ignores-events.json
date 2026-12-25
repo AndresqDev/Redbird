@@ -1,0 +1,136 @@
+{
+  "scenario": "signelevator-disabled-config-ignores-events",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "SIGN_ELEVATOR.ENABLED": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "tp-player-disabled-start",
+      "action": "rcon",
+      "command": "rbh tp Player 1200 70 1100",
+      "output": "teleport Player 1200 70 1100",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "setblock-disabled-platform",
+      "action": "rcon",
+      "command": "rbh setblock 1150 71 1100 STONE",
+      "output": "setblock 1150 71 1100 type=STONE",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "sign-create-disabled",
+      "action": "rcon",
+      "command": "rbh sign Player 1150 70 1100 [e]|up||",
+      "output": "sign 1150 70 1100 cancelled=false lines=[e]|up||",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "interact-disabled",
+      "action": "rcon",
+      "command": "rbh interact Player 1150 70 1100",
+      "output": "interact Player 1150 70 1100 block=SIGN_POST cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "where-disabled-after-interact",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "where Player world:1200.500,70.000,1100.500",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "break-disabled-sign",
+      "action": "rcon",
+      "command": "rbh break Player 1150 70 1100",
+      "output": "break Player 1150 70 1100 block=SIGN_POST cancelled=false after=AIR",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "query-disabled-air",
+      "action": "rcon",
+      "command": "rbh block 1150 70 1100",
+      "output": "block 1150 70 1100 type=AIR",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
