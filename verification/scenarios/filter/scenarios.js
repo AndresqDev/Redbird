@@ -70,6 +70,7 @@ const list = [
     ]
   }),
   scenario('filter-item-resolution-list-formatting-and-duplicates', 'Filter item name/id resolution, duplicates, list formatting, removal and toggle edges', {
+    chatDelayMs: 700,
     players: [ADMIN, PLAYER],
     steps: [
       connect('join-admin', 'Admin'),
