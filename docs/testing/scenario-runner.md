@@ -25,8 +25,8 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
 | `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
 | `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
-| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js`, `freeze/scenarios.js`, `staffchat/scenarios.js`, `chatcontrol/scenarios.js`, `blockedcommands/scenarios.js`, `filter/scenarios.js`, `messaging/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter y Messaging. |
-| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2, Freeze 2×2, StaffChat 2×2, ChatControl 2×2, BlockedCommands 2×2, Filter 2×2, Messaging 2×2). |
+| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js`, `freeze/scenarios.js`, `staffchat/scenarios.js`, `chatcontrol/scenarios.js`, `blockedcommands/scenarios.js`, `filter/scenarios.js`, `messaging/scenarios.js`, `settings/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging y Settings. |
+| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2, Freeze 2×2, StaffChat 2×2, ChatControl 2×2, BlockedCommands 2×2, Filter 2×2, Messaging 2×2, Settings 2×2). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
 | `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `armor`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `click`, `hold`, `place`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `attack`, `block`, `setblock`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
@@ -1027,6 +1027,33 @@ node verification/scenarios/runner.js --suite messaging \
   --server all --scenario all --startup-timeout-ms 20000
 
 node verification/scenarios/runner.js --suite messaging \
+  --plugin-jar target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `settings`
+
+La suite `verification/scenarios/settings/scenarios.js` contiene 2 escenarios centrados en `SettingsHandler`/`SettingsService`, `/settings` y las toggles de ajustes. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false`, `VANISH.VANISH_ON_JOIN_ENABLED: false`, `PVP_PROTECTION.DURATION: 0` y `DEATHBAN.ENABLED: false`; el segundo escenario sobrescribe `PLAYER_SETTINGS.INVENTORY_NAME: "&bCustom settings"` y `PLAYER_SETTINGS.INVENTORY_SIZE: 54`.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `settings-commands-inventory-and-clicks` | Comando `/settings`, inventario, clics y toggles desde GUI | Admin (op), Player; denegación sin permiso, RCON `settings`, apertura de `/settings extra`, `openinv` con los ocho ítems por defecto, click outside y slot vacío, clics en messages (off/on), deathmessages, cobble, lightning y scoreboard con mensajes de toggle, y `openinv` posterior. |
+| `settings-toggle-commands-aliases-and-persistence` | Toggles, alias, permisos, tabulación, configuración personalizada y persistencia | Admin (op), Player; denegación de `togglecobble`, tabulación con/sin permiso de `togglechat`, `togglecobble` y `settings`, grant de `lazarus.cobble`, tres alias por toggle con extra en algunos, perfil `01100000` tras salir, reconexión con re-grant de cobble y toggles a ON, apertura de `/settings` con nombre `&bCustom settings` y tamaño 54 verificados por `openinv`. |
+
+Notas de la suite `settings`:
+
+- **Arnés y motor**: sin cambios; se usan chats con comandos, `rbh perm`, `rbh openinv`, `rbh click`, `state profile`, `tab` y RCON existentes. El lore de los ítems no se imprime en `openinv` (sólo tipo, datos, cantidad y nombre); los clics reales sí ejercitan `InventoryClickEvent`, `player.chat(command)` y la reconstrucción del ítem.
+- **Resultados VPS y formato confirmado**: 4 dorados del legado generados sin diferencias entre servidores (Paper 35,3 s; Spigot 36,2 s; total 71,5 s; `cross-server-diffs: []`). Se confirmaron los nombres/materiales/slots del inventario por defecto, clics con `player.chat(command)` y cancelación, outside y slot vacío, toggles y aliases, tabulación, perfil `01100000`, persistencia con re-grant de cobble y configuración personalizada de nombre/tamaño. Control del legado: 4/4 PASS (Paper 35,3 s; Spigot 36,2 s; total 71,5 s). Redbird: 4/4 PASS (Paper 35,9 s; Spigot 37,1 s; total 73,0 s).
+- **Estado de dorados**: 4 dorados versionados en `verification/scenarios/settings/golden/` (2 por servidor). Comandos:
+
+```bash
+node verification/scenarios/runner.js --suite settings --list
+
+node verification/scenarios/runner.js --suite settings \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite settings \
   --plugin-jar target/Lazarus.jar \
   --server all --scenario all --startup-timeout-ms 20000
 ```
