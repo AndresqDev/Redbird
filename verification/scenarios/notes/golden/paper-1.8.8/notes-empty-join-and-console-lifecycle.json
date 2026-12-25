@@ -1,0 +1,311 @@
+{
+  "scenario": "notes-empty-join-and-console-lifecycle",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player-empty",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-check-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes check Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cPlayer §r§ehas no notes.",
+            "plain": "Player Player has no notes."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-add-first",
+      "action": "rcon",
+      "command": "notes add Player first console note",
+      "output": "§eSuccessfully added note for player §cPlayer§e.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-check-first",
+      "action": "rcon",
+      "command": "notes check Player",
+      "output": "\n§eNotes of player §cPlayer§e:\n §f1. §7first console note",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "quit-player",
+      "action": "disconnect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "rejoin-player-with-note",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eNotes of player §r§cPlayer§r§e:",
+            "plain": "Notes of player Player:"
+          },
+          {
+            "formatted": " §f1. §r§7first console note",
+            "plain": " 1. first console note"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-check-one",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes check Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§eNotes of player §r§cPlayer§r§e:",
+            "plain": "Notes of player Player:"
+          },
+          {
+            "formatted": " §f1. §r§7first console note",
+            "plain": " 1. first console note"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-remove-first",
+      "action": "rcon",
+      "command": "notes remove Player 1",
+      "output": "§eNote with id §c1 §ehas been removed.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-check-after-remove",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes check Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cPlayer §r§ehas no notes.",
+            "plain": "Player Player has no notes."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "quit-player-empty-again",
+      "action": "disconnect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "rejoin-player-empty",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-check-empty-final",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes check Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cPlayer §r§ehas no notes.",
+            "plain": "Player Player has no notes."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

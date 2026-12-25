@@ -1,0 +1,1073 @@
+{
+  "scenario": "notes-commands-permissions-broadcasts-and-persistence",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player-with-notes",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eNotes of player §r§cPlayer§r§e:",
+            "plain": "Notes of player Player:"
+          },
+          {
+            "formatted": " §f1. §r§7first note",
+            "plain": " 1. first note"
+          },
+          {
+            "formatted": " §f2. §r§7second note",
+            "plain": " 2. second note"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-usage-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lNotes management",
+            "plain": " Notes management"
+          },
+          {
+            "formatted": "  §e/notes check <player>",
+            "plain": "  /notes check <player>"
+          },
+          {
+            "formatted": "  §e/notes add <player> <note>",
+            "plain": "  /notes add <player> <note>"
+          },
+          {
+            "formatted": "  §e/notes remove <player> <number>",
+            "plain": "  /notes remove <player> <number>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-usage-one-arg",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes check",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lNotes management",
+            "plain": " Notes management"
+          },
+          {
+            "formatted": "  §e/notes check <player>",
+            "plain": "  /notes check <player>"
+          },
+          {
+            "formatted": "  §e/notes add <player> <note>",
+            "plain": "  /notes add <player> <note>"
+          },
+          {
+            "formatted": "  §e/notes remove <player> <number>",
+            "plain": "  /notes remove <player> <number>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-check-open",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes check Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§eNotes of player §r§cPlayer§r§e:",
+            "plain": "Notes of player Player:"
+          },
+          {
+            "formatted": " §f1. §r§7first note",
+            "plain": " 1. first note"
+          },
+          {
+            "formatted": " §f2. §r§7second note",
+            "plain": " 2. second note"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-check-open-extra",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes check Player extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lNotes management",
+            "plain": " Notes management"
+          },
+          {
+            "formatted": "  §e/notes check <player>",
+            "plain": "  /notes check <player>"
+          },
+          {
+            "formatted": "  §e/notes add <player> <note>",
+            "plain": "  /notes add <player> <note>"
+          },
+          {
+            "formatted": "  §e/notes remove <player> <number>",
+            "plain": "  /notes remove <player> <number>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-check-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes check Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-remove-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes remove Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lNotes management",
+            "plain": " Notes management"
+          },
+          {
+            "formatted": "  §e/notes check <player>",
+            "plain": "  /notes check <player>"
+          },
+          {
+            "formatted": "  §e/notes add <player> <note>",
+            "plain": "  /notes add <player> <note>"
+          },
+          {
+            "formatted": "  §e/notes remove <player> <number>",
+            "plain": "  /notes remove <player> <number>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-remove-extra",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes remove Player 1 extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lNotes management",
+            "plain": " Notes management"
+          },
+          {
+            "formatted": "  §e/notes check <player>",
+            "plain": "  /notes check <player>"
+          },
+          {
+            "formatted": "  §e/notes add <player> <note>",
+            "plain": "  /notes add <player> <note>"
+          },
+          {
+            "formatted": "  §e/notes remove <player> <number>",
+            "plain": "  /notes remove <player> <number>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-remove-invalid-number",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes remove Player abc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-remove-zero",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes remove Player 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eNote with id §r§c0 §r§edoes not exist.",
+            "plain": "Note with id 0 does not exist."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-remove-out-of-bounds",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes remove Player 3",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eNote with id §r§c3 §r§edoes not exist.",
+            "plain": "Note with id 3 does not exist."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-remove-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes remove Ghost 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-add-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes add Ghost note",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-unknown-subcommand",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes bogus Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lNotes management",
+            "plain": " Notes management"
+          },
+          {
+            "formatted": "  §e/notes check <player>",
+            "plain": "  /notes check <player>"
+          },
+          {
+            "formatted": "  §e/notes add <player> <note>",
+            "plain": "  /notes add <player> <note>"
+          },
+          {
+            "formatted": "  §e/notes remove <player> <number>",
+            "plain": "  /notes remove <player> <number>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-add-third",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes add Player third extra words",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eSuccessfully added note for player §r§cPlayer§r§e.",
+            "plain": "Successfully added note for player Player."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-check-three",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes check Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§eNotes of player §r§cPlayer§r§e:",
+            "plain": "Notes of player Player:"
+          },
+          {
+            "formatted": " §f1. §r§7first note",
+            "plain": " 1. first note"
+          },
+          {
+            "formatted": " §f2. §r§7second note",
+            "plain": " 2. second note"
+          },
+          {
+            "formatted": " §f3. §r§7third extra words",
+            "plain": " 3. third extra words"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-remove-second",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes remove Player 2",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eNote with id §r§c2 §r§ehas been removed.",
+            "plain": "Note with id 2 has been removed."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-check-after-remove",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes check Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§eNotes of player §r§cPlayer§r§e:",
+            "plain": "Notes of player Player:"
+          },
+          {
+            "formatted": " §f1. §r§7first note",
+            "plain": " 1. first note"
+          },
+          {
+            "formatted": " §f2. §r§7third extra words",
+            "plain": " 2. third extra words"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-remove-negative-first",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes remove Player -1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eNote with id §r§c1 §r§ehas been removed.",
+            "plain": "Note with id 1 has been removed."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-add-short-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes add Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eSuccessfully added note for player §r§cPlayer§r§e.",
+            "plain": "Successfully added note for player Player."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-check-with-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes check Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§eNotes of player §r§cPlayer§r§e:",
+            "plain": "Notes of player Player:"
+          },
+          {
+            "formatted": " §f1. §r§7third extra words",
+            "plain": " 1. third extra words"
+          },
+          {
+            "formatted": " §f2. ",
+            "plain": " 2. "
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-remove-third",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes remove Player 3",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eNote with id §r§c3 §r§edoes not exist.",
+            "plain": "Note with id 3 does not exist."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-check-one",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes check Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§eNotes of player §r§cPlayer§r§e:",
+            "plain": "Notes of player Player:"
+          },
+          {
+            "formatted": " §f1. §r§7third extra words",
+            "plain": " 1. third extra words"
+          },
+          {
+            "formatted": " §f2. ",
+            "plain": " 2. "
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-notes-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/notes check Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-player-denied",
+      "action": "tab",
+      "player": "Player",
+      "text": "/notes ",
+      "matches": []
+    },
+    {
+      "id": "tab-admin-all",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/notes ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-admin-prefix",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/notes P",
+      "matches": [
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-admin-check-empty",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/notes check ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "console-usage",
+      "action": "rcon",
+      "command": "notes",
+      "output": "§7§m                                                      \n §6§lNotes management\n  §e/notes check <player>\n  §e/notes add <player> <note>\n  §e/notes remove <player> <number>\n§7§m                                                      ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-check",
+      "action": "rcon",
+      "command": "notes check Player",
+      "output": "\n§eNotes of player §cPlayer§e:\n §f1. §7third extra words\n §f2. §7",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-add",
+      "action": "rcon",
+      "command": "notes add Player console note",
+      "output": "§eSuccessfully added note for player §cPlayer§e.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-check-two",
+      "action": "rcon",
+      "command": "notes check Player",
+      "output": "\n§eNotes of player §cPlayer§e:\n §f1. §7third extra words\n §f2. §7\n §f3. §7console note",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-remove",
+      "action": "rcon",
+      "command": "notes remove Player 2",
+      "output": "§eNote with id §c2 §ehas been removed.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-check-one",
+      "action": "rcon",
+      "command": "notes check Player",
+      "output": "\n§eNotes of player §cPlayer§e:\n §f1. §7third extra words\n §f2. §7console note",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-notes",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.notes",
+      "output": "grant lazarus.notes for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-notes-check",
+      "action": "chat",
+      "player": "Player",
+      "command": "/NOTES check Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§eNotes of player §r§cPlayer§r§e:",
+            "plain": "Notes of player Player:"
+          },
+          {
+            "formatted": " §f1. §r§7third extra words",
+            "plain": " 1. third extra words"
+          },
+          {
+            "formatted": " §f2. §r§7console note",
+            "plain": " 2. console note"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-notes-add",
+      "action": "chat",
+      "player": "Player",
+      "command": "/notes ADD Player player note",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eSuccessfully added note for player §r§cPlayer§r§e.",
+            "plain": "Successfully added note for player Player."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-notes-check-two",
+      "action": "chat",
+      "player": "Player",
+      "command": "/notes check Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§eNotes of player §r§cPlayer§r§e:",
+            "plain": "Notes of player Player:"
+          },
+          {
+            "formatted": " §f1. §r§7third extra words",
+            "plain": " 1. third extra words"
+          },
+          {
+            "formatted": " §f2. §r§7console note",
+            "plain": " 2. console note"
+          },
+          {
+            "formatted": " §f3. §r§7player note",
+            "plain": " 3. player note"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-player-granted",
+      "action": "tab",
+      "player": "Player",
+      "text": "/notes ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-player-granted-check",
+      "action": "tab",
+      "player": "Player",
+      "text": "/notes check P",
+      "matches": [
+        "Player"
+      ]
+    },
+    {
+      "id": "quit-player",
+      "action": "disconnect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "rejoin-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rejoin-player-with-notes",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eNotes of player §r§cPlayer§r§e:",
+            "plain": "Notes of player Player:"
+          },
+          {
+            "formatted": " §f1. §r§7third extra words",
+            "plain": " 1. third extra words"
+          },
+          {
+            "formatted": " §f2. §r§7console note",
+            "plain": " 2. console note"
+          },
+          {
+            "formatted": " §f3. §r§7player note",
+            "plain": " 3. player note"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-check-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes check Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§eNotes of player §r§cPlayer§r§e:",
+            "plain": "Notes of player Player:"
+          },
+          {
+            "formatted": " §f1. §r§7third extra words",
+            "plain": " 1. third extra words"
+          },
+          {
+            "formatted": " §f2. §r§7console note",
+            "plain": " 2. console note"
+          },
+          {
+            "formatted": " §f3. §r§7player note",
+            "plain": " 3. player note"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-remove-persisted-note",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes remove Player 2",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eNote with id §r§c2 §r§ehas been removed.",
+            "plain": "Note with id 2 has been removed."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-check-final",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/notes check Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§eNotes of player §r§cPlayer§r§e:",
+            "plain": "Notes of player Player:"
+          },
+          {
+            "formatted": " §f1. §r§7third extra words",
+            "plain": " 1. third extra words"
+          },
+          {
+            "formatted": " §f2. §r§7player note",
+            "plain": " 2. player note"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
