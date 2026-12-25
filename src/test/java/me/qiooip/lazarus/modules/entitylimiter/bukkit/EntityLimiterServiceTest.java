@@ -100,11 +100,11 @@ class EntityLimiterServiceTest {
 
         EntitySpawnEvent denied = entitySpawn(EntityType.CHICKEN);
         this.service.onEntitySpawn(denied);
-        verify(denied).setCancelled(true);
+        assertTrue(denied.isCancelled());
 
         EntitySpawnEvent allowed = entitySpawn(EntityType.COW);
         this.service.onEntitySpawn(allowed);
-        verify(allowed, never()).setCancelled(true);
+        assertFalse(allowed.isCancelled());
     }
 
     @Test
