@@ -88,10 +88,7 @@ class MinecartElevatorServiceTest {
     }
 
     private VehicleEnterEvent enterEvent(Entity vehicle, Entity entered) {
-        VehicleEnterEvent event = mock(VehicleEnterEvent.class);
-        when(event.getVehicle()).thenReturn((org.bukkit.entity.Vehicle) vehicle);
-        when(event.getEntered()).thenReturn(entered);
-        return event;
+        return new VehicleEnterEvent((org.bukkit.entity.Vehicle) vehicle, entered);
     }
 
     @Test
@@ -104,23 +101,23 @@ class MinecartElevatorServiceTest {
         this.settings.enabled = false;
         VehicleEnterEvent disabled = this.enterEvent(cart, this.player);
         this.service.onVehicleEnter(disabled);
-        verify(disabled, never()).setCancelled(true);
+        assertFalse(disabled.isCancelled());
 
         this.settings.enabled = true;
         VehicleEnterEvent wrongEntered = this.enterEvent(cart, mock(Entity.class));
         this.service.onVehicleEnter(wrongEntered);
-        verify(wrongEntered, never()).setCancelled(true);
+        assertFalse(wrongEntered.isCancelled());
 
         when(this.player.isSneaking()).thenReturn(false);
         VehicleEnterEvent notSneaking = this.enterEvent(cart, this.player);
         this.service.onVehicleEnter(notSneaking);
-        verify(notSneaking, never()).setCancelled(true);
+        assertFalse(notSneaking.isCancelled());
 
         when(this.player.isSneaking()).thenReturn(true);
         grid.set(5, Material.STONE);
         VehicleEnterEvent notGate = this.enterEvent(cart, this.player);
         this.service.onVehicleEnter(notGate);
-        verify(notGate, never()).setCancelled(true);
+        assertFalse(notGate.isCancelled());
     }
 
     @Test
@@ -136,7 +133,7 @@ class MinecartElevatorServiceTest {
 
         this.service.onVehicleEnter(event);
 
-        verify(event).setCancelled(true);
+        assertTrue(event.isCancelled());
         ArgumentCaptor<Location> destination = ArgumentCaptor.forClass(Location.class);
         verify(this.player).teleport(destination.capture());
         assertEquals(7.0, destination.getValue().getY(), 0.0);
@@ -158,7 +155,7 @@ class MinecartElevatorServiceTest {
         this.claims.ownClaim = false;
         VehicleEnterEvent claimDenied = this.enterEvent(cart, this.player);
         this.service.onVehicleEnter(claimDenied);
-        verify(claimDenied).setCancelled(true);
+        assertTrue(claimDenied.isCancelled());
         verify(this.player).sendMessage("POWN");
 
         this.settings.ownClaimOnly = false;
@@ -166,7 +163,7 @@ class MinecartElevatorServiceTest {
         this.timers.combatTagged = true;
         VehicleEnterEvent combatDenied = this.enterEvent(cart, this.player);
         this.service.onVehicleEnter(combatDenied);
-        verify(combatDenied).setCancelled(true);
+        assertTrue(combatDenied.isCancelled());
         verify(this.player).sendMessage("PCOMBAT");
         verify(this.player, never()).teleport(any(Location.class));
     }
@@ -181,7 +178,7 @@ class MinecartElevatorServiceTest {
 
         this.service.onVehicleEnter(event);
 
-        verify(event).setCancelled(true);
+        assertTrue(event.isCancelled());
         verify(this.player).sendMessage("PNOLOC");
         verify(this.player, never()).teleport(any(Location.class));
     }
@@ -213,9 +210,7 @@ class MinecartElevatorServiceTest {
         grid.set(7, Material.AIR);
         grid.set(8, Material.AIR);
         Minecart cart = this.minecartAt(grid.location(5));
-        VehicleExitEvent event = mock(VehicleExitEvent.class);
-        when(event.getVehicle()).thenReturn(cart);
-        when(event.getExited()).thenReturn(this.player);
+        VehicleExitEvent event = new VehicleExitEvent(cart, this.player);
 
         this.service.onVehicleExit(event);
 
