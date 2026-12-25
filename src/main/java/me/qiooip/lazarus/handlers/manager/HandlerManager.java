@@ -17,7 +17,6 @@ import me.qiooip.lazarus.handlers.block.AutoSmeltHandler;
 import me.qiooip.lazarus.handlers.block.CobwebRemoveHandler;
 import me.qiooip.lazarus.handlers.block.CrowbarHandler;
 import me.qiooip.lazarus.handlers.block.DisabledBlocksHandler;
-import me.qiooip.lazarus.handlers.block.FilterHandler;
 import me.qiooip.lazarus.handlers.block.FoundOreHandler;
 import me.qiooip.lazarus.handlers.block.SubclaimHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
@@ -84,7 +83,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new EntityLimiterHandler());
         this.handlers.add(new EotwHandler());
         this.handlers.add(new ExpAmplifierHandler());
-        this.handlers.add(new FilterHandler());
         this.handlers.add(new FoundOreHandler());
         this.handlers.add(new GlisteringMelonHandler());
         this.handlers.add(new GoldenAppleHandler());

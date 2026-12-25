@@ -1,0 +1,16 @@
+package me.qiooip.lazarus.modules.filter.api;
+
+public enum FilterMessage {
+
+    COMMANDS_NO_PERMISSION,
+    COMMANDS_FOR_PLAYERS_ONLY,
+    ITEMS_INVALID_NAME,
+    FILTER_ADDED,
+    FILTER_REMOVED,
+    FILTER_CLEARED,
+    FILTER_EMPTY,
+    FILTER_TOGGLED_ON,
+    FILTER_TOGGLED_OFF,
+    FILTER_ALREADY_FILTERED,
+    FILTER_NOT_FILTERED
+}
