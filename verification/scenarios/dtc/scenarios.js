@@ -24,6 +24,7 @@ function scenario(id, description, spec) {
 
 const connect = (id, player, options = {}) => Object.assign({ id, action: 'connect', player }, options);
 const chat = (id, player, command, options = {}) => Object.assign({ id, action: 'chat', player, command }, options);
+const silentChat = (id, player, command) => chat(id, player, command, { expectResponse: false, settleMs: 200, quietMs: 150 });
 const rcon = (id, command, options = {}) => Object.assign({ id, action: 'rcon', command }, options);
 const grant = (id, player, node) => rcon(id, `rbh perm ${player} grant ${node}`);
 const tab = (id, player, text) => ({ id, action: 'tab', player, text });
@@ -58,7 +59,7 @@ const list = [
       chat('player-area-denied', 'Player', '/dtc area'),
       chat('player-set-denied', 'Player', '/dtc set'),
       chat('player-teleport-denied', 'Player', '/dtc tp'),
-      chat('player-loot', 'Player', '/dtc loot'),
+      silentChat('player-loot', 'Player', '/dtc loot'),
       openInventory('openinv-player-dtc-loot', 'Player'),
       tab('tab-unprivileged-all', 'Player', '/dtc '),
       tab('tab-unprivileged-s', 'Player', '/dtc s'),
@@ -165,7 +166,7 @@ const list = [
       chat('admin-set-core-inactive', 'Admin', '/dtc set'),
       breakBlock('break-block-removed-inactive', 'Admin', 1100, 4, 1100),
       chat('admin-info-after-set', 'Admin', '/dtc info'),
-      chat('admin-teleport-after-set', 'Admin', '/dtc teleport'),
+      silentChat('admin-teleport-after-set', 'Admin', '/dtc teleport'),
       where('where-admin-after-teleport', 'Admin'),
       chat('admin-start-explicit-three', 'Admin', '/dtc start 3'),
       breakBlock('break-health-two', 'Admin', 1100, 4, 1100),
