@@ -1,0 +1,797 @@
+{
+  "scenario": "filter-commands-permissions-usage-and-tab",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-staff",
+      "action": "connect",
+      "player": "Staff",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Staff to §r§6HCF §r§emap 1",
+            "plain": " Welcome Staff to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-list-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-list-denied-arg",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "staff-toggle-denied",
+      "action": "chat",
+      "player": "Staff",
+      "command": "/filter toggle",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-filter-list",
+      "action": "rcon",
+      "command": "filter list",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-usage-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/filter",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                               ",
+            "plain": "                                                               "
+          },
+          {
+            "formatted": " §c/filter add <item> §r§f- §r§7Add item to filter",
+            "plain": " /filter add <item> - Add item to filter"
+          },
+          {
+            "formatted": " §c/filter remove <item> §r§f- §r§7Remove item from filter",
+            "plain": " /filter remove <item> - Remove item from filter"
+          },
+          {
+            "formatted": " §c/filter list §r§f- §r§7List filtered items",
+            "plain": " /filter list - List filtered items"
+          },
+          {
+            "formatted": " §c/filter toggle §r§f- §r§7Toggle filter",
+            "plain": " /filter toggle - Toggle filter"
+          },
+          {
+            "formatted": " §c/filter clear §r§f- §r§7Clear filter",
+            "plain": " /filter clear - Clear filter"
+          },
+          {
+            "formatted": "§7§m                                                               ",
+            "plain": "                                                               "
+          }
+        ],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-usage-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/filter bogus",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                               ",
+            "plain": "                                                               "
+          },
+          {
+            "formatted": " §c/filter add <item> §r§f- §r§7Add item to filter",
+            "plain": " /filter add <item> - Add item to filter"
+          },
+          {
+            "formatted": " §c/filter remove <item> §r§f- §r§7Remove item from filter",
+            "plain": " /filter remove <item> - Remove item from filter"
+          },
+          {
+            "formatted": " §c/filter list §r§f- §r§7List filtered items",
+            "plain": " /filter list - List filtered items"
+          },
+          {
+            "formatted": " §c/filter toggle §r§f- §r§7Toggle filter",
+            "plain": " /filter toggle - Toggle filter"
+          },
+          {
+            "formatted": " §c/filter clear §r§f- §r§7Clear filter",
+            "plain": " /filter clear - Clear filter"
+          },
+          {
+            "formatted": "§7§m                                                               ",
+            "plain": "                                                               "
+          }
+        ],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-usage-add-noarg",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/filter add",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                               ",
+            "plain": "                                                               "
+          },
+          {
+            "formatted": " §c/filter add <item> §r§f- §r§7Add item to filter",
+            "plain": " /filter add <item> - Add item to filter"
+          },
+          {
+            "formatted": " §c/filter remove <item> §r§f- §r§7Remove item from filter",
+            "plain": " /filter remove <item> - Remove item from filter"
+          },
+          {
+            "formatted": " §c/filter list §r§f- §r§7List filtered items",
+            "plain": " /filter list - List filtered items"
+          },
+          {
+            "formatted": " §c/filter toggle §r§f- §r§7Toggle filter",
+            "plain": " /filter toggle - Toggle filter"
+          },
+          {
+            "formatted": " §c/filter clear §r§f- §r§7Clear filter",
+            "plain": " /filter clear - Clear filter"
+          },
+          {
+            "formatted": "§7§m                                                               ",
+            "plain": "                                                               "
+          }
+        ],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-usage-remove-noarg",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/filter remove",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                               ",
+            "plain": "                                                               "
+          },
+          {
+            "formatted": " §c/filter add <item> §r§f- §r§7Add item to filter",
+            "plain": " /filter add <item> - Add item to filter"
+          },
+          {
+            "formatted": " §c/filter remove <item> §r§f- §r§7Remove item from filter",
+            "plain": " /filter remove <item> - Remove item from filter"
+          },
+          {
+            "formatted": " §c/filter list §r§f- §r§7List filtered items",
+            "plain": " /filter list - List filtered items"
+          },
+          {
+            "formatted": " §c/filter toggle §r§f- §r§7Toggle filter",
+            "plain": " /filter toggle - Toggle filter"
+          },
+          {
+            "formatted": " §c/filter clear §r§f- §r§7Clear filter",
+            "plain": " /filter clear - Clear filter"
+          },
+          {
+            "formatted": "§7§m                                                               ",
+            "plain": "                                                               "
+          }
+        ],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-usage-list-extra",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/filter list extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                               ",
+            "plain": "                                                               "
+          },
+          {
+            "formatted": " §c/filter add <item> §r§f- §r§7Add item to filter",
+            "plain": " /filter add <item> - Add item to filter"
+          },
+          {
+            "formatted": " §c/filter remove <item> §r§f- §r§7Remove item from filter",
+            "plain": " /filter remove <item> - Remove item from filter"
+          },
+          {
+            "formatted": " §c/filter list §r§f- §r§7List filtered items",
+            "plain": " /filter list - List filtered items"
+          },
+          {
+            "formatted": " §c/filter toggle §r§f- §r§7Toggle filter",
+            "plain": " /filter toggle - Toggle filter"
+          },
+          {
+            "formatted": " §c/filter clear §r§f- §r§7Clear filter",
+            "plain": " /filter clear - Clear filter"
+          },
+          {
+            "formatted": "§7§m                                                               ",
+            "plain": "                                                               "
+          }
+        ],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-usage-toggle-extra",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/filter toggle extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                               ",
+            "plain": "                                                               "
+          },
+          {
+            "formatted": " §c/filter add <item> §r§f- §r§7Add item to filter",
+            "plain": " /filter add <item> - Add item to filter"
+          },
+          {
+            "formatted": " §c/filter remove <item> §r§f- §r§7Remove item from filter",
+            "plain": " /filter remove <item> - Remove item from filter"
+          },
+          {
+            "formatted": " §c/filter list §r§f- §r§7List filtered items",
+            "plain": " /filter list - List filtered items"
+          },
+          {
+            "formatted": " §c/filter toggle §r§f- §r§7Toggle filter",
+            "plain": " /filter toggle - Toggle filter"
+          },
+          {
+            "formatted": " §c/filter clear §r§f- §r§7Clear filter",
+            "plain": " /filter clear - Clear filter"
+          },
+          {
+            "formatted": "§7§m                                                               ",
+            "plain": "                                                               "
+          }
+        ],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-usage-clear-extra",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/filter clear extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                               ",
+            "plain": "                                                               "
+          },
+          {
+            "formatted": " §c/filter add <item> §r§f- §r§7Add item to filter",
+            "plain": " /filter add <item> - Add item to filter"
+          },
+          {
+            "formatted": " §c/filter remove <item> §r§f- §r§7Remove item from filter",
+            "plain": " /filter remove <item> - Remove item from filter"
+          },
+          {
+            "formatted": " §c/filter list §r§f- §r§7List filtered items",
+            "plain": " /filter list - List filtered items"
+          },
+          {
+            "formatted": " §c/filter toggle §r§f- §r§7Toggle filter",
+            "plain": " /filter toggle - Toggle filter"
+          },
+          {
+            "formatted": " §c/filter clear §r§f- §r§7Clear filter",
+            "plain": " /filter clear - Clear filter"
+          },
+          {
+            "formatted": "§7§m                                                               ",
+            "plain": "                                                               "
+          }
+        ],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-usage-unknown-args",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/filter bogus arg",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                               ",
+            "plain": "                                                               "
+          },
+          {
+            "formatted": " §c/filter add <item> §r§f- §r§7Add item to filter",
+            "plain": " /filter add <item> - Add item to filter"
+          },
+          {
+            "formatted": " §c/filter remove <item> §r§f- §r§7Remove item from filter",
+            "plain": " /filter remove <item> - Remove item from filter"
+          },
+          {
+            "formatted": " §c/filter list §r§f- §r§7List filtered items",
+            "plain": " /filter list - List filtered items"
+          },
+          {
+            "formatted": " §c/filter toggle §r§f- §r§7Toggle filter",
+            "plain": " /filter toggle - Toggle filter"
+          },
+          {
+            "formatted": " §c/filter clear §r§f- §r§7Clear filter",
+            "plain": " /filter clear - Clear filter"
+          },
+          {
+            "formatted": "§7§m                                                               ",
+            "plain": "                                                               "
+          }
+        ],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-invalid-item",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/filter add unknownItem",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eThis is not a valid §r§citem name§r§e!",
+            "plain": "This is not a valid item name!"
+          }
+        ],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-list-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/filter list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYour §r§cfilter §r§eis currently empty.",
+            "plain": "Your filter is currently empty."
+          }
+        ],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "grant-player-filter",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.filter",
+      "output": "grant lazarus.filter for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "tab-admin-all",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/filter ",
+      "matches": [
+        "Admin",
+        "Player",
+        "Staff"
+      ]
+    },
+    {
+      "id": "tab-player-granted",
+      "action": "tab",
+      "player": "Player",
+      "text": "/filter ",
+      "matches": [
+        "Admin",
+        "Player",
+        "Staff"
+      ]
+    },
+    {
+      "id": "tab-staff-denied",
+      "action": "tab",
+      "player": "Staff",
+      "text": "/filter ",
+      "matches": []
+    },
+    {
+      "id": "player-toggle-off",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter toggle",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§ctoggled off §r§eyour filter.",
+            "plain": "You have toggled off your filter."
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-toggle-on",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter toggle",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§ctoggled on §r§eyour filter.",
+            "plain": "You have toggled on your filter."
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-clear-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter clear",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour §r§cfilter §r§ehas been cleared.",
+            "plain": "Your filter has been cleared."
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-list-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour §r§cfilter §r§eis currently empty.",
+            "plain": "Your filter is currently empty."
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-add-iron-ore",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter add IronOre",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have added §r§ciron ore §r§eto your filter.",
+            "plain": "You have added iron ore to your filter."
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-add-stone-extra",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter add stone extra",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have added §r§cstone §r§eto your filter.",
+            "plain": "You have added stone to your filter."
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-list-two",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §cFilter list §r§7(§r§a2 items§r§7):",
+            "plain": " Filter list (2 items):"
+          },
+          {
+            "formatted": " §7* §r§eIron ore, Stone",
+            "plain": " * Iron ore, Stone"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-remove-stone-extra",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter remove STONE extra",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have removed §r§cstone §r§efrom your filter.",
+            "plain": "You have removed stone from your filter."
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-list-one",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §cFilter list §r§7(§r§a1 items§r§7):",
+            "plain": " Filter list (1 items):"
+          },
+          {
+            "formatted": " §7* §r§eIron ore",
+            "plain": " * Iron ore"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-remove-iron-ore",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter remove IronOre",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have removed §r§ciron ore §r§efrom your filter.",
+            "plain": "You have removed iron ore from your filter."
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-list-after-remove",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour §r§cfilter §r§eis currently empty.",
+            "plain": "Your filter is currently empty."
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player",
+        "Staff"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

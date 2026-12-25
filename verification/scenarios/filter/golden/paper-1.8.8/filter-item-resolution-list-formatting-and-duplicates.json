@@ -1,0 +1,524 @@
+{
+  "scenario": "filter-item-resolution-list-formatting-and-duplicates",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-filter",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.filter",
+      "output": "grant lazarus.filter for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-list-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour §r§cfilter §r§eis currently empty.",
+            "plain": "Your filter is currently empty."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-add-iron-ore-name",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter add IronOre",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have added §r§ciron ore §r§eto your filter.",
+            "plain": "You have added iron ore to your filter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-add-iron-ore-enum",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter add IRON_ORE",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou are already §r§cfiltering §r§ethis item!",
+            "plain": "You are already filtering this item!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-add-orange-wool",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter add OrangeWool",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have added §r§cwool §r§eto your filter.",
+            "plain": "You have added wool to your filter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-add-wool-lower",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter add wool",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou are already §r§cfiltering §r§ethis item!",
+            "plain": "You are already filtering this item!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-list-two",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §cFilter list §r§7(§r§a2 items§r§7):",
+            "plain": " Filter list (2 items):"
+          },
+          {
+            "formatted": " §7* §r§eIron ore, Wool",
+            "plain": " * Iron ore, Wool"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-add-wool-id",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter add 35:1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou are already §r§cfiltering §r§ethis item!",
+            "plain": "You are already filtering this item!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-add-ink-sack-id",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter add 351:4",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have added §r§cink sack §r§eto your filter.",
+            "plain": "You have added ink sack to your filter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-list-three",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §cFilter list §r§7(§r§a3 items§r§7):",
+            "plain": " Filter list (3 items):"
+          },
+          {
+            "formatted": " §7* §r§eIron ore, Wool, Ink sack",
+            "plain": " * Iron ore, Wool, Ink sack"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-add-invalid-name",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter add invalid",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eThis is not a valid §r§citem name§r§e!",
+            "plain": "This is not a valid item name!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-add-invalid-data",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter add 35:abc",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eThis is not a valid §r§citem name§r§e!",
+            "plain": "This is not a valid item name!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-add-invalid-id",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter add 9999",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eThis is not a valid §r§citem name§r§e!",
+            "plain": "This is not a valid item name!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-remove-ink-sack-name",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter remove InkSack",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have removed §r§cink sack §r§efrom your filter.",
+            "plain": "You have removed ink sack from your filter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-remove-ink-sack-again",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter remove InkSack",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou are still §r§cnot filtering §r§ethis item!",
+            "plain": "You are still not filtering this item!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-list-two-again",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §cFilter list §r§7(§r§a2 items§r§7):",
+            "plain": " Filter list (2 items):"
+          },
+          {
+            "formatted": " §7* §r§eIron ore, Wool",
+            "plain": " * Iron ore, Wool"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-remove-iron-ore-enum",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter remove IRON_ORE",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have removed §r§ciron ore §r§efrom your filter.",
+            "plain": "You have removed iron ore from your filter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-list-one",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §cFilter list §r§7(§r§a1 items§r§7):",
+            "plain": " Filter list (1 items):"
+          },
+          {
+            "formatted": " §7* §r§eWool",
+            "plain": " * Wool"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-clear",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter clear",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour §r§cfilter §r§ehas been cleared.",
+            "plain": "Your filter has been cleared."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-list-after-clear",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour §r§cfilter §r§eis currently empty.",
+            "plain": "Your filter is currently empty."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-remove-after-clear",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter remove IronOre",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou are still §r§cnot filtering §r§ethis item!",
+            "plain": "You are still not filtering this item!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-remove-invalid",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter remove bogus",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eThis is not a valid §r§citem name§r§e!",
+            "plain": "This is not a valid item name!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-toggle-off",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter toggle",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§ctoggled off §r§eyour filter.",
+            "plain": "You have toggled off your filter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-list-still-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour §r§cfilter §r§eis currently empty.",
+            "plain": "Your filter is currently empty."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-toggle-on",
+      "action": "chat",
+      "player": "Player",
+      "command": "/filter toggle",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§ctoggled on §r§eyour filter.",
+            "plain": "You have toggled on your filter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
