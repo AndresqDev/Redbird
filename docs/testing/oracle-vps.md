@@ -607,6 +607,16 @@ node verification/scenarios/runner.js --suite kitmap \
 
 El arnés `RedbirdHarness` debe recompilarse en la VPS (`mvn -q -B -f verification/harness-plugin/pom.xml package`) antes de correr la suite; no requiere cambios funcionales en este corte. Dorados del legado: 4/4 GOLDEN (Paper 17,4 s, Spigot 18,5 s, total 35,9 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 35,9 s (Paper 17,9 s, Spigot 18,0 s). Redbird con el JAR del corte (`sha256 4b674444b06579cfce911570466e86b9889a1c6a0d961b7258cf8f91c7dab8e6`): 4/4 PASS en 36,4 s (Paper 17,9 s, Spigot 18,5 s). Regresión `spawnteleport-kitmap-mode-and-staff-immediate-teleports` con Redbird: 2/2 PASS (Paper 12,9 s, Spigot 13,1 s). `mvn test` en la VPS: 1794/1794 (22 nuevas de Kitmap).
 
+## Suite `portal`
+
+```bash
+node verification/scenarios/runner.js --suite portal \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+El arnés `RedbirdHarness` debe recompilarse en la VPS (`mvn -q -B -f verification/harness-plugin/pom.xml package`) antes de correr la suite; incorpora `rbh portal`. Dorados del legado: 4/4 GOLDEN (Paper 13,7 s, Spigot 13,4 s, total 27,1 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 26,4 s (Paper 13,0 s, Spigot 13,4 s). Redbird con el JAR del corte (`sha256 fe0c95880d18e1ab71a4386dc8cea32bac5866aed005d4d7329a03b5b31923c1`): 4/4 PASS en 26,5 s (Paper 12,7 s, Spigot 13,8 s). `mvn test` en la VPS: 1808/1808 (14 nuevas de Portal).
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).
