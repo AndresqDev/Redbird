@@ -143,6 +143,7 @@ class MountainCommandTest {
 
         assertEquals(Collections.singletonList("PEXCEPTION_INCORRECT_TYPE"), this.playerMessages);
 
+        this.playerMessages.clear();
         this.messages.prefix = "LIVE";
         this.selection.result = new MountainSelection.CreateResult(MountainSelection.AreaOutcome.SELECTION_STARTED, 0);
         this.execute(this.player, "create", "glowstone", "ignored");
