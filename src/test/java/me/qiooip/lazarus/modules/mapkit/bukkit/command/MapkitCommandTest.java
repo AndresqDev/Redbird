@@ -133,10 +133,10 @@ class MapkitCommandTest {
             "mapkit", new String[]{"e"}).isEmpty());
         assertTrue(this.handler.tabComplete(viewer.asPlayer(), "mapkit", new String[0]).isEmpty());
         assertEquals(Arrays.asList("Alice", "bob"), this.handler.tabComplete(viewer.asPlayer(),
-            "mapkit", new String[]{"e"}));
+            "mapkit", new String[]{""}));
         assertEquals(Collections.singletonList("bob"), this.handler.tabComplete(viewer.asPlayer(),
             "mapkit", new String[]{"arg", "B"}));
         assertEquals(Arrays.asList("Alice", "bob"), this.handler.tabComplete(
-            new TestConsoleSender("lazarus.mapkit"), "mapkit", new String[]{"e"}));
+            new TestConsoleSender("lazarus.mapkit"), "mapkit", new String[]{""}));
     }
 }
