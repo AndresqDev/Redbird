@@ -1,0 +1,385 @@
+{
+  "scenario": "inventory-cobble-and-fillbottle-integration",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-fillbottle-no-glass",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/fillbottle",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou must hold §r§cglass bottles §r§ein your hand.",
+            "plain": "You must hold glass bottles in your hand."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "place-chest",
+      "action": "rcon",
+      "command": "rbh place Admin 1100 70 1100 CHEST",
+      "output": "place player=Admin 1100 70 1100 material=CHEST cancelled=false after=CHEST",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tp-admin-near-chest",
+      "action": "rcon",
+      "command": "rbh tp Admin 1100 70 1098",
+      "output": "teleport Admin 1100 70 1098",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "lookat-chest",
+      "action": "rcon",
+      "command": "rbh lookat Admin 1100 70 1100",
+      "output": "lookat Admin 1100 70 1100",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "give-glass",
+      "action": "rcon",
+      "command": "rbh give Admin GLASS_BOTTLE 2",
+      "output": "gave Admin GLASS_BOTTLE amount=2 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-fillbottle-two",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/fillbottle",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou filled §r§c2 §r§eempty slots with §r§cwater bottles§r§e.",
+            "plain": "You filled 2 empty slots with water bottles."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-togglecobble-off",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/togglecobble",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§cdisabled cobblestone §r§epickup.",
+            "plain": "You have disabled cobblestone pickup."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "stone-one",
+      "action": "rcon",
+      "command": "rbh setblock 1100 70 1100 STONE",
+      "output": "setblock 1100 70 1100 type=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-stone-setting-off",
+      "action": "rcon",
+      "command": "rbh break Admin 1100 70 1100",
+      "output": "break Admin 1100 70 1100 block=STONE cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "query-stone-one",
+      "action": "rcon",
+      "command": "rbh block 1100 70 1100",
+      "output": "block 1100 70 1100 type=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "cobble-one",
+      "action": "rcon",
+      "command": "rbh setblock 1101 70 1100 COBBLESTONE",
+      "output": "setblock 1101 70 1100 type=COBBLESTONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-cobble-setting-off",
+      "action": "rcon",
+      "command": "rbh break Admin 1101 70 1100",
+      "output": "break Admin 1101 70 1100 block=COBBLESTONE cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-togglecobble-on",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/togglecobble",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§aenabled §r§ccobblestone §r§epickup.",
+            "plain": "You have enabled cobblestone pickup."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "stone-two",
+      "action": "rcon",
+      "command": "rbh setblock 1102 70 1100 STONE",
+      "output": "setblock 1102 70 1100 type=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-stone-setting-on",
+      "action": "rcon",
+      "command": "rbh break Admin 1102 70 1100",
+      "output": "break Admin 1102 70 1100 block=STONE cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-togglecobble-off-creative",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/togglecobble",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§cdisabled cobblestone §r§epickup.",
+            "plain": "You have disabled cobblestone pickup."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-gamemode-creative",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/gamemode 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYour gamemode has been updated to §r§ccreative§r§e.",
+            "plain": "Your gamemode has been updated to creative."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "stone-three",
+      "action": "rcon",
+      "command": "rbh setblock 1103 70 1100 STONE",
+      "output": "setblock 1103 70 1100 type=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-stone-creative",
+      "action": "rcon",
+      "command": "rbh break Admin 1103 70 1100",
+      "output": "break Admin 1103 70 1100 block=STONE cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-gamemode-survival",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/gamemode 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYour gamemode has been updated to §r§csurvival§r§e.",
+            "plain": "Your gamemode has been updated to survival."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "stone-four",
+      "action": "rcon",
+      "command": "rbh setblock 1104 70 1100 STONE",
+      "output": "setblock 1104 70 1100 type=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-stone-survival-again",
+      "action": "rcon",
+      "command": "rbh break Admin 1104 70 1100",
+      "output": "break Admin 1104 70 1100 block=STONE cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-togglecobble-final-on",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/togglecobble",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§aenabled §r§ccobblestone §r§epickup.",
+            "plain": "You have enabled cobblestone pickup."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

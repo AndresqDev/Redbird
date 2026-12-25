@@ -1,0 +1,268 @@
+{
+  "scenario": "inventory-invsee-permissions-and-clicks",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-invsee-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/invsee Admin",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-player-invsee-denied",
+      "action": "tab",
+      "player": "Player",
+      "text": "/invsee ",
+      "matches": []
+    },
+    {
+      "id": "tab-admin-invsee",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/invsee ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "console-invsee",
+      "action": "rcon",
+      "command": "invsee",
+      "output": "§cUsage: /invsee <player>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-player-invsee",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.invsee",
+      "output": "grant lazarus.invsee for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tab-player-invsee-granted",
+      "action": "tab",
+      "player": "Player",
+      "text": "/invsee ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "player-invsee-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/invsee",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /invsee <player>",
+            "plain": "Usage: /invsee <player>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-invsee-offline",
+      "action": "chat",
+      "player": "Player",
+      "command": "/invsee Ghost",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "give-admin-diamonds",
+      "action": "rcon",
+      "command": "rbh give Admin DIAMOND 3",
+      "output": "gave Admin DIAMOND amount=3 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-invsee-admin",
+      "action": "chat",
+      "player": "Player",
+      "command": "/invsee Admin extra",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "openinv-player",
+      "action": "rcon",
+      "command": "rbh openinv Player",
+      "output": "openinv player=Player name=container.inventory size=36\n  slot=0 type=DIAMOND data=0 amount=3 name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "click-denied",
+      "action": "rcon",
+      "command": "rbh click Player 0",
+      "output": "click Player slot=0 slotType=CONTAINER cancelled=true item=DIAMOND name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-player-invsee-edit",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.invsee.edit",
+      "output": "grant lazarus.invsee.edit for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "click-allowed",
+      "action": "rcon",
+      "command": "rbh click Player 0",
+      "output": "click Player slot=0 slotType=CONTAINER cancelled=false item=DIAMOND name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "click-outsider",
+      "action": "rcon",
+      "command": "rbh click Admin outside",
+      "output": "click Admin slot=outside slotType=OUTSIDE cancelled=false item=- name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
