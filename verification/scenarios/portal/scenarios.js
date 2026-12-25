@@ -109,7 +109,7 @@ const list = [
     players: [PLAYER],
     steps: [
       connect('join-player', 'Player'),
-      portal('portal-nether-outside-claim-unchanged', 'NETHER_PORTAL', [10, 64, 10], [1, 64, 1]),
+      portal('portal-nether-outside-claim-unchanged', 'NETHER_PORTAL', [100, 64, 100], [1, 64, 1]),
       portal('portal-nether-inside-claim-uses-spawn', 'NETHER_PORTAL', [10, 64, 10], [1, 64, 1]),
       portal('portal-end-empty-spawn-falls-back', 'END_PORTAL', [10, 64, 10], [1, 64, 1]),
       stop()
