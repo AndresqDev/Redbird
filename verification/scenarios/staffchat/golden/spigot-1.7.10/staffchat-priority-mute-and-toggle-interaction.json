@@ -1,0 +1,495 @@
+{
+  "scenario": "staffchat-priority-mute-and-toggle-interaction",
+  "server": "spigot-1.7.10",
+  "config": {
+    "CHAT_FORMAT.ENABLED": false,
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-staff",
+      "action": "connect",
+      "player": "Staff",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Staff to §r§6HCF §r§emap 1",
+            "plain": " Welcome Staff to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-staffchat",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.staffchat",
+      "output": "grant lazarus.staffchat for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "grant-staff-staffchat",
+      "action": "rcon",
+      "command": "rbh perm Staff grant lazarus.staffchat",
+      "output": "grant lazarus.staffchat for Staff",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-mute",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/chat mute",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eChat has been §r§cmuted §r§eby §r§cAdmin§r§e.",
+            "plain": "Chat has been muted by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eChat has been §r§cmuted §r§eby §r§cAdmin§r§e.",
+            "plain": "Chat has been muted by Admin."
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§eChat has been §r§cmuted §r§eby §r§cAdmin§r§e.",
+            "plain": "Chat has been muted by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-muted-public",
+      "action": "chat",
+      "player": "Player",
+      "command": "muted public",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eChat is currently §r§cmuted§r§e!",
+            "plain": "Chat is currently muted!"
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-toggle-staffchat",
+      "action": "chat",
+      "player": "Player",
+      "command": "/staffchat",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eStaff chat §r§aenabled§r§e.",
+            "plain": "Staff chat enabled."
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-muted-staff-chat",
+      "action": "chat",
+      "player": "Player",
+      "command": "muted staff",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aStaff§r§8] §r§cPlayer§r§7: muted staff",
+            "plain": "[Staff] Player: muted staff"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§aStaff§r§8] §r§cPlayer§r§7: muted staff",
+            "plain": "[Staff] Player: muted staff"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§8[§r§aStaff§r§8] §r§cPlayer§r§7: muted staff",
+            "plain": "[Staff] Player: muted staff"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-muted-staff-chat-two",
+      "action": "chat",
+      "player": "Player",
+      "command": "muted staff two",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aStaff§r§8] §r§cPlayer§r§7: muted staff two",
+            "plain": "[Staff] Player: muted staff two"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§aStaff§r§8] §r§cPlayer§r§7: muted staff two",
+            "plain": "[Staff] Player: muted staff two"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§8[§r§aStaff§r§8] §r§cPlayer§r§7: muted staff two",
+            "plain": "[Staff] Player: muted staff two"
+          }
+        ]
+      }
+    },
+    {
+      "id": "revoke-player-while-muted",
+      "action": "rcon",
+      "command": "rbh perm Player revoke lazarus.staffchat",
+      "output": "revoke lazarus.staffchat for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-revoked-muted-staff-chat",
+      "action": "chat",
+      "player": "Player",
+      "command": "revoked staff muted",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eChat is currently §r§cmuted§r§e!",
+            "plain": "Chat is currently muted!"
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "grant-player-while-muted",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.staffchat",
+      "output": "grant lazarus.staffchat for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-cleared-muted-chat",
+      "action": "chat",
+      "player": "Player",
+      "command": "cleared while muted",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eChat is currently §r§cmuted§r§e!",
+            "plain": "Chat is currently muted!"
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-unmute",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/chat mute",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eChat has been §r§aunmuted §r§eby §r§cAdmin§r§e.",
+            "plain": "Chat has been unmuted by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eChat has been §r§aunmuted §r§eby §r§cAdmin§r§e.",
+            "plain": "Chat has been unmuted by Admin."
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§eChat has been §r§aunmuted §r§eby §r§cAdmin§r§e.",
+            "plain": "Chat has been unmuted by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-public-after-unmute",
+      "action": "chat",
+      "player": "Player",
+      "command": "public after unmute",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "<Player> public after unmute",
+            "plain": "<Player> public after unmute"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "<Player> public after unmute",
+            "plain": "<Player> public after unmute"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "<Player> public after unmute",
+            "plain": "<Player> public after unmute"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-toggle-on-after-unmute",
+      "action": "chat",
+      "player": "Player",
+      "command": "/sc",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eStaff chat §r§aenabled§r§e.",
+            "plain": "Staff chat enabled."
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-staff-chat-after-unmute",
+      "action": "chat",
+      "player": "Player",
+      "command": "final staff",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aStaff§r§8] §r§cPlayer§r§7: final staff",
+            "plain": "[Staff] Player: final staff"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§aStaff§r§8] §r§cPlayer§r§7: final staff",
+            "plain": "[Staff] Player: final staff"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§8[§r§aStaff§r§8] §r§cPlayer§r§7: final staff",
+            "plain": "[Staff] Player: final staff"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-staff-chat-while-enabled",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/staffchat direct while player enabled",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§aStaff§r§8] §r§cAdmin§r§7: direct while player enabled",
+            "plain": "[Staff] Admin: direct while player enabled"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§aStaff§r§8] §r§cAdmin§r§7: direct while player enabled",
+            "plain": "[Staff] Admin: direct while player enabled"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§8[§r§aStaff§r§8] §r§cAdmin§r§7: direct while player enabled",
+            "plain": "[Staff] Admin: direct while player enabled"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-toggle-off",
+      "action": "chat",
+      "player": "Player",
+      "command": "/sc",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eStaff chat §r§cdisabled§r§e.",
+            "plain": "Staff chat disabled."
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-public-final",
+      "action": "chat",
+      "player": "Player",
+      "command": "public final",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "<Player> public final",
+            "plain": "<Player> public final"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "<Player> public final",
+            "plain": "<Player> public final"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "<Player> public final",
+            "plain": "<Player> public final"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player",
+        "Staff"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
