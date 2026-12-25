@@ -105,35 +105,37 @@ class CombatTagServiceTest {
         verify(this.timers).activate(this.attacker);
         verify(this.timers).activate(this.player);
 
-        EntityDamageByEntityEvent noAttacker = mock(EntityDamageByEntityEvent.class);
-        when(noAttacker.getEntity()).thenReturn(this.attacker);
-        this.service.onEntityDamageByEntity(noAttacker);
-        when(this.attacker.isDead()).thenReturn(true);
-        this.service.onEntityDamageByEntity(event);
-        verify(this.timers, never()).activate(this.attacker);
     }
 
     @Test
-    void selfFallIsIgnored() {
+    void deadAttackerAndSelfFallAreIgnored() {
         EntityDamageByEntityEvent event = mock(EntityDamageByEntityEvent.class);
         when(event.getEntity()).thenReturn(this.player);
-        when(event.getCause()).thenReturn(DamageCause.FALL);
-        when(this.attackers.getAttacker(event)).thenReturn(this.player);
+        when(this.attackers.getAttacker(event)).thenReturn(this.attacker);
+        when(this.attacker.isDead()).thenReturn(true);
         this.service.onEntityDamageByEntity(event);
+        verify(this.timers, never()).activate(any(Player.class));
+
+        EntityDamageByEntityEvent selfFall = mock(EntityDamageByEntityEvent.class);
+        when(selfFall.getEntity()).thenReturn(this.player);
+        when(selfFall.getCause()).thenReturn(DamageCause.FALL);
+        when(this.attacker.isDead()).thenReturn(false);
+        when(this.attackers.getAttacker(selfFall)).thenReturn(this.player);
+        this.service.onEntityDamageByEntity(selfFall);
         verify(this.timers, never()).activate(this.player);
     }
 
     @Test
     void commandsDeniedOnlyWhenActiveAndMatchingPrefix() {
-        PlayerCommandPreprocessEvent untagged = new PlayerCommandPreprocessEvent(this.player, "/SPAWN now");
+        PlayerCommandPreprocessEvent untagged = new PlayerCommandPreprocessEvent(this.player, "/SPAWN now", Collections.emptySet());
         this.service.onPlayerCommandPreprocess(untagged);
         assertFalse(untagged.isCancelled());
 
         this.active.add(this.player);
-        PlayerCommandPreprocessEvent blocked = new PlayerCommandPreprocessEvent(this.player, "/SPAWN now");
+        PlayerCommandPreprocessEvent blocked = new PlayerCommandPreprocessEvent(this.player, "/SPAWN now", Collections.emptySet());
         this.service.onPlayerCommandPreprocess(blocked);
         assertTrue(blocked.isCancelled());
-        PlayerCommandPreprocessEvent allowed = new PlayerCommandPreprocessEvent(this.player, "/help");
+        PlayerCommandPreprocessEvent allowed = new PlayerCommandPreprocessEvent(this.player, "/help", Collections.emptySet());
         this.service.onPlayerCommandPreprocess(allowed);
         assertFalse(allowed.isCancelled());
     }
@@ -194,7 +196,8 @@ class CombatTagServiceTest {
         Location location = new Location(world, 0, 64, 0);
         this.active.add(this.player);
         when(this.settings.disableEndEntry()).thenReturn(true);
-        PlayerPortalEvent first = new PlayerPortalEvent(this.player, location, location, null,
+        PlayerPortalEvent first = new PlayerPortalEvent(this.player, location, location,
+            null,
             TeleportCause.END_PORTAL);
         this.service.onPlayerPortal(first);
         assertTrue(first.isCancelled());
@@ -225,8 +228,7 @@ class CombatTagServiceTest {
         this.service.onPlayerPortal(nether);
         assertFalse(nether.isCancelled());
 
-        PlayerRespawnEvent respawn = mock(PlayerRespawnEvent.class);
-        when(respawn.getPlayer()).thenReturn(this.player);
+        PlayerRespawnEvent respawn = new PlayerRespawnEvent(this.player, location, false);
         this.service.onPlayerRespawn(respawn);
         verify(this.timers).cancel(this.player);
         assertFalse(this.active.contains(this.player));
