@@ -194,19 +194,19 @@ class CombatTagServiceTest {
         Location location = new Location(world, 0, 64, 0);
         this.active.add(this.player);
         when(this.settings.disableEndEntry()).thenReturn(true);
-        PlayerPortalEvent first = new PlayerPortalEvent(this.player, location, location,
+        PlayerPortalEvent first = new PlayerPortalEvent(this.player, location, location, null,
             TeleportCause.END_PORTAL);
         this.service.onPlayerPortal(first);
         assertTrue(first.isCancelled());
 
         this.now = 3999L;
-        PlayerPortalEvent throttled = new PlayerPortalEvent(this.player, location, location,
+        PlayerPortalEvent throttled = new PlayerPortalEvent(this.player, location, location, null,
             TeleportCause.END_PORTAL);
         this.service.onPlayerPortal(throttled);
         assertTrue(throttled.isCancelled());
 
         this.now = 4000L;
-        PlayerPortalEvent again = new PlayerPortalEvent(this.player, location, location,
+        PlayerPortalEvent again = new PlayerPortalEvent(this.player, location, location, null,
             TeleportCause.END_PORTAL);
         this.service.onPlayerPortal(again);
         assertTrue(again.isCancelled());
@@ -219,7 +219,7 @@ class CombatTagServiceTest {
         when(world.getEnvironment()).thenReturn(World.Environment.NORMAL);
         Location location = new Location(world, 0, 64, 0);
         when(this.settings.disableEndEntry()).thenReturn(true);
-        PlayerPortalEvent nether = new PlayerPortalEvent(this.player, location, location,
+        PlayerPortalEvent nether = new PlayerPortalEvent(this.player, location, location, null,
             TeleportCause.NETHER_PORTAL);
         this.active.add(this.player);
         this.service.onPlayerPortal(nether);
