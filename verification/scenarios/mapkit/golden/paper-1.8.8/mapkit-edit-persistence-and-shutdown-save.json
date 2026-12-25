@@ -1,0 +1,308 @@
+{
+  "scenario": "mapkit-edit-persistence-and-shutdown-save",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "MAPKIT.INVENTORY_NAME": "&aKit",
+    "MAPKIT.INVENTORY_SIZE": 9,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-mapkit-edit-custom",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mapkit edit",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "openinv-custom",
+      "action": "rcon",
+      "command": "rbh openinv Admin",
+      "output": "openinv player=Admin name=§aKit size=9",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "setopen-admin-diamond-3",
+      "action": "rcon",
+      "command": "rbh setopen Admin 0 DIAMOND 3",
+      "output": "setopen player=Admin slot=0 type=DIAMOND amount=3 data=0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "setopen-admin-gold-2",
+      "action": "rcon",
+      "command": "rbh setopen Admin 8 GOLD_INGOT 2",
+      "output": "setopen player=Admin slot=8 type=GOLD_INGOT amount=2 data=0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "openinv-before-close",
+      "action": "rcon",
+      "command": "rbh openinv Admin",
+      "output": "openinv player=Admin name=§aKit size=9\n  slot=0 type=DIAMOND data=0 amount=3 name=-\n  slot=8 type=GOLD_INGOT data=0 amount=2 name=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "click-admin-editing-custom",
+      "action": "rcon",
+      "command": "rbh click Admin 0",
+      "output": "click Admin slot=0 slotType=CONTAINER cancelled=false item=DIAMOND name=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "closeinv-admin-editing-custom",
+      "action": "rcon",
+      "command": "rbh closeinv Admin",
+      "output": "closeinv player=Admin name=§aKit",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou successfully edited §r§cmapkit inventory§r§e.",
+            "plain": "You successfully edited mapkit inventory."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "rejoin-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-mapkit-open-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mapkit",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "openinv-after-restart",
+      "action": "rcon",
+      "command": "rbh openinv Admin",
+      "output": "openinv player=Admin name=§aKit size=9\n  slot=0 type=DIAMOND data=0 amount=3 name=-\n  slot=8 type=GOLD_INGOT data=0 amount=2 name=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "setopen-admin-emerald-5",
+      "action": "rcon",
+      "command": "rbh setopen Admin 0 EMERALD 5",
+      "output": "setopen player=Admin slot=0 type=EMERALD amount=5 data=0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "openinv-after-non-editing-set",
+      "action": "rcon",
+      "command": "rbh openinv Admin",
+      "output": "openinv player=Admin name=§aKit size=9\n  slot=0 type=EMERALD data=0 amount=5 name=-\n  slot=8 type=GOLD_INGOT data=0 amount=2 name=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "closeinv-admin-non-editing",
+      "action": "rcon",
+      "command": "rbh closeinv Admin",
+      "output": "closeinv player=Admin name=§aKit",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "rejoin-admin-after-shutdown",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-mapkit-open-after-shutdown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mapkit",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "openinv-after-shutdown-restart",
+      "action": "rcon",
+      "command": "rbh openinv Admin",
+      "output": "openinv player=Admin name=§aKit size=9\n  slot=0 type=EMERALD data=0 amount=5 name=-\n  slot=8 type=GOLD_INGOT data=0 amount=2 name=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

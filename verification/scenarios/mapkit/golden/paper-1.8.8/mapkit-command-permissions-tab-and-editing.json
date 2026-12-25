@@ -1,0 +1,337 @@
+{
+  "scenario": "mapkit-command-permissions-tab-and-editing",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "rcon-mapkit-remote-console",
+      "action": "rcon",
+      "command": "mapkit",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-mapkit-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/mapkit",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-player-mapkit-denied",
+      "action": "tab",
+      "player": "Player",
+      "text": "/mapkit ",
+      "matches": []
+    },
+    {
+      "id": "tab-admin-mapkit-all",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/mapkit ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-admin-mapkit-prefix",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/mapkit P",
+      "matches": [
+        "Player"
+      ]
+    },
+    {
+      "id": "grant-player-mapkit",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.mapkit",
+      "output": "grant lazarus.mapkit for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tab-player-mapkit-granted",
+      "action": "tab",
+      "player": "Player",
+      "text": "/mapkit ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "player-mapkit-edit-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/mapkit edit",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-mapkit-open",
+      "action": "chat",
+      "player": "Player",
+      "command": "/mapkit",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "openinv-player",
+      "action": "rcon",
+      "command": "rbh openinv Player",
+      "output": "openinv player=Player name=§4§lMapKit size=54",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "click-player-not-editing",
+      "action": "rcon",
+      "command": "rbh click Player 0",
+      "output": "click Player slot=0 slotType=CONTAINER cancelled=true item=AIR name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "closeinv-player-not-editing",
+      "action": "rcon",
+      "command": "rbh closeinv Player",
+      "output": "closeinv player=Player name=§4§lMapKit",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-mapkit-edit",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mapkit edit",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "openinv-admin-edit",
+      "action": "rcon",
+      "command": "rbh openinv Admin",
+      "output": "openinv player=Admin name=§4§lMapKit size=54",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "setopen-admin-diamond",
+      "action": "rcon",
+      "command": "rbh setopen Admin 0 DIAMOND 3",
+      "output": "setopen player=Admin slot=0 type=DIAMOND amount=3 data=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "openinv-admin-after-set",
+      "action": "rcon",
+      "command": "rbh openinv Admin",
+      "output": "openinv player=Admin name=§4§lMapKit size=54\n  slot=0 type=DIAMOND data=0 amount=3 name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "click-admin-editing",
+      "action": "rcon",
+      "command": "rbh click Admin 0",
+      "output": "click Admin slot=0 slotType=CONTAINER cancelled=false item=DIAMOND name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "closeinv-admin-editing",
+      "action": "rcon",
+      "command": "rbh closeinv Admin",
+      "output": "closeinv player=Admin name=§4§lMapKit",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou successfully edited §r§cmapkit inventory§r§e.",
+            "plain": "You successfully edited mapkit inventory."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-mapkit-reopen",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mapkit",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "click-admin-after-close",
+      "action": "rcon",
+      "command": "rbh click Admin 0",
+      "output": "click Admin slot=0 slotType=CONTAINER cancelled=true item=DIAMOND name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "setopen-admin-emerald",
+      "action": "rcon",
+      "command": "rbh setopen Admin 0 EMERALD 5",
+      "output": "setopen player=Admin slot=0 type=EMERALD amount=5 data=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "closeinv-admin-non-editing",
+      "action": "rcon",
+      "command": "rbh closeinv Admin",
+      "output": "closeinv player=Admin name=§4§lMapKit",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
