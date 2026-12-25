@@ -58,6 +58,11 @@ import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltRandom;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltSotw;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltStatistics;
+import me.qiooip.lazarus.compat.lazarus.LegacyCombatTagAttackers;
+import me.qiooip.lazarus.compat.lazarus.LegacyCombatTagClock;
+import me.qiooip.lazarus.compat.lazarus.LegacyCombatTagMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyCombatTagSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyCombatTagTimers;
 import me.qiooip.lazarus.compat.lazarus.LegacyKillstreakBroadcasts;
 import me.qiooip.lazarus.compat.lazarus.LegacyKillstreakCommands;
 import me.qiooip.lazarus.compat.lazarus.LegacyKillstreakMessages;
@@ -282,6 +287,7 @@ import me.qiooip.lazarus.modules.stats.StatsModule;
 import me.qiooip.lazarus.modules.logout.LogoutModule;
 import me.qiooip.lazarus.modules.autosmelt.AutoSmeltModule;
 import me.qiooip.lazarus.modules.autosmelt.api.AutoSmeltApi;
+import me.qiooip.lazarus.modules.combattag.CombatTagModule;
 import me.qiooip.lazarus.modules.killstreak.KillstreakModule;
 import me.qiooip.lazarus.modules.killstreak.api.KillstreakApi;
 import me.qiooip.lazarus.modules.crowbar.CrowbarModule;
@@ -484,6 +490,7 @@ public class Lazarus extends JavaPlugin {
     private StattrakModule stattrakModule;
     private CrowbarModule crowbarModule;
     private KillstreakModule killstreakModule;
+    private CombatTagModule combatTagModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -669,6 +676,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("stattrak");
         this.core.stop("crowbar");
         this.core.stop("killstreak");
+        this.core.stop("combattag");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -864,6 +872,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == KillstreakModule.class) {
                 this.startKillstreakModule();
+                continue;
+            }
+            if(field.getType() == CombatTagModule.class) {
+                this.startCombatTagModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1220,6 +1232,20 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.autoSmeltModule = module;
         this.autoSmeltHandler = module;
+    }
+
+    private void startCombatTagModule() {
+        CombatTagModule module = new CombatTagModule(
+            new LegacyCombatTagSettings(),
+            new LegacyCombatTagTimers(),
+            new LegacyCombatTagAttackers(),
+            new LegacyCombatTagClock(),
+            new LegacyCombatTagMessages(),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.combatTagModule = module;
     }
 
     private void startKillstreakModule() {

@@ -18,7 +18,6 @@ import me.qiooip.lazarus.handlers.portal.EndPortalHandler;
 import me.qiooip.lazarus.handlers.portal.PortalHandler;
 import me.qiooip.lazarus.handlers.rank.RankAnnouncerHandler;
 import me.qiooip.lazarus.handlers.staff.RebootHandler;
-import me.qiooip.lazarus.handlers.timer.CombatTagHandler;
 import me.qiooip.lazarus.handlers.timer.EnderPearlHandler;
 import me.qiooip.lazarus.handlers.timer.EotwHandler;
 import me.qiooip.lazarus.handlers.timer.PvpProtHandler;
@@ -39,7 +38,6 @@ public class HandlerManager implements ManagerEnabler {
 
         this.handlers.add(new ChatHandler());
         this.handlers.add(new CombatLoggerHandler());
-        this.handlers.add(new CombatTagHandler());
         this.handlers.add(new DeathMessageHandler());
         this.handlers.add(new DynamicEventHandler());
         this.handlers.add(new EnchantLimiterHandler());
