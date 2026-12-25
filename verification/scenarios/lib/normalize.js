@@ -10,6 +10,7 @@ const MOUNTAIN_NEXT_RESPAWN = /^(.*respawn will commence in (?:\u00a7[0-9a-fk-or
 const KOTH_CAPPED_UPTIME = /^(.*\u2588[^\n]*\* )([0-9][0-9dhms ]*)$/;
 const APPLE_DENY_DURATION = /^(.*(?:golden apple|super golden apple)(?:\s|\u00a7[0-9a-fk-or])*cooldown for: (?:\u00a7[0-9a-fk-or])*)([0-9]{1,2}(?::[0-9]{2}){1,2})(.*)$/i;
 const APPLE_COMMAND_DURATION = /^(.*(?:Normal golden apple|Enchanted golden apple)(?:\s|\u00a7[0-9a-fk-or])*cooldown(?:\s|\u00a7[0-9a-fk-or])*: (?:\u00a7[0-9a-fk-or])*)([0-9]{1,2}(?::[0-9]{2}){1,2})(.*)$/i;
+const RANK_REVIVE_DURATION = /^(.*You cannot use (?:\u00a7[0-9a-fk-or])*rank revive (?:\u00a7[0-9a-fk-or])*for (?:\u00a7[0-9a-fk-or])*)([0-9]{1,2}(?::[0-9]{2}){1,2})(.*)$/i;
 
 function normalizeEventDurations(text) {
   return text
@@ -28,7 +29,8 @@ function normalizeMessageText(text) {
     .replace(SCHEDULE_CURRENT_TIME, '$1<current-time>')
     .replace(SCHEDULE_NEXT_DURATION, '$1<duration>')
     .replace(APPLE_DENY_DURATION, '$1<duration>$3')
-    .replace(APPLE_COMMAND_DURATION, '$1<duration>$3');
+    .replace(APPLE_COMMAND_DURATION, '$1<duration>$3')
+    .replace(RANK_REVIVE_DURATION, '$1<duration>$3');
 }
 
 module.exports = { normalizeMessageText };
