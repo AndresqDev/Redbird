@@ -95,7 +95,6 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new CraftCommand());
         this.commands.add(new CreativeCommand());
         this.commands.add(new DayCommand());
-        this.commands.add(new DeleteWarpCommand());
         this.commands.add(new EnchantCommand());
         this.commands.add(new EnderchestCommand());
         this.commands.add(new ExperienceCommand());
@@ -119,7 +118,6 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new RepairCommand());
         this.commands.add(new ReplyCommand());
         this.commands.add(new SeenCommand());
-        this.commands.add(new SetWarpCommand());
         this.commands.add(new SocialSpyCommand());
         this.commands.add(new SpawnerCommand());
         this.commands.add(new SpeedCommand());
@@ -131,7 +129,6 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new ToggleMsgCommand());
         this.commands.add(new ToggleSoundsCommand());
         this.commands.add(new TopCommand());
-        this.commands.add(new WarpCommand());
         this.commands.add(new WorldCommand());
 
         this.commands.forEach(this::registerCommand);

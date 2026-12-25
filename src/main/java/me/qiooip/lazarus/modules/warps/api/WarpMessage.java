@@ -1,0 +1,16 @@
+package me.qiooip.lazarus.modules.warps.api;
+
+public enum WarpMessage {
+
+    COMMANDS_FOR_PLAYERS_ONLY,
+    COMMANDS_NO_PERMISSION,
+    WARP_LIST,
+    WARP_TELEPORTED,
+    WARP_DOESNT_EXIST,
+    SET_WARP_USAGE,
+    SET_WARP_CREATED,
+    SET_WARP_ALREADY_EXIST,
+    DEL_WARP_USAGE,
+    DEL_WARP_DELETED,
+    DEL_WARP_DOESNT_EXIST
+}

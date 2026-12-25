@@ -48,7 +48,6 @@ import me.qiooip.lazarus.handlers.staff.FreezeHandler;
 import me.qiooip.lazarus.handlers.staff.NotesHandler;
 import me.qiooip.lazarus.handlers.staff.RebootHandler;
 import me.qiooip.lazarus.handlers.staff.StaffChatHandler;
-import me.qiooip.lazarus.handlers.staff.WarpsHandler;
 import me.qiooip.lazarus.handlers.timer.CombatTagHandler;
 import me.qiooip.lazarus.handlers.timer.EnderPearlHandler;
 import me.qiooip.lazarus.handlers.timer.EotwHandler;
@@ -121,7 +120,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new StaffChatHandler());
         this.handlers.add(new StattrakHandler());
         this.handlers.add(new SubclaimHandler());
-        this.handlers.add(new WarpsHandler());
 
         if(Config.KITMAP_MODE_ENABLED) this.handlers.add(new KitmapHandler());
         if(Config.MOB_STACK_ENABLED) this.handlers.add(new MobStackHandler());
