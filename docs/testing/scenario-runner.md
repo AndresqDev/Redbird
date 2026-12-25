@@ -25,10 +25,10 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
 | `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
 | `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
-| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff y Deathban. |
-| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2). |
+| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban y DTC. |
+| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
-| `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `hold`, `place`, `bantime`, `kill`, `respawn`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
+| `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `hold`, `place`, `bantime`, `kill`, `respawn`, `lookat`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
 Flujo de `runner.js`:
 
@@ -525,6 +525,39 @@ node verification/scenarios/runner.js --suite deathban \
   --server all --scenario all --write-golden --startup-timeout-ms 20000
 
 node verification/scenarios/runner.js --suite deathban \
+  --plugin-jar /ruta/al/lazarus-refactorizado.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `dtc`
+
+La suite `verification/scenarios/dtc/scenarios.js` contiene 3 escenarios centrados en `DtcManager`, `plugins/Lazarus/games/dtc.json` y el comando `/dtc` (`destroythecore`), ejecutados con el mismo motor, fixture aislado y contrato diferencial. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false` y `VANISH.VANISH_ON_JOIN_ENABLED: false`; los escenarios de runtime y set activan `DTC.CORE_BREAKS: 5` y `DTC.BREAK_MESSAGE_INTERVAL: 2`. El runner descubre la suite automáticamente y lee sus dorados por defecto en `verification/scenarios/dtc/golden/<servidor>/<escenario>.json`.
+
+Alcance cubierto: usos de `/dtc` para admin (`lazarus.dtc.admin`) y jugador; alias `destroythecore`; subcomando desconocido; permisos `lazarus.dtc.{start,stop,sethealth,area,set,teleport,admin}` y concesiones individuales; `info` sin/configurado con ubicación formateada y `DTC.CORE_BREAKS`; `start` sin core, con valor por defecto, argumento explícito, número inválido, argumento extra y estado ya activo; `stop` no activo/activo con broadcast; `sethealth` uso vacío, orden activo antes de número, números inválidos, `Math.abs` y mínimo 1; `teleport` sin core y con core incluyendo desplazamiento `+0.5/+2/+0.5`; `set` sin obsidiana, con obsidiana apuntada por `rbh lookat` en estado inactivo (bloque a aire) y activo (bloque conservado); `loot` con apertura del inventario `DTC` y `rbh openinv`; `area` iniciando selección; tab completion con y sin permisos, prefijos y alias; respuestas RCON síncronas; muerte del núcleo por `BlockBreakEvent` con `rbh break`, intervalo de salud, victoria con broadcast normalizado, sonido/recompensa de loot en inventario real, baja del listener tras `stop`, y persistencia de `dtc.json`: archivo vacío, guardado sólo al `stop` del servidor, formato de `Location` y recarga tras `restart`.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `dtc-usage-permissions` | Comandos, permisos, consola, tab completion y loot | Admin (op), Player (no op): `/dtc` y `/destroythecore`; subcomando desconocido; `info` no configurado; denegaciones de `start`, `stop`, `sethealth`, `area`, `set`, `tp`; `loot` con apertura de `§3§lDTC's §4§lloot` y `rbh openinv`; tab completion sin permisos (`info`, `loot`), prefijo `s` vacío y alias `tp` vacío; `info`/`stop`/`start`/`sethealth`/`teleport`/`set` de Admin en estado vacío; comandos RCON `dtc`, `destroythecore`, `dtc bogus`, `dtc info`, `dtc start`, `dtc stop`, `dtc sethealth`, `dtc sethealth 5`; grants individuales a Player de `start`, `stop`, `sethealth`, `area`, `set`, `teleport` y `admin`; tab completion con todos los permisos, prefijo `T`; `stop` y snapshot `dtc.json` con `location=null`. |
+| `dtc-runtime-events-rewards` | Inicio, salud, rupturas, victoria, loot, listener y persistencia | Admin (op), Player (no op); fixture `dtc.json` con ubicación `world` `1100.0` `4.0` `1100.0` `0.0` `0.0`: `state` inicial; `info` y `teleport` (con `rbh where`); `start` por defecto (5), repetidos y con argumento; `rbh break` en el núcleo con bloque obsidiana, cancelación, mensaje de salud en `4`, silencio en `3`; `sethealth` inválido, `-3`, `0` y `2`; rupturas hasta `0` con broadcast de destrucción normalizado a `<duration>`, bloque a aire, listener retirado, `rbh inventory Player` con la cookie de loot; `stop`/`info`/snapshot tras ganar; `start 2` y `stop` con broadcast; `rbh break` posterior con `block=AIR cancelled=false`; `start abc`; `stop` del servidor y snapshot; `restart`, snapshot, rejoin de Admin, `info`, `start` y `stop`. |
+| `dtc-set-and-persistence` | `set` con obsidiana, `set` activo y persistencia de archivo vacío | Admin (op), Player (no op); fixture `dtc.json` de 0 bytes: `state` inicial (`empty=true`, `location=null`); `info`/`start` no configurados; teleport cerca, `rbh place` de obsidiana y `rbh lookat`; `/dtc set` inactivo con mensaje, bloque a aire confirmado por `rbh break`; `info` configurado; `teleport`; `start 3`; `rbh break` con salud `2`; `rbh lookat` y `/dtc set` activo con mensaje y bloque conservado; ruptura con salud `1`; `stop` con broadcast y bloque a aire; `rbh break` posterior con listener retirado; snapshot antes del `stop` del servidor con archivo aún vacío; `stop` con guardado de la ubicación; `restart`, snapshot, rejoin de Admin, `info`, `start` y `stop`. |
+
+Notas de la suite `dtc`:
+
+- **Arnés y motor nuevos**: `HarnessPlugin` añade `rbh lookat <jugador> <x> <y> <z>` (calcula yaw/pitch hacia el centro del bloque y teletransporta al jugador para que `getTargetBlock` apunte a la obsidiana); se reutilizan `rbh place`, `rbh break`, `rbh tp`, `rbh where`, `rbh inventory` y `rbh openinv`. `engine.js` añade `state` con `kind: "dtc"` y `summarizeDtcJson`; `lib/normalize.js` añade `DTC_DESTROYED_DURATION` para normalizar la duración variable del mensaje de destrucción.
+- **Estado `dtc`**: `{path, kind, exists, empty, location}` sobre `plugins/Lazarus/games/dtc.json`; `location` es la cadena del `LocationTypeAdapter` (`world|1100.0|4.0|1100.0|0.0|0.0`) o `null`. `empty` distingue el archivo de 0 bytes del JSON guardado (`{"location": null}` o con ubicación).
+- **Comandos silenciosos**: `/dtc loot` y `/dtc teleport` pueden no enviar chat; en los escenarios sin mensaje se usan `expectResponse: false` (`silentChat`) para no agotar el timeout de chat. `/dtc teleport` desde spawn a wilderness sí emite los avisos de claim de `PlayerEventListener`, que quedan fijados en la traza.
+- **Exclusiones**: no se recorren las ramas `POSITIONS_MISSING`, `OVERLAPPING`, `CLAIM_FAILED` y `CREATED` de `/dtc area` en servidor real (sí el primer mensaje de selección y las ramas en pruebas unitarias con el puerto falso); no se prueba `/dtc loot` ni otros subcomandos `playerOnly` por RCON por la rareza heredada de `RemoteConsoleCommandSender`; no se cubre la puntuación de facción en escenario real con facción de jugador (sí en unitarias del adaptador de recompensas).
+- **Dorados y resultados VPS (2026-12-24)**: 6/6 dorados generados con el JAR legado en `verification/scenarios/dtc/golden/paper-1.8.8/` y `verification/scenarios/dtc/golden/spigot-1.7.10/` (Paper 69,5 s, Spigot 103,4 s, total 172,9 s), con trazas idénticas entre servidores (`cross-server-diffs: []`). Control legado 6/6 PASS en 141,6 s (Paper 69,5 s, Spigot 72,1 s). Redbird con el JAR del corte de DTC (`sha256 e23481ffbf5135795b4d7426a2d9c9e141c252c2b0b477bfced42a46b2af1045`): 6/6 PASS en 142,6 s (Paper 69,8 s, Spigot 72,8 s), sin diferencias frente a los dorados.
+- **Estado de dorados**: 6 dorados versionados en `verification/scenarios/dtc/golden/` (3 por servidor). Comandos:
+
+```bash
+node verification/scenarios/runner.js --suite dtc --list
+
+node verification/scenarios/runner.js --suite dtc \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --write-golden --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite dtc \
   --plugin-jar /ruta/al/lazarus-refactorizado.jar \
   --server all --scenario all --startup-timeout-ms 20000
 ```
