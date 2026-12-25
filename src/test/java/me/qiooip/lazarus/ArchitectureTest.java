@@ -47,7 +47,7 @@ class ArchitectureTest {
             "me.qiooip.lazarus.games",
             "me.qiooip.lazarus.games.conquest..",
             "me.qiooip.lazarus.games.dragon..",
-            "me.qiooip.lazarus.games.dtc..",
+            "me.qiooip.lazarus.games.dtc.event..",
             "me.qiooip.lazarus.games.king..",
             "me.qiooip.lazarus.games.koth..",
             "me.qiooip.lazarus.games.loot.commands..",

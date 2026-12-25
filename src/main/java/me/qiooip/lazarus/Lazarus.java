@@ -13,6 +13,15 @@ import me.qiooip.lazarus.compat.lazarus.LegacyDeathbanLives;
 import me.qiooip.lazarus.compat.lazarus.LegacyDeathbanMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyDeathbanServer;
 import me.qiooip.lazarus.compat.lazarus.LegacyDeathbanSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyDtcBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyDtcEvents;
+import me.qiooip.lazarus.compat.lazarus.LegacyDtcJsonCodec;
+import me.qiooip.lazarus.compat.lazarus.LegacyDtcLocationFormatter;
+import me.qiooip.lazarus.compat.lazarus.LegacyDtcLoot;
+import me.qiooip.lazarus.compat.lazarus.LegacyDtcMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyDtcRewards;
+import me.qiooip.lazarus.compat.lazarus.LegacyDtcSelection;
+import me.qiooip.lazarus.compat.lazarus.LegacyDtcSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyEconomyMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyEconomySettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyHologramEvents;
@@ -71,8 +80,9 @@ import me.qiooip.lazarus.games.conquest.ConquestManager;
 import me.qiooip.lazarus.games.conquest.commands.ConquestCommandExecutor;
 import me.qiooip.lazarus.games.dragon.EnderDragonManager;
 import me.qiooip.lazarus.games.dragon.commands.EnderDragonCommandExecutor;
-import me.qiooip.lazarus.games.dtc.DtcManager;
-import me.qiooip.lazarus.games.dtc.commands.DtcCommandExecutor;
+import me.qiooip.lazarus.modules.dtc.DtcModule;
+import me.qiooip.lazarus.modules.dtc.api.DtcApi;
+import me.qiooip.lazarus.modules.dtc.storage.JsonDtcRepository;
 import me.qiooip.lazarus.games.king.KillTheKingManager;
 import me.qiooip.lazarus.games.king.commands.KillTheKingCommandExecutor;
 import me.qiooip.lazarus.games.koth.KothManager;
@@ -221,7 +231,8 @@ public class Lazarus extends JavaPlugin {
 
     private ConquestManager conquestManager;
     private EnderDragonManager enderDragonManager;
-    private DtcManager dtcManager;
+    private DtcApi dtcManager;
+    private DtcModule dtcModule;
     private KillTheKingManager killTheKingManager;
     private KothManager kothManager;
     private MountainManager mountainManager;
@@ -232,7 +243,6 @@ public class Lazarus extends JavaPlugin {
     private CommandManager commandManager;
     private ConquestCommandExecutor conquestCommandExecutor;
     private EnderDragonCommandExecutor enderDragonCommandExecutor;
-    private DtcCommandExecutor dtcCommandExecutor;
     private FactionsCommandExecutor factionsCommandExecutor;
     private KillTheKingCommandExecutor killTheKingCommandExecutor;
     private KothCommandExecutor kothCommandExecutor;
@@ -378,7 +388,7 @@ public class Lazarus extends JavaPlugin {
     private void disableGameManagers() {
         this.conquestManager.disable();
         this.enderDragonManager.disable();
-        this.dtcManager.disable();
+        this.core.stop("dtc");
         this.killTheKingManager.disable();
         this.kothManager.disable();
         this.mountainManager.disable();
@@ -390,7 +400,6 @@ public class Lazarus extends JavaPlugin {
         this.commandManager.disable();
         this.conquestCommandExecutor.disable();
         this.enderDragonCommandExecutor.disable();
-        this.dtcCommandExecutor.disable();
         this.factionsCommandExecutor.disable();
         this.killTheKingCommandExecutor.disable();
         this.kothCommandExecutor.disable();
@@ -495,6 +504,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == ScheduleModule.class) {
                 this.startScheduleModule();
+                continue;
+            }
+            if(field.getType() == DtcModule.class) {
+                this.startDtcModule();
                 continue;
             }
             if(!ManagerEnabler.class.isAssignableFrom(field.getType()) && field.getType().getSuperclass() != SubCommandExecutor.class) continue;
@@ -616,6 +629,27 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.hologramModule = module;
         this.hologramManager = module;
+    }
+
+    private void startDtcModule() {
+        DtcModule module = new DtcModule(
+            new JsonDtcRepository(new File(Config.GAMES_DIR, "dtc.json"), new LegacyDtcJsonCodec()),
+            new LegacyDtcSettings(),
+            new LegacyDtcMessages(),
+            new LegacyDtcBroadcasts(),
+            new LegacyDtcLocationFormatter(),
+            new LegacyDtcEvents(new BukkitListenerRegistrar(this)),
+            new LegacyDtcRewards(),
+            new LegacyDtcSelection(),
+            new LegacyDtcLoot(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS),
+            Clock.systemUTC());
+
+        this.core.register(module);
+        this.core.start();
+        this.dtcModule = module;
+        this.dtcManager = module;
     }
 
     private void startLootModule() {

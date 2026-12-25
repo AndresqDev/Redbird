@@ -21,7 +21,7 @@ import me.qiooip.lazarus.games.conquest.ConquestManager;
 import me.qiooip.lazarus.games.conquest.RunningConquest;
 import me.qiooip.lazarus.games.conquest.event.ConquestStartEvent;
 import me.qiooip.lazarus.games.conquest.event.ConquestStopEvent;
-import me.qiooip.lazarus.games.dtc.DtcManager;
+import me.qiooip.lazarus.modules.dtc.api.DtcApi;
 import me.qiooip.lazarus.games.dtc.event.DtcStartEvent;
 import me.qiooip.lazarus.games.dtc.event.DtcStopEvent;
 import me.qiooip.lazarus.games.koth.KothData;
@@ -315,7 +315,7 @@ public class WaypointManager implements Listener {
                 break;
             }
             case DTC: {
-                DtcManager dtcManager = Lazarus.getInstance().getDtcManager();
+                DtcApi dtcManager = Lazarus.getInstance().getDtcManager();
 
                 if(dtcManager.isActive()) {
                     this.addGlobalWaypoint(type, dtcManager.getDtcData().getLocation());

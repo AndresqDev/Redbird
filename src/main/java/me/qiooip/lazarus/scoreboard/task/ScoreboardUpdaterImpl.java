@@ -10,7 +10,7 @@ import me.qiooip.lazarus.factions.type.PlayerFaction;
 import me.qiooip.lazarus.games.conquest.RunningConquest;
 import me.qiooip.lazarus.games.conquest.ZoneType;
 import me.qiooip.lazarus.games.dragon.EnderDragonManager;
-import me.qiooip.lazarus.games.dtc.DtcManager;
+import me.qiooip.lazarus.modules.dtc.api.DtcApi;
 import me.qiooip.lazarus.games.king.KillTheKingManager;
 import me.qiooip.lazarus.games.koth.RunningKoth;
 import me.qiooip.lazarus.handlers.staff.RebootHandler;
@@ -186,7 +186,7 @@ public class ScoreboardUpdaterImpl implements ScoreboardUpdater {
             scoreboard.addLine(ChatColor.GRAY);
         }
 
-        DtcManager dtcManager = Lazarus.getInstance().getDtcManager();
+        DtcApi dtcManager = Lazarus.getInstance().getDtcManager();
 
         if(dtcManager.isActive()) {
             scoreboard.add(Config.DTC_PLACEHOLDER, dtcManager.getBreaksLeft() + "");
