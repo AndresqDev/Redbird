@@ -1,6 +1,16 @@
 'use strict';
 
 const KIT_DELAY_PERMANENT = -1;
+const PROFILE_LOG_TIMESTAMP = /^(\d{2}\.\d{2} \d{2}:\d{2}:\d{2}) - /;
+
+function normalizeLogEntries(entries) {
+  if (!Array.isArray(entries)) {
+    return entries;
+  }
+  return entries.map((entry) => typeof entry === 'string'
+    ? entry.replace(PROFILE_LOG_TIMESTAMP, '<date> - ')
+    : entry);
+}
 
 function summarizeKitDelays(kitDelays, now) {
   const source = kitDelays && typeof kitDelays === 'object' ? kitDelays : {};
@@ -34,8 +44,8 @@ function summarizeProfile(data, now) {
     settings: data.settings,
     ignoring: Array.isArray(data.ignoring) ? data.ignoring.slice() : data.ignoring,
     notes: Array.isArray(data.notes) ? data.notes.slice() : data.notes,
-    lastKills: Array.isArray(data.lastKills) ? data.lastKills.slice() : data.lastKills,
-    lastDeaths: Array.isArray(data.lastDeaths) ? data.lastDeaths.slice() : data.lastDeaths,
+    lastKills: normalizeLogEntries(data.lastKills),
+    lastDeaths: normalizeLogEntries(data.lastDeaths),
     kitDelays: summarizeKitDelays(data.kitDelays, now)
   };
 }
