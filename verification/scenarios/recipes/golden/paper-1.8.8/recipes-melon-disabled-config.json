@@ -1,0 +1,86 @@
+{
+  "scenario": "recipes-melon-disabled-config",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "GLISTERING_MELON.EASY_CRAFTING": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recipes-speckled-melon-disabled",
+      "action": "rcon",
+      "command": "rbh recipes SPECKLED_MELON",
+      "output": "recipes SPECKLED_MELON data=0 count=1\nshaped result=SPECKLED_MELON(0)x1 shape=abc|def|ghi ingredients=a=GOLD_NUGGET;b=GOLD_NUGGET;c=GOLD_NUGGET;d=GOLD_NUGGET;e=MELON;f=GOLD_NUGGET;g=GOLD_NUGGET;h=GOLD_NUGGET;i=GOLD_NUGGET;",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "recipes-chain-helmet-still-enabled",
+      "action": "rcon",
+      "command": "rbh recipes CHAINMAIL_HELMET 0 IRON_FENCE",
+      "output": "recipes CHAINMAIL_HELMET data=0 count=0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
