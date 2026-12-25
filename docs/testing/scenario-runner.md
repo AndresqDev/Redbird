@@ -25,8 +25,8 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
 | `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
 | `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
-| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js`, `freeze/scenarios.js`, `staffchat/scenarios.js`, `chatcontrol/scenarios.js`, `blockedcommands/scenarios.js`, `filter/scenarios.js`, `messaging/scenarios.js`, `settings/scenarios.js`, `foundore/scenarios.js`, `bottle/scenarios.js`, `inventory/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle y Inventory. |
-| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2, Freeze 2×2, StaffChat 2×2, ChatControl 2×2, BlockedCommands 2×2, Filter 2×2, Messaging 2×2, Settings 2×2, FoundOre 2×2, Bottle 2×2, Inventory 2×2). |
+| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js`, `freeze/scenarios.js`, `staffchat/scenarios.js`, `chatcontrol/scenarios.js`, `blockedcommands/scenarios.js`, `filter/scenarios.js`, `messaging/scenarios.js`, `settings/scenarios.js`, `foundore/scenarios.js`, `bottle/scenarios.js`, `inventory/scenarios.js`, `border/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory y Border. |
+| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2, Freeze 2×2, StaffChat 2×2, ChatControl 2×2, BlockedCommands 2×2, Filter 2×2, Messaging 2×2, Settings 2×2, FoundOre 2×2, Bottle 2×2, Inventory 2×2, Border 2×2). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
 | `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `armor`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `click`, `hold`, `place`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `attack`, `block`, `setblock`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
@@ -1135,6 +1135,33 @@ node verification/scenarios/runner.js --suite inventory \
   --server all --scenario all --startup-timeout-ms 20000
 
 node verification/scenarios/runner.js --suite inventory \
+  --plugin-jar target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `border`
+
+La suite `verification/scenarios/border/scenarios.js` contiene 2 escenarios centrados en `BorderHandler`/`BorderService`, bloqueos de bloque y teletransporte respecto al borde. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false`, `VANISH.VANISH_ON_JOIN_ENABLED: false`, `PVP_PROTECTION.DURATION: 0`, `DEATHBAN.ENABLED: false`, `BORDER_SIZE.OVERWORLD: 500` y `WARZONE_RADIUS.OVERWORLD: 8`.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `border-inside-outside-place-break-and-teleport` | Colocación, rotura y teletransporte dentro/fuera del borde | Admin (op), Player; `rbh tp` y `where` dentro, `place`/`break` permitidos en 10,70,10, `place` y `break` denegados fuera con mensajes, `rbh block` confirma bloque intacto, teletransporte interior->exterior cancelado con `where` sin cambios, colocación en el límite 500 permitida, teletransportes interiores y al límite 499. |
+| `border-boundary-blocks-and-teleports` | Límite 500/501, ambos jugadores y teletransportes en el borde | Admin (op), Player; teletransporte interior, `place`/`break` en 500 permitidos, `place`/`break` en 501 denegados con mensajes a Admin, `place` fuera denegado a Player, teletransporte a 500,70,500 permitido, teletransporte a 501,70,501 cancelado con `where` en 500,5, teletransporte de Player al interior y `place`/`break` interiores permitidos. |
+
+Notas de la suite `border`:
+
+- **Arnés y motor**: sin cambios; se usan chats con comandos, `rbh tp`/`where`/`place`/`break`/`setblock`/`block` y RCON existentes. `WARZONE_RADIUS.OVERWORLD: 8` evita que la protección de Warzone cancele las pruebas interiores; el borde pequeño con spawn fuera se evitó en dorados por diferencias de ajuste entre Paper y Spigot en el propio legado (cubierto en unitarias).
+- **Resultados VPS y formato confirmado**: 4 dorados del legado generados sin diferencias entre servidores (Paper 21,3 s; Spigot 21,6 s; total 43,0 s; `cross-server-diffs: []`). Se confirmaron bloqueos de colocación/rotura dentro, en el límite y fuera con mensajes, bloques intactos, teletransportes interior->exterior cancelados con `where` sin cambios, límite 500 permitido, 501 denegado para Admin/Player y spawn sin eventos de movimiento. Control del legado: 4/4 PASS (Paper 21,1 s; Spigot 22,0 s; total 43,1 s). Redbird: 4/4 PASS (Paper 21,1 s; Spigot 21,5 s; total 42,7 s).
+- **Estado de dorados**: 4 dorados versionados en `verification/scenarios/border/golden/` (2 por servidor). Comandos:
+
+```bash
+node verification/scenarios/runner.js --suite border --list
+
+node verification/scenarios/runner.js --suite border \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite border \
   --plugin-jar target/Lazarus.jar \
   --server all --scenario all --startup-timeout-ms 20000
 ```

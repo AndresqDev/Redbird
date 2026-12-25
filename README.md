@@ -43,6 +43,7 @@ Fork of Lazarus HCF Core under a behavior-preserving architectural refactor.
 - FoundOre cut complete: found ore handler and legacy adapters moved to `modules/foundore`, preserving Filter -> FoundOre -> Freeze listener order. 1185 unit/architecture tests green (13 new FoundOre); 2 foundore scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
 - Bottle cut complete: bottle handler, `/bottle`/`/fillbottle` commands, tab completion and legacy adapters moved to `modules/bottle` (preserving Bottle -> Filter -> FoundOre -> Freeze order). 1209 unit/architecture tests green (24 new Bottle); 2 bottle scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
 - Inventory cut complete: inventory handler, `/invsee` command, tab completion, fill-bottle/cobble/invsee handling and legacy adapters moved to `modules/inventory` (preserving Freeze -> Inventory order; Bottle filling now delegates through `InventoryApi`). 1233 unit/architecture tests green (24 new Inventory); 2 inventory scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
+- Border cut complete: border handler, teleports/block/bucket/portal/move/creature checks and legacy adapters moved to `modules/border`. 1248 unit/architecture tests green (15 new Border); 2 border scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
 
 ## Build and tests
 
@@ -60,10 +61,10 @@ The reproducible build needs `PEX_JAR` or the local PermissionsEx 1.23.4 path do
 - `docs/decisions/0001-refactor-rules.md`: scope, naming, no-comment rule and module rules.
 - `docs/decisions/0002-testing-stack.md` and `0003-mockbukkit-spike-result.md`: testing decisions.
 - `docs/baseline/`: toolchain, artifacts, compile repairs and verified baseline.
-- `docs/decisions/0004-kits-vertical-slice.md` to `0034-inventory-vertical-slice.md`: vertical slice decisions (Kits, Profiles, Economy/SignShop, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle and Inventory) with real-server evidence.
+- `docs/decisions/0004-kits-vertical-slice.md` to `0035-border-vertical-slice.md`: vertical slice decisions (Kits, Profiles, Economy/SignShop, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory and Border) with real-server evidence.
 - `docs/inventory/`: commands, configuration keys, persistence formats, events and tasks.
 - `docs/systems/`: system sheets for kits, factions, claims, profiles, timers, economy and games.
-- `docs/testing/`: real-server harness, differential scenario suites (Kits, Profiles, Economy, SignShops, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory) and Oracle VPS workflow.
+- `docs/testing/`: real-server harness, differential scenario suites (Kits, Profiles, Economy, SignShops, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border) and Oracle VPS workflow.
 
 ## Refactor rules
 
