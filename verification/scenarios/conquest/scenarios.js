@@ -9,7 +9,7 @@ const DEFAULT_CONFIG = {
   'DEATHBAN.ENABLED': false
 };
 
-const COLLECT_WIN = { quietMs: 1800, maxSettleMs: 8000 };
+const CAPTURE_CAP = { quietMs: 3000, maxSettleMs: 8000 };
 
 const PLAYER_UUID = offlineUuid('Player');
 const TEAM_ID = '00000000-0000-0000-0000-000000000041';
@@ -234,8 +234,8 @@ const list = [
       conquestState('conquest-initial'),
       chat('admin-start', 'Admin', '/conquest start'),
       chat('admin-setpoints-team-2', 'Admin', '/conquest setpoints Team 2'),
-      teleport('teleport-player-red', 'Player', 1101, 4, 1101),
-      rcon('collect-capped-messages', 'rbh where Admin', COLLECT_WIN),
+      rcon('teleport-player-red', 'rbh tp Player 1101 4 1101', CAPTURE_CAP),
+      rcon('collect-capped-messages', 'rbh where Admin'),
       wait('wait-capped-reward', 400),
       inventory('inventory-player-after-capped', 'Player'),
       chat('admin-stop-not-running', 'Admin', '/conquest stop'),
