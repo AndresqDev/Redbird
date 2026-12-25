@@ -67,18 +67,11 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new ReportCommand());
         this.commands.add(new RequestCommand());
         this.commands.add(new SalvageCommand());
-        this.commands.add(new SettingsCommand());
         this.commands.add(new SotwCommand());
         this.commands.add(new SpawnCommand());
         this.commands.add(new SpawnCreditsCommand());
         this.commands.add(new SubclaimCommand());
         this.commands.add(new TellLocationCommand());
-        this.commands.add(new ToggleChatCommand());
-        this.commands.add(new ToggleCobbleCommand());
-        this.commands.add(new ToggleDeathMessagesCommand());
-        this.commands.add(new ToggleFoundOreCommand());
-        this.commands.add(new ToggleLightningCommand());
-        this.commands.add(new ToggleScoreboardCommand());
         this.commands.add(new UnfocusCommand());
 
         this.commands.add(new AdventureCommand());

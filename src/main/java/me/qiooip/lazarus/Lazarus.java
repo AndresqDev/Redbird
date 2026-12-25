@@ -48,6 +48,10 @@ import me.qiooip.lazarus.compat.lazarus.LegacyStatsInventories;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacySettingsConfig;
+import me.qiooip.lazarus.compat.lazarus.LegacySettingsInventories;
+import me.qiooip.lazarus.compat.lazarus.LegacySettingsMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacySettingsServer;
 import me.qiooip.lazarus.compat.lazarus.LegacyMessagingFormatter;
 import me.qiooip.lazarus.compat.lazarus.LegacyMessagingMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyMessagingPrefix;
@@ -175,6 +179,8 @@ import me.qiooip.lazarus.modules.leaderboard.LeaderboardModule;
 import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
 import me.qiooip.lazarus.modules.leaderboard.storage.JsonLeaderboardRepository;
 import me.qiooip.lazarus.modules.stats.StatsModule;
+import me.qiooip.lazarus.modules.settings.SettingsModule;
+import me.qiooip.lazarus.modules.settings.api.SettingsApi;
 import me.qiooip.lazarus.modules.messaging.MessagingModule;
 import me.qiooip.lazarus.modules.messaging.api.MessagingApi;
 import me.qiooip.lazarus.modules.filter.FilterModule;
@@ -220,7 +226,6 @@ import me.qiooip.lazarus.handlers.portal.EndPortalHandler;
 import me.qiooip.lazarus.handlers.rank.RankReviveHandler;
 import me.qiooip.lazarus.handlers.rank.ReclaimHandler;
 import me.qiooip.lazarus.handlers.salvage.SalvageHandler;
-import me.qiooip.lazarus.handlers.settings.SettingsHandler;
 import me.qiooip.lazarus.handlers.staff.RebootHandler;
 import me.qiooip.lazarus.handlers.timer.EotwHandler;
 import me.qiooip.lazarus.handlers.timer.PurgeHandler;
@@ -383,7 +388,8 @@ public class Lazarus extends JavaPlugin {
     private RebootHandler rebootHandler;
     private ReclaimHandler reclaimHandler;
     private SalvageHandler salvageHandler;
-    private SettingsHandler settingsHandler;
+    private SettingsApi settingsHandler;
+    private SettingsModule settingsModule;
     private SotwHandler sotwHandler;
     private SpawnTeleportHandler spawnTeleportHandler;
     private StaffChatApi staffChatHandler;
@@ -496,6 +502,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("blockedcommands");
         this.core.stop("filter");
         this.core.stop("messaging");
+        this.core.stop("settings");
         this.glassManager.disable();
         this.core.stop("restore");
         this.core.stop("kits");
@@ -609,6 +616,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == MessagingModule.class) {
                 this.startMessagingModule();
+                continue;
+            }
+            if(field.getType() == SettingsModule.class) {
+                this.startSettingsModule();
                 continue;
             }
             if(field.getType() == DeathbanModule.class) {
@@ -832,6 +843,22 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.freezeModule = module;
         this.freezeHandler = module;
+    }
+
+    private void startSettingsModule() {
+        SettingsModule module = new SettingsModule(
+            this.userdataManager,
+            new LegacySettingsConfig(),
+            new LegacySettingsMessages(),
+            new LegacySettingsInventories(),
+            new LegacySettingsServer(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.settingsModule = module;
+        this.settingsHandler = module;
     }
 
     private void startMessagingModule() {
