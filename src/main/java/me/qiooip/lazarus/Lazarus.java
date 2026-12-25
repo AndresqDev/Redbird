@@ -52,6 +52,8 @@ import me.qiooip.lazarus.compat.lazarus.LegacyLogoutMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyLogoutServer;
 import me.qiooip.lazarus.compat.lazarus.LegacyLogoutSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyLogoutTimers;
+import me.qiooip.lazarus.compat.lazarus.LegacyDisenchantItems;
+import me.qiooip.lazarus.compat.lazarus.LegacyDisenchantMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyDisabledBlocksFormatter;
 import me.qiooip.lazarus.compat.lazarus.LegacyDisabledBlocksMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyDisabledBlocksSettings;
@@ -202,6 +204,7 @@ import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
 import me.qiooip.lazarus.modules.leaderboard.storage.JsonLeaderboardRepository;
 import me.qiooip.lazarus.modules.stats.StatsModule;
 import me.qiooip.lazarus.modules.logout.LogoutModule;
+import me.qiooip.lazarus.modules.disenchant.DisenchantModule;
 import me.qiooip.lazarus.modules.disabledblocks.DisabledBlocksModule;
 import me.qiooip.lazarus.modules.border.BorderModule;
 import me.qiooip.lazarus.modules.inventory.InventoryModule;
@@ -370,6 +373,7 @@ public class Lazarus extends JavaPlugin {
     private BorderModule borderModule;
     private LogoutModule logoutModule;
     private DisabledBlocksModule disabledBlocksModule;
+    private DisenchantModule disenchantModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -537,6 +541,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("border");
         this.core.stop("logout");
         this.core.stop("disabledblocks");
+        this.core.stop("disenchant");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -660,6 +665,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == DisabledBlocksModule.class) {
                 this.startDisabledBlocksModule();
+                continue;
+            }
+            if(field.getType() == DisenchantModule.class) {
+                this.startDisenchantModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1000,6 +1009,17 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.filterModule = module;
         this.filterHandler = module;
+    }
+
+    private void startDisenchantModule() {
+        DisenchantModule module = new DisenchantModule(
+            new LegacyDisenchantItems(),
+            new LegacyDisenchantMessages(),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.disenchantModule = module;
     }
 
     private void startDisabledBlocksModule() {

@@ -3,7 +3,6 @@ package me.qiooip.lazarus.handlers.manager;
 import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.handlers.CustomRecipeHandler;
-import me.qiooip.lazarus.handlers.DisenchantHandler;
 import me.qiooip.lazarus.handlers.DynamicEventHandler;
 import me.qiooip.lazarus.handlers.ExpAmplifierHandler;
 import me.qiooip.lazarus.handlers.GlisteringMelonHandler;
@@ -64,7 +63,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new CustomRecipeHandler());
         this.handlers.add(new DeathMessageHandler());
         this.handlers.add(new DeathSignHandler());
-        this.handlers.add(new DisenchantHandler());
         this.handlers.add(new DynamicEventHandler());
         this.handlers.add(new EnchantLimiterHandler());
         this.handlers.add(new EnderPearlHandler());
