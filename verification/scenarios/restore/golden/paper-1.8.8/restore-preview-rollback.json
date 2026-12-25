@@ -1,0 +1,698 @@
+{
+  "scenario": "restore-preview-rollback",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-other",
+      "action": "connect",
+      "player": "Other",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Other to §r§6HCF §r§emap 1",
+            "plain": " Welcome Other to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-other-staff",
+      "action": "rcon",
+      "command": "rbh perm Other grant lazarus.staff",
+      "output": "grant lazarus.staff for Other",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "teleport-player-safezone",
+      "action": "rcon",
+      "command": "rbh tp Player 10 4 10",
+      "output": "teleport Player 10 4 10",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§aSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering Spawn (Non-Deathban)"
+          }
+        ],
+        "Other": []
+      }
+    },
+    {
+      "id": "give-sword",
+      "action": "rcon",
+      "command": "rbh give Player DIAMOND_SWORD 1 0",
+      "output": "gave Player DIAMOND_SWORD amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "give-cookie",
+      "action": "rcon",
+      "command": "rbh give Player COOKIE 5 0",
+      "output": "gave Player COOKIE amount=5 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "give-arrow",
+      "action": "rcon",
+      "command": "rbh give Player ARROW 7 0",
+      "output": "gave Player ARROW amount=7 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "armor-helmet",
+      "action": "rcon",
+      "command": "rbh armor Player 3 DIAMOND_HELMET",
+      "output": "armor Player slot=3 type=DIAMOND_HELMET",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "armor-chestplate",
+      "action": "rcon",
+      "command": "rbh armor Player 2 IRON_CHESTPLATE",
+      "output": "armor Player slot=2 type=IRON_CHESTPLATE",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "armor-boots",
+      "action": "rcon",
+      "command": "rbh armor Player 0 DIAMOND_BOOTS",
+      "output": "armor Player slot=0 type=DIAMOND_BOOTS",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "inventory-before-death",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=6\nslot=0;type=DIAMOND_SWORD;data=0;amount=1;name=-;enchants=-\nslot=1;type=COOKIE;data=0;amount=5;name=-;enchants=-\nslot=2;type=ARROW;data=0;amount=7;name=-;enchants=-\nslot=36;type=DIAMOND_BOOTS;data=0;amount=1;name=-;enchants=-\nslot=38;type=IRON_CHESTPLATE;data=0;amount=1;name=-;enchants=-\nslot=39;type=DIAMOND_HELMET;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "kill-player",
+      "action": "rcon",
+      "command": "rbh kill Player",
+      "output": "killed Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Player[0] died."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cPlayer§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Player[0] died."
+          }
+        ],
+        "Other": [
+          {
+            "formatted": "§cPlayer§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Player[0] died."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-death",
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "id": "respawn-player",
+      "action": "rcon",
+      "command": "rbh respawn Player",
+      "output": "respawned Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "wait-respawn",
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "id": "clear-player",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "inventory-after-clear",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "restore-file-before-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/restore/a01e3843-e521-3998-958a-f459800e4d11.json",
+      "kind": "restore",
+      "exists": false,
+      "empty": true,
+      "restore": null,
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "admin-open-preview",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/invrestore Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "openinv-admin-preview",
+      "action": "rcon",
+      "command": "rbh openinv Admin",
+      "output": "openinv player=Admin name=Player's Inventory size=54\n  slot=0 type=DIAMOND_SWORD data=0 amount=1 name=-\n  slot=1 type=COOKIE data=0 amount=5 name=-\n  slot=2 type=ARROW data=0 amount=7 name=-\n  slot=36 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=37 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=38 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=39 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=40 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=41 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=42 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=43 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=44 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=45 type=DIAMOND_BOOTS data=0 amount=1 name=-\n  slot=47 type=IRON_CHESTPLATE data=0 amount=1 name=-\n  slot=48 type=DIAMOND_HELMET data=0 amount=1 name=-\n  slot=49 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=50 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=51 type=STAINED_GLASS_PANE data=7 amount=1 name=\\u00A7cInventory Preview\n  slot=52 type=STAINED_CLAY data=14 amount=1 name=\\u00A7cClose Preview\n  slot=53 type=STAINED_CLAY data=5 amount=1 name=\\u00A7aRollback Inventory (Player)",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "click-placeholder",
+      "action": "rcon",
+      "command": "rbh click Admin 36",
+      "output": "click Admin slot=36 slotType=CONTAINER cancelled=true item=STAINED_GLASS_PANE name=\\u00A7cInventory Preview",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "click-empty",
+      "action": "rcon",
+      "command": "rbh click Admin 10",
+      "output": "click Admin slot=10 slotType=CONTAINER cancelled=true item=AIR name=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "click-outside",
+      "action": "rcon",
+      "command": "rbh click Admin outside",
+      "output": "click Admin slot=outside slotType=OUTSIDE cancelled=false item=- name=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "click-close",
+      "action": "rcon",
+      "command": "rbh click Admin 52",
+      "output": "click Admin slot=52 slotType=CONTAINER cancelled=true item=STAINED_CLAY name=\\u00A7cClose Preview",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "wait-close",
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "id": "admin-open-preview-offline",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/invrestore Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "disconnect-player",
+      "action": "disconnect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "click-rollback-offline",
+      "action": "rcon",
+      "command": "rbh click Admin 53",
+      "output": "click Admin slot=53 slotType=CONTAINER cancelled=true item=STAINED_CLAY name=\\u00A7aRollback Inventory (Player)",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cPlayer §r§eis not online!",
+            "plain": "Player Player is not online!"
+          }
+        ],
+        "Other": []
+      }
+    },
+    {
+      "id": "wait-offline-close",
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "id": "rejoin-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Other": []
+      }
+    },
+    {
+      "id": "inventory-player-after-rejoin",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "admin-open-preview-online",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/invrestore Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "click-rollback-online",
+      "action": "rcon",
+      "command": "rbh click Admin 53",
+      "output": "click Admin slot=53 slotType=CONTAINER cancelled=true item=STAINED_CLAY name=\\u00A7aRollback Inventory (Player)",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cAdmin §r§esuccessfully restored §r§cPlayer's §r§einventory.",
+            "plain": "Admin successfully restored Player's inventory."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour inventory has been restored by §r§cAdmin§r§e.",
+            "plain": "Your inventory has been restored by Admin."
+          }
+        ],
+        "Other": [
+          {
+            "formatted": "§cAdmin §r§esuccessfully restored §r§cPlayer's §r§einventory.",
+            "plain": "Admin successfully restored Player's inventory."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-online-close",
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "id": "inventory-player-after-rollback",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=6\nslot=0;type=DIAMOND_SWORD;data=0;amount=1;name=-;enchants=-\nslot=1;type=COOKIE;data=0;amount=5;name=-;enchants=-\nslot=2;type=ARROW;data=0;amount=7;name=-;enchants=-\nslot=36;type=DIAMOND_BOOTS;data=0;amount=1;name=-;enchants=-\nslot=38;type=IRON_CHESTPLATE;data=0;amount=1;name=-;enchants=-\nslot=39;type=DIAMOND_HELMET;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "restore-file-after-rollback",
+      "action": "state",
+      "path": "plugins/Lazarus/restore/a01e3843-e521-3998-958a-f459800e4d11.json",
+      "kind": "restore",
+      "exists": false,
+      "empty": true,
+      "restore": null,
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "admin-after-rollback-nothing",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/invrestore Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer §r§ehas no inventory data to restore!",
+            "plain": "Player has no inventory data to restore!"
+          }
+        ],
+        "Player": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Other",
+        "Player"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "restore-file-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/restore/a01e3843-e521-3998-958a-f459800e4d11.json",
+      "kind": "restore",
+      "exists": false,
+      "empty": true,
+      "restore": null,
+      "messages": {}
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "rejoin-admin-final",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rejoin-player-final",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/invrestore Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer §r§ehas no inventory data to restore!",
+            "plain": "Player has no inventory data to restore!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

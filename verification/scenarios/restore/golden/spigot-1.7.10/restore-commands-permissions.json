@@ -1,0 +1,484 @@
+{
+  "scenario": "restore-commands-permissions",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-no-permission",
+      "action": "chat",
+      "player": "Player",
+      "command": "/inventoryrestore",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-permission",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.invrestore",
+      "output": "grant lazarus.invrestore for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/inventoryrestore",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /invrestore <player>",
+            "plain": "Usage: /invrestore <player>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-usage-invrestore",
+      "action": "chat",
+      "player": "Player",
+      "command": "/invrestore",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /invrestore <player>",
+            "plain": "Usage: /invrestore <player>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-usage-lastinv",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lastinv",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /invrestore <player>",
+            "plain": "Usage: /invrestore <player>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-usage-invrollback",
+      "action": "chat",
+      "player": "Player",
+      "command": "/invrollback",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /invrestore <player>",
+            "plain": "Usage: /invrestore <player>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-ghost",
+      "action": "chat",
+      "player": "Player",
+      "command": "/invrestore Ghost",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-ghost-extra",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lastinv Ghost ignored",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-self-nothing",
+      "action": "chat",
+      "player": "Player",
+      "command": "/inventoryrestore Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cPlayer §r§ehas no inventory data to restore!",
+            "plain": "Player has no inventory data to restore!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-other-nothing",
+      "action": "chat",
+      "player": "Player",
+      "command": "/invrollback Other",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§eis not online!",
+            "plain": "Player Other is not online!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/inventoryrestore",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /invrestore <player>",
+            "plain": "Usage: /invrestore <player>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/invrestore Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-player-nothing",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/invrestore Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer §r§ehas no inventory data to restore!",
+            "plain": "Player has no inventory data to restore!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "tab-player-open",
+      "action": "tab",
+      "player": "Player",
+      "text": "/inventoryrestore ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-player-prefix",
+      "action": "tab",
+      "player": "Player",
+      "text": "/inventoryrestore P",
+      "matches": [
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-admin-prefix",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/invrestore A",
+      "matches": [
+        "Admin"
+      ]
+    },
+    {
+      "id": "rcon-usage",
+      "action": "rcon",
+      "command": "inventoryrestore",
+      "output": "§cUsage: /invrestore <player>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "rcon-usage-alias",
+      "action": "rcon",
+      "command": "lastinv",
+      "output": "§cUsage: /invrestore <player>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "restore-dir-before-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/restore",
+      "kind": "exists",
+      "exists": false,
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "restore-dir-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/restore",
+      "kind": "exists",
+      "exists": false,
+      "messages": {}
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "rejoin-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rejoin-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/invrestore Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer §r§ehas no inventory data to restore!",
+            "plain": "Player has no inventory data to restore!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-after-restart",
+      "action": "chat",
+      "player": "Player",
+      "command": "/inventoryrestore Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
