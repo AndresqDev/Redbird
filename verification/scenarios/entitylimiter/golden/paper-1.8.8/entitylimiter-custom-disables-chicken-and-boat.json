@@ -1,0 +1,119 @@
+{
+  "scenario": "entitylimiter-custom-disables-chicken-and-boat",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "spawn-cow",
+      "action": "rcon",
+      "command": "rbh spawn COW 194 4 -387 keep",
+      "output": "spawn type=COW entity=COW alive=true kept=true",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "spawn-chicken-disabled",
+      "action": "rcon",
+      "command": "rbh spawn CHICKEN 195 4 -387 keep",
+      "output": "spawn type=CHICKEN entity=CHICKEN alive=false kept=false",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "spawn-boat-disabled",
+      "action": "rcon",
+      "command": "rbh spawn BOAT 196 4 -387 keep",
+      "output": "spawn type=BOAT entity=BOAT alive=false kept=false",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "count-cows",
+      "action": "rcon",
+      "command": "rbh entitycount Player 5 COW",
+      "output": "entitycount player=Player type=COW count=1",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "count-chickens",
+      "action": "rcon",
+      "command": "rbh entitycount Player 5 CHICKEN",
+      "output": "entitycount player=Player type=CHICKEN count=0",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "count-boats",
+      "action": "rcon",
+      "command": "rbh entitycount Player 5 BOAT",
+      "output": "entitycount player=Player type=BOAT count=0",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
