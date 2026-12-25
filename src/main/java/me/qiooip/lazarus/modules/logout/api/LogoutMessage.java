@@ -1,0 +1,11 @@
+package me.qiooip.lazarus.modules.logout.api;
+
+public enum LogoutMessage {
+
+    COMMANDS_NO_PERMISSION,
+    COMMANDS_FOR_PLAYERS_ONLY,
+    LOGOUT_TELEPORT_CANCELLED_MOVED,
+    LOGOUT_TELEPORT_CANCELLED_DAMAGED,
+    LOGOUT_ALREADY_RUNNING,
+    LOGOUT_START_MESSAGE
+}

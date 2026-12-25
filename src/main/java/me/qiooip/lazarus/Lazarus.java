@@ -48,6 +48,10 @@ import me.qiooip.lazarus.compat.lazarus.LegacyStatsInventories;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyLogoutMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyLogoutServer;
+import me.qiooip.lazarus.compat.lazarus.LegacyLogoutSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyLogoutTimers;
 import me.qiooip.lazarus.compat.lazarus.LegacyBorderMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyBorderSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyInventoryItems;
@@ -194,6 +198,7 @@ import me.qiooip.lazarus.modules.leaderboard.LeaderboardModule;
 import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
 import me.qiooip.lazarus.modules.leaderboard.storage.JsonLeaderboardRepository;
 import me.qiooip.lazarus.modules.stats.StatsModule;
+import me.qiooip.lazarus.modules.logout.LogoutModule;
 import me.qiooip.lazarus.modules.border.BorderModule;
 import me.qiooip.lazarus.modules.inventory.InventoryModule;
 import me.qiooip.lazarus.modules.inventory.api.InventoryApi;
@@ -359,6 +364,7 @@ public class Lazarus extends JavaPlugin {
     private ChatControlModule chatControlModule;
     private BlockedCommandsModule blockedCommandsModule;
     private BorderModule borderModule;
+    private LogoutModule logoutModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -524,6 +530,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("chatcontrol");
         this.core.stop("blockedcommands");
         this.core.stop("border");
+        this.core.stop("logout");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -639,6 +646,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == BorderModule.class) {
                 this.startBorderModule();
+                continue;
+            }
+            if(field.getType() == LogoutModule.class) {
+                this.startLogoutModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -979,6 +990,20 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.filterModule = module;
         this.filterHandler = module;
+    }
+
+    private void startLogoutModule() {
+        LogoutModule module = new LogoutModule(
+            new LegacyLogoutMessages(),
+            new LegacyLogoutSettings(),
+            new LegacyLogoutTimers(),
+            new LegacyLogoutServer(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.logoutModule = module;
     }
 
     private void startBorderModule() {
