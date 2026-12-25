@@ -86,6 +86,9 @@ import me.qiooip.lazarus.compat.lazarus.LegacyRebootMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyRebootScheduler;
 import me.qiooip.lazarus.compat.lazarus.LegacyRebootServer;
 import me.qiooip.lazarus.compat.lazarus.LegacyRebootTime;
+import me.qiooip.lazarus.compat.lazarus.LegacyPotionLimiterMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyPotionLimiterScheduler;
+import me.qiooip.lazarus.compat.lazarus.LegacyPotionLimits;
 import me.qiooip.lazarus.compat.lazarus.LegacyRankReviveBroadcasts;
 import me.qiooip.lazarus.compat.lazarus.LegacyRankReviveDeathbans;
 import me.qiooip.lazarus.compat.lazarus.LegacyRankReviveMessages;
@@ -364,7 +367,6 @@ import me.qiooip.lazarus.modules.mountain.storage.JsonMountainRepository;
 import me.qiooip.lazarus.glass.GlassManager;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
-import me.qiooip.lazarus.handlers.limiter.PotionLimiterHandler;
 import me.qiooip.lazarus.handlers.logger.CombatLoggerHandler;
 import me.qiooip.lazarus.handlers.manager.Handler;
 import me.qiooip.lazarus.handlers.manager.HandlerManager;
@@ -390,6 +392,7 @@ import me.qiooip.lazarus.modules.loot.api.LootApi;
 import me.qiooip.lazarus.modules.loot.storage.JsonLootRepository;
 import me.qiooip.lazarus.modules.reboot.RebootModule;
 import me.qiooip.lazarus.modules.reboot.api.RebootApi;
+import me.qiooip.lazarus.modules.potionlimiter.PotionLimiterModule;
 import me.qiooip.lazarus.modules.profiles.ProfilesModule;
 import me.qiooip.lazarus.modules.profiles.api.ProfilesApi;
 import me.qiooip.lazarus.modules.profiles.storage.JsonProfileStore;
@@ -506,6 +509,7 @@ public class Lazarus extends JavaPlugin {
     private SpawnTeleportModule spawnTeleportModule;
     private EndPortalModule endPortalModule;
     private RebootModule rebootModule;
+    private PotionLimiterModule potionLimiterModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -551,7 +555,6 @@ public class Lazarus extends JavaPlugin {
     private MessagingModule messagingModule;
     private NotesApi notesHandler;
     private NotesModule notesModule;
-    private PotionLimiterHandler potionLimiterHandler;
     private PurgeApi purgeHandler;
     private RankReviveApi rankReviveHandler;
     private RebootApi rebootHandler;
@@ -693,6 +696,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("spawnteleport");
         this.core.stop("endportal");
         this.core.stop("reboot");
+        this.core.stop("potionlimiter");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -904,6 +908,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == RebootModule.class) {
                 this.startRebootModule();
+                continue;
+            }
+            if(field.getType() == PotionLimiterModule.class) {
+                this.startPotionLimiterModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1260,6 +1268,18 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.autoSmeltModule = module;
         this.autoSmeltHandler = module;
+    }
+
+    private void startPotionLimiterModule() {
+        PotionLimiterModule module = new PotionLimiterModule(
+            new LegacyPotionLimits(),
+            new LegacyPotionLimiterMessages(),
+            new LegacyPotionLimiterScheduler(),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.potionLimiterModule = module;
     }
 
     private void startRebootModule() {

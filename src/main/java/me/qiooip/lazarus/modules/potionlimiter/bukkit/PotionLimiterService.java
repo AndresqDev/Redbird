@@ -1,13 +1,12 @@
-package me.qiooip.lazarus.handlers.limiter;
+package me.qiooip.lazarus.modules.potionlimiter.bukkit;
 
-import lombok.Getter;
-import lombok.Setter;
-import me.qiooip.lazarus.Lazarus;
-import me.qiooip.lazarus.config.Language;
-import me.qiooip.lazarus.handlers.manager.Handler;
-import me.qiooip.lazarus.utils.Tasks;
+import me.qiooip.lazarus.modules.potionlimiter.api.PotionLimit;
+import me.qiooip.lazarus.modules.potionlimiter.api.PotionLimiterApi;
+import me.qiooip.lazarus.modules.potionlimiter.api.PotionLimiterMessages;
+import me.qiooip.lazarus.modules.potionlimiter.api.PotionLimiterScheduler;
+import me.qiooip.lazarus.modules.potionlimiter.api.PotionLimits;
+import me.qiooip.lazarus.platform.bukkit.events.ListenerRegistrar;
 import org.bukkit.Material;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.ThrownPotion;
 import org.bukkit.event.EventHandler;
@@ -24,44 +23,46 @@ import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
-public class PotionLimiterHandler extends Handler implements Listener {
+public final class PotionLimiterService implements PotionLimiterApi, Listener {
 
-    private final List<PotionLimit> potionLimits;
+    private final List<PotionLimit> limits;
+    private final PotionLimiterMessages messages;
+    private final PotionLimiterScheduler scheduler;
+    private final ListenerRegistrar listenerRegistrar;
+    private boolean listenerRegistered;
 
-    public PotionLimiterHandler() {
-        this.potionLimits = new ArrayList<>();
-
-        this.loadPotionLimits();
+    public PotionLimiterService(
+        PotionLimits limits,
+        PotionLimiterMessages messages,
+        PotionLimiterScheduler scheduler,
+        ListenerRegistrar listenerRegistrar
+    ) {
+        this.messages = Objects.requireNonNull(messages, "messages");
+        this.scheduler = Objects.requireNonNull(scheduler, "scheduler");
+        this.listenerRegistrar = Objects.requireNonNull(listenerRegistrar, "listenerRegistrar");
+        this.limits = new ArrayList<>(Objects.requireNonNull(limits, "limits").load());
     }
 
-    @Override
-    public void disable() {
-        this.potionLimits.clear();
+    public void start() {
+        this.listenerRegistrar.register(this);
+        this.listenerRegistered = true;
     }
 
-    private void loadPotionLimits() {
-        this.potionLimits.clear();
-
-        ConfigurationSection section = Lazarus.getInstance().getLimitersFile()
-            .getSection("POTION_LIMITER");
-
-        section.getKeys(false).forEach(type -> {
-            if(section.getInt(type + ".LEVEL") == -1) return;
-
-            PotionLimit potionLimit = new PotionLimit();
-            potionLimit.setType(PotionEffectType.getByName(type));
-            potionLimit.setLevel(section.getInt(type + ".LEVEL"));
-            potionLimit.setExtended(section.getBoolean(type + ".EXTENDED"));
-
-            this.potionLimits.add(potionLimit);
-        });
+    public void stop() {
+        this.limits.clear();
+        if(this.listenerRegistered) {
+            this.listenerRegistrar.unregister(this);
+            this.listenerRegistered = false;
+        }
     }
 
     private PotionLimit getPotionLimit(PotionEffectType type) {
-        return this.potionLimits.stream().filter(limit -> limit.getType() == type).findFirst().orElse(null);
+        return this.limits.stream().filter(limit -> limit.type() == type).findFirst().orElse(null);
     }
 
+    @Override
     public boolean shouldNotCancelEffect(Potion potion) {
         if(potion == null) return true;
 
@@ -69,18 +70,19 @@ public class PotionLimiterHandler extends Handler implements Listener {
             PotionLimit limit = this.getPotionLimit(effect.getType());
             if(limit == null) return true;
 
-            if(limit.getLevel() == 0 || (effect.getAmplifier() + 1) > limit.getLevel()) return false;
-            if(potion.hasExtendedDuration() && !limit.isExtended()) return false;
+            if(limit.level() == 0 || (effect.getAmplifier() + 1) > limit.level()) return false;
+            if(potion.hasExtendedDuration() && !limit.extended()) return false;
         }
 
         return true;
     }
 
+    @Override
     public boolean shouldNotCancelEffect(PotionEffect effect) {
         PotionLimit limit = this.getPotionLimit(effect.getType());
         if(limit == null) return true;
 
-        return limit.getLevel() != 0 && (effect.getAmplifier() + 1) <= limit.getLevel();
+        return limit.level() != 0 && (effect.getAmplifier() + 1) <= limit.level();
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -96,7 +98,7 @@ public class PotionLimiterHandler extends Handler implements Listener {
             potions[i] = brewer.getItem(i).clone();
         }
 
-        Tasks.sync(() -> {
+        this.scheduler.runSync(() -> {
             for(int i = 0; i < 3; i++) {
                 if(brewer.getItem(i) == null || brewer.getItem(i).getDurability() == 0) continue;
                 if(this.shouldNotCancelEffect(Potion.fromItemStack(brewer.getItem(i)))) continue;
@@ -118,7 +120,7 @@ public class PotionLimiterHandler extends Handler implements Listener {
         Player player = event.getPlayer();
 
         player.setItemInHand(new ItemStack(Material.AIR));
-        player.sendMessage(Language.PREFIX + Language.POTION_LIMITER_DENY_MESSAGE);
+        player.sendMessage(this.messages.denyMessage());
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -132,14 +134,6 @@ public class PotionLimiterHandler extends Handler implements Listener {
         Player player = (Player) thrownPotion.getShooter();
 
         player.setItemInHand(new ItemStack(Material.AIR));
-        player.sendMessage(Language.PREFIX + Language.POTION_LIMITER_DENY_MESSAGE);
-    }
-
-    @Getter @Setter
-    private static class PotionLimit {
-
-        private PotionEffectType type;
-        private int level;
-        private boolean extended;
+        player.sendMessage(this.messages.denyMessage());
     }
 }
