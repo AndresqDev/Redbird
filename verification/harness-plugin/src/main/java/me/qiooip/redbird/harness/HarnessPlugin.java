@@ -70,7 +70,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|block|setblock|recipes|signlines|skull|nearby|holo|world|dragonhit>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|block|setblock|recipes|signlines|skull|nearby|worlditems|holo|world|dragonhit>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -227,6 +227,10 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("nearby")) {
             handleNearby(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("worlditems")) {
+            handleWorldItems(sender, args);
             return true;
         }
         sender.sendMessage("Unknown harness command: " + args[0]);
@@ -1220,6 +1224,41 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         Collections.sort(lines);
         sender.sendMessage("nearby " + player.getName() + " count=" + lines.size() + " dead=" + player.isDead()
             + " killer=" + (player.getKiller() == null ? "-" : player.getKiller().getName()));
+        for (String line : lines) {
+            sender.sendMessage("item " + line);
+        }
+    }
+
+    private void handleWorldItems(CommandSender sender, String[] args) {
+        if (args.length < 2) {
+            sender.sendMessage("Usage: /rbh worlditems <player>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        List<String> lines = new ArrayList<>();
+        for (Item itemEntity : player.getWorld().getEntitiesByClass(Item.class)) {
+            ItemStack item = itemEntity.getItemStack();
+            String displayName = "-";
+            String owner = "-";
+            ItemMeta meta = item.getItemMeta();
+            if (meta != null) {
+                if (meta.hasDisplayName()) {
+                    displayName = escapeText(meta.getDisplayName());
+                }
+                if (meta instanceof SkullMeta && ((SkullMeta) meta).hasOwner()) {
+                    owner = ((SkullMeta) meta).getOwner();
+                }
+            }
+            lines.add("type=" + item.getType().name() + ";data=" + item.getDurability()
+                + ";amount=" + item.getAmount() + ";name=" + displayName + ";owner=" + owner
+                + ";at=" + describeLocation(itemEntity.getLocation()));
+        }
+        Collections.sort(lines);
+        sender.sendMessage("worlditems " + player.getName() + " count=" + lines.size());
         for (String line : lines) {
             sender.sendMessage("item " + line);
         }

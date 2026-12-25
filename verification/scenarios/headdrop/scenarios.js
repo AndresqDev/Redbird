@@ -58,9 +58,12 @@ const list = [
       attack('attack-without-head-drop-permission', 'Player', 'VictimOne'),
       nearby('nearby-victim-one-no-drop', 'VictimOne', 5),
       grant('grant-player-headdrop', 'Player', 'lazarus.headdrop'),
+      rcon('has-player-headdrop', 'rbh has Player lazarus.headdrop'),
       tp('tp-victim-two', 'VictimTwo', 1200, 4, 1100),
       attack('attack-with-head-drop-permission', 'Player', 'VictimTwo'),
       nearby('nearby-victim-two-skull-drop', 'VictimTwo', 5),
+      rcon('worlditems-after-head-drop', 'rbh worlditems Admin'),
+      rcon('where-victim-two-dead', 'rbh where VictimTwo'),
       stop()
     ]
   }),
