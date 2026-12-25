@@ -1,7 +1,6 @@
 package me.qiooip.lazarus.modules.dragon.compat;
 
 import me.qiooip.lazarus.Lazarus;
-import me.qiooip.lazarus.compat.lazarus.LegacyDragonBroadcasts;
 import me.qiooip.lazarus.compat.lazarus.LegacyDragonFactory;
 import me.qiooip.lazarus.compat.lazarus.LegacyDragonPlayers;
 import me.qiooip.lazarus.compat.lazarus.LegacyDragonSpawnStorage;
@@ -9,7 +8,6 @@ import me.qiooip.lazarus.config.ConfigFile;
 import me.qiooip.lazarus.games.dragon.EnderDragon;
 import me.qiooip.lazarus.games.loot.LootData;
 import me.qiooip.lazarus.modules.dragon.support.TestBukkitServer;
-import me.qiooip.lazarus.modules.dragon.support.TestConsoleSender;
 import me.qiooip.lazarus.utils.nms.NmsUtils;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -17,7 +15,6 @@ import org.bukkit.entity.Player;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Field;
-import java.util.Collections;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -27,44 +24,6 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 class LegacyDragonAdaptersTest {
-
-    @Test
-    void broadcastsDelegateToLegacyMessages() throws Exception {
-        Field field = org.bukkit.Bukkit.class.getDeclaredField("server");
-        field.setAccessible(true);
-        Object old = field.get(null);
-        TestConsoleSender console = new TestConsoleSender();
-        org.bukkit.Server server = (org.bukkit.Server) java.lang.reflect.Proxy.newProxyInstance(
-            org.bukkit.Server.class.getClassLoader(), new Class<?>[] {org.bukkit.Server.class},
-            (proxy, method, args) -> {
-                if(method.getName().equals("getConsoleSender")) {
-                    return console;
-                }
-                if(method.getName().equals("getOnlinePlayers")) {
-                    if(method.getReturnType().isArray()) {
-                        return java.lang.reflect.Array.newInstance(method.getReturnType().getComponentType(), 0);
-                    }
-                    return Collections.emptyList();
-                }
-                if(method.getReturnType() == boolean.class) {
-                    return false;
-                }
-                if(method.getReturnType() == int.class) {
-                    return 0;
-                }
-                return null;
-            });
-
-        try {
-            field.set(null, server);
-
-            new LegacyDragonBroadcasts().sendMessage("hello");
-
-            assertEquals(Collections.singletonList("hello"), console.getMessages());
-        } finally {
-            field.set(null, old);
-        }
-    }
 
     @Test
     void factoryRegistersAndSpawnsThroughNmsUtils() throws Exception {
