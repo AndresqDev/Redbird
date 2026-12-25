@@ -25,8 +25,8 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
 | `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
 | `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
-| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js`, `freeze/scenarios.js`, `staffchat/scenarios.js`, `chatcontrol/scenarios.js`, `blockedcommands/scenarios.js`, `filter/scenarios.js`, `messaging/scenarios.js`, `settings/scenarios.js`, `foundore/scenarios.js`, `bottle/scenarios.js`, `inventory/scenarios.js`, `border/scenarios.js`, `logout/scenarios.js`, `disabledblocks/scenarios.js`, `disenchant/scenarios.js`, `expamplifier/scenarios.js`, `goldenapple/scenarios.js`, `netherportaltrap/scenarios.js`, `recipes/scenarios.js`, `cobwebremover/scenarios.js`, `purge/scenarios.js`, `reclaim/scenarios.js`, `autosmelt/scenarios.js`, `salvage/scenarios.js`, `mapkit/scenarios.js`, `deathsign/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border, Logout, DisabledBlocks, Disenchant, ExpAmplifier, GoldenApple, NetherPortalTrap, Recipes, CobwebRemover, Purge, Reclaim, AutoSmelt, Salvage, Mapkit y DeathSign. |
-| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2, Freeze 2×2, StaffChat 2×2, ChatControl 2×2, BlockedCommands 2×2, Filter 2×2, Messaging 2×2, Settings 2×2, FoundOre 2×2, Bottle 2×2, Inventory 2×2, Border 2×2, Logout 2×2, DisabledBlocks 2×2, Disenchant 2×2, ExpAmplifier 2×2, GoldenApple 2×2, NetherPortalTrap 2×2, Recipes 2×2, CobwebRemover 2×2, Purge 2×2, Reclaim 2×2, AutoSmelt 2×2, Salvage 2×2, Mapkit 2×2, DeathSign 2×2). |
+| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js`, `freeze/scenarios.js`, `staffchat/scenarios.js`, `chatcontrol/scenarios.js`, `blockedcommands/scenarios.js`, `filter/scenarios.js`, `messaging/scenarios.js`, `settings/scenarios.js`, `foundore/scenarios.js`, `bottle/scenarios.js`, `inventory/scenarios.js`, `border/scenarios.js`, `logout/scenarios.js`, `disabledblocks/scenarios.js`, `disenchant/scenarios.js`, `expamplifier/scenarios.js`, `goldenapple/scenarios.js`, `netherportaltrap/scenarios.js`, `recipes/scenarios.js`, `cobwebremover/scenarios.js`, `purge/scenarios.js`, `reclaim/scenarios.js`, `autosmelt/scenarios.js`, `salvage/scenarios.js`, `mapkit/scenarios.js`, `deathsign/scenarios.js`, `signelevator/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border, Logout, DisabledBlocks, Disenchant, ExpAmplifier, GoldenApple, NetherPortalTrap, Recipes, CobwebRemover, Purge, Reclaim, AutoSmelt, Salvage, Mapkit, DeathSign y SignElevator. |
+| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2, Freeze 2×2, StaffChat 2×2, ChatControl 2×2, BlockedCommands 2×2, Filter 2×2, Messaging 2×2, Settings 2×2, FoundOre 2×2, Bottle 2×2, Inventory 2×2, Border 2×2, Logout 2×2, DisabledBlocks 2×2, Disenchant 2×2, ExpAmplifier 2×2, GoldenApple 2×2, NetherPortalTrap 2×2, Recipes 2×2, CobwebRemover 2×2, Purge 2×2, Reclaim 2×2, AutoSmelt 2×2, Salvage 2×2, Mapkit 2×2, DeathSign 2×2, SignElevator 2×2). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
 | `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `armor`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `click`, `hold`, `place` (con modo opcional `placed` para fijar el tipo del bloque antes del evento), `interact` (con modo opcional `left` para `LEFT_CLICK_BLOCK`), `breakexp`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `consume`, `attack`, `block`, `setblock` (con modo opcional `raw`), `recipes`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
@@ -1540,6 +1540,33 @@ node verification/scenarios/runner.js --suite deathsign \
   --server all --scenario all --startup-timeout-ms 20000
 
 node verification/scenarios/runner.js --suite deathsign \
+  --plugin-jar target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `signelevator`
+
+La suite `verification/scenarios/signelevator/scenarios.js` contiene 2 escenarios centrados en `SignElevatorHandler`/`SignElevatorService`, la creación de carteles elevador y los teletransportes verticales. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false`, `VANISH.VANISH_ON_JOIN_ENABLED: false`, `PVP_PROTECTION.DURATION: 0` y `DEATHBAN.ENABLED: false`.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `signelevator-create-teleport-and-break` | Creación, teletransporte arriba/abajo, sin destino, clic izquierdo y rotura | Player; `rbh tp` a 1200/70/1100, plataforma de piedra en 1150/71/1100, `rbh sign [e]\|up\|\|` transforma líneas y mensaje de creado, `rbh interact` teletransporta a 1150.5/72/1100.5 con `useInteractedBlock=DENY`, signo `[elevator]\|down\|\|` con plataforma en 1160/67/1100 teletransporta a 1160.5/68/1100.5, signo sin destino envía `Could not find valid teleport location!` y mantiene posición, clic izquierdo da `ALLOW` sin mover, rotura `cancelled=false after=AIR` con mensaje de destruido. |
+| `signelevator-disabled-config-ignores-events` | Configuración deshabilitada | Player con `SIGN_ELEVATOR.ENABLED: false`; `rbh sign [e]\|up\|\|` deja las líneas sin formato y sin mensaje, `rbh interact` da `cancelled=false useInteractedBlock=ALLOW` y no mueve (`rbh where` en 1200.5/70/1100.5), `rbh break` sin mensaje y bloque queda `AIR`. |
+
+Notas de la suite `signelevator`:
+
+- **Arnés y motor**: sin cambios en este corte; se usan `rbh sign`, `rbh setblock`, `rbh interact`, `rbh where`, `rbh tp`, `rbh break` y `rbh block` existentes. En el escenario de creación, `rbh tp` al wilderness produce los mensajes de facción `Leaving Warzone (Deathban)` / `Entering Wilderness (Deathban)` del legado.
+- **Resultados VPS y formato confirmado**: 4 dorados del legado generados sin diferencias entre servidores (Paper 17,7 s; Spigot 18,4 s; total 36,1 s; `cross-server-diffs: []`). Se confirmaron líneas `[§bElevator§0]|Up||` y `[§bElevator§0]|Down||`, mensajes de creado/destruido, `useInteractedBlock=DENY` con teleport a las coordenadas esperadas, mensaje de destino inválido sin mover, clic izquierdo ignorado y configuración deshabilitada sin transformar ni mover. Control del legado: 4/4 PASS (Paper 17,4 s; Spigot 18,5 s; total 35,8 s). Redbird: 4/4 PASS (Paper 18,4 s; Spigot 18,9 s; total 37,2 s).
+- **Estado de dorados**: 4 dorados versionados en `verification/scenarios/signelevator/golden/` (2 por servidor). Comandos:
+
+```bash
+node verification/scenarios/runner.js --suite signelevator --list
+
+node verification/scenarios/runner.js --suite signelevator \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite signelevator \
   --plugin-jar target/Lazarus.jar \
   --server all --scenario all --startup-timeout-ms 20000
 ```
