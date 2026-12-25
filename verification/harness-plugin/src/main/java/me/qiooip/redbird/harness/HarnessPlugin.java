@@ -1304,7 +1304,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     }
 
     private void handleSpawner(CommandSender sender, String[] args) {
-        if (args.length < 7) {
+        if (args.length < 6) {
             sender.sendMessage("Usage: /rbh spawner <player> <x> <y> <z> <entityType>");
             return;
         }
@@ -1320,9 +1320,9 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         EntityType entityType;
         try {
-            entityType = EntityType.valueOf(args[6].toUpperCase(Locale.ROOT));
+            entityType = EntityType.valueOf(args[5].toUpperCase(Locale.ROOT));
         } catch (IllegalArgumentException error) {
-            sender.sendMessage("Invalid entity type: " + args[6]);
+            sender.sendMessage("Invalid entity type: " + args[5]);
             return;
         }
         Block block = player.getWorld().getBlockAt(coordinates[0], coordinates[1], coordinates[2]);
