@@ -35,6 +35,7 @@ Fork of Lazarus HCF Core under a behavior-preserving architectural refactor.
 - Notes cut complete: notes handler, command, tab completion and legacy adapters moved to `modules/notes`. 990 unit/architecture tests green (24 new Notes); 2 notes scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
 - Freeze cut complete: freeze handler, commands (`/freeze`/`/ss`, `/freezeall`/`/ssall`), tab completion and legacy adapters moved to `modules/freeze`. 1025 unit/architecture tests green (35 new Freeze); 2 freeze scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
 - StaffChat cut complete: staff chat handler, command, tab completion and legacy adapters moved to `modules/staffchat`. 1049 unit/architecture tests green (24 new StaffChat); 2 staffchat scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
+- ChatControl cut complete: chat control handler, command, tab completion, cooldown/format/server ports and legacy adapters moved to `modules/chatcontrol`. 1081 unit/architecture tests green (32 new ChatControl); 2 chatcontrol scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
 
 ## Build and tests
 
@@ -52,10 +53,10 @@ The reproducible build needs `PEX_JAR` or the local PermissionsEx 1.23.4 path do
 - `docs/decisions/0001-refactor-rules.md`: scope, naming, no-comment rule and module rules.
 - `docs/decisions/0002-testing-stack.md` and `0003-mockbukkit-spike-result.md`: testing decisions.
 - `docs/baseline/`: toolchain, artifacts, compile repairs and verified baseline.
-- `docs/decisions/0004-kits-vertical-slice.md` to `0026-staffchat-vertical-slice.md`: vertical slice decisions (Kits, Profiles, Economy/SignShop, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes, Freeze and StaffChat) with real-server evidence.
+- `docs/decisions/0004-kits-vertical-slice.md` to `0027-chatcontrol-vertical-slice.md`: vertical slice decisions (Kits, Profiles, Economy/SignShop, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat and ChatControl) with real-server evidence.
 - `docs/inventory/`: commands, configuration keys, persistence formats, events and tasks.
 - `docs/systems/`: system sheets for kits, factions, claims, profiles, timers, economy and games.
-- `docs/testing/`: real-server harness, differential scenario suites (Kits, Profiles, Economy, SignShops, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat) and Oracle VPS workflow.
+- `docs/testing/`: real-server harness, differential scenario suites (Kits, Profiles, Economy, SignShops, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl) and Oracle VPS workflow.
 
 ## Refactor rules
 

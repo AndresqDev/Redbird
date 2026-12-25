@@ -25,8 +25,8 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
 | `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
 | `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
-| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js`, `freeze/scenarios.js`, `staffchat/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps, Notes, Freeze y StaffChat. |
-| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2, Freeze 2×2, StaffChat 2×2). |
+| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js`, `freeze/scenarios.js`, `staffchat/scenarios.js`, `chatcontrol/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat y ChatControl. |
+| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2, Freeze 2×2, StaffChat 2×2, ChatControl 2×2). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
 | `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `armor`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `click`, `hold`, `place`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `attack`, `block`, `setblock`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
@@ -919,6 +919,33 @@ node verification/scenarios/runner.js --suite staffchat \
   --server all --scenario all --startup-timeout-ms 20000
 
 node verification/scenarios/runner.js --suite staffchat \
+  --plugin-jar target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `chatcontrol`
+
+La suite `verification/scenarios/chatcontrol/scenarios.js` contiene 2 escenarios centrados en `ChatControlHandler`/`ChatControlService`, `/chat` y la interacción del listener con `ChatHandler`. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false`, `VANISH.VANISH_ON_JOIN_ENABLED: false`, `PVP_PROTECTION.DURATION: 0`, `DEATHBAN.ENABLED: false` y `CHAT_FORMAT.ENABLED: true`; el segundo escenario sobrescribe `CHAT_FORMAT.ENABLED: false` y usa `chatDelayMs: 0`.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `chatcontrol-commands-permissions-and-format-enabled` | Comandos, permisos, uso, delay, mute, foundore, clear y RCON con formato activo | Admin (op), Player, Staff; denegaciones sin permiso, todas las formas de usage, retardo inválido, grant a Staff, tabulación con/sin permiso, `/chat delay 0s` y `/chat delay 10 extra`, mensaje de chat que activa el cooldown con formato activo, mute y mensaje muteado, toggle foundore con mayúsculas y extra, unmute, reset de delay, grants de `lazarus.chatcontrol.clear.bypass`, `/chat clear` sin nuevas líneas, usage/mute/unmute/delay inválido por RCON. |
+| `chatcontrol-mute-delay-and-bypass-without-format` | Mute, bypass de mute, activación/reset de delay sin formato | Admin (op), Player, Staff; grant a Staff, mute con aviso al jugador sin difusión, grant/revoke de `lazarus.chatcontrol.mute.bypass` con mensaje público permitido, unmute, chat público, `/chat delay 10` con activación de cooldown en el primer mensaje, `/chat delay 0` y mensaje público posterior con el cooldown aún vivo pero ignorado por `delay == 0`. |
+
+Notas de la suite `chatcontrol`:
+
+- **Arnés y motor**: sin cambios; se usan chats normales, `rbh perm`, `tab` y RCON existentes. El escenario con formato activo conserva el formato por defecto de `ChatHandler`; el segundo desactiva el formato para observar la cancelación vanilla del mute y el cooldown sin mensajes dinámicos. La suite evita el aviso de cooldown activo (`<seconds>` decimal dependiente del reloj real), cubierto por unitarias con doble de cooldown.
+- **Resultados VPS y formato confirmado**: 4 dorados del legado generados sin diferencias entre servidores (Paper 28,8 s; Spigot 30,1 s; total 58,9 s; `cross-server-diffs: []`). Se confirmaron las formas de usage, la tabulación filtrada, `delay 0s`/`delay 10` con duración formateada, la activación de cooldown sin aviso dinámico, mute/mute bypass, la interacción con `ChatHandler` con y sin formato, toggle foundore, clear con bypass y RCON. Control del legado: 4/4 PASS (Paper 29,2 s; Spigot 29,9 s; total 59,0 s). Redbird: 4/4 PASS (Paper 29,9 s; Spigot 30,6 s; total 60,5 s).
+- **Estado de dorados**: 4 dorados versionados en `verification/scenarios/chatcontrol/golden/` (2 por servidor). Comandos:
+
+```bash
+node verification/scenarios/runner.js --suite chatcontrol --list
+
+node verification/scenarios/runner.js --suite chatcontrol \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite chatcontrol \
   --plugin-jar target/Lazarus.jar \
   --server all --scenario all --startup-timeout-ms 20000
 ```
