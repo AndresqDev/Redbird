@@ -637,6 +637,16 @@ node verification/scenarios/runner.js --suite minecartelevator \
 
 El arnés `RedbirdHarness` debe recompilarse en la VPS (`mvn -q -B -f verification/harness-plugin/pom.xml package`) antes de correr la suite; incorpora `rbh vehicle`. Dorados del legado: 4/4 GOLDEN (Paper 16,1 s, Spigot 17,0 s, total 33,1 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 33,1 s (Paper 16,3 s, Spigot 16,8 s). Redbird con el JAR del corte (`sha256 c12c9e96322168cf40c30373007733cc5724699d99eeae1fcead7747470f90b7`): 4/4 PASS en 33,3 s (Paper 16,2 s, Spigot 17,1 s). `mvn test` en la VPS: 1836/1836 (16 nuevas de MinecartElevator).
 
+## Suite `mobstack`
+
+```bash
+node verification/scenarios/runner.js --suite mobstack \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+El arnés `RedbirdHarness` debe recompilarse en la VPS (`mvn -q -B -f verification/harness-plugin/pom.xml package`) antes de correr la suite; incorpora `rbh stack`, `rbh living` y `rbh killliving` además del ajuste `LivingEntity` para 1.7. Dorados del legado: 4/4 GOLDEN (Paper 14,8 s, Spigot 14,7 s, total 29,4 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 54,6 s (Paper 39,7 s por arranque lento, Spigot 14,9 s). Redbird con el JAR del corte (`sha256 ddc400880ae250f1060a2f4abfac20569761e6dbcaf8e6183a1217612f4aff83`): 4/4 PASS en 29,8 s (Paper 14,7 s, Spigot 15,1 s). `mvn test` en la VPS: 1852/1852 (16 nuevas de MobStack).
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).
