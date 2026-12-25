@@ -58,6 +58,9 @@ import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltRandom;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltSotw;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltStatistics;
+import me.qiooip.lazarus.compat.lazarus.LegacyStattrakClock;
+import me.qiooip.lazarus.compat.lazarus.LegacyStattrakDateFormatter;
+import me.qiooip.lazarus.compat.lazarus.LegacyStattrakSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyHeadDropDrops;
 import me.qiooip.lazarus.compat.lazarus.LegacyHeadDropItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyHeadDropMessages;
@@ -268,6 +271,7 @@ import me.qiooip.lazarus.modules.stats.StatsModule;
 import me.qiooip.lazarus.modules.logout.LogoutModule;
 import me.qiooip.lazarus.modules.autosmelt.AutoSmeltModule;
 import me.qiooip.lazarus.modules.autosmelt.api.AutoSmeltApi;
+import me.qiooip.lazarus.modules.stattrak.StattrakModule;
 import me.qiooip.lazarus.modules.headdrop.HeadDropModule;
 import me.qiooip.lazarus.modules.rankrevive.RankReviveModule;
 import me.qiooip.lazarus.modules.rankrevive.api.RankReviveApi;
@@ -464,6 +468,7 @@ public class Lazarus extends JavaPlugin {
     private SignElevatorModule signElevatorModule;
     private RankReviveModule rankReviveModule;
     private HeadDropModule headDropModule;
+    private StattrakModule stattrakModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -646,6 +651,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("signelevator");
         this.core.stop("rankrevive");
         this.core.stop("headdrop");
+        this.core.stop("stattrak");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -829,6 +835,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == HeadDropModule.class) {
                 this.startHeadDropModule();
+                continue;
+            }
+            if(field.getType() == StattrakModule.class) {
+                this.startStattrakModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1185,6 +1195,18 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.autoSmeltModule = module;
         this.autoSmeltHandler = module;
+    }
+
+    private void startStattrakModule() {
+        StattrakModule module = new StattrakModule(
+            new LegacyStattrakSettings(),
+            new LegacyStattrakClock(),
+            new LegacyStattrakDateFormatter(),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.stattrakModule = module;
     }
 
     private void startHeadDropModule() {

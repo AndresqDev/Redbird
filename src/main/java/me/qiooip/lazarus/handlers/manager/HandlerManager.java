@@ -9,7 +9,6 @@ import me.qiooip.lazarus.handlers.block.CrowbarHandler;
 import me.qiooip.lazarus.handlers.block.SubclaimHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
-import me.qiooip.lazarus.handlers.death.StattrakHandler;
 import me.qiooip.lazarus.handlers.elevator.MinecartElevatorHandler;
 import me.qiooip.lazarus.handlers.kitmap.KillstreakHandler;
 import me.qiooip.lazarus.handlers.kitmap.KitmapHandler;
@@ -59,7 +58,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new RebootHandler());
         this.handlers.add(new SotwHandler());
         this.handlers.add(new SpawnTeleportHandler());
-        this.handlers.add(new StattrakHandler());
         this.handlers.add(new SubclaimHandler());
 
         if(Config.KITMAP_MODE_ENABLED) this.handlers.add(new KitmapHandler());
