@@ -4,7 +4,6 @@ import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.handlers.CustomRecipeHandler;
 import me.qiooip.lazarus.handlers.DynamicEventHandler;
-import me.qiooip.lazarus.handlers.ExpAmplifierHandler;
 import me.qiooip.lazarus.handlers.GlisteringMelonHandler;
 import me.qiooip.lazarus.handlers.MapkitHandler;
 import me.qiooip.lazarus.handlers.MobStackHandler;
@@ -69,7 +68,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new EndPortalHandler());
         this.handlers.add(new EntityLimiterHandler());
         this.handlers.add(new EotwHandler());
-        this.handlers.add(new ExpAmplifierHandler());
         this.handlers.add(new GlisteringMelonHandler());
         this.handlers.add(new GoldenAppleHandler());
         this.handlers.add(new HeadDropHandler());
