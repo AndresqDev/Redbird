@@ -92,6 +92,7 @@ class KingCommandTest {
         assertEquals(Collections.singletonList("PNOT_FOUND bogus"), this.playerMessages);
 
         this.playerMessages.clear();
+        this.allow("lazarus.killtheking.start");
         this.messages.prefix = "LIVE";
         this.execute(this.player, "start");
 

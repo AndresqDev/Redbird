@@ -50,8 +50,9 @@ class LegacyKingAdaptersTest {
             assertEquals("0.0s", formatter.formatDuration(0L));
             assertEquals("12.3s", formatter.formatDuration(12_300L));
             assertEquals("60.0s", formatter.formatDuration(59_999L));
+            assertEquals("59.0s", formatter.formatDuration(59_000L));
             assertEquals("01:00", formatter.formatDuration(60_000L));
-            assertEquals("00:59", formatter.formatDuration(59_000L));
+            assertEquals("59:59", formatter.formatDuration(3_599_000L));
             assertEquals("01:01:01", formatter.formatDuration(3_661_000L));
             assertEquals("01:00:00", formatter.formatDuration(3_600_000L));
         } finally {
