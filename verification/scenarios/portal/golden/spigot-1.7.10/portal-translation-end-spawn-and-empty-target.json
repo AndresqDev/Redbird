@@ -1,0 +1,94 @@
+{
+  "scenario": "portal-translation-end-spawn-and-empty-target",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "NETHER_PORTAL_POSITION_TRANSLATION.ENABLED": true,
+    "NETHER_PORTAL_POSITION_TRANSLATION.VALUE": 2,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "portal-nether-translated-normal",
+      "action": "rcon",
+      "command": "rbh portal Player NETHER_PORTAL 100 65 200 0 64 0",
+      "output": "portal player=Player cause=NETHER_PORTAL cancelled=false travelAgent=false to=world:50.000,65.000,100.000",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "portal-end-uses-end-spawn",
+      "action": "rcon",
+      "command": "rbh portal Player END_PORTAL 10 64 10 1 64 1",
+      "output": "portal player=Player cause=END_PORTAL cancelled=false travelAgent=false to=world:80.500,70.000,90.500",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "portal-unknown-cause-keeps-target",
+      "action": "rcon",
+      "command": "rbh portal Player PLUGIN 10 64 10 5 64 6",
+      "output": "portal player=Player cause=PLUGIN cancelled=false travelAgent=false to=world:5.000,64.000,6.000",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
