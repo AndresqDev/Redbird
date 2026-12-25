@@ -1,0 +1,136 @@
+{
+  "scenario": "minecart-elevator-no-valid-location-combat-flag-off-and-non-gate",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "MINECART_ELEVATOR.DISABLED_IN_COMBAT": false,
+    "MINECART_ELEVATOR.ENABLED": true,
+    "MINECART_ELEVATOR.OWN_CLAIM_ONLY": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "setblock-fence-gate",
+      "action": "rcon",
+      "command": "rbh setblock 194 5 -389 FENCE_GATE",
+      "output": "setblock 194 5 -389 type=FENCE_GATE",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "setblock-solid-not-gate",
+      "action": "rcon",
+      "command": "rbh setblock 195 5 -389 STONE",
+      "output": "setblock 195 5 -389 type=STONE",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "damage-to-combat-tag",
+      "action": "rcon",
+      "command": "rbh damage Player 1",
+      "output": "damage player=Player amount=1.0",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "vehicle-enter-no-valid-location",
+      "action": "rcon",
+      "command": "rbh vehicle Player enter 194 5 -389",
+      "output": "vehicle action=enter player=Player vehicle=MINECART alive=true cancelled=true where=world:193.000,4.000,-387.000",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "where-after-no-valid-location",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "where Player world:193.000,4.000,-387.000",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "vehicle-enter-non-gate-ignored",
+      "action": "rcon",
+      "command": "rbh vehicle Player enter 195 5 -389",
+      "output": "vehicle action=enter player=Player vehicle=MINECART alive=true cancelled=false where=world:193.000,4.000,-387.000",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "where-after-non-gate",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "where Player world:193.000,4.000,-387.000",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

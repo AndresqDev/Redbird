@@ -1,0 +1,168 @@
+{
+  "scenario": "minecart-elevator-enter-exit-and-combat-denial",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "MINECART_ELEVATOR.DISABLED_IN_COMBAT": true,
+    "MINECART_ELEVATOR.ENABLED": true,
+    "MINECART_ELEVATOR.OWN_CLAIM_ONLY": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "setblock-fence-gate",
+      "action": "rcon",
+      "command": "rbh setblock 194 5 -389 FENCE_GATE",
+      "output": "setblock 194 5 -389 type=FENCE_GATE",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "setblock-landing-block",
+      "action": "rcon",
+      "command": "rbh setblock 194 6 -389 STONE",
+      "output": "setblock 194 6 -389 type=STONE",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "vehicle-enter-teleports",
+      "action": "rcon",
+      "command": "rbh vehicle Player enter 194 5 -389",
+      "output": "vehicle action=enter player=Player vehicle=MINECART alive=true cancelled=true where=world:194.500,7.000,-388.500",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "where-after-enter",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "where Player world:194.500,7.000,-388.500",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "teleport-away-before-exit",
+      "action": "rcon",
+      "command": "rbh tp Player 193 4 -387",
+      "output": "teleport Player 193 4 -387",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "vehicle-exit-schedules-teleport",
+      "action": "rcon",
+      "command": "rbh vehicle Player exit 194 5 -389",
+      "output": "vehicle action=exit player=Player vehicle=MINECART alive=true cancelled=false where=world:193.500,4.000,-386.500",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "wait-exit-sync",
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "id": "where-after-exit",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "where Player world:194.500,7.000,-388.500",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "damage-to-combat-tag",
+      "action": "rcon",
+      "command": "rbh damage Player 1",
+      "output": "damage player=Player amount=1.0",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "vehicle-enter-denied-in-combat",
+      "action": "rcon",
+      "command": "rbh vehicle Player enter 194 5 -389",
+      "output": "vehicle action=enter player=Player vehicle=MINECART alive=true cancelled=true where=world:194.500,7.000,-388.500",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eElevator is §r§cdisabled §r§ewhile in combat!",
+            "plain": "Elevator is disabled while in combat!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "where-after-combat-denial",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "where Player world:194.500,7.000,-388.500",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
