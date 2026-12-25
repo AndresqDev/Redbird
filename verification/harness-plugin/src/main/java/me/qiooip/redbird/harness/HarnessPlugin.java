@@ -1245,7 +1245,9 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
                     owner = ((SkullMeta) meta).getOwner();
                 }
             }
-            lines.add("type=" + item.getType().name() + ";data=" + item.getDurability()
+            String data = item.getType() == Material.MOB_SPAWNER
+                ? "-" : String.valueOf(item.getDurability());
+            lines.add("type=" + item.getType().name() + ";data=" + data
                 + ";amount=" + item.getAmount() + ";name=" + displayName + ";owner=" + owner);
         }
         Collections.sort(lines);
