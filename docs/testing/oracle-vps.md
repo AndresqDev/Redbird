@@ -527,6 +527,16 @@ node verification/scenarios/runner.js --suite stattrak \
 
 El arnés `RedbirdHarness` debe recompilarse en la VPS (`mvn -q -B -f verification/harness-plugin/pom.xml package`) antes de correr la suite; incorpora `rbh lore`. Dorados del legado: 4/4 GOLDEN (Paper 20,8 s, Spigot 21,9 s, total 42,7 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 43,0 s (Paper 21,1 s, Spigot 21,9 s). Redbird con el JAR del corte (`sha256 1b23a7bb7ddb2e4d24d49a7b256a3f9f20227f248fd0171f10bd47d7946fdee3`): 4/4 PASS en 43,3 s (Paper 21,2 s, Spigot 22,1 s). `mvn test` en la VPS: 1617/1617 (19 nuevas de Stattrak).
 
+## Suite `crowbar`
+
+```bash
+node verification/scenarios/runner.js --suite crowbar \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+El arnés `RedbirdHarness` debe recompilarse en la VPS (`mvn -q -B -f verification/harness-plugin/pom.xml package`) antes de correr la suite; incorpora `rbh spawner`. Dorados del legado: 4/4 GOLDEN (Paper 27,4 s, Spigot 28,3 s, total 55,8 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 81,2 s (Paper 53,1 s, Spigot 28,2 s). Redbird con el JAR del corte (`sha256 ff1d8468171784ed29961b48367153723d4acd395ce162bd82ebf5a14bac8924`): 4/4 PASS en 82,2 s (Paper 27,9 s, Spigot 54,3 s). `mvn test` en la VPS: 1652/1652 (35 nuevas de Crowbar).
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).
