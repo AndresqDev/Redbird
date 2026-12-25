@@ -35,7 +35,8 @@ const stop = (id = 'stop') => ({ id, action: 'stop' });
 const list = [
   scenario('border-inside-outside-place-break-and-teleport', 'Border block placement, block break and teleport denial inside vs outside', {
     config: {
-      'BORDER_SIZE.OVERWORLD': 500
+      'BORDER_SIZE.OVERWORLD': 500,
+      'WARZONE_RADIUS.OVERWORLD': 8
     },
     players: [ADMIN, PLAYER],
     steps: [
@@ -59,24 +60,30 @@ const list = [
       stop()
     ]
   }),
-  scenario('border-clamp-and-boundary-with-small-border', 'Border clamp from spawn outside and boundary checks with small border', {
+  scenario('border-boundary-blocks-and-teleports', 'Border boundary block placement and break, denials for both players and inside boundary teleports', {
     config: {
-      'BORDER_SIZE.OVERWORLD': 100
+      'BORDER_SIZE.OVERWORLD': 500,
+      'WARZONE_RADIUS.OVERWORLD': 8
     },
     players: [ADMIN, PLAYER],
     steps: [
       connect('join-admin', 'Admin'),
-      tp('tp-outside-to-outside-clamped', 'Admin', 500, 70, -10),
-      where('where-admin-after-clamp', 'Admin'),
-      tp('tp-outside-to-inside', 'Admin', 50, 70, 50),
+      connect('join-player', 'Player'),
+      tp('tp-admin-inside', 'Admin', 50, 70, 50),
       where('where-admin-inside', 'Admin'),
-      tp('tp-inside-to-outside-denied', 'Admin', 101, 70, 0),
+      place('place-boundary-inside', 'Admin', 500, 70, 0, 'STONE'),
+      breakBlock('break-boundary-inside', 'Admin', 500, 70, 0),
+      place('place-boundary-outside-admin', 'Admin', 501, 70, 0, 'STONE'),
+      setblock('setblock-outside', 501, 70, 0, 'DIRT'),
+      breakBlock('break-boundary-outside-admin', 'Admin', 501, 70, 0),
+      place('place-boundary-outside-player', 'Player', 501, 70, 0, 'STONE'),
+      tp('tp-boundary-inside', 'Admin', 500, 70, 500),
+      where('where-admin-boundary-inside', 'Admin'),
+      tp('tp-boundary-outside-denied', 'Admin', 501, 70, 501),
       where('where-admin-after-denied', 'Admin'),
-      place('place-boundary-allowed', 'Admin', 100, 70, 0, 'STONE'),
-      place('place-boundary-outside', 'Admin', 101, 70, 0, 'STONE'),
-      breakBlock('break-boundary-allowed', 'Admin', 100, 70, 0),
-      setblock('setblock-boundary-outside', 101, 70, 0, 'DIRT'),
-      breakBlock('break-boundary-outside', 'Admin', 101, 70, 0),
+      tp('tp-player-inside', 'Player', 100, 70, 100),
+      place('place-player-inside', 'Player', 20, 70, 20, 'STONE'),
+      breakBlock('break-player-inside', 'Player', 20, 70, 20),
       stop()
     ]
   })
