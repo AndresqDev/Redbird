@@ -1,0 +1,1398 @@
+{
+  "scenario": "koth-commands-permissions",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §3§lKoTH Help",
+            "plain": " KoTH Help"
+          },
+          {
+            "formatted": "  §b/koth list §r§f- §r§7List all koths",
+            "plain": "  /koth list - List all koths"
+          },
+          {
+            "formatted": "  §b/koth loot <koth> §r§f- §r§7View koth loot",
+            "plain": "  /koth loot <koth> - View koth loot"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §3§lKoTH Help",
+            "plain": " KoTH Help"
+          },
+          {
+            "formatted": "  §b/koth create <koth> §r§f- §r§7Create koth",
+            "plain": "  /koth create <koth> - Create koth"
+          },
+          {
+            "formatted": "  §b/koth remove <koth> §r§f- §r§7Delete koth",
+            "plain": "  /koth remove <koth> - Delete koth"
+          },
+          {
+            "formatted": "  §b/koth area <koth> §r§f- §r§7Define koth faction claim",
+            "plain": "  /koth area <koth> - Define koth faction claim"
+          },
+          {
+            "formatted": "  §b/koth start <koth> §r§f- §r§7Start koth",
+            "plain": "  /koth start <koth> - Start koth"
+          },
+          {
+            "formatted": "  §b/koth stop <koth> §r§f- §r§7Stop koth",
+            "plain": "  /koth stop <koth> - Stop koth"
+          },
+          {
+            "formatted": "  §b/koth end <koth> §r§f- §r§7End koth",
+            "plain": "  /koth end <koth> - End koth"
+          },
+          {
+            "formatted": "  §b/koth tp <koth> §r§f- §r§7Teleport to koth",
+            "plain": "  /koth tp <koth> - Teleport to koth"
+          },
+          {
+            "formatted": "  §b/koth stopall §r§f- §r§7Stop all koths",
+            "plain": "  /koth stopall - Stop all koths"
+          },
+          {
+            "formatted": "  §b/koth list §r§f- §r§7List all koths",
+            "plain": "  /koth list - List all koths"
+          },
+          {
+            "formatted": "  §b/koth loot <koth> §r§f- §r§7View koth loot",
+            "plain": "  /koth loot <koth> - View koth loot"
+          },
+          {
+            "formatted": "  §b/koth settime <koth> <time§r§3> §r§f- §r§7Set running koth cap time",
+            "plain": "  /koth settime <koth> <time> - Set running koth cap time"
+          },
+          {
+            "formatted": "  §b/koth startingtime <koth> <time§r§3> §r§f- §r§7Set starting cap time",
+            "plain": "  /koth startingtime <koth> <time> - Set starting cap time"
+          },
+          {
+            "formatted": "  §b/koth factionpoints <koth> <points§r§3> §r§f- §r§7Set koth faction points",
+            "plain": "  /koth factionpoints <koth> <points> - Set koth faction points"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-unknown-subcommand",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth bogus",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§eCommand §r§cbogus §r§ecould not be found!",
+            "plain": "[KoTH] Command bogus could not be found!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-area-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth area",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[KoTH] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-create-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth create",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[KoTH] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-new-alias-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth new",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[KoTH] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-delete-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth delete",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[KoTH] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-remove-alias-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth remove",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[KoTH] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-end-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth end",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[KoTH] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-factionpoints-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth factionpoints",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[KoTH] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-setpoints-alias-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth setpoints",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[KoTH] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-settime-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth settime",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[KoTH] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-start-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth start",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[KoTH] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-startingtime-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth startingtime",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[KoTH] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-stopall-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth stopall",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[KoTH] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-stop-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth stop",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[KoTH] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-teleport-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth teleport",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[KoTH] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-tp-alias-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth tp",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[KoTH] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-list-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bThere are no §r§3koths §r§bdefined yet!",
+            "plain": "[KoTH] There are no koths defined yet!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-loot-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth loot",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bUsage: §r§3/§r§bkoth loot §r§3<§r§bkoth§r§3>",
+            "plain": "[KoTH] Usage: /koth loot <koth>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-loot-ghost",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth loot Ghost",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Ghost §r§bdoesn't exists!",
+            "plain": "[KoTH] Koth Ghost doesn't exists!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-list-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bThere are no §r§3koths §r§bdefined yet!",
+            "plain": "[KoTH] There are no koths defined yet!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-area-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth area Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Ghost §r§bdoesn't exists!",
+            "plain": "[KoTH] Koth Ghost doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-create-ghost-first",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth create Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bPlease first make a §r§6capzone §r§bselection.",
+            "plain": "[KoTH] Please first make a capzone selection."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-create-ghost-second",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth create Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bYou first have to set §r§6both positions§r§b.",
+            "plain": "[KoTH] You first have to set both positions."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-delete-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth delete Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Ghost §r§bdoesn't exists!",
+            "plain": "[KoTH] Koth Ghost doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-remove-alias-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth remove Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Ghost §r§bdoesn't exists!",
+            "plain": "[KoTH] Koth Ghost doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-end-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth end Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Ghost §r§bdoesn't exists!",
+            "plain": "[KoTH] Koth Ghost doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-factionpoints-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth factionpoints Ghost 5",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Ghost §r§bdoesn't exists!",
+            "plain": "[KoTH] Koth Ghost doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-setpoints-alias-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth setpoints Ghost abc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Ghost §r§bdoesn't exists!",
+            "plain": "[KoTH] Koth Ghost doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-settime-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth settime Ghost 10",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Ghost §r§bdoesn't exists!",
+            "plain": "[KoTH] Koth Ghost doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-start-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth start Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Ghost §r§bdoesn't exists!",
+            "plain": "[KoTH] Koth Ghost doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-startingtime-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth startingtime Ghost 10",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Ghost §r§bdoesn't exists!",
+            "plain": "[KoTH] Koth Ghost doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-stopall-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth stopall",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bThere are no running §r§6koths§r§b!",
+            "plain": "[KoTH] There are no running koths!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-stop-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth stop Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Ghost §r§bdoesn't exists!",
+            "plain": "[KoTH] Koth Ghost doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-teleport-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth teleport Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Ghost §r§bdoesn't exists!",
+            "plain": "[KoTH] Koth Ghost doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-tp-alias-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth tp Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Ghost §r§bdoesn't exists!",
+            "plain": "[KoTH] Koth Ghost doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-loot-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth loot Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Ghost §r§bdoesn't exists!",
+            "plain": "[KoTH] Koth Ghost doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "tab-player-unprivileged",
+      "action": "tab",
+      "player": "Player",
+      "text": "/koth ",
+      "matches": [
+        "list",
+        "loot"
+      ]
+    },
+    {
+      "id": "tab-admin-all",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/koth ",
+      "matches": [
+        "area",
+        "create",
+        "delete",
+        "end",
+        "factionpoints",
+        "list",
+        "loot",
+        "settime",
+        "start",
+        "startingtime",
+        "stopall",
+        "stop",
+        "teleport"
+      ]
+    },
+    {
+      "id": "tab-admin-prefix-s",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/koth s",
+      "matches": [
+        "settime",
+        "start",
+        "startingtime",
+        "stopall",
+        "stop"
+      ]
+    },
+    {
+      "id": "tab-admin-prefix-c",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/koth c",
+      "matches": [
+        "create"
+      ]
+    },
+    {
+      "id": "tab-admin-prefix-l",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/koth l",
+      "matches": [
+        "list",
+        "loot"
+      ]
+    },
+    {
+      "id": "tab-admin-prefix-t",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/koth t",
+      "matches": [
+        "teleport"
+      ]
+    },
+    {
+      "id": "console-usage",
+      "action": "rcon",
+      "command": "koth",
+      "output": "§7§m                                                                                \n §3§lKoTH Help\n  §b/koth create <koth> §f- §7Create koth\n  §b/koth remove <koth> §f- §7Delete koth\n  §b/koth area <koth> §f- §7Define koth faction claim\n  §b/koth start <koth> §f- §7Start koth\n  §b/koth stop <koth> §f- §7Stop koth\n  §b/koth end <koth> §f- §7End koth\n  §b/koth tp <koth> §f- §7Teleport to koth\n  §b/koth stopall §f- §7Stop all koths\n  §b/koth list §f- §7List all koths\n  §b/koth loot <koth> §f- §7View koth loot\n  §b/koth settime <koth> <§btime§3> §f- §7Set running koth cap time\n  §b/koth startingtime <koth> <§btime§3> §f- §7Set starting cap time\n  §b/koth factionpoints <koth> <§bpoints§3> §f- §7Set koth faction points\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-unknown-subcommand",
+      "action": "rcon",
+      "command": "koth bogus",
+      "output": "§8[§3§lKoTH§8] §eCommand §cbogus §ecould not be found!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-area-usage",
+      "action": "rcon",
+      "command": "koth area",
+      "output": "§8[§3§lKoTH§8] §bUsage: §3/§bkoth area §3<§bkoth§3>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-create-usage",
+      "action": "rcon",
+      "command": "koth create",
+      "output": "§8[§3§lKoTH§8] §bUsage: §3/§bkoth create §3<§bkoth§3> [§bcaptime§3]",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-delete-usage",
+      "action": "rcon",
+      "command": "koth delete",
+      "output": "§8[§3§lKoTH§8] §bUsage: §3/§bkoth remove §3<§bkoth§3>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-loot-usage",
+      "action": "rcon",
+      "command": "koth loot",
+      "output": "§8[§3§lKoTH§8] §bUsage: §3/§bkoth loot §3<§bkoth§3>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-start-usage",
+      "action": "rcon",
+      "command": "koth start",
+      "output": "§8[§3§lKoTH§8] §bUsage: §3/§bkoth start §3<§bkoth§3>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-teleport-usage",
+      "action": "rcon",
+      "command": "koth tp",
+      "output": "§8[§3§lKoTH§8] §bUsage: §3/§bkoth tp §3<§bkoth§3>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-stopall-empty",
+      "action": "rcon",
+      "command": "koth stopall",
+      "output": "§8[§3§lKoTH§8] §bThere are no running §6koths§b!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-list-empty",
+      "action": "rcon",
+      "command": "koth list",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-player-area",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.koth.area",
+      "output": "grant lazarus.koth.area for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-area-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth area",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bUsage: §r§3/§r§bkoth area §r§3<§r§bkoth§r§3>",
+            "plain": "[KoTH] Usage: /koth area <koth>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-create",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.koth.create",
+      "output": "grant lazarus.koth.create for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-create-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth create",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bUsage: §r§3/§r§bkoth create §r§3<§r§bkoth§r§3> [§r§bcaptime§r§3]",
+            "plain": "[KoTH] Usage: /koth create <koth> [captime]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-delete",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.koth.delete",
+      "output": "grant lazarus.koth.delete for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-delete-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth delete",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bUsage: §r§3/§r§bkoth remove §r§3<§r§bkoth§r§3>",
+            "plain": "[KoTH] Usage: /koth remove <koth>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-end",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.koth.end",
+      "output": "grant lazarus.koth.end for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-end-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth end",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bUsage: §r§3/§r§bkoth end §r§3<§r§bkoth§r§3>",
+            "plain": "[KoTH] Usage: /koth end <koth>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-points",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.koth.factionpoints",
+      "output": "grant lazarus.koth.factionpoints for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-points-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth factionpoints",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bUsage: §r§3/§r§bkoth factionpoints §r§3<§r§bkoth§r§3> <§r§bpoints§r§3>",
+            "plain": "[KoTH] Usage: /koth factionpoints <koth> <points>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-settime",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.koth.settime",
+      "output": "grant lazarus.koth.settime for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-settime-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth settime",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bUsage: §r§3/§r§bkoth settime §r§3<§r§bkoth§r§3> <§r§btime§r§3>",
+            "plain": "[KoTH] Usage: /koth settime <koth> <time>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-start",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.koth.start",
+      "output": "grant lazarus.koth.start for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-start-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth start",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bUsage: §r§3/§r§bkoth start §r§3<§r§bkoth§r§3>",
+            "plain": "[KoTH] Usage: /koth start <koth>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-startingtime",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.koth.startingtime",
+      "output": "grant lazarus.koth.startingtime for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-startingtime-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth startingtime",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bUsage: §r§3/§r§bkoth startingtime §r§3<§r§bkoth§r§3> <§r§btime§r§3>",
+            "plain": "[KoTH] Usage: /koth startingtime <koth> <time>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-stopall",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.koth.stopall",
+      "output": "grant lazarus.koth.stopall for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-stopall-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth stopall",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bThere are no running §r§6koths§r§b!",
+            "plain": "[KoTH] There are no running koths!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-stop",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.koth.stop",
+      "output": "grant lazarus.koth.stop for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-stop-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth stop",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bUsage: §r§3/§r§bkoth stop §r§3<§r§bkoth§r§3>",
+            "plain": "[KoTH] Usage: /koth stop <koth>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-teleport",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.koth.teleport",
+      "output": "grant lazarus.koth.teleport for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-teleport-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth teleport",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bUsage: §r§3/§r§bkoth tp §r§3<§r§bkoth§r§3>",
+            "plain": "[KoTH] Usage: /koth tp <koth>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-admin",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.koth.admin",
+      "output": "grant lazarus.koth.admin for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-usage-admin",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §3§lKoTH Help",
+            "plain": " KoTH Help"
+          },
+          {
+            "formatted": "  §b/koth create <koth> §r§f- §r§7Create koth",
+            "plain": "  /koth create <koth> - Create koth"
+          },
+          {
+            "formatted": "  §b/koth remove <koth> §r§f- §r§7Delete koth",
+            "plain": "  /koth remove <koth> - Delete koth"
+          },
+          {
+            "formatted": "  §b/koth area <koth> §r§f- §r§7Define koth faction claim",
+            "plain": "  /koth area <koth> - Define koth faction claim"
+          },
+          {
+            "formatted": "  §b/koth start <koth> §r§f- §r§7Start koth",
+            "plain": "  /koth start <koth> - Start koth"
+          },
+          {
+            "formatted": "  §b/koth stop <koth> §r§f- §r§7Stop koth",
+            "plain": "  /koth stop <koth> - Stop koth"
+          },
+          {
+            "formatted": "  §b/koth end <koth> §r§f- §r§7End koth",
+            "plain": "  /koth end <koth> - End koth"
+          },
+          {
+            "formatted": "  §b/koth tp <koth> §r§f- §r§7Teleport to koth",
+            "plain": "  /koth tp <koth> - Teleport to koth"
+          },
+          {
+            "formatted": "  §b/koth stopall §r§f- §r§7Stop all koths",
+            "plain": "  /koth stopall - Stop all koths"
+          },
+          {
+            "formatted": "  §b/koth list §r§f- §r§7List all koths",
+            "plain": "  /koth list - List all koths"
+          },
+          {
+            "formatted": "  §b/koth loot <koth> §r§f- §r§7View koth loot",
+            "plain": "  /koth loot <koth> - View koth loot"
+          },
+          {
+            "formatted": "  §b/koth settime <koth> <time§r§3> §r§f- §r§7Set running koth cap time",
+            "plain": "  /koth settime <koth> <time> - Set running koth cap time"
+          },
+          {
+            "formatted": "  §b/koth startingtime <koth> <time§r§3> §r§f- §r§7Set starting cap time",
+            "plain": "  /koth startingtime <koth> <time> - Set starting cap time"
+          },
+          {
+            "formatted": "  §b/koth factionpoints <koth> <points§r§3> §r§f- §r§7Set koth faction points",
+            "plain": "  /koth factionpoints <koth> <points> - Set koth faction points"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-player-granted",
+      "action": "tab",
+      "player": "Player",
+      "text": "/koth s",
+      "matches": [
+        "settime",
+        "start",
+        "startingtime",
+        "stopall",
+        "stop"
+      ]
+    },
+    {
+      "id": "koths-file-before-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/games/koths.json",
+      "kind": "koth",
+      "exists": true,
+      "empty": true,
+      "entries": [],
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "koths-file-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/games/koths.json",
+      "kind": "koth",
+      "exists": true,
+      "empty": false,
+      "entries": [],
+      "messages": {}
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "koths-file-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/games/koths.json",
+      "kind": "koth",
+      "exists": true,
+      "empty": false,
+      "entries": [],
+      "messages": {}
+    },
+    {
+      "id": "rejoin-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-list-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bThere are no §r§3koths §r§bdefined yet!",
+            "plain": "[KoTH] There are no koths defined yet!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

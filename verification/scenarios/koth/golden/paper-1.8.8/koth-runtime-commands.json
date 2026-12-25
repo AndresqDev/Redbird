@@ -1,0 +1,1394 @@
+{
+  "scenario": "koth-runtime-commands",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "FACTION_TOP.KOTH_CAP": 25,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "KOTH.CAPPING_MESSAGE_INTERVAL": 0,
+    "KOTH.NOBODY_CAPPING_MESSAGE_INTERVAL": 0,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "koths-initial",
+      "action": "state",
+      "path": "plugins/Lazarus/games/koths.json",
+      "kind": "koth",
+      "exists": true,
+      "empty": false,
+      "entries": [
+        {
+          "name": "Alpha",
+          "factionId": "00000000-0000-0000-0000-000000000021",
+          "captime": 120,
+          "factionPoints": 20,
+          "cuboid": {
+            "worldName": "world",
+            "minX": 1100,
+            "maxX": 1102,
+            "minY": 4,
+            "maxY": 6,
+            "minZ": 1100,
+            "maxZ": 1102
+          }
+        },
+        {
+          "name": "Beta",
+          "factionId": "00000000-0000-0000-0000-000000000022",
+          "captime": 300,
+          "factionPoints": 0,
+          "cuboid": {
+            "worldName": "world",
+            "minX": 1110,
+            "maxX": 1112,
+            "minY": 4,
+            "maxY": 6,
+            "minZ": 1110,
+            "maxZ": 1112
+          }
+        }
+      ],
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-list-initial",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §3§lKoth List",
+            "plain": " Koth List"
+          },
+          {
+            "formatted": " §e- §r§6Alpha §r§7(World, 1101, 1101) (Captime: §r§a2m§r§7) (Points: §r§a20§r§7)",
+            "plain": " - Alpha (World, 1101, 1101) (Captime: 2m) (Points: 20)"
+          },
+          {
+            "formatted": " §e- §r§bBeta §r§7(World, 1111, 1111) (Captime: §r§a5m§r§7) (Points: §r§a25§r§7)",
+            "plain": " - Beta (World, 1111, 1111) (Captime: 5m) (Points: 25)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-list-initial",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §3§lKoth List",
+            "plain": " Koth List"
+          },
+          {
+            "formatted": " §e- §r§6Alpha §r§7(World, 1101, 1101) (Captime: §r§a2m§r§7) (Points: §r§a20§r§7)",
+            "plain": " - Alpha (World, 1101, 1101) (Captime: 2m) (Points: 20)"
+          },
+          {
+            "formatted": " §e- §r§bBeta §r§7(World, 1111, 1111) (Captime: §r§a5m§r§7) (Points: §r§a25§r§7)",
+            "plain": " - Beta (World, 1111, 1111) (Captime: 5m) (Points: 25)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-create-existing-lowercase",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth create alpha",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Alpha §r§bis already exists!",
+            "plain": "[KoTH] Koth Alpha is already exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-create-existing-new-alias",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth new Beta",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Beta §r§bis already exists!",
+            "plain": "[KoTH] Koth Beta is already exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-area-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth area Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Ghost §r§bdoesn't exists!",
+            "plain": "[KoTH] Koth Ghost doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-delete-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth delete Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Ghost §r§bdoesn't exists!",
+            "plain": "[KoTH] Koth Ghost doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-end-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth end Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Ghost §r§bdoesn't exists!",
+            "plain": "[KoTH] Koth Ghost doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-settime-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth settime Ghost 10",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Ghost §r§bdoesn't exists!",
+            "plain": "[KoTH] Koth Ghost doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-settime-not-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth settime Alpha 10",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Alpha §r§bis not running!",
+            "plain": "[KoTH] Koth Alpha is not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-end-not-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth end Alpha",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Alpha §r§bis not running!",
+            "plain": "[KoTH] Koth Alpha is not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-stop-not-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth stop Alpha",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Alpha §r§bis not running!",
+            "plain": "[KoTH] Koth Alpha is not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-startingtime-alpha",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth startingtime Alpha 45",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§6Alpha's §r§bstarting cap time has been changed to §r§c00:45§r§b.",
+            "plain": "[KoTH] Alpha's starting cap time has been changed to 00:45."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-startingtime-invalid",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth startingtime Alpha bad",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlease use a valid §r§ctime duration§r§e.",
+            "plain": "Please use a valid time duration."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-list-after-startingtime",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §3§lKoth List",
+            "plain": " Koth List"
+          },
+          {
+            "formatted": " §e- §r§6Alpha §r§7(World, 1101, 1101) (Captime: §r§a45s§r§7) (Points: §r§a20§r§7)",
+            "plain": " - Alpha (World, 1101, 1101) (Captime: 45s) (Points: 20)"
+          },
+          {
+            "formatted": " §e- §r§bBeta §r§7(World, 1111, 1111) (Captime: §r§a5m§r§7) (Points: §r§a25§r§7)",
+            "plain": " - Beta (World, 1111, 1111) (Captime: 5m) (Points: 25)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-points-alpha",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth factionpoints Alpha 30",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§6Alpha's §r§bfaction points reward has been changed to §r§c30§r§b.",
+            "plain": "[KoTH] Alpha's faction points reward has been changed to 30."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§6Alpha's §r§bfaction points reward has been changed to §r§c30§r§b.",
+            "plain": "[KoTH] Alpha's faction points reward has been changed to 30."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-points-invalid",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth factionpoints Alpha abc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "[KoTH] Please use a valid integer value."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-points-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth setpoints Ghost 5",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Ghost §r§bdoesn't exists!",
+            "plain": "[KoTH] Koth Ghost doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-list-after-points",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §3§lKoth List",
+            "plain": " Koth List"
+          },
+          {
+            "formatted": " §e- §r§6Alpha §r§7(World, 1101, 1101) (Captime: §r§a45s§r§7) (Points: §r§a30§r§7)",
+            "plain": " - Alpha (World, 1101, 1101) (Captime: 45s) (Points: 30)"
+          },
+          {
+            "formatted": " §e- §r§bBeta §r§7(World, 1111, 1111) (Captime: §r§a5m§r§7) (Points: §r§a25§r§7)",
+            "plain": " - Beta (World, 1111, 1111) (Captime: 5m) (Points: 25)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-teleport-alpha",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth tp Alpha",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "where-admin-after-teleport",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:1101.500,5.500,1101.500",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "teleport-admin-outside",
+      "action": "rcon",
+      "command": "rbh tp Admin 1090 4 1090",
+      "output": "teleport Admin 1090 4 1090",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-loot-alpha",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth loot Alpha",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "openinv-admin-alpha-loot",
+      "action": "rcon",
+      "command": "rbh openinv Admin",
+      "output": "openinv player=Admin name=§3§lAlpha's §4§lloot size=9",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-loot-alpha",
+      "action": "chat",
+      "player": "Player",
+      "command": "/koth loot Alpha",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "openinv-player-alpha-loot",
+      "action": "rcon",
+      "command": "rbh openinv Player",
+      "output": "openinv player=Player name=§3§lAlpha's §4§lloot size=9",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-start-alpha",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth start Alpha",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          },
+          {
+            "formatted": "§8█§r§7███████§r§8█",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7███§r§4█§r§7██",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7██§r§4█§r§7███   §r§6Alpha §r§7(00:45)",
+            "plain": "█████████   Alpha (00:45)"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7█§r§4█§r§7████   has been started",
+            "plain": "█████████   has been started"
+          },
+          {
+            "formatted": "§7██§r§4██§r§7█████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7█§r§4█§r§7████   §r§eLocation:",
+            "plain": "█████████   Location:"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7██§r§4█§r§7███   * World 1101, 1101",
+            "plain": "█████████   * World 1101, 1101"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7███§r§4█§r§7██",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§8█§r§7███████§r§8█",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          },
+          {
+            "formatted": "§8█§r§7███████§r§8█",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7███§r§4█§r§7██",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7██§r§4█§r§7███   §r§6Alpha §r§7(00:45)",
+            "plain": "█████████   Alpha (00:45)"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7█§r§4█§r§7████   has been started",
+            "plain": "█████████   has been started"
+          },
+          {
+            "formatted": "§7██§r§4██§r§7█████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7█§r§4█§r§7████   §r§eLocation:",
+            "plain": "█████████   Location:"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7██§r§4█§r§7███   * World 1101, 1101",
+            "plain": "█████████   * World 1101, 1101"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7███§r§4█§r§7██",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§8█§r§7███████§r§8█",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-start-alpha-already-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth start Alpha",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Alpha §r§bis already running!",
+            "plain": "[KoTH] Koth Alpha is already running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-start-beta",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth start Beta",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          },
+          {
+            "formatted": "§8█§r§7███████§r§8█",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7███§r§4█§r§7██",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7██§r§4█§r§7███   §r§bBeta §r§7(05:00)",
+            "plain": "█████████   Beta (05:00)"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7█§r§4█§r§7████   has been started",
+            "plain": "█████████   has been started"
+          },
+          {
+            "formatted": "§7██§r§4██§r§7█████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7█§r§4█§r§7████   §r§eLocation:",
+            "plain": "█████████   Location:"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7██§r§4█§r§7███   * World 1111, 1111",
+            "plain": "█████████   * World 1111, 1111"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7███§r§4█§r§7██",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§8█§r§7███████§r§8█",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          },
+          {
+            "formatted": "§8█§r§7███████§r§8█",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7███§r§4█§r§7██",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7██§r§4█§r§7███   §r§bBeta §r§7(05:00)",
+            "plain": "█████████   Beta (05:00)"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7█§r§4█§r§7████   has been started",
+            "plain": "█████████   has been started"
+          },
+          {
+            "formatted": "§7██§r§4██§r§7█████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7█§r§4█§r§7████   §r§eLocation:",
+            "plain": "█████████   Location:"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7██§r§4█§r§7███   * World 1111, 1111",
+            "plain": "█████████   * World 1111, 1111"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7███§r§4█§r§7██",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§8█§r§7███████§r§8█",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-start-alpha-max-reached",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth start Alpha",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bThere is already §r§cmaximum §r§bamount of §r§6KoTH's §r§brunning!",
+            "plain": "[KoTH] There is already maximum amount of KoTH's running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-settime-alpha-30",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth settime Alpha 30",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§6Alpha's §r§bcap time has been changed to §r§c00:30§r§b.",
+            "plain": "[KoTH] Alpha's cap time has been changed to 00:30."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§6Alpha's §r§bcap time has been changed to §r§c00:30§r§b.",
+            "plain": "[KoTH] Alpha's cap time has been changed to 00:30."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-settime-alpha-invalid",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth settime Alpha bad",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlease use a valid §r§ctime duration§r§e.",
+            "plain": "Please use a valid time duration."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-stop-beta",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth stop Beta",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Beta §r§bhas been stopped by §r§cAdmin§r§b!",
+            "plain": "[KoTH] Koth Beta has been stopped by Admin!"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Beta §r§bhas been stopped by §r§cAdmin§r§b!",
+            "plain": "[KoTH] Koth Beta has been stopped by Admin!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-stopall",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth stopall",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bAll §r§6koths §r§bhave been stopped by §r§cAdmin§r§b!",
+            "plain": "[KoTH] All koths have been stopped by Admin!"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bAll §r§6koths §r§bhave been stopped by §r§cAdmin§r§b!",
+            "plain": "[KoTH] All koths have been stopped by Admin!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-stopall-again",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth stopall",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bThere are no running §r§6koths§r§b!",
+            "plain": "[KoTH] There are no running koths!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-stop-alpha-not-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth stop Alpha",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Alpha §r§bis not running!",
+            "plain": "[KoTH] Koth Alpha is not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-start-alpha-again",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth start Alpha",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          },
+          {
+            "formatted": "§8█§r§7███████§r§8█",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7███§r§4█§r§7██",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7██§r§4█§r§7███   §r§6Alpha §r§7(00:45)",
+            "plain": "█████████   Alpha (00:45)"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7█§r§4█§r§7████   has been started",
+            "plain": "█████████   has been started"
+          },
+          {
+            "formatted": "§7██§r§4██§r§7█████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7█§r§4█§r§7████   §r§eLocation:",
+            "plain": "█████████   Location:"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7██§r§4█§r§7███   * World 1101, 1101",
+            "plain": "█████████   * World 1101, 1101"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7███§r§4█§r§7██",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§8█§r§7███████§r§8█",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          },
+          {
+            "formatted": "§8█§r§7███████§r§8█",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7███§r§4█§r§7██",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7██§r§4█§r§7███   §r§6Alpha §r§7(00:45)",
+            "plain": "█████████   Alpha (00:45)"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7█§r§4█§r§7████   has been started",
+            "plain": "█████████   has been started"
+          },
+          {
+            "formatted": "§7██§r§4██§r§7█████",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7█§r§4█§r§7████   §r§eLocation:",
+            "plain": "█████████   Location:"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7██§r§4█§r§7███   * World 1101, 1101",
+            "plain": "█████████   * World 1101, 1101"
+          },
+          {
+            "formatted": "§7██§r§4█§r§7███§r§4█§r§7██",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§8█§r§7███████§r§8█",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-stop-alpha-again",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth stop Alpha",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Alpha §r§bhas been stopped by §r§cAdmin§r§b!",
+            "plain": "[KoTH] Koth Alpha has been stopped by Admin!"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Alpha §r§bhas been stopped by §r§cAdmin§r§b!",
+            "plain": "[KoTH] Koth Alpha has been stopped by Admin!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-delete-beta",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth delete Beta",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Beta §r§bhas been removed.",
+            "plain": "[KoTH] Koth Beta has been removed."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "loot-after-delete-beta",
+      "action": "state",
+      "path": "plugins/Lazarus/games/loot.json",
+      "kind": "loot",
+      "exists": true,
+      "empty": false,
+      "entries": [
+        {
+          "name": "Alpha",
+          "amount": -1,
+          "itemsBase64Length": 29
+        },
+        {
+          "name": "Conquest",
+          "amount": -1,
+          "itemsBase64Length": 584
+        },
+        {
+          "name": "DTC",
+          "amount": -1,
+          "itemsBase64Length": 584
+        },
+        {
+          "name": "EnderDragon",
+          "amount": -1,
+          "itemsBase64Length": 584
+        }
+      ],
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-list-after-delete",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §3§lKoth List",
+            "plain": " Koth List"
+          },
+          {
+            "formatted": " §e- §r§6Alpha §r§7(World, 1101, 1101) (Captime: §r§a45s§r§7) (Points: §r§a30§r§7)",
+            "plain": " - Alpha (World, 1101, 1101) (Captime: 45s) (Points: 30)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "koths-file-before-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/games/koths.json",
+      "kind": "koth",
+      "exists": true,
+      "empty": false,
+      "entries": [
+        {
+          "name": "Alpha",
+          "factionId": "00000000-0000-0000-0000-000000000021",
+          "captime": 120,
+          "factionPoints": 20,
+          "cuboid": {
+            "worldName": "world",
+            "minX": 1100,
+            "maxX": 1102,
+            "minY": 4,
+            "maxY": 6,
+            "minZ": 1100,
+            "maxZ": 1102
+          }
+        },
+        {
+          "name": "Beta",
+          "factionId": "00000000-0000-0000-0000-000000000022",
+          "captime": 300,
+          "factionPoints": 0,
+          "cuboid": {
+            "worldName": "world",
+            "minX": 1110,
+            "maxX": 1112,
+            "minY": 4,
+            "maxY": 6,
+            "minZ": 1110,
+            "maxZ": 1112
+          }
+        }
+      ],
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "koths-file-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/games/koths.json",
+      "kind": "koth",
+      "exists": true,
+      "empty": false,
+      "entries": [
+        {
+          "name": "Alpha",
+          "factionId": "00000000-0000-0000-0000-000000000021",
+          "captime": 45,
+          "factionPoints": 30,
+          "cuboid": {
+            "worldName": "world",
+            "minX": 1100,
+            "maxX": 1102,
+            "minY": 4,
+            "maxY": 6,
+            "minZ": 1100,
+            "maxZ": 1102
+          }
+        }
+      ],
+      "messages": {}
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "koths-file-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/games/koths.json",
+      "kind": "koth",
+      "exists": true,
+      "empty": false,
+      "entries": [
+        {
+          "name": "Alpha",
+          "factionId": "00000000-0000-0000-0000-000000000021",
+          "captime": 45,
+          "factionPoints": 30,
+          "cuboid": {
+            "worldName": "world",
+            "minX": 1100,
+            "maxX": 1102,
+            "minY": 4,
+            "maxY": 6,
+            "minZ": 1100,
+            "maxZ": 1102
+          }
+        }
+      ],
+      "messages": {}
+    },
+    {
+      "id": "rejoin-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-list-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §3§lKoth List",
+            "plain": " Koth List"
+          },
+          {
+            "formatted": " §e- §r§6Alpha §r§7(World, 1101, 1101) (Captime: §r§a45s§r§7) (Points: §r§a30§r§7)",
+            "plain": " - Alpha (World, 1101, 1101) (Captime: 45s) (Points: 30)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-delete-alpha",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth delete Alpha",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bKoth §r§6Alpha §r§bhas been removed.",
+            "plain": "[KoTH] Koth Alpha has been removed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-list-after-delete-alpha",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bThere are no §r§3koths §r§bdefined yet!",
+            "plain": "[KoTH] There are no koths defined yet!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "koths-file-after-final-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/games/koths.json",
+      "kind": "koth",
+      "exists": true,
+      "empty": false,
+      "entries": [],
+      "messages": {}
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "koths-file-after-final-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/games/koths.json",
+      "kind": "koth",
+      "exists": true,
+      "empty": false,
+      "entries": [],
+      "messages": {}
+    },
+    {
+      "id": "final-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-list-final-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/koth list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lKoTH§r§8] §r§bThere are no §r§3koths §r§bdefined yet!",
+            "plain": "[KoTH] There are no koths defined yet!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
