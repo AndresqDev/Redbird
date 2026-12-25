@@ -1115,7 +1115,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         clearLoginInvulnerability(player);
         player.setNoDamageTicks(0);
-        player.damage(amount);
+        player.damage(amount, player);
         sender.sendMessage("damage player=" + player.getName() + " amount=" + amount);
     }
 
