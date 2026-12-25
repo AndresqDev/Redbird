@@ -1850,10 +1850,9 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             sender.sendMessage("killliving type=" + type.name() + " found=false");
             return;
         }
-        int id = target.getEntityId();
         target.damage(1000.0D);
-        sender.sendMessage("killliving type=" + type.name() + " found=true id=" + id
-            + " dead=" + target.isDead());
+        sender.sendMessage("killliving type=" + type.name() + " found=true dead="
+            + target.isDead());
     }
 
     private void handleVehicle(CommandSender sender, String[] args) {
