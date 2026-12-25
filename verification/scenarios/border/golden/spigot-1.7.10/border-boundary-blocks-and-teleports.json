@@ -1,0 +1,278 @@
+{
+  "scenario": "border-boundary-blocks-and-teleports",
+  "server": "spigot-1.7.10",
+  "config": {
+    "BORDER_SIZE.OVERWORLD": 500,
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false,
+    "WARZONE_RADIUS.OVERWORLD": 8
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "tp-admin-inside",
+      "action": "rcon",
+      "command": "rbh tp Admin 50 70 50",
+      "output": "teleport Admin 50 70 50",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "where-admin-inside",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:50.500,70.000,50.500",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "place-boundary-inside",
+      "action": "rcon",
+      "command": "rbh place Admin 500 70 0 STONE",
+      "output": "place player=Admin 500 70 0 material=STONE cancelled=false after=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-boundary-inside",
+      "action": "rcon",
+      "command": "rbh break Admin 500 70 0",
+      "output": "break Admin 500 70 0 block=STONE cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "place-boundary-outside-admin",
+      "action": "rcon",
+      "command": "rbh place Admin 501 70 0 STONE",
+      "output": "place player=Admin 501 70 0 material=STONE cancelled=true after=AIR",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou cannot §r§cplace blocks §r§epast the border.",
+            "plain": "You cannot place blocks past the border."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "setblock-outside",
+      "action": "rcon",
+      "command": "rbh setblock 501 70 0 DIRT",
+      "output": "setblock 501 70 0 type=DIRT",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-boundary-outside-admin",
+      "action": "rcon",
+      "command": "rbh break Admin 501 70 0",
+      "output": "break Admin 501 70 0 block=DIRT cancelled=true after=DIRT",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou cannot §r§cbreak blocks §r§epast the border.",
+            "plain": "You cannot break blocks past the border."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "place-boundary-outside-player",
+      "action": "rcon",
+      "command": "rbh place Player 501 70 0 STONE",
+      "output": "place player=Player 501 70 0 material=STONE cancelled=true after=DIRT",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou cannot §r§cplace blocks §r§epast the border.",
+            "plain": "You cannot place blocks past the border."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tp-boundary-inside",
+      "action": "rcon",
+      "command": "rbh tp Admin 500 70 500",
+      "output": "teleport Admin 500 70 500",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "where-admin-boundary-inside",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:500.500,70.000,500.500",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tp-boundary-outside-denied",
+      "action": "rcon",
+      "command": "rbh tp Admin 501 70 501",
+      "output": "teleport Admin 501 70 501",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou cannot §r§cteleport §r§epast the border.",
+            "plain": "You cannot teleport past the border."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "where-admin-after-denied",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:500.500,70.000,500.500",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tp-player-inside",
+      "action": "rcon",
+      "command": "rbh tp Player 100 70 100",
+      "output": "teleport Player 100 70 100",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "place-player-inside",
+      "action": "rcon",
+      "command": "rbh place Player 20 70 20 STONE",
+      "output": "place player=Player 20 70 20 material=STONE cancelled=false after=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-player-inside",
+      "action": "rcon",
+      "command": "rbh break Player 20 70 20",
+      "output": "break Player 20 70 20 block=STONE cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
