@@ -136,7 +136,7 @@ class MapkitCommandTest {
             "mapkit", new String[]{""}));
         assertEquals(Collections.singletonList("bob"), this.handler.tabComplete(viewer.asPlayer(),
             "mapkit", new String[]{"arg", "B"}));
-        assertEquals(Arrays.asList("Alice", "bob"), this.handler.tabComplete(
+        assertEquals(Arrays.asList("Aaron", "Alice", "bob"), this.handler.tabComplete(
             new TestConsoleSender("lazarus.mapkit"), "mapkit", new String[]{""}));
     }
 }
