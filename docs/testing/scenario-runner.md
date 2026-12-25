@@ -25,8 +25,8 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
 | `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
 | `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
-| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js`, `freeze/scenarios.js`, `staffchat/scenarios.js`, `chatcontrol/scenarios.js`, `blockedcommands/scenarios.js`, `filter/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands y Filter. |
-| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2, Freeze 2×2, StaffChat 2×2, ChatControl 2×2, BlockedCommands 2×2, Filter 2×2). |
+| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js`, `freeze/scenarios.js`, `staffchat/scenarios.js`, `chatcontrol/scenarios.js`, `blockedcommands/scenarios.js`, `filter/scenarios.js`, `messaging/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter y Messaging. |
+| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2, Freeze 2×2, StaffChat 2×2, ChatControl 2×2, BlockedCommands 2×2, Filter 2×2, Messaging 2×2). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
 | `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `armor`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `click`, `hold`, `place`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `attack`, `block`, `setblock`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
@@ -1000,6 +1000,33 @@ node verification/scenarios/runner.js --suite filter \
   --server all --scenario all --startup-timeout-ms 20000
 
 node verification/scenarios/runner.js --suite filter \
+  --plugin-jar target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `messaging`
+
+La suite `verification/scenarios/messaging/scenarios.js` contiene 2 escenarios centrados en `MessagingHandler`/`MessagingService`, `/message`/`/msg`/`/m`/`/tell`, `/reply`/`/r`, `/socialspy`/`/chatspy` y `/togglemessages`/`/togglemsg`/`/tmsg`/`/togglepm`/`/tpm` y `/togglesounds`/`/tsounds`. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false`, `VANISH.VANISH_ON_JOIN_ENABLED: false`, `PVP_PROTECTION.DURATION: 0`, `DEATHBAN.ENABLED: false` y `chatDelayMs: 500`; el segundo escenario aporta un `Userdata` de `Ignorer` con `settings: "11111111"` e `ignoring` con el UUID de Player.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `messaging-commands-replies-socialspy-and-toggles` | Comandos, alias, replies, social spy, toggles y persistencia | Admin (op), Player, Target; usage vacío/una arg, offline, aliases `msg`/`m`/`tell`, reply y `r`, usage de reply, social spy denegado y alternado, spy con mensaje de emisor y de reply, grant de `lazarus.socialspy` y spy consigo mismo, todos los alias de toggles de mensajes, bloqueo de mensajes con aviso, toggles de sonidos, perfil `10011111` tras desconectar y persistencia al reconectar con desbloqueo. |
+| `messaging-ignoring-vanish-and-quit-cleanup` | Ignorados, vanish y limpieza al salir | Admin (op), Player, Target, Ignorer; vanish de Admin con bloqueo a no-staff y permiso posterior de Player, mensajes en ambos sentidos, `/reply nobody` que conserva respuesta previa a Admin, mensaje a Ignorer ignorado sin recepción ni reply nueva, ignorar respuesta de vuelta, social spy y recepción en Target, salida/reentrada de Target sin spy ni reply previa, reply de Player conservada, mensaje nuevo y reply a Target offline con `NOBODY`. |
+
+Notas de la suite `messaging`:
+
+- **Arnés y motor**: sin cambios; se usan chats con comandos, `rbh perm`, `state profile` y RCON existentes. El caso `/reply` sin respuesta previa (`replies.get` null) difiere entre Spigot 1.7.10 (NPE interna) y Paper 1.8.8 (`NOBODY`) en el propio legado; se excluye de los dorados para mantener `cross-server-diffs: []` y se cubre en unitarias con servidor simulado.
+- **Resultados VPS y formato confirmado**: 4 dorados del legado generados sin diferencias entre servidores (Paper 54,3 s; Spigot 56,0 s; total 110,3 s; `cross-server-diffs: []`). Se confirmaron los formatos sin prefijo, alias, reply, social spy, toggles y persistencia de settings (`10011111`), fixture de ignorados, vanish con y sin `lazarus.staff`, limpieza de social spy al salir/reconectar y `NOBODY` al responder a objetivo offline. Control del legado: 4/4 PASS (Paper 54,0 s; Spigot 55,4 s; total 109,4 s). Redbird: 4/4 PASS (Paper 54,6 s; Spigot 55,0 s; total 109,6 s).
+- **Estado de dorados**: 4 dorados versionados en `verification/scenarios/messaging/golden/` (2 por servidor). Comandos:
+
+```bash
+node verification/scenarios/runner.js --suite messaging --list
+
+node verification/scenarios/runner.js --suite messaging \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite messaging \
   --plugin-jar target/Lazarus.jar \
   --server all --scenario all --startup-timeout-ms 20000
 ```
