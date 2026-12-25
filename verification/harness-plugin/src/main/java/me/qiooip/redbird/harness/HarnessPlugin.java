@@ -36,6 +36,9 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryView;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.inventory.Recipe;
+import org.bukkit.inventory.ShapedRecipe;
+import org.bukkit.inventory.ShapelessRecipe;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.permissions.PermissionAttachment;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -64,7 +67,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|block|setblock|signlines|holo|world|dragonhit>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|block|setblock|recipes|signlines|holo|world|dragonhit>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -149,6 +152,10 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("setblock")) {
             handleSetBlock(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("recipes")) {
+            handleRecipes(sender, args);
             return true;
         }
         if (args[0].equalsIgnoreCase("openinv")) {
@@ -797,6 +804,80 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         sender.sendMessage("setblock " + coordinates[0] + " " + coordinates[1] + " " + coordinates[2]
             + " type=" + block.getType().name());
+    }
+
+    private void handleRecipes(CommandSender sender, String[] args) {
+        if (args.length < 2) {
+            sender.sendMessage("Usage: /rbh recipes <material> [data]");
+            return;
+        }
+        Material material = parseMaterial(args[1]);
+        if (material == null) {
+            sender.sendMessage("Unknown material: " + args[1]);
+            return;
+        }
+        int data = 0;
+        if (args.length >= 3) {
+            try {
+                data = Integer.parseInt(args[2]);
+            } catch (NumberFormatException error) {
+                sender.sendMessage("Invalid data: " + args[2]);
+                return;
+            }
+        }
+        ItemStack target = new ItemStack(material, 1, (short) data);
+        List<String> lines = new ArrayList<>();
+        for (Recipe recipe : Bukkit.getRecipesFor(target)) {
+            lines.add(this.describeRecipe(recipe));
+        }
+        java.util.Collections.sort(lines);
+        sender.sendMessage("recipes " + material.name() + " data=" + data + " count=" + lines.size());
+        for (String line : lines) {
+            sender.sendMessage(line);
+        }
+    }
+
+    private String describeRecipe(Recipe recipe) {
+        ItemStack result = recipe.getResult();
+        String resultText = result == null ? "null" : result.getType().name() + "("
+            + result.getDurability() + ")x" + result.getAmount();
+        if (recipe instanceof ShapedRecipe) {
+            ShapedRecipe shaped = (ShapedRecipe) recipe;
+            TreeMap<Character, ItemStack> ingredients = new TreeMap<>();
+            if (shaped.getIngredientMap() != null) {
+                for (Map.Entry<Character, ItemStack> entry : shaped.getIngredientMap().entrySet()) {
+                    if (entry.getKey() != null && entry.getValue() != null) {
+                        ingredients.put(entry.getKey(), entry.getValue());
+                    }
+                }
+            }
+            StringBuilder builder = new StringBuilder("shaped result=").append(resultText)
+                .append(" shape=").append(String.join("|", shaped.getShape())).append(" ingredients=");
+            for (Map.Entry<Character, ItemStack> entry : ingredients.entrySet()) {
+                builder.append(entry.getKey()).append("=").append(entry.getValue().getType().name())
+                    .append(";");
+            }
+            return builder.toString();
+        }
+        if (recipe instanceof ShapelessRecipe) {
+            ShapelessRecipe shapeless = (ShapelessRecipe) recipe;
+            TreeMap<String, Integer> counts = new TreeMap<>();
+            if (shapeless.getIngredientList() != null) {
+                for (ItemStack ingredient : shapeless.getIngredientList()) {
+                    if (ingredient == null) {
+                        continue;
+                    }
+                    counts.merge(ingredient.getType().name(), 1, Integer::sum);
+                }
+            }
+            StringBuilder builder = new StringBuilder("shapeless result=").append(resultText)
+                .append(" ingredients=");
+            for (Map.Entry<String, Integer> entry : counts.entrySet()) {
+                builder.append(entry.getKey()).append(":").append(entry.getValue()).append(";");
+            }
+            return builder.toString();
+        }
+        return "other result=" + resultText;
     }
 
     private void handleLookAt(CommandSender sender, String[] args) {
