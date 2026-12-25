@@ -1799,9 +1799,10 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             if (!(entity instanceof org.bukkit.entity.LivingEntity)) {
                 continue;
             }
-            String name = entity.getCustomName() == null ? "-" : escapeText(entity.getCustomName());
+            org.bukkit.entity.LivingEntity living = (org.bukkit.entity.LivingEntity) entity;
+            String name = living.getCustomName() == null ? "-" : escapeText(living.getCustomName());
             lines.add("living type=" + entity.getType().name() + ";name=" + name
-                + ";visible=" + entity.isCustomNameVisible() + ";dead=" + entity.isDead());
+                + ";visible=" + living.isCustomNameVisible() + ";dead=" + entity.isDead());
         }
         Collections.sort(lines);
         sender.sendMessage("living player=" + player.getName() + " count=" + lines.size());
