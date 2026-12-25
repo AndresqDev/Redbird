@@ -73,7 +73,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|console|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit|portal|spawn|entitycount|vehicle|stack|living|killliving|rankannounce|eotw|eotwstart>");
+            sender.sendMessage("Usage: /rbh <perm|run|console|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit|portal|spawn|entitycount|vehicle|stack|living|killliving|rankannounce|eotw|eotwstart|health>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -154,6 +154,10 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("eotwstart")) {
             handleEotwStart(sender);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("health")) {
+            handleHealth(sender, args);
             return true;
         }
         if (args[0].equalsIgnoreCase("staffstate")) {
@@ -1181,6 +1185,20 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         target.setNoDamageTicks(0);
         target.damage(1000.0D, attacker);
         sender.sendMessage("attack attacker=" + attacker.getName() + " target=" + target.getName());
+    }
+
+    private void handleHealth(CommandSender sender, String[] args) {
+        if (args.length < 2) {
+            sender.sendMessage("Usage: /rbh health <player>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        sender.sendMessage("health player=" + player.getName() + " health="
+            + player.getHealth() + " max=" + player.getMaxHealth());
     }
 
     private void handleDamage(CommandSender sender, String[] args) {
