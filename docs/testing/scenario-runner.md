@@ -15,27 +15,27 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | Archivo | Responsabilidad |
 |---|---|
 | `verification/scenarios/runner.js` | CLI, selección de suite/servidores/escenarios (`--suite`, por defecto `kits`), manejo de señales, generación de plantilla de mundo, escritura de dorados, comparación con `diffValues`, resumen por servidor y código de salida. |
-| `verification/scenarios/lib/engine.js` | `ScenarioEngine`: prepara el fixture, arranca/detiene el servidor, ejecuta pasos `connect`, `disconnect`, `chat`, `rcon`, `tab`, `state`, `stop`, `restart` y `wait`, y construye la traza. |
+| `verification/scenarios/lib/engine.js` | `ScenarioEngine`: prepara el fixture, arranca/detiene el servidor, ejecuta pasos `connect`, `disconnect`, `login-attempt`, `await-kick`, `chat`, `rcon`, `tab`, `state`, `stop`, `restart` y `wait`, y construye la traza. |
 | `verification/scenarios/lib/fixture.js` | Aislamiento por escenario: directorio de ejecución limpio, copia de JARs, `server.properties`, `ops.json`, recursos YAML del plugin, overrides de configuración, archivos del escenario y plantilla de mundo compartida. |
 | `verification/scenarios/lib/yaml.js` | Reemplazo de escalares YAML por ruta punteada y resumen de `kits.yml` (`nombre`, `type`, `delay`). |
 | `verification/scenarios/lib/profile.js` | Resumen determinista de `userdata/<uuid>.json` para `state` con `kind: "profile"`: campos seleccionados sin timestamps y `kitDelays` clasificados como `permanent`, `future` o `expired`. |
 | `verification/scenarios/lib/ports.js` | Asignación de puertos libres por plantilla/escenario y comprobación de disponibilidad mediante bind TCP antes de arrancar. |
-| `verification/scenarios/lib/normalize.js` | Único normalizador explícito de trazas: duración restante en el mensaje de cooldown. |
+| `verification/scenarios/lib/normalize.js` | Único normalizador explícito de trazas: duración restante en el mensaje de cooldown, hora/duración de Schedule y duraciones variables de Deathban. |
 | `verification/scenarios/kits/scenarios.js` | Definición de los 28 escenarios de Kits. |
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
 | `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
 | `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
-| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js` | Definiciones de las suites de Schedule, Loot y Hologram. |
-| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2). |
+| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff y Deathban. |
+| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
-| `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
+| `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `hold`, `place`, `bantime`, `kill`, `respawn`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
 Flujo de `runner.js`:
 
 1. Parsea argumentos y valida el JAR del plugin y el JAR del arnés.
 2. Por cada servidor seleccionado, obtiene o genera la plantilla de mundo en `verification/out/scenarios/templates/<servidor>/` (marcador `.ready`).
 3. Por cada escenario, elige un par de puertos libres en loopback, crea un `runtimeDir` limpio en `verification/out/scenarios/runtime/<servidor>/<escenario>/`, arranca el servidor, espera RCON y `rbh online`, ejecuta los pasos y guarda la traza. Si el arranque RCON falla por la carrera conocida de Paper 1.8.8, reintenta el arranque hasta seis veces.
-4. En modo `--write-golden` escribe `verification/scenarios/kits/golden/<servidor>/<escenario>.json`. En modo comparación lee el dorado, aplica `diffValues` y, si falla, guarda la traza actual en `verification/out/scenarios/actual/<servidor>/<escenario>.json` e imprime hasta 20 diferencias.
+4. En modo `--write-golden` escribe `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json`. En modo comparación lee el dorado, aplica `diffValues` y, si falla, guarda la traza actual en `verification/out/scenarios/actual/<servidor>/<escenario>.json` e imprime hasta 20 diferencias.
 5. En `finally` fuerza la limpieza del servidor y borra el `runtimeDir` salvo `--keep-runtime`. Las señales `SIGINT`/`SIGTERM` detienen el motor o el servidor generador de plantilla activo.
 
 ## Aislamiento y reproducibilidad del fixture
@@ -485,6 +485,46 @@ node verification/scenarios/runner.js --suite staff \
   --server all --scenario all --write-golden --startup-timeout-ms 20000
 
 node verification/scenarios/runner.js --suite staff \
+  --plugin-jar /ruta/al/lazarus-refactorizado.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `deathban`
+
+La suite `verification/scenarios/deathban/scenarios.js` contiene 6 escenarios centrados en `DeathbanManager`, `plugins/Lazarus/deathbans/deathbans.json` y los comandos `deathban`/`lives`, ejecutados con el mismo motor, fixture aislado y contrato diferencial. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false` y `VANISH.VANISH_ON_JOIN_ENABLED: false`; el escenario de kitmap activa `KITMAP_MODE.ENABLED` y `KITMAP_MODE.DISABLE_DEATHBAN`, y el de configuración desactiva `DEATHBAN.ENABLED`. El runner descubre la suite automáticamente y lee sus dorados por defecto en `verification/scenarios/deathban/golden/<servidor>/<escenario>.json`.
+
+Alcance cubierto: permisos y usos de `/deathban` (`check`/`revive`) y `/lives` (`check`/`revive`/`send`/`add`/`set`); `lazarus.deathban`, `lazarus.lives.add` y `lazarus.lives.set`; jugadores desconocidos, offline, autoenvío, números inválidos, montos negativos con `Math.abs`, eco crudo de argumentos, cero vidas y vidas insuficientes; actualización de vidas propias y de otros, notificaciones a online/offline y persistencia del perfil tras `stop`; muerte real con `PlayerDeathEvent`, mensaje de muerte formateado, inventario/configuración de muerte, kick diferido 20 ticks y `LazarusKickEvent`, comprobación de estado y trayectoria `deathban check <player>`; flujo de pre-login con kick de confirmación, consumo de vida al reintentar, mensaje de ban sin vidas y revivir con vidas de otro jugador; persistencia JSON creada vacía al arrancar, guardado sólo en `stop`/revivir, carga tras `restart` y archivo vacío tras revivir; territorio deathban (facción `Spawn` con claim no deathban), permiso de bypass y tiempos de ban por permiso (`lazarus.deathban.45`/`90`, orden de reglas y rareza de operador con primera regla); configuración `DEATHBAN.ENABLED=false` y modo kitmap con `KITMAP_MODE.DISABLE_DEATHBAN=true`.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `deathban-commands-permissions` | Comandos, permisos, usos, vidas y persistencia de perfil | Admin (op), Player (no op), Target (no op): denegación inicial de `/deathban`; grant de `lazarus.deathban`; usos, `check`/`revive` sobre Target/Ghost, subcomando desconocido y args extra; comprobaciones de Admin; `/lives check` propio y ajeno; denegaciones y grants de `lazarus.lives.add`/`set`; `add`/`set` con y sin argumentos, montos negativos, notificaciones al objetivo y checks; `lives send` inválido, autoenvío, insuficiente, positivo, negativo, vidas cero y objetivo offline; `lives revive` no deathbanned y jugadores fantasma en todos los subcomandos; usos de `/lives`; quit de Target, snapshot de perfil, `add`/`send` offline sin notificación y snapshot tras `stop` con las vidas persistidas. |
+| `deathban-lifecycle-persistence` | Muerte, kick, check, JSON, reinicio y revivir | Admin (op), Target (no op): teleport a wilderness; `rbh kill`; `await-kick` con mensaje de ban y razón del mensaje de muerte; `/deathban check Target` con duración normalizada; snapshot JSON vacío antes del primer guardado; intento de login expulsado; `stop` guarda la entrada; `restart` la carga; intento de login expulsado de nuevo; rejoin de Admin, check tras reinicio, `revive` con broadcast a staff, guardado asíncrono vacío y login permitido tras revivir. |
+| `deathban-lives-confirmation` | Confirmación de pre-login, consumo de vida, cero vidas y revive con vidas | Admin (op), Target (no op), Friend (no op): set de 2 vidas a Target; muerte y kick; primer intento de login expulsado con aviso de confirmación; snapshot JSON vacío (sin guardado al morir); segundo intento permitido que consume una vida; rejoin y `rbh respawn` (rareza de salud 0 guardada al expulsar un muerto); check de 1 vida y no deathbanned; set a 0 vidas, segunda muerte, kick, intento de login expulsado sin aviso de confirmación; `/lives revive Target` de Friend con 0 vidas (falla), grant de 1 vida, revive con consumo, check de Friend con 0 vidas, check de Admin no deathbanned, guardado vacío y login/rejoin final de Target con 0 vidas. |
+| `deathban-territory-and-ban-times` | Territorio no deathban, bypass y reglas de tiempo | Admin (op), Target (no op), Bypass (no op); fixture de facción `Spawn` con `deathban=false` y claim `0..63`; `rbh bantime` para Admin op (primera regla 30 min), Bypass sin permisos (default 180 min), Target con `lazarus.deathban.45`, ambos permisos `45` y `90` (gana la primera regla) y `lazarus.deathban.bypass`; muerte de Target dentro del claim `Spawn` sin deathban y `rbh where` confirma que sigue online; muerte de Bypass en wilderness con bypass y `rbh where`; reset/relogin de Target, muerte en wilderness, kick, check con ubicación/reason y snapshot JSON vacío. |
+| `deathban-disabled-config` | Deathban desactivado por configuración | Admin (op), Target (no op); override `DEATHBAN.ENABLED: false`: muerte de Target, espera de la ventana de kick, check de Admin como no deathbanned, `rbh where` confirma que sigue online, snapshot JSON vacío y `stop` guarda `{}` vacío. |
+| `deathban-kitmap-disabled` | Modo kitmap con deathban desactivado | Admin (op), Target (no op); overrides `KITMAP_MODE.ENABLED: true` y `KITMAP_MODE.DISABLE_DEATHBAN: true`: misma secuencia de muerte sin sanción, check, `rbh where`, snapshot JSON vacío y `stop`. |
+
+Notas de la suite `deathban`:
+
+- **Arnés y motor nuevos**: `HarnessPlugin` añade `rbh kill <jugador>` (limpia `invulnerableTicks` de login y `noDamageTicks`, aplica `damage(1000)`), `rbh respawn <jugador>` (`player.spigot().respawn()` si está muerto, o restaura salud si está vivo) y `rbh bantime <jugador>` (invoca `DeathbanApi.getBanTime` por reflexión). `engine.js` añade `login-attempt` (intenta login real, captura el kick de login o permite y desconecta), `await-kick` (espera el paquete de kick de un jugador conectado, lo expone normalizado y lo retira del mapa de bots), `state` con `kind: "deathban"` y `summarizeDeathbanJson`; `bot.js` guarda el último paquete `disconnect`/`kick_disconnect` en `bot.kick` y emite `kick`. El JAR del arnés se recompila en la VPS antes de generar dorados.
+- **Estado `deathban`**: `{path, kind, exists, empty, entries}` sobre `plugins/Lazarus/deathbans/deathbans.json`; `entries` es un array ordenado por UUID con `{uuid, reason, location, hasBannedUntil, active}`. Se omite `bannedUntil` exacto (variable con la hora) y se conserva `reason` con los códigos `§` del mensaje de muerte formateado, `location` con el formato `StringUtils.getLocationNameWithWorld` (`1100, 4, 1100 (World)`) y `active` calculado contra `Date.now()`. El archivo recién creado queda `empty=true`; tras `stop` con mapa vacío queda `empty=false` y `entries=[]`.
+- **Normalizadores de duración**: `lib/normalize.js` añade `DEATHBAN_BAN_DURATION` para `<duration>` en mensajes `deathbanned ... for: <time>` (kick de muerte, pre-login y confirmación) y `DEATHBAN_CHECK_DURATION` para la línea `Duration:` de `deathban check`, conservando `Unbanned` si aparece. La duración estática por permiso se verifica de forma determinista con `rbh bantime` (`millis`), no con el texto del mensaje.
+- **Rareza de salud cero al expulsar un muerto**: el servidor guarda el archivo de jugador con salud 0 al expulsar a un jugador deathbanned; tras `restart`/revivir, un login permitido puede entrar muerto. Los escenarios usan `rbh respawn` antes de volver a matar al mismo jugador; esto está aislado como paso observado y no altera la lógica del plugin.
+- **Habilitación de ventanas y RCON**: `deathban-commands-permissions` usa `chatDelayMs: 450`; el resto usa 350 ms. Las respuestas de `/lives` y `/deathban` por RCON son asíncronas y no se capturan de forma fiable; los escenarios usan chat de jugadores con permisos concedidos y `rbh` síncrono, y dejan las respuestas de consola a las pruebas unitarias.
+- **Exclusiones**: no se monta un KOTH `EOTW` para probar el mensaje de kick/pre-login de EOTW (sí en pruebas unitarias con puerto falso); no se prueba `/hardreset deathbans` porque exige `ConsoleCommandSender` y RCON no lo implementa (se cubre `deleteAllDeathbans` en unitarias); no se cubren eventos `PlayerDeathbanEvent`/`LazarusKickEvent` cancelados en servidor real (sí en unitarias del adaptador).
+- **Dorados y resultados VPS (2026-12-24)**: 12/12 dorados generados con el JAR legado en `verification/scenarios/deathban/golden/paper-1.8.8/` y `verification/scenarios/deathban/golden/spigot-1.7.10/` (Paper 118,3 s, Spigot 154,0 s, total 272,4 s), con trazas idénticas entre servidores (`cross-server-diffs: []`). Control legado 12/12 PASS en 266,5 s (Paper 118,3 s, Spigot 148,2 s). Redbird con el JAR del corte de Deathban (`sha256 a5786d7b763fde35cc3facc095822d3ce93bb7f89769bce20660721977719e4f`): 12/12 PASS en 242,9 s (Paper 119,1 s, Spigot 123,7 s), sin diferencias frente a los dorados.
+- **Comandos de ejecución**:
+
+```bash
+mvn -f verification/harness-plugin/pom.xml package
+
+node verification/scenarios/runner.js --suite deathban --list
+
+node verification/scenarios/runner.js --suite deathban \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --write-golden --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite deathban \
   --plugin-jar /ruta/al/lazarus-refactorizado.jar \
   --server all --scenario all --startup-timeout-ms 20000
 ```
