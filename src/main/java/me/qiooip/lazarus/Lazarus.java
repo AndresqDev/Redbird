@@ -58,6 +58,12 @@ import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltRandom;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltSotw;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltStatistics;
+import me.qiooip.lazarus.compat.lazarus.LegacyRankReviveBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyRankReviveDeathbans;
+import me.qiooip.lazarus.compat.lazarus.LegacyRankReviveMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyRankReviveRanks;
+import me.qiooip.lazarus.compat.lazarus.LegacyRankReviveServer;
+import me.qiooip.lazarus.compat.lazarus.LegacyRankReviveTimers;
 import me.qiooip.lazarus.compat.lazarus.LegacySignElevatorClaims;
 import me.qiooip.lazarus.compat.lazarus.LegacySignElevatorCombat;
 import me.qiooip.lazarus.compat.lazarus.LegacySignElevatorMessages;
@@ -258,6 +264,8 @@ import me.qiooip.lazarus.modules.stats.StatsModule;
 import me.qiooip.lazarus.modules.logout.LogoutModule;
 import me.qiooip.lazarus.modules.autosmelt.AutoSmeltModule;
 import me.qiooip.lazarus.modules.autosmelt.api.AutoSmeltApi;
+import me.qiooip.lazarus.modules.rankrevive.RankReviveModule;
+import me.qiooip.lazarus.modules.rankrevive.api.RankReviveApi;
 import me.qiooip.lazarus.modules.signelevator.SignElevatorModule;
 import me.qiooip.lazarus.modules.deathsign.DeathSignModule;
 import me.qiooip.lazarus.modules.mapkit.MapkitModule;
@@ -321,7 +329,6 @@ import me.qiooip.lazarus.handlers.logger.CombatLoggerHandler;
 import me.qiooip.lazarus.handlers.manager.Handler;
 import me.qiooip.lazarus.handlers.manager.HandlerManager;
 import me.qiooip.lazarus.handlers.portal.EndPortalHandler;
-import me.qiooip.lazarus.handlers.rank.RankReviveHandler;
 import me.qiooip.lazarus.handlers.staff.RebootHandler;
 import me.qiooip.lazarus.handlers.timer.EotwHandler;
 import me.qiooip.lazarus.handlers.timer.SotwHandler;
@@ -450,6 +457,7 @@ public class Lazarus extends JavaPlugin {
     private MapkitModule mapkitModule;
     private DeathSignModule deathSignModule;
     private SignElevatorModule signElevatorModule;
+    private RankReviveModule rankReviveModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -498,7 +506,7 @@ public class Lazarus extends JavaPlugin {
     private NotesModule notesModule;
     private PotionLimiterHandler potionLimiterHandler;
     private PurgeApi purgeHandler;
-    private RankReviveHandler rankReviveHandler;
+    private RankReviveApi rankReviveHandler;
     private RebootHandler rebootHandler;
     private ReclaimApi reclaimHandler;
     private SalvageApi salvageHandler;
@@ -630,6 +638,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("mapkit");
         this.core.stop("deathsign");
         this.core.stop("signelevator");
+        this.core.stop("rankrevive");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -805,6 +814,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == SignElevatorModule.class) {
                 this.startSignElevatorModule();
+                continue;
+            }
+            if(field.getType() == RankReviveModule.class) {
+                this.startRankReviveModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1161,6 +1174,22 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.autoSmeltModule = module;
         this.autoSmeltHandler = module;
+    }
+
+    private void startRankReviveModule() {
+        RankReviveModule module = new RankReviveModule(
+            new LegacyRankReviveRanks(),
+            new LegacyRankReviveMessages(),
+            new LegacyRankReviveTimers(),
+            new LegacyRankReviveDeathbans(),
+            new LegacyRankReviveBroadcasts(),
+            new LegacyRankReviveServer(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.rankReviveModule = module;
+        this.rankReviveHandler = module;
     }
 
     private void startSignElevatorModule() {

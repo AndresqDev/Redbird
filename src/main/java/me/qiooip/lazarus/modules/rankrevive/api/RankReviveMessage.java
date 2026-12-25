@@ -1,0 +1,12 @@
+package me.qiooip.lazarus.modules.rankrevive.api;
+
+public enum RankReviveMessage {
+
+    COMMANDS_FOR_PLAYERS_ONLY,
+    COMMANDS_PLAYER_NOT_FOUND,
+    RANK_REVIVE_USAGE,
+    RANK_REVIVE_NO_PERMISSION,
+    RANK_REVIVE_NOT_DEATHBANNED,
+    RANK_REVIVE_COOLDOWN_ACTIVE,
+    RANK_REVIVE_BROADCAST_MESSAGE
+}
