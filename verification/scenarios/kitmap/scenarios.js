@@ -93,7 +93,7 @@ const list = [
   }),
   scenario('kitmap-first-join-spawn-drop-flag-off-and-kill-reward', 'Kitmap first join spawn teleport, drop allowed in safezone when flag disabled, and kill reward command dispatch to killer', {
     config: {
-      'KITMAP_DISABLE_ITEM_DROP_IN_SAFEZONE': false,
+      'KITMAP_MODE.DISABLE_ITEM_DROP_IN_SAFEZONE': false,
       'KITMAP_KILL_REWARD.ENABLED': true,
       'KITMAP_KILL_REWARD.COMMANDS': ['give <player> 1']
     },
