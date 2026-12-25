@@ -8,6 +8,8 @@ const DEATHBAN_CHECK_DURATION = /(Duration: (?:\u00a7[0-9a-fk-or])*)([^\u00a7\n]
 const DTC_DESTROYED_DURATION = /^(.*Core .*?has been destroyed by .*?after (?:\u00a7[0-9a-fk-or])*)([^\u00a7\n.]+)(.*)$/i;
 const MOUNTAIN_NEXT_RESPAWN = /^(.*respawn will commence in (?:\u00a7[0-9a-fk-or])*)([^\u00a7\n.]+)(.*)$/i;
 const KOTH_CAPPED_UPTIME = /^(.*\u2588[^\n]*\* )([0-9][0-9dhms ]*)$/;
+const APPLE_DENY_DURATION = /^(.*(?:golden apple|super golden apple)(?:\s|\u00a7[0-9a-fk-or])*cooldown for: (?:\u00a7[0-9a-fk-or])*)([0-9]{1,2}(?::[0-9]{2}){1,2})(.*)$/i;
+const APPLE_COMMAND_DURATION = /^(.*(?:Normal golden apple|Enchanted golden apple)(?:\s|\u00a7[0-9a-fk-or])*cooldown(?:\s|\u00a7[0-9a-fk-or])*: (?:\u00a7[0-9a-fk-or])*)([0-9]{1,2}(?::[0-9]{2}){1,2})(.*)$/i;
 
 function normalizeEventDurations(text) {
   return text
@@ -24,7 +26,9 @@ function normalizeMessageText(text) {
   return normalizeEventDurations(String(text == null ? '' : text))
     .replace(COOLDOWN_MESSAGE, '$1<duration>')
     .replace(SCHEDULE_CURRENT_TIME, '$1<current-time>')
-    .replace(SCHEDULE_NEXT_DURATION, '$1<duration>');
+    .replace(SCHEDULE_NEXT_DURATION, '$1<duration>')
+    .replace(APPLE_DENY_DURATION, '$1<duration>$3')
+    .replace(APPLE_COMMAND_DURATION, '$1<duration>$3');
 }
 
 module.exports = { normalizeMessageText };
