@@ -197,8 +197,10 @@ class RestoreServiceTest {
             ItemStack[] inventoryContents = new ItemStack[36];
             inventoryContents[0] = contents;
             inventoryContents[35] = new ItemStack(Material.GOLD_INGOT, 2);
+            ItemStack[] armorContents = new ItemStack[4];
+            armorContents[0] = armor;
             this.repository.loaded.put(target.getUniqueId(),
-                new InventoryData(inventoryContents, new ItemStack[]{armor}));
+                new InventoryData(inventoryContents, armorContents));
             this.service.start();
 
             this.service.openRestoreInventory(admin.asPlayer(), target.asPlayer());
@@ -282,7 +284,7 @@ class RestoreServiceTest {
         try(TestBukkitServer server = TestBukkitServer.install()) {
             TestRestorePlayer admin = new TestRestorePlayer("Admin");
             TestRestorePlayer target = new TestRestorePlayer("Target");
-            this.repository.loaded.put(target.getUniqueId(), new InventoryData(new ItemStack[0], new ItemStack[0]));
+            this.repository.loaded.put(target.getUniqueId(), new InventoryData(new ItemStack[0], new ItemStack[4]));
             this.service.start();
             this.service.openRestoreInventory(admin.asPlayer(), target.asPlayer());
             Inventory preview = admin.openedInventories().get(0);
@@ -309,7 +311,7 @@ class RestoreServiceTest {
         try(TestBukkitServer server = TestBukkitServer.install()) {
             TestRestorePlayer admin = new TestRestorePlayer("Admin");
             TestRestorePlayer target = new TestRestorePlayer("Target");
-            this.repository.loaded.put(target.getUniqueId(), new InventoryData(new ItemStack[0], new ItemStack[0]));
+            this.repository.loaded.put(target.getUniqueId(), new InventoryData(new ItemStack[0], new ItemStack[4]));
             this.service.start();
             this.service.openRestoreInventory(admin.asPlayer(), target.asPlayer());
             Inventory preview = admin.openedInventories().get(0);
@@ -340,8 +342,10 @@ class RestoreServiceTest {
             ItemStack boots = new ItemStack(Material.DIAMOND_BOOTS);
             ItemStack[] contents = new ItemStack[36];
             contents[0] = sword;
+            ItemStack[] armor = new ItemStack[4];
+            armor[0] = boots;
             this.repository.loaded.put(target.getUniqueId(),
-                new InventoryData(contents, new ItemStack[]{boots}));
+                new InventoryData(contents, armor));
             this.service.start();
             this.service.openRestoreInventory(admin.asPlayer(), target.asPlayer());
             this.players.online.put("Target", target.asPlayer());
@@ -394,8 +398,9 @@ class RestoreServiceTest {
 
     private static InventoryView view(Inventory inventory, Player player) {
         InventoryView view = mock(InventoryView.class);
+        Inventory bottom = TestInventories.create(36, "Player");
         when(view.getTopInventory()).thenReturn(inventory);
-        when(view.getBottomInventory()).thenReturn(TestInventories.create(36, "Player"));
+        when(view.getBottomInventory()).thenReturn(bottom);
         when(view.getPlayer()).thenReturn(player);
         when(view.getItem(anyInt())).thenAnswer(invocation -> inventory.getItem(invocation.getArgument(0)));
         return view;

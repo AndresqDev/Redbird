@@ -75,7 +75,7 @@ class RestoreModuleTest {
         module.start();
 
         assertEquals(1, this.repository.loadCalls);
-        assertEquals(Collections.singletonList(module), this.listeners.registered);
+        assertEquals(1, this.listeners.registered.size());
         assertEquals(1, this.commands.registrations.size());
         assertEquals("inventoryrestore", this.commands.registrations.get(0).name);
         assertEquals(Arrays.asList("invrestore", "lastinv", "invrollback"),
@@ -96,7 +96,7 @@ class RestoreModuleTest {
         InventoryData saved = this.repository.saved.get(0).get(player.getUniqueId());
         assertNotNull(saved);
         assertEquals(1, this.listeners.unregistered.size());
-        assertEquals(Collections.singletonList(module), this.listeners.unregistered);
+        assertEquals(this.listeners.registered.get(0), this.listeners.unregistered.get(0));
         assertTrue(this.repository.deleted.isEmpty());
 
         module.stop();

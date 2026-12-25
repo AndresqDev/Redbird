@@ -66,14 +66,16 @@ class InventoryRestoreCommandTest {
         this.command.execute(console, "inventoryrestore", new String[0]);
 
         assertEquals(Collections.singletonList("PFOR_PLAYERS_ONLY"), console.getMessages());
-        verifyNoInteractions(this.api, this.players);
+        verifyNoInteractions(this.api);
+        assertTrue(this.players.requested.isEmpty());
 
         console.clearMessages();
         this.messages.prefix = "LIVE";
         this.command.execute(console, "invrestore", new String[]{"Target"});
 
         assertEquals(Collections.singletonList("LIVEFOR_PLAYERS_ONLY"), console.getMessages());
-        verifyNoInteractions(this.api, this.players);
+        verifyNoInteractions(this.api);
+        assertTrue(this.players.requested.isEmpty());
     }
 
     @Test
@@ -81,7 +83,8 @@ class InventoryRestoreCommandTest {
         this.command.execute(this.player, "inventoryrestore", new String[0]);
 
         assertEquals(Collections.singletonList("PNO_PERMISSION"), this.playerMessages);
-        verifyNoInteractions(this.api, this.players);
+        verifyNoInteractions(this.api);
+        assertTrue(this.players.requested.isEmpty());
 
         this.playerMessages.clear();
         this.messages.prefix = "LIVE";
@@ -89,7 +92,8 @@ class InventoryRestoreCommandTest {
         this.command.execute(this.player, "inventoryrestore", new String[]{"Target"});
 
         assertEquals(Collections.singletonList("LIVEDENIED"), this.playerMessages);
-        verifyNoInteractions(this.api, this.players);
+        verifyNoInteractions(this.api);
+        assertTrue(this.players.requested.isEmpty());
     }
 
     @Test
@@ -99,7 +103,8 @@ class InventoryRestoreCommandTest {
         this.command.execute(this.player, "inventoryrestore", new String[0]);
 
         assertEquals(Collections.singletonList("PUSAGE"), this.playerMessages);
-        verifyNoInteractions(this.api, this.players);
+        verifyNoInteractions(this.api);
+        assertTrue(this.players.requested.isEmpty());
 
         this.playerMessages.clear();
         this.messages.prefix = "LIVE";

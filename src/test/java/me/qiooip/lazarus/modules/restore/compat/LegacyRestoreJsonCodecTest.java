@@ -15,6 +15,7 @@ import java.lang.reflect.Field;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -62,7 +63,7 @@ class LegacyRestoreJsonCodecTest {
     }
 
     @Test
-    void typeAdapterSerializesNullArraysAsEmptyStrings() {
+    void typeAdapterSerializesNullArraysAsEmptyStringsAndRejectsExplicitNulls() {
         Gson gson = new GsonBuilder()
             .registerTypeAdapter(InventoryData.class, new LegacyRestoreTypeAdapter())
             .create();
@@ -72,8 +73,7 @@ class LegacyRestoreJsonCodecTest {
 
         assertEquals("", serialized.get("contents").getAsString());
         assertEquals("", serialized.get("armor").getAsString());
-        InventoryData decoded = gson.fromJson("{\"contents\":null,\"armor\":null}", InventoryData.class);
-        assertEquals(0, decoded.getContents().length);
-        assertEquals(0, decoded.getArmor().length);
+        assertThrows(UnsupportedOperationException.class,
+            () -> gson.fromJson("{\"contents\":null,\"armor\":null}", InventoryData.class));
     }
 }

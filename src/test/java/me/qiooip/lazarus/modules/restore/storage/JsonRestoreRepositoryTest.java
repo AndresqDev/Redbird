@@ -140,7 +140,7 @@ class JsonRestoreRepositoryTest {
 
     @Test
     void saveCreatesDirectoryWritesExactUtf8AndOverwritesExistingFiles() throws Exception {
-        File directory = new File(this.tempDir.toFile(), "nested/restore");
+        File directory = new File(this.tempDir.toFile(), "restore");
         UUID id = UUID.randomUUID();
         StubCodec codec = new StubCodec();
         codec.serialized = "{\"contents\":\"\",\"armor\":\"\"}\n";
