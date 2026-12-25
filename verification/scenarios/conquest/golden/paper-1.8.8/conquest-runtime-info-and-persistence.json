@@ -1,0 +1,846 @@
+{
+  "scenario": "conquest-runtime-info-and-persistence",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "CONQUEST.CAP_TIME": 30,
+    "CONQUEST.DEATH_PENALTY": 20,
+    "CONQUEST.POINTS_PER_CAP": 1,
+    "CONQUEST.POINTS_TO_WIN": 3,
+    "DEATHBAN.ENABLED": false,
+    "FACTION_TOP.CONQUEST_CAP": 100,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§aMember §r§ePlayer §r§acame online.",
+            "plain": "Member Player came online."
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §aTeam §r§7[1/1] §r§e- Home: §r§7None",
+            "plain": " Team [1/1] - Home: None"
+          },
+          {
+            "formatted": " §eAuto revive: §r§7Disabled",
+            "plain": " Auto revive: Disabled"
+          },
+          {
+            "formatted": " §eFaction lives: §r§70",
+            "plain": " Faction lives: 0"
+          },
+          {
+            "formatted": " §eTotal Kills: §r§70",
+            "plain": " Total Kills: 0"
+          },
+          {
+            "formatted": " §ePoints: §r§70",
+            "plain": " Points: 0"
+          },
+          {
+            "formatted": " §eKoTH captures: §r§70",
+            "plain": " KoTH captures: 0"
+          },
+          {
+            "formatted": " §eBalance: §r§7$0",
+            "plain": " Balance: $0"
+          },
+          {
+            "formatted": " §eLeader: §r§aPlayer§r§e[§r§a0§r§e]",
+            "plain": " Leader: Player[0]"
+          },
+          {
+            "formatted": " §eDTR: 1.0▲§r§7/§r§a1.1 §r§eRaidable: No",
+            "plain": " DTR: 1.0▲/1.1 Raidable: No"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "conquest-initial",
+      "action": "state",
+      "path": "plugins/Lazarus/games/conquest.json",
+      "kind": "conquest",
+      "exists": true,
+      "empty": false,
+      "conquest": {
+        "RED": {
+          "worldName": "world",
+          "minX": 1100,
+          "maxX": 1102,
+          "minY": 4,
+          "maxY": 6,
+          "minZ": 1100,
+          "maxZ": 1102
+        },
+        "BLUE": {
+          "worldName": "world",
+          "minX": 1110,
+          "maxX": 1112,
+          "minY": 4,
+          "maxY": 6,
+          "minZ": 1110,
+          "maxZ": 1112
+        },
+        "GREEN": {
+          "worldName": "world",
+          "minX": 1120,
+          "maxX": 1122,
+          "minY": 4,
+          "maxY": 6,
+          "minZ": 1120,
+          "maxZ": 1122
+        },
+        "YELLOW": {
+          "worldName": "world",
+          "minX": 1130,
+          "maxX": 1132,
+          "minY": 4,
+          "maxY": 6,
+          "minZ": 1130,
+          "maxZ": 1132
+        }
+      },
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-info",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest info",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                 ",
+            "plain": "                                                 "
+          },
+          {
+            "formatted": " §3Conquest info:",
+            "plain": " Conquest info:"
+          },
+          {
+            "formatted": " §7* §r§c§lRed§r§7: 1101, 1101 (World)",
+            "plain": " * Red: 1101, 1101 (World)"
+          },
+          {
+            "formatted": " §7* §r§b§lBlue§r§7: 1111, 1111 (World)",
+            "plain": " * Blue: 1111, 1111 (World)"
+          },
+          {
+            "formatted": " §7* §r§a§lGreen§r§7: 1121, 1121 (World)",
+            "plain": " * Green: 1121, 1121 (World)"
+          },
+          {
+            "formatted": " §7* §r§e§lYellow§r§7: 1131, 1131 (World)",
+            "plain": " * Yellow: 1131, 1131 (World)"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7* §r§6Captime§r§7: 30 seconds",
+            "plain": " * Captime: 30 seconds"
+          },
+          {
+            "formatted": " §7* §r§6Points to win§r§7: 3",
+            "plain": " * Points to win: 3"
+          },
+          {
+            "formatted": "§7§m                                                 ",
+            "plain": "                                                 "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-info",
+      "action": "chat",
+      "player": "Player",
+      "command": "/conquest info",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                 ",
+            "plain": "                                                 "
+          },
+          {
+            "formatted": " §3Conquest info:",
+            "plain": " Conquest info:"
+          },
+          {
+            "formatted": " §7* §r§c§lRed§r§7: 1101, 1101 (World)",
+            "plain": " * Red: 1101, 1101 (World)"
+          },
+          {
+            "formatted": " §7* §r§b§lBlue§r§7: 1111, 1111 (World)",
+            "plain": " * Blue: 1111, 1111 (World)"
+          },
+          {
+            "formatted": " §7* §r§a§lGreen§r§7: 1121, 1121 (World)",
+            "plain": " * Green: 1121, 1121 (World)"
+          },
+          {
+            "formatted": " §7* §r§e§lYellow§r§7: 1131, 1131 (World)",
+            "plain": " * Yellow: 1131, 1131 (World)"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7* §r§6Captime§r§7: 30 seconds",
+            "plain": " * Captime: 30 seconds"
+          },
+          {
+            "formatted": " §7* §r§6Points to win§r§7: 3",
+            "plain": " * Points to win: 3"
+          },
+          {
+            "formatted": "§7§m                                                 ",
+            "plain": "                                                 "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-teleport-red",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest tp red",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "where-admin-red",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:1101.500,5.500,1101.500",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "teleport-admin-outside",
+      "action": "rcon",
+      "command": "rbh tp Admin 1090 4 1090",
+      "output": "teleport Admin 1090 4 1090",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-start",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest start",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          },
+          {
+            "formatted": "§8█§r§7███████§r§8█",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7█████████   §r§5§lConquest §r§7has been started",
+            "plain": "█████████   Conquest has been started"
+          },
+          {
+            "formatted": "§7██§r§c██§r§7█§r§b██§r§7██   * §r§aPoints to win: §r§73",
+            "plain": "█████████   * Points to win: 3"
+          },
+          {
+            "formatted": "§7██§r§c██§r§7█§r§b██§r§7██",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7█████████   * §r§c§lRed§r§7: 1101, 1101 (World)",
+            "plain": "█████████   * Red: 1101, 1101 (World)"
+          },
+          {
+            "formatted": "§7██§r§a██§r§7█§r§e██§r§7██   * §r§b§lBlue§r§7: 1111, 1111 (World)",
+            "plain": "█████████   * Blue: 1111, 1111 (World)"
+          },
+          {
+            "formatted": "§7██§r§a██§r§7█§r§e██§r§7██   * §r§a§lGreen§r§7: 1121, 1121 (World)",
+            "plain": "█████████   * Green: 1121, 1121 (World)"
+          },
+          {
+            "formatted": "§7█████████   * §r§e§lYellow§r§7: 1131, 1131 (World)",
+            "plain": "█████████   * Yellow: 1131, 1131 (World)"
+          },
+          {
+            "formatted": "§8█§r§7███████§r§8█",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          },
+          {
+            "formatted": "§8█§r§7███████§r§8█",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7█████████   §r§5§lConquest §r§7has been started",
+            "plain": "█████████   Conquest has been started"
+          },
+          {
+            "formatted": "§7██§r§c██§r§7█§r§b██§r§7██   * §r§aPoints to win: §r§73",
+            "plain": "█████████   * Points to win: 3"
+          },
+          {
+            "formatted": "§7██§r§c██§r§7█§r§b██§r§7██",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7█████████   * §r§c§lRed§r§7: 1101, 1101 (World)",
+            "plain": "█████████   * Red: 1101, 1101 (World)"
+          },
+          {
+            "formatted": "§7██§r§a██§r§7█§r§e██§r§7██   * §r§b§lBlue§r§7: 1111, 1111 (World)",
+            "plain": "█████████   * Blue: 1111, 1111 (World)"
+          },
+          {
+            "formatted": "§7██§r§a██§r§7█§r§e██§r§7██   * §r§a§lGreen§r§7: 1121, 1121 (World)",
+            "plain": "█████████   * Green: 1121, 1121 (World)"
+          },
+          {
+            "formatted": "§7█████████   * §r§e§lYellow§r§7: 1131, 1131 (World)",
+            "plain": "█████████   * Yellow: 1131, 1131 (World)"
+          },
+          {
+            "formatted": "§8█§r§7███████§r§8█",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-start-already-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest start",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§3Conquest §r§bis already running!",
+            "plain": "[Conquest] Conquest is already running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-setpoints-team-2",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest setpoints Team 2",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§bYou set §r§3Team's §r§bconquest points to §r§a2§r§b.",
+            "plain": "[Conquest] You set Team's conquest points to 2."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-setpoints-team-clamped",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest setpoints Team 999",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§bYou set §r§3Team's §r§bconquest points to §r§a2§r§b.",
+            "plain": "[Conquest] You set Team's conquest points to 2."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-setpoints-invalid-number",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest setpoints Team abc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "[Conquest] Please use a valid integer value."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-setpoints-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest setpoints Ghost 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§bFaction with search argument §r§3Ghost §r§bdoesn't exist.",
+            "plain": "[Conquest] Faction with search argument Ghost doesn't exist."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-stop",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest stop",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§3Conquest §r§bhas been stopped by §r§cAdmin§r§b!",
+            "plain": "[Conquest] Conquest has been stopped by Admin!"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§3Conquest §r§bhas been stopped by §r§cAdmin§r§b!",
+            "plain": "[Conquest] Conquest has been stopped by Admin!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-stop-again",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest stop",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§3Conquest §r§bis not running!",
+            "plain": "[Conquest] Conquest is not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-loot",
+      "action": "chat",
+      "player": "Player",
+      "command": "/conquest loot",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "openinv-player-loot",
+      "action": "rcon",
+      "command": "rbh openinv Player",
+      "output": "openinv player=Player name=§3§lConquest's §4§lloot size=9\n  slot=4 type=COOKIE data=0 amount=1 name=\\u00A7cDefault loot (Please change)",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "conquest-file-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/games/conquest.json",
+      "kind": "conquest",
+      "exists": true,
+      "empty": false,
+      "conquest": {
+        "RED": {
+          "worldName": "world",
+          "minX": 1100,
+          "maxX": 1102,
+          "minY": 4,
+          "maxY": 6,
+          "minZ": 1100,
+          "maxZ": 1102
+        },
+        "BLUE": {
+          "worldName": "world",
+          "minX": 1110,
+          "maxX": 1112,
+          "minY": 4,
+          "maxY": 6,
+          "minZ": 1110,
+          "maxZ": 1112
+        },
+        "GREEN": {
+          "worldName": "world",
+          "minX": 1120,
+          "maxX": 1122,
+          "minY": 4,
+          "maxY": 6,
+          "minZ": 1120,
+          "maxZ": 1122
+        },
+        "YELLOW": {
+          "worldName": "world",
+          "minX": 1130,
+          "maxX": 1132,
+          "minY": 4,
+          "maxY": 6,
+          "minZ": 1130,
+          "maxZ": 1132
+        }
+      },
+      "messages": {}
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "conquest-file-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/games/conquest.json",
+      "kind": "conquest",
+      "exists": true,
+      "empty": false,
+      "conquest": {
+        "RED": {
+          "worldName": "world",
+          "minX": 1100,
+          "maxX": 1102,
+          "minY": 4,
+          "maxY": 6,
+          "minZ": 1100,
+          "maxZ": 1102
+        },
+        "BLUE": {
+          "worldName": "world",
+          "minX": 1110,
+          "maxX": 1112,
+          "minY": 4,
+          "maxY": 6,
+          "minZ": 1110,
+          "maxZ": 1112
+        },
+        "GREEN": {
+          "worldName": "world",
+          "minX": 1120,
+          "maxX": 1122,
+          "minY": 4,
+          "maxY": 6,
+          "minZ": 1120,
+          "maxZ": 1122
+        },
+        "YELLOW": {
+          "worldName": "world",
+          "minX": 1130,
+          "maxX": 1132,
+          "minY": 4,
+          "maxY": 6,
+          "minZ": 1130,
+          "maxZ": 1132
+        }
+      },
+      "messages": {}
+    },
+    {
+      "id": "rejoin-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-info-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest info",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                 ",
+            "plain": "                                                 "
+          },
+          {
+            "formatted": " §3Conquest info:",
+            "plain": " Conquest info:"
+          },
+          {
+            "formatted": " §7* §r§c§lRed§r§7: 1101, 1101 (World)",
+            "plain": " * Red: 1101, 1101 (World)"
+          },
+          {
+            "formatted": " §7* §r§b§lBlue§r§7: 1111, 1111 (World)",
+            "plain": " * Blue: 1111, 1111 (World)"
+          },
+          {
+            "formatted": " §7* §r§a§lGreen§r§7: 1121, 1121 (World)",
+            "plain": " * Green: 1121, 1121 (World)"
+          },
+          {
+            "formatted": " §7* §r§e§lYellow§r§7: 1131, 1131 (World)",
+            "plain": " * Yellow: 1131, 1131 (World)"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7* §r§6Captime§r§7: 30 seconds",
+            "plain": " * Captime: 30 seconds"
+          },
+          {
+            "formatted": " §7* §r§6Points to win§r§7: 3",
+            "plain": " * Points to win: 3"
+          },
+          {
+            "formatted": "§7§m                                                 ",
+            "plain": "                                                 "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-start-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest start",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          },
+          {
+            "formatted": "§8█§r§7███████§r§8█",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7█████████   §r§5§lConquest §r§7has been started",
+            "plain": "█████████   Conquest has been started"
+          },
+          {
+            "formatted": "§7██§r§c██§r§7█§r§b██§r§7██   * §r§aPoints to win: §r§73",
+            "plain": "█████████   * Points to win: 3"
+          },
+          {
+            "formatted": "§7██§r§c██§r§7█§r§b██§r§7██",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§7█████████   * §r§c§lRed§r§7: 1101, 1101 (World)",
+            "plain": "█████████   * Red: 1101, 1101 (World)"
+          },
+          {
+            "formatted": "§7██§r§a██§r§7█§r§e██§r§7██   * §r§b§lBlue§r§7: 1111, 1111 (World)",
+            "plain": "█████████   * Blue: 1111, 1111 (World)"
+          },
+          {
+            "formatted": "§7██§r§a██§r§7█§r§e██§r§7██   * §r§a§lGreen§r§7: 1121, 1121 (World)",
+            "plain": "█████████   * Green: 1121, 1121 (World)"
+          },
+          {
+            "formatted": "§7█████████   * §r§e§lYellow§r§7: 1131, 1131 (World)",
+            "plain": "█████████   * Yellow: 1131, 1131 (World)"
+          },
+          {
+            "formatted": "§8█§r§7███████§r§8█",
+            "plain": "█████████"
+          },
+          {
+            "formatted": "§8§m                                                                      ",
+            "plain": "                                                                      "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-stop-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest stop",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§3Conquest §r§bhas been stopped by §r§cAdmin§r§b!",
+            "plain": "[Conquest] Conquest has been stopped by Admin!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

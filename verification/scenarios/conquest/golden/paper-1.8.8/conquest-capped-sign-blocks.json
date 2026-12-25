@@ -1,0 +1,226 @@
+{
+  "scenario": "conquest-capped-sign-blocks",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "set-sign-one",
+      "action": "rcon",
+      "command": "rbh setblock 1140 4 1140 SIGN_POST",
+      "output": "setblock 1140 4 1140 type=SIGN_POST",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "sign-one-first",
+      "action": "rcon",
+      "command": "rbh sign Admin 1140 4 1140 blank|§dcapped by|third|fourth",
+      "output": "sign 1140 4 1140 cancelled=false lines=blank|§dcapped by|third|fourth",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "signlines-one-after-first",
+      "action": "rcon",
+      "command": "rbh signlines 1140 4 1140",
+      "output": "signlines 1140 4 1140 type=SIGN_POST lines=blank|§dcapped by|third|fourth",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "sign-one-second",
+      "action": "rcon",
+      "command": "rbh sign Admin 1140 4 1140 other|§dcapped by|changed|line",
+      "output": "sign 1140 4 1140 cancelled=true lines=other|§dcapped by|changed|line",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "signlines-one-after-second",
+      "action": "rcon",
+      "command": "rbh signlines 1140 4 1140",
+      "output": "signlines 1140 4 1140 type=SIGN_POST lines=other|§dcapped by|changed|line",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-sign-one",
+      "action": "rcon",
+      "command": "rbh break Player 1140 4 1140",
+      "output": "break Player 1140 4 1140 block=SIGN_POST cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "signlines-one-after-break",
+      "action": "rcon",
+      "command": "rbh signlines 1140 4 1140",
+      "output": "signlines 1140 4 1140 type=AIR lines=",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "set-sign-two",
+      "action": "rcon",
+      "command": "rbh setblock 1141 4 1140 SIGN_POST",
+      "output": "setblock 1141 4 1140 type=SIGN_POST",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "sign-two",
+      "action": "rcon",
+      "command": "rbh sign Admin 1141 4 1140 blank|not matching|third|fourth",
+      "output": "sign 1141 4 1140 cancelled=false lines=blank|not matching|third|fourth",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "signlines-two-after-create",
+      "action": "rcon",
+      "command": "rbh signlines 1141 4 1140",
+      "output": "signlines 1141 4 1140 type=SIGN_POST lines=blank|not matching|third|fourth",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-sign-two",
+      "action": "rcon",
+      "command": "rbh break Player 1141 4 1140",
+      "output": "break Player 1141 4 1140 block=SIGN_POST cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "signlines-two-after-break",
+      "action": "rcon",
+      "command": "rbh signlines 1141 4 1140",
+      "output": "signlines 1141 4 1140 type=AIR lines=",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

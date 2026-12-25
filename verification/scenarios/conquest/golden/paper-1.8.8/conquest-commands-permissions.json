@@ -1,0 +1,1066 @@
+{
+  "scenario": "conquest-commands-permissions",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/conquest",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §5§lConquest Help",
+            "plain": " Conquest Help"
+          },
+          {
+            "formatted": "  §d/conquest info §r§f- §r§7Print conquest info",
+            "plain": "  /conquest info - Print conquest info"
+          },
+          {
+            "formatted": "  §d/conquest loot §r§f- §r§7View conquest loot",
+            "plain": "  /conquest loot - View conquest loot"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §5§lConquest Help",
+            "plain": " Conquest Help"
+          },
+          {
+            "formatted": "  §d/conquest setcapzone <zone> §r§7- Set capzones",
+            "plain": "  /conquest setcapzone <zone> - Set capzones"
+          },
+          {
+            "formatted": "  §d/conquest area §r§f- §r§7Define conquest faction area",
+            "plain": "  /conquest area - Define conquest faction area"
+          },
+          {
+            "formatted": "  §d/conquest start §r§f- §r§7Start conquest",
+            "plain": "  /conquest start - Start conquest"
+          },
+          {
+            "formatted": "  §d/conquest stop §r§f- §r§7Stop conquest",
+            "plain": "  /conquest stop - Stop conquest"
+          },
+          {
+            "formatted": "  §d/conquest info §r§f- §r§7Print conquest info",
+            "plain": "  /conquest info - Print conquest info"
+          },
+          {
+            "formatted": "  §d/conquest loot §r§f- §r§7View conquest loot",
+            "plain": "  /conquest loot - View conquest loot"
+          },
+          {
+            "formatted": "  §d/conquest tp <zone> §r§f- §r§7Teleport to conquest zone",
+            "plain": "  /conquest tp <zone> - Teleport to conquest zone"
+          },
+          {
+            "formatted": "  §d/conquest setpoints <faction> <amount> §r§f- §r§7Set faction cap points",
+            "plain": "  /conquest setpoints <faction> <amount> - Set faction cap points"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-unknown-subcommand",
+      "action": "chat",
+      "player": "Player",
+      "command": "/conquest bogus",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§eCommand §r§cbogus §r§ecould not be found!",
+            "plain": "[Conquest] Command bogus could not be found!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-area-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/conquest area",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Conquest] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-setcapzone-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/conquest setcapzone red",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Conquest] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-setpoints-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/conquest setpoints Team 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Conquest] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-start-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/conquest start",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Conquest] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-stop-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/conquest stop",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Conquest] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-teleport-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/conquest teleport red",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Conquest] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-tp-alias-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/conquest tp red",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Conquest] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-info-not-setup",
+      "action": "chat",
+      "player": "Player",
+      "command": "/conquest info",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§3Conquest §r§bcapzones are not set yet.",
+            "plain": "[Conquest] Conquest capzones are not set yet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-loot",
+      "action": "chat",
+      "player": "Player",
+      "command": "/conquest loot",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "openinv-player-loot",
+      "action": "rcon",
+      "command": "rbh openinv Player",
+      "output": "openinv player=Player name=§3§lConquest's §4§lloot size=9\n  slot=4 type=COOKIE data=0 amount=1 name=\\u00A7cDefault loot (Please change)",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-info-not-setup",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest info",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§3Conquest §r§bcapzones are not set yet.",
+            "plain": "[Conquest] Conquest capzones are not set yet."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-start-not-setup",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest start",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§bPlease setup all §r§3conquest capzones §r§bfirst!",
+            "plain": "[Conquest] Please setup all conquest capzones first!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-stop-not-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest stop",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§3Conquest §r§bis not running!",
+            "plain": "[Conquest] Conquest is not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-setpoints-usage-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest setpoints",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§bUsage: §r§3/§r§bconquest setpoints §r§3<§r§bfaction§r§3> <§r§bamount§r§3>",
+            "plain": "[Conquest] Usage: /conquest setpoints <faction> <amount>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-setpoints-usage-name",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest setpoints Team",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§bUsage: §r§3/§r§bconquest setpoints §r§3<§r§bfaction§r§3> <§r§bamount§r§3>",
+            "plain": "[Conquest] Usage: /conquest setpoints <faction> <amount>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-setpoints-not-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest setpoints Team abc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§3Conquest §r§bis not running!",
+            "plain": "[Conquest] Conquest is not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-setcapzone-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest setcapzone",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§bUsage: §r§3/§r§bconquest setcapzone §r§3<§r§bzone§r§3>",
+            "plain": "[Conquest] Usage: /conquest setcapzone <zone>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-setcapzone-invalid-zone",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest setcapzone purple",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§bPlace specify a valid capzone type. §r§7(§r§cRed§r§7, §r§bBlue§r§7, §r§aGreen§r§7, §r§eYellow§r§7)",
+            "plain": "[Conquest] Place specify a valid capzone type. (Red, Blue, Green, Yellow)"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-setcapzone-selection-start",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest setcapzone red",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§bPlease first make a §r§6selection§r§b.",
+            "plain": "[Conquest] Please first make a selection."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-setcapzone-positions-missing",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest setcapzone red",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§bYou first have to set §r§6both positions§r§b.",
+            "plain": "[Conquest] You first have to set both positions."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-area-selection-start",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest area",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§bPlease first make a §r§3selection§r§b.",
+            "plain": "[Conquest] Please first make a selection."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-area-positions-missing",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest area",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§bYou first have to set §r§3both positions§r§b.",
+            "plain": "[Conquest] You first have to set both positions."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-teleport-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest teleport",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§bUsage: §r§3/§r§bconquest tp §r§3<§r§bzone§r§3>",
+            "plain": "[Conquest] Usage: /conquest tp <zone>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-teleport-invalid-zone",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest teleport purple",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§bPlace specify a valid capzone type. §r§7(§r§cRed§r§7, §r§bBlue§r§7, §r§aGreen§r§7, §r§eYellow§r§7)",
+            "plain": "[Conquest] Place specify a valid capzone type. (Red, Blue, Green, Yellow)"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-teleport-zone-not-set",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest teleport red",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§bZone §r§cRed §r§bis not set!",
+            "plain": "[Conquest] Zone Red is not set!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-loot",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest loot",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "openinv-admin-loot",
+      "action": "rcon",
+      "command": "rbh openinv Admin",
+      "output": "openinv player=Admin name=§3§lConquest's §4§lloot size=9\n  slot=4 type=COOKIE data=0 amount=1 name=\\u00A7cDefault loot (Please change)",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tab-player-unprivileged",
+      "action": "tab",
+      "player": "Player",
+      "text": "/conquest ",
+      "matches": [
+        "info",
+        "loot"
+      ]
+    },
+    {
+      "id": "tab-admin-all",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/conquest ",
+      "matches": [
+        "area",
+        "info",
+        "loot",
+        "setcapzone",
+        "setpoints",
+        "start",
+        "stop",
+        "teleport"
+      ]
+    },
+    {
+      "id": "tab-admin-prefix-s",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/conquest s",
+      "matches": [
+        "setcapzone",
+        "setpoints",
+        "start",
+        "stop"
+      ]
+    },
+    {
+      "id": "tab-admin-prefix-t",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/conquest t",
+      "matches": [
+        "teleport"
+      ]
+    },
+    {
+      "id": "tab-admin-prefix-l",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/conquest l",
+      "matches": [
+        "loot"
+      ]
+    },
+    {
+      "id": "console-usage",
+      "action": "rcon",
+      "command": "conquest",
+      "output": "§7§m                                                                                \n §5§lConquest Help\n  §d/conquest setcapzone <zone> §7- Set capzones\n  §d/conquest area §f- §7Define conquest faction area\n  §d/conquest start §f- §7Start conquest\n  §d/conquest stop §f- §7Stop conquest\n  §d/conquest info §f- §7Print conquest info\n  §d/conquest loot §f- §7View conquest loot\n  §d/conquest tp <zone> §f- §7Teleport to conquest zone\n  §d/conquest setpoints <faction> <amount> §f- §7Set faction cap points\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-unknown-subcommand",
+      "action": "rcon",
+      "command": "conquest bogus",
+      "output": "§8[§3§lConquest§8] §eCommand §cbogus §ecould not be found!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-info-not-setup",
+      "action": "rcon",
+      "command": "conquest info",
+      "output": "§8[§3§lConquest§8] §3Conquest §bcapzones are not set yet.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-start-not-setup",
+      "action": "rcon",
+      "command": "conquest start",
+      "output": "§8[§3§lConquest§8] §bPlease setup all §3conquest capzones §bfirst!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-stop-not-running",
+      "action": "rcon",
+      "command": "conquest stop",
+      "output": "§8[§3§lConquest§8] §3Conquest §bis not running!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-setcapzone-usage",
+      "action": "rcon",
+      "command": "conquest setcapzone",
+      "output": "§8[§3§lConquest§8] §bUsage: §3/§bconquest setcapzone §3<§bzone§3>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-setpoints-usage",
+      "action": "rcon",
+      "command": "conquest setpoints",
+      "output": "§8[§3§lConquest§8] §bUsage: §3/§bconquest setpoints §3<§bfaction§3> §3<§bamount§3>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-teleport-usage",
+      "action": "rcon",
+      "command": "conquest teleport",
+      "output": "§8[§3§lConquest§8] §bUsage: §3/§bconquest tp §3<§bzone§3>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-player-area",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.conquest.area",
+      "output": "grant lazarus.conquest.area for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-area-selection",
+      "action": "chat",
+      "player": "Player",
+      "command": "/conquest area",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§bPlease first make a §r§3selection§r§b.",
+            "plain": "[Conquest] Please first make a selection."
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-setcapzone",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.conquest.setcapzone",
+      "output": "grant lazarus.conquest.setcapzone for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-setcapzone-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/conquest setcapzone",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§bUsage: §r§3/§r§bconquest setcapzone §r§3<§r§bzone§r§3>",
+            "plain": "[Conquest] Usage: /conquest setcapzone <zone>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-setpoints",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.conquest.setpoints",
+      "output": "grant lazarus.conquest.setpoints for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-setpoints-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/conquest setpoints",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§bUsage: §r§3/§r§bconquest setpoints §r§3<§r§bfaction§r§3> <§r§bamount§r§3>",
+            "plain": "[Conquest] Usage: /conquest setpoints <faction> <amount>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-start",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.conquest.start",
+      "output": "grant lazarus.conquest.start for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-start-not-setup",
+      "action": "chat",
+      "player": "Player",
+      "command": "/conquest start",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§bPlease setup all §r§3conquest capzones §r§bfirst!",
+            "plain": "[Conquest] Please setup all conquest capzones first!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-stop",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.conquest.stop",
+      "output": "grant lazarus.conquest.stop for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-stop-not-running",
+      "action": "chat",
+      "player": "Player",
+      "command": "/conquest stop",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§3Conquest §r§bis not running!",
+            "plain": "[Conquest] Conquest is not running!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-teleport",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.conquest.teleport",
+      "output": "grant lazarus.conquest.teleport for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-teleport-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/conquest teleport",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§bUsage: §r§3/§r§bconquest tp §r§3<§r§bzone§r§3>",
+            "plain": "[Conquest] Usage: /conquest tp <zone>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-admin",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.conquest.admin",
+      "output": "grant lazarus.conquest.admin for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-usage-admin",
+      "action": "chat",
+      "player": "Player",
+      "command": "/conquest",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §5§lConquest Help",
+            "plain": " Conquest Help"
+          },
+          {
+            "formatted": "  §d/conquest setcapzone <zone> §r§7- Set capzones",
+            "plain": "  /conquest setcapzone <zone> - Set capzones"
+          },
+          {
+            "formatted": "  §d/conquest area §r§f- §r§7Define conquest faction area",
+            "plain": "  /conquest area - Define conquest faction area"
+          },
+          {
+            "formatted": "  §d/conquest start §r§f- §r§7Start conquest",
+            "plain": "  /conquest start - Start conquest"
+          },
+          {
+            "formatted": "  §d/conquest stop §r§f- §r§7Stop conquest",
+            "plain": "  /conquest stop - Stop conquest"
+          },
+          {
+            "formatted": "  §d/conquest info §r§f- §r§7Print conquest info",
+            "plain": "  /conquest info - Print conquest info"
+          },
+          {
+            "formatted": "  §d/conquest loot §r§f- §r§7View conquest loot",
+            "plain": "  /conquest loot - View conquest loot"
+          },
+          {
+            "formatted": "  §d/conquest tp <zone> §r§f- §r§7Teleport to conquest zone",
+            "plain": "  /conquest tp <zone> - Teleport to conquest zone"
+          },
+          {
+            "formatted": "  §d/conquest setpoints <faction> <amount> §r§f- §r§7Set faction cap points",
+            "plain": "  /conquest setpoints <faction> <amount> - Set faction cap points"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-player-granted",
+      "action": "tab",
+      "player": "Player",
+      "text": "/conquest s",
+      "matches": [
+        "setcapzone",
+        "setpoints",
+        "start",
+        "stop"
+      ]
+    },
+    {
+      "id": "conquest-file-before-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/games/conquest.json",
+      "kind": "conquest",
+      "exists": true,
+      "empty": true,
+      "conquest": null,
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "conquest-file-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/games/conquest.json",
+      "kind": "conquest",
+      "exists": true,
+      "empty": false,
+      "conquest": {
+        "RED": null,
+        "BLUE": null,
+        "GREEN": null,
+        "YELLOW": null
+      },
+      "messages": {}
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "conquest-file-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/games/conquest.json",
+      "kind": "conquest",
+      "exists": true,
+      "empty": false,
+      "conquest": {
+        "RED": null,
+        "BLUE": null,
+        "GREEN": null,
+        "YELLOW": null
+      },
+      "messages": {}
+    },
+    {
+      "id": "rejoin-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-info-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/conquest info",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§3§lConquest§r§8] §r§3Conquest §r§bcapzones are not set yet.",
+            "plain": "[Conquest] Conquest capzones are not set yet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
