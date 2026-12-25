@@ -25,10 +25,10 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
 | `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
 | `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
-| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King y Mountain. |
-| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2). |
+| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain y Restore. |
+| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
-| `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `hold`, `place`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `attack`, `block`, `setblock`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
+| `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `armor`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `click`, `hold`, `place`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `attack`, `block`, `setblock`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
 Flujo de `runner.js`:
 
@@ -624,6 +624,40 @@ node verification/scenarios/runner.js --suite mountain \
   --server all --scenario all --write-golden --startup-timeout-ms 20000
 
 node verification/scenarios/runner.js --suite mountain \
+  --plugin-jar /ruta/al/lazarus-refactorizado.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `restore`
+
+La suite `verification/scenarios/restore/scenarios.js` contiene 4 escenarios centrados en `InventoryRestoreManager`, los archivos `restore/<uuid>.json`, `InventoryData`/`RestoreTypeAdapter` y el comando `/inventoryrestore`, ejecutados con el mismo motor, fixture aislado y contrato diferencial. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false` y `VANISH.VANISH_ON_JOIN_ENABLED: false`; los escenarios de runtime aportan una facción `SpawnFaction` segura con claim `0..63` para que las muertes no terminen en deathban/kick mientras `DeathbanService` sigue invocando el guardado real de inventario. El runner descubre la suite automáticamente y lee sus dorados por defecto en `verification/scenarios/restore/golden/<servidor>/<escenario>.json`.
+
+Alcance cubierto: permisos (`lazarus.invrestore`), uso sin argumentos, aliases `invrestore`/`lastinv`/`invrollback`, argumentos extra ignorados, jugador objetivo inexistente, objetivo online sin datos, tabulación por defecto de Bukkit con prefijos, respuestas RCON sin argumentos y comportamiento de `playerOnly` con `ConsoleCommandSender`/RCON; captura real del inventario en `PlayerDeathEvent` con espada, ítems apilados y armadura colocada por `rbh armor`; vista previa de 54 slots con contenidos, armadura en `45..48`, placeholders `36..44`/`49..51` y botones `52`/`53` inspeccionada con `rbh openinv`; clics en placeholder, slot vacío, fuera de inventario (`OUTSIDE`), cierre y rollback mediante `rbh click`; rollback con objetivo desconectado (mensaje `PLAYER_NOT_ONLINE`, sin borrar datos ni restaurar), reconexión, rollback online con restauración de inventario/armadura, difusión a `lazarus.staff` (Admin/Other) y mensaje directo al objetivo; borrado inmediato del archivo al restaurar; guardado sólo en `stop`, carga tras `restart` con longitudes de Base64 idénticas entre servidores, rollback tras reinicio, persistencia vacía sin archivos y configuración `INVENTORY_RESTORE.ENABLED: false`.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `restore-commands-permissions` | Comandos, permisos, aliases, búsquedas, tabulación y persistencia vacía | Admin (op), Player (no op); sin archivos: denegación inicial de Player, grant de `lazarus.invrestore`, usos con el nombre y los tres aliases, búsqueda de `Ghost` con y sin argumentos extra, `Player`/`Other` sin datos, uso y búsquedas de Admin, tabulación de `Player`/`Admin` con prefijos, RCON `inventoryrestore` y `lastinv`, comprobación de que `restore/` no existe antes/después de `stop`, `restart` y rejoin de ambos con respuestas de "sin datos" (Player sin permiso persistente). |
+| `restore-preview-rollback` | Vista previa, clics, rollback offline/online y difusión staff | Admin (op), Player (no op), Other (no op, con `lazarus.staff`): safezone, `give` de espada/cookie/flechas, `armor` de casco/pechera/botas, inventario antes de morir, `kill`, `respawn`, `clear`, inventario vacío; apertura de vista previa y `rbh openinv` completo; clics en `36` (placeholder), `10` (vacío), `outside`, `52` (cierre) y espera; nueva vista previa, desconexión de Player, clic en `53` (rollback offline con mensaje sólo a Admin), espera y reconexión con inventario vacío; nueva vista previa, clic en `53` online (restaura inventario/armadura, Admin y Other reciben difusión staff, Player recibe mensaje directo), inventario restaurado y comprobación de archivo inexistente; `stop`/`restart` y verificación de que los datos restaurados no reaparecen. |
+| `restore-persistence-restart` | Guardado en `stop`, carga tras `restart` y borrado tras rollback | Admin (op), Player (no op): safezone, espada/cookie y botas/casco con `armor`, inventario antes de morir, `kill`, `respawn`, `clear`; archivo ausente antes de `stop`, presencia y longitudes `contentsLength`/`armorLength` tras `stop` y tras `restart`; rejoin con inventario vacío; vista previa restaurada con `rbh openinv`, rollback con clic `53` y mensajes, inventario restaurado, archivo borrado; `stop`/`restart` adicionales con archivo ausente y nueva comprobación de "sin datos" con ambos jugadores reconectados. |
+| `restore-disabled-config` | Configuración `INVENTORY_RESTORE.ENABLED: false` | Admin (op), Player (no op); safezone, espada, `kill`, `respawn`, `clear`; inventario vacío, archivo ausente antes/después de `stop` y `restart`, y respuestas de "sin datos" antes y después de reiniciar. |
+
+Notas de la suite `restore`:
+
+- **Arnés y motor nuevos**: `HarnessPlugin` añade `rbh armor <player> <slot> <material>` (índice `0..3` del array de armadura de `PlayerInventory`) y `rbh click <player> <slot|outside>` (emite un `InventoryClickEvent` con `ClickType.LEFT`/`InventoryAction.PICKUP_ALL` sobre `player.getOpenInventory()`, `SlotType.CONTAINER` o `SlotType.OUTSIDE`, y responde con `cancelled`, tipo y nombre del ítem). `engine.js` añade `state` con `kind: "restore"` y `summarizeRestoreJson` (`exists`, `empty`, longitudes de `contents`/`armor` en Base64) y `lib/normalize.js` no necesitó cambios.
+- **Muerte sin deathban**: la facción `Spawn` (`deathban: false`) con claim `0..63` permite que `rbh kill` dispare `PlayerDeathEvent` y `DeathbanService.deathbanPlayer` guarde el inventario antes de salir por territorio no deathban; el jugador queda muerto y se revive con `rbh respawn` + `rbh clear` para observar la restauración.
+- **Momento de escritura**: el repositorio no escribe al morir; el archivo sólo aparece tras `stop`. `restore-preview-rollback` confirma que tras restaurar en memoria ningún archivo reaparece en `stop`/`restart`; `restore-persistence-restart` confirma el ciclo escritura/carga/borrado con Base64 idéntico en Paper 1.8.8 y Spigot 1.7.10.
+- **Exclusiones**: no se envejecen archivos para probar `FILE_CACHE` en servidor real (sí con reloj mutable en unitarias), no se simulan paquetes de ventana de cliente real (se emite el evento Bukkit desde el arnés), no se prueba un archivo corrupto con armadura corta ni un objetivo online por RCON que provoque el cast a `Player`; esas ramas quedan congeladas y cubiertas por las pruebas de servicio/adaptador.
+- **Dorados y resultados VPS (2026-12-25)**: 8/8 dorados generados con el JAR legado en `verification/scenarios/restore/golden/paper-1.8.8/` y `verification/scenarios/restore/golden/spigot-1.7.10/` (Paper 83,1 s, Spigot 87,3 s, total 170,3 s), con trazas idénticas entre servidores (`cross-server-diffs: []`). Control legado 8/8 PASS en 170,4 s (Paper 83,0 s, Spigot 87,4 s). Redbird con el JAR del corte de Restore (`sha256 0c48b83faada72f0080db655d1ee0f66c7d9409a01b277a649779125fbe5b035`): 8/8 PASS en 197,7 s (Paper 109,6 s, Spigot 88,1 s), sin diferencias frente a los dorados.
+- **Estado de dorados**: 8 dorados versionados en `verification/scenarios/restore/golden/` (4 por servidor). Comandos:
+
+```bash
+node verification/scenarios/runner.js --suite restore --list
+
+node verification/scenarios/runner.js --suite restore \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --write-golden --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite restore \
   --plugin-jar /ruta/al/lazarus-refactorizado.jar \
   --server all --scenario all --startup-timeout-ms 20000
 ```
