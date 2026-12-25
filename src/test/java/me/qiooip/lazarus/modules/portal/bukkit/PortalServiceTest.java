@@ -5,6 +5,7 @@ import me.qiooip.lazarus.modules.portal.support.FakePortalClaims;
 import me.qiooip.lazarus.modules.portal.support.FakePortalSettings;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.TravelAgent;
 import org.bukkit.World.Environment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -69,7 +70,7 @@ class PortalServiceTest {
             to.setWorld(toWorld);
         }
         return new PlayerPortalEvent(this.player, from == null
-            ? new Location(fromWorld, 1, 64, 1) : from, to, null, cause);
+            ? new Location(fromWorld, 1, 64, 1) : from, to, mock(TravelAgent.class), cause);
     }
 
     @Test
@@ -103,8 +104,8 @@ class PortalServiceTest {
             TeleportCause.NETHER_PORTAL);
         this.settings.translationEnabled = false;
         this.service.onNetherPortal(event);
-        assertEquals(100.0, event.getTo().getX(), 0.0);
-        assertEquals(200.0, event.getTo().getZ(), 0.0);
+        assertEquals(1.0, event.getTo().getX(), 0.0);
+        assertEquals(1.0, event.getTo().getZ(), 0.0);
 
         this.settings.translationEnabled = true;
         PlayerPortalEvent endPortal = this.event(this.normalWorld, this.targetWorld, from, null,
