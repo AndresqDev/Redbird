@@ -1,0 +1,272 @@
+{
+  "scenario": "spawnteleport-kitmap-mode-and-staff-immediate-teleports",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITMAP_MODE.ENABLED": true,
+    "KITMAP_MODE.SPAWN_TELEPORT_DELAY": 1,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "SPAWN_CREDITS.INITIAL_SPAWN_CREDITS": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          },
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-spawn-default",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawn",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have been teleported to spawn. §r§7(§r§cWorld§r§7)",
+            "plain": "You have been teleported to spawn. (World)"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "where-admin-default",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:1200.500,4.000,1200.500",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-spawn-nether",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawn nether",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have been teleported to spawn. §r§7(§r§cNether§r§7)",
+            "plain": "You have been teleported to spawn. (Nether)"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "where-admin-nether",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:1210.500,4.000,1210.500",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-spawn-end",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawn end",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have been teleported to spawn. §r§7(§r§cEnd§r§7)",
+            "plain": "You have been teleported to spawn. (End)"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "where-admin-end",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:1220.500,4.000,1220.500",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-spawn-unknown-env",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawn unknown",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have been teleported to spawn. §r§7(§r§cWorld§r§7)",
+            "plain": "You have been teleported to spawn. (World)"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "where-admin-unknown-env",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:1200.500,4.000,1200.500",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-kitmap-spawn-start",
+      "action": "chat",
+      "player": "Player",
+      "command": "/spawn",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou will be teleported to spawn in §r§c1 seconds§r§e.",
+            "plain": "You will be teleported to spawn in 1 seconds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-kitmap-teleport",
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "id": "where-player-after-kitmap-teleport",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "where Player world:1200.500,4.000,1200.500",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "credits-remain-zero",
+      "action": "chat",
+      "player": "Player",
+      "command": "/spawncredits check",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§b0 §r§espawn credits.",
+            "plain": "You have 0 spawn credits."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

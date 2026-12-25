@@ -1,0 +1,171 @@
+{
+  "scenario": "spawnteleport-credits-success-decrement-and-not-enough",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "SPAWN_CREDITS.INITIAL_SPAWN_CREDITS": 1,
+    "SPAWN_CREDITS.SPAWN_TELEPORT_DELAY": 1,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "credits-initial",
+      "action": "chat",
+      "player": "Player",
+      "command": "/spawncredits check",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have §r§b1 §r§espawn credits.",
+            "plain": "You have 1 spawn credits."
+          }
+        ]
+      }
+    },
+    {
+      "id": "spawn-start",
+      "action": "chat",
+      "player": "Player",
+      "command": "/spawn",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou will be teleported to spawn in §r§c1 seconds§r§e.",
+            "plain": "You will be teleported to spawn in 1 seconds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-spawn-teleport",
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "id": "where-after-teleport",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "where Player world:1200.500,4.000,1200.500",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "credits-after-teleport",
+      "action": "chat",
+      "player": "Player",
+      "command": "/spawncredits check",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou have §r§b0 §r§espawn credits.",
+            "plain": "You have 0 spawn credits."
+          }
+        ]
+      }
+    },
+    {
+      "id": "spawn-not-enough-credits",
+      "action": "chat",
+      "player": "Player",
+      "command": "/spawn",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eYou don't have enough §r§cspawn credits §r§eto teleport!",
+            "plain": "You don't have enough spawn credits to teleport!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Player"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "profile-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/a01e3843-e521-3998-958a-f459800e4d11.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "a01e3843-e521-3998-958a-f459800e4d11",
+        "name": "Player",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {}
+    }
+  ]
+}

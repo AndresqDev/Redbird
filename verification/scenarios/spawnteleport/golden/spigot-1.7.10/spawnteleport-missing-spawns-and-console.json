@@ -1,0 +1,195 @@
+{
+  "scenario": "spawnteleport-missing-spawns-and-console",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "SPAWN_CREDITS.INITIAL_SPAWN_CREDITS": 1,
+    "SPAWN_CREDITS.SPAWN_TELEPORT_DELAY": 1,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-spawn-missing",
+      "action": "chat",
+      "player": "Player",
+      "command": "/spawn",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eSpawn for world §r§cworld §r§edoes not exist.",
+            "plain": "Spawn for world world does not exist."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-credits-unspent",
+      "action": "chat",
+      "player": "Player",
+      "command": "/spawncredits check",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§b1 §r§espawn credits.",
+            "plain": "You have 1 spawn credits."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-spawn-missing-overworld",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawn",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eSpawn for world §r§cWorld §r§edoes not exist.",
+            "plain": "Spawn for world World does not exist."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-spawn-missing-nether",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawn nether",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eSpawn for world §r§cNether §r§edoes not exist.",
+            "plain": "Spawn for world Nether does not exist."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-spawn-missing-end",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawn end",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eSpawn for world §r§cEnd §r§edoes not exist.",
+            "plain": "Spawn for world End does not exist."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-spawn-players-only",
+      "action": "rcon",
+      "command": "spawn",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
