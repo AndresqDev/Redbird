@@ -38,6 +38,12 @@ import me.qiooip.lazarus.compat.lazarus.LegacyDragonMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyDragonPlayers;
 import me.qiooip.lazarus.compat.lazarus.LegacyDragonSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyDragonSpawnStorage;
+import me.qiooip.lazarus.compat.lazarus.LegacyLeaderboardEvents;
+import me.qiooip.lazarus.compat.lazarus.LegacyLeaderboardFactions;
+import me.qiooip.lazarus.compat.lazarus.LegacyLeaderboardJsonCodec;
+import me.qiooip.lazarus.compat.lazarus.LegacyLeaderboardLog;
+import me.qiooip.lazarus.compat.lazarus.LegacyLeaderboardMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyLeaderboardSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyMountainBroadcasts;
 import me.qiooip.lazarus.compat.lazarus.LegacyMountainClaims;
 import me.qiooip.lazarus.compat.lazarus.LegacyMountainFormatter;
@@ -128,6 +134,9 @@ import me.qiooip.lazarus.modules.conquest.api.ConquestApi;
 import me.qiooip.lazarus.modules.conquest.storage.JsonConquestRepository;
 import me.qiooip.lazarus.modules.dragon.DragonModule;
 import me.qiooip.lazarus.modules.dragon.api.DragonApi;
+import me.qiooip.lazarus.modules.leaderboard.LeaderboardModule;
+import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
+import me.qiooip.lazarus.modules.leaderboard.storage.JsonLeaderboardRepository;
 import me.qiooip.lazarus.modules.dtc.DtcModule;
 import me.qiooip.lazarus.modules.dtc.api.DtcApi;
 import me.qiooip.lazarus.modules.dtc.storage.JsonDtcRepository;
@@ -153,7 +162,6 @@ import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.handlers.chat.MessagingHandler;
 import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
 import me.qiooip.lazarus.handlers.kitmap.KillstreakHandler;
-import me.qiooip.lazarus.handlers.leaderboard.LeaderboardHandler;
 import me.qiooip.lazarus.handlers.limiter.PotionLimiterHandler;
 import me.qiooip.lazarus.handlers.logger.CombatLoggerHandler;
 import me.qiooip.lazarus.handlers.manager.Handler;
@@ -278,6 +286,8 @@ public class Lazarus extends JavaPlugin {
     private ScoreboardManager scoreboardManager;
     @Setter private TabManager tabManager;
     private HandlerManager handlerManager;
+    private LeaderboardApi leaderboardHandler;
+    private LeaderboardModule leaderboardModule;
     private HologramApi hologramManager;
     private HologramModule hologramModule;
 
@@ -312,7 +322,6 @@ public class Lazarus extends JavaPlugin {
     private FreezeHandler freezeHandler;
     private InventoryHandler inventoryHandler;
     private KillstreakHandler killstreakHandler;
-    private LeaderboardHandler leaderboardHandler;
     private MapkitHandler mapkitHandler;
     private MessagingHandler messagingHandler;
     private NotesHandler notesHandler;
@@ -422,6 +431,7 @@ public class Lazarus extends JavaPlugin {
     private void disableManagers() {
         this.core.stop("deathban");
         this.handlerManager.disable();
+        this.core.stop("leaderboard");
         this.glassManager.disable();
         this.core.stop("restore");
         this.core.stop("kits");
@@ -565,6 +575,10 @@ public class Lazarus extends JavaPlugin {
                 this.startDragonModule();
                 continue;
             }
+            if(field.getType() == LeaderboardModule.class) {
+                this.startLeaderboardModule();
+                continue;
+            }
             if(field.getType() == DtcModule.class) {
                 this.startDtcModule();
                 continue;
@@ -637,6 +651,23 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.dragonModule = module;
         this.enderDragonManager = module;
+    }
+
+    private void startLeaderboardModule() {
+        LeaderboardModule module = new LeaderboardModule(
+            new JsonLeaderboardRepository(new File(Config.LEADERBOARDS_DIR, "players.json"),
+                new File(Config.LEADERBOARDS_DIR, "factions.json"), new LegacyLeaderboardJsonCodec()),
+            new LegacyLeaderboardSettings(),
+            new LegacyLeaderboardMessages(),
+            new LegacyLeaderboardEvents(new BukkitListenerRegistrar(this)),
+            new LegacyLeaderboardFactions(),
+            new LegacyLeaderboardLog(),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.leaderboardModule = module;
+        this.leaderboardHandler = module;
     }
 
     private void startDeathbanModule() {

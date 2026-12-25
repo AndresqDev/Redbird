@@ -4,13 +4,13 @@ import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.compat.lazarus.LegacyHologramEvents;
 import me.qiooip.lazarus.compat.lazarus.LegacyHologramLeaderboards;
 import me.qiooip.lazarus.config.Language;
-import me.qiooip.lazarus.handlers.leaderboard.LeaderboardHandler;
 import me.qiooip.lazarus.handlers.leaderboard.cache.FactionCacheHolder;
 import me.qiooip.lazarus.handlers.leaderboard.cache.PlayerCacheHolder;
 import me.qiooip.lazarus.handlers.leaderboard.entry.UuidCacheEntry;
 import me.qiooip.lazarus.handlers.leaderboard.event.LeaderboardUpdateEvent;
 import me.qiooip.lazarus.hologram.type.LeaderboardHologramType;
 import me.qiooip.lazarus.modules.hologram.domain.LeaderboardEntry;
+import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
 import me.qiooip.lazarus.modules.hologram.domain.LeaderboardKind;
 import me.qiooip.lazarus.modules.hologram.support.RecordingListenerRegistrar;
 import org.junit.jupiter.api.AfterAll;
@@ -92,7 +92,7 @@ class LegacyHologramLeaderboardsTest {
         factions.getTopBalance().add(entry("Fbalance", 33));
         factions.getTopKothsCapped().add(entry("Fkoths", 44));
 
-        LeaderboardHandler handler = mock(LeaderboardHandler.class);
+        LeaderboardApi handler = mock(LeaderboardApi.class);
         when(handler.getPlayerCacheHolder()).thenReturn(players);
         when(handler.getFactionCacheHolder()).thenReturn(factions);
         Lazarus plugin = mock(Lazarus.class);

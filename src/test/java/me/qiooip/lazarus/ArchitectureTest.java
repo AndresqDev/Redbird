@@ -49,7 +49,21 @@ class ArchitectureTest {
             "me.qiooip.lazarus.games.loot.commands..",
             "me.qiooip.lazarus.games.schedule..",
             "me.qiooip.lazarus.glass..",
-            "me.qiooip.lazarus.handlers..",
+            "me.qiooip.lazarus.handlers",
+            "me.qiooip.lazarus.handlers.block..",
+            "me.qiooip.lazarus.handlers.chat..",
+            "me.qiooip.lazarus.handlers.death..",
+            "me.qiooip.lazarus.handlers.elevator..",
+            "me.qiooip.lazarus.handlers.kitmap..",
+            "me.qiooip.lazarus.handlers.limiter..",
+            "me.qiooip.lazarus.handlers.logger..",
+            "me.qiooip.lazarus.handlers.manager..",
+            "me.qiooip.lazarus.handlers.portal..",
+            "me.qiooip.lazarus.handlers.rank..",
+            "me.qiooip.lazarus.handlers.salvage..",
+            "me.qiooip.lazarus.handlers.settings..",
+            "me.qiooip.lazarus.handlers.staff..",
+            "me.qiooip.lazarus.handlers.timer..",
             "me.qiooip.lazarus.hologram..",
             "me.qiooip.lazarus.integration..",
             "me.qiooip.lazarus.lunarclient..",
@@ -86,6 +100,11 @@ class ArchitectureTest {
         );
 
     @ArchTest
+    static final ArchRule modulesDoNotDependOnLeaderboardLegacyHandler = noClasses()
+        .that().resideInAPackage("..modules..")
+        .should().dependOnClassesThat().resideInAPackage("me.qiooip.lazarus.handlers.leaderboard");
+
+    @ArchTest
     static final ArchRule modulesDoNotDependOnLegacyPlaceholder = noClasses()
         .that().resideInAPackage("..modules..")
         .should().dependOnClassesThat().haveFullyQualifiedName("me.qiooip.lazarus.games.Placeholder");
@@ -104,7 +123,21 @@ class ArchitectureTest {
             "me.qiooip.lazarus.Lazarus",
             "me.qiooip.lazarus.config..",
             "me.qiooip.lazarus.utils..",
-            "me.qiooip.lazarus.handlers..",
+            "me.qiooip.lazarus.handlers",
+            "me.qiooip.lazarus.handlers.block..",
+            "me.qiooip.lazarus.handlers.chat..",
+            "me.qiooip.lazarus.handlers.death..",
+            "me.qiooip.lazarus.handlers.elevator..",
+            "me.qiooip.lazarus.handlers.kitmap..",
+            "me.qiooip.lazarus.handlers.limiter..",
+            "me.qiooip.lazarus.handlers.logger..",
+            "me.qiooip.lazarus.handlers.manager..",
+            "me.qiooip.lazarus.handlers.portal..",
+            "me.qiooip.lazarus.handlers.rank..",
+            "me.qiooip.lazarus.handlers.salvage..",
+            "me.qiooip.lazarus.handlers.settings..",
+            "me.qiooip.lazarus.handlers.staff..",
+            "me.qiooip.lazarus.handlers.timer..",
             "me.qiooip.lazarus.factions..",
             "me.qiooip.lazarus.userdata..",
             "me.qiooip.lazarus.staffmode.."
