@@ -27,6 +27,7 @@ function scenario(id, description, spec) {
 const connect = (id, player, options = {}) => Object.assign({ id, action: 'connect', player }, options);
 const disconnect = (id, player) => ({ id, action: 'disconnect', player });
 const chat = (id, player, command, options = {}) => Object.assign({ id, action: 'chat', player, command }, options);
+const silentChat = (id, player, command) => chat(id, player, command, { expectResponse: false, settleMs: 250, quietMs: 150 });
 const rcon = (id, command, options = {}) => Object.assign({ id, action: 'rcon', command }, options);
 const grant = (id, player, node) => rcon(id, `rbh perm ${player} grant ${node}`);
 const tab = (id, player, text) => ({ id, action: 'tab', player, text });
@@ -45,7 +46,7 @@ const list = [
       connect('join-player', 'Player'),
       chat('player-settings-denied', 'Player', '/settings'),
       rcon('console-settings', 'settings'),
-      chat('admin-settings-open', 'Admin', '/settings extra'),
+      silentChat('admin-settings-open', 'Admin', '/settings extra'),
       openInventory('open-inventory-admin', 'Admin'),
       click('click-outside', 'Admin', 'outside'),
       click('click-empty-slot', 'Admin', 0),
@@ -103,7 +104,7 @@ const list = [
       chat('rejoin-foundore-on', 'Player', '/togglefoundore'),
       chat('rejoin-lightning-on', 'Player', '/togglelightning'),
       chat('rejoin-scoreboard-on', 'Player', '/togglescoreboard'),
-      chat('admin-settings-custom-inventory', 'Admin', '/settings'),
+      silentChat('admin-settings-custom-inventory', 'Admin', '/settings'),
       openInventory('open-custom-inventory', 'Admin'),
       stop()
     ]
