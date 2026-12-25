@@ -81,6 +81,7 @@ const list = [
     steps: [
       connect('join-player', 'Player'),
       rcon('where-player-join-spawn', 'rbh where Player'),
+      rcon('teleport-inside-safezone', 'rbh tp Player 16 4 16'),
       give('give-player-stone', 'Player', 'STONE', 1),
       rcon('hold-player-stone', 'rbh hold Player 0'),
       drop('drop-player-inside-safezone', 'Player'),
@@ -110,6 +111,8 @@ const list = [
       rcon('hold-player-stone', 'rbh hold Player 0'),
       drop('drop-player-inside-safezone-allowed-by-flag', 'Player'),
       inventory('inventory-player-after-drop', 'Player'),
+      rcon('teleport-player-outside-safezone', 'rbh tp Player 2000 4 2000'),
+      rcon('teleport-victim-outside-safezone', 'rbh tp Victim 2000 4 2002'),
       attack('kill-player-attacks-victim', 'Player', 'Victim'),
       inventory('inventory-player-after-kill-reward', 'Player'),
       inventory('inventory-victim-after-death', 'Victim'),
