@@ -1,0 +1,285 @@
+{
+  "scenario": "reclaim-rank-priority-both-permissions-and-op",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-both",
+      "action": "connect",
+      "player": "Both",
+      "messages": {
+        "Admin": [],
+        "Both": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Both to §r§6HCF §r§emap 1",
+            "plain": " Welcome Both to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-both-ruby",
+      "action": "rcon",
+      "command": "rbh perm Both grant lazarus.reclaim.ruby",
+      "output": "grant lazarus.reclaim.ruby for Both",
+      "messages": {
+        "Admin": [],
+        "Both": []
+      }
+    },
+    {
+      "id": "grant-both-supreme",
+      "action": "rcon",
+      "command": "rbh perm Both grant lazarus.reclaim.supreme",
+      "output": "grant lazarus.reclaim.supreme for Both",
+      "messages": {
+        "Admin": [],
+        "Both": []
+      }
+    },
+    {
+      "id": "tab-both-reclaim",
+      "action": "tab",
+      "player": "Both",
+      "text": "/reclaim ",
+      "matches": [
+        "Admin",
+        "Both"
+      ]
+    },
+    {
+      "id": "both-reclaim-supreme-priority",
+      "action": "chat",
+      "player": "Both",
+      "command": "/reclaim",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§a*§r§8] §r§6Both §r§eredeemed their §r§5Supreme §r§ereward using §r§c/reclaim§r§e.",
+            "plain": "[*] Both redeemed their Supreme reward using /reclaim."
+          }
+        ],
+        "Both": [
+          {
+            "formatted": "§8[§r§a*§r§8] §r§6Both §r§eredeemed their §r§5Supreme §r§ereward using §r§c/reclaim§r§e.",
+            "plain": "[*] Both redeemed their Supreme reward using /reclaim."
+          },
+          {
+            "formatted": "§cCONSOLE §r§eadded §r§c4 §r§elives to you account.",
+            "plain": "CONSOLE added 4 lives to you account."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-both-after-reclaim",
+      "action": "rcon",
+      "command": "rbh inventory Both",
+      "output": "inventory Both count=0",
+      "messages": {
+        "Admin": [],
+        "Both": []
+      }
+    },
+    {
+      "id": "both-lives-after-reclaim",
+      "action": "chat",
+      "player": "Both",
+      "command": "/lives check",
+      "messages": {
+        "Admin": [],
+        "Both": [
+          {
+            "formatted": "§eYou have §r§c4 §r§elives.",
+            "plain": "You have 4 lives."
+          }
+        ]
+      }
+    },
+    {
+      "id": "both-reclaim-already-used-extra-args",
+      "action": "chat",
+      "player": "Both",
+      "command": "/reclaim extra",
+      "messages": {
+        "Admin": [],
+        "Both": [
+          {
+            "formatted": "§eYou have already used your §r§c/reclaim §r§ereward.",
+            "plain": "You have already used your /reclaim reward."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-reclaim-op",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/reclaim",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§a*§r§8] §r§6Admin §r§eredeemed their §r§5Supreme §r§ereward using §r§c/reclaim§r§e.",
+            "plain": "[*] Admin redeemed their Supreme reward using /reclaim."
+          },
+          {
+            "formatted": "§cCONSOLE §r§eadded §r§c4 §r§elives to you account.",
+            "plain": "CONSOLE added 4 lives to you account."
+          }
+        ],
+        "Both": [
+          {
+            "formatted": "§8[§r§a*§r§8] §r§6Admin §r§eredeemed their §r§5Supreme §r§ereward using §r§c/reclaim§r§e.",
+            "plain": "[*] Admin redeemed their Supreme reward using /reclaim."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-admin-after-reclaim",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=0",
+      "messages": {
+        "Admin": [],
+        "Both": []
+      }
+    },
+    {
+      "id": "admin-lives-after-reclaim",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lives check",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§c4 §r§elives.",
+            "plain": "You have 4 lives."
+          }
+        ],
+        "Both": []
+      }
+    },
+    {
+      "id": "quit-both",
+      "action": "disconnect",
+      "player": "Both",
+      "messages": {
+        "Admin": [],
+        "Both": []
+      }
+    },
+    {
+      "id": "profile-both-after-quit",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/9141d71b-ac81-39e9-bf0c-8858278a27e2.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "9141d71b-ac81-39e9-bf0c-8858278a27e2",
+        "name": "Both",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 4,
+        "spawnCredits": 0,
+        "reclaimUsed": true,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
