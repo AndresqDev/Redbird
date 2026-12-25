@@ -1,0 +1,298 @@
+{
+  "scenario": "crowbar-custom-uses-name-and-deplete-to-air",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "CROWBAR.NAME": "&c&lCustomCrowbar",
+    "CROWBAR.PORTAL_USES": 3,
+    "CROWBAR.SPAWNER_NAME_COLOR": "&b&l",
+    "CROWBAR.SPAWNER_USES": 2,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-give-custom-crowbar",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/crowbar give Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou gave §r§ccrowbar §r§eto §r§cAdmin§r§e.",
+            "plain": "You gave crowbar to Admin."
+          },
+          {
+            "formatted": "§eYou have received §r§ccrowbar§r§e.",
+            "plain": "You have received crowbar."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lore-custom-initial",
+      "action": "rcon",
+      "command": "rbh lore Admin 0",
+      "output": "lore player=Admin slot=0 type=GOLD_HOE data=0 amount=1 name=\\u00A7c\\u00A7lCustomCrowbar lore=\\u00A75Spawners: \\u00A7a{\\u00A7c2\\u00A7a}|\\u00A75Portals: \\u00A7a{\\u00A7c3\\u00A7a}",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "hold-custom-crowbar",
+      "action": "rcon",
+      "command": "rbh hold Admin 0",
+      "output": "hold player=Admin slot=0 type=GOLD_HOE name=\\u00A7c\\u00A7lCustomCrowbar",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "spawner-one",
+      "action": "rcon",
+      "command": "rbh spawner Admin 1160 70 1100 ZOMBIE",
+      "output": "spawner 1160 70 1100 type=ZOMBIE",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "break-spawner-one",
+      "action": "rcon",
+      "command": "rbh interact Admin 1160 70 1100 left",
+      "output": "interact Admin 1160 70 1100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "lore-after-spawner-one",
+      "action": "rcon",
+      "command": "rbh lore Admin 0",
+      "output": "lore player=Admin slot=0 type=GOLD_HOE data=0 amount=1 name=\\u00A7c\\u00A7lCustomCrowbar lore=\\u00A75Spawners: \\u00A7a{\\u00A7c1\\u00A7a}|\\u00A75Portals: \\u00A7a{\\u00A7c3\\u00A7a}",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "setblock-frame-one",
+      "action": "rcon",
+      "command": "rbh setblock 1161 70 1100 ENDER_PORTAL_FRAME",
+      "output": "setblock 1161 70 1100 type=ENDER_PORTAL_FRAME",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "break-frame-one",
+      "action": "rcon",
+      "command": "rbh interact Admin 1161 70 1100",
+      "output": "interact Admin 1161 70 1100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "lore-after-frame-one",
+      "action": "rcon",
+      "command": "rbh lore Admin 0",
+      "output": "lore player=Admin slot=0 type=GOLD_HOE data=0 amount=1 name=\\u00A7c\\u00A7lCustomCrowbar lore=\\u00A75Spawners: \\u00A7a{\\u00A7c1\\u00A7a}|\\u00A75Portals: \\u00A7a{\\u00A7c2\\u00A7a}",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "spawner-two",
+      "action": "rcon",
+      "command": "rbh spawner Admin 1162 70 1100 SKELETON",
+      "output": "spawner 1162 70 1100 type=SKELETON",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "break-spawner-two",
+      "action": "rcon",
+      "command": "rbh interact Admin 1162 70 1100 left",
+      "output": "interact Admin 1162 70 1100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "lore-after-spawner-two",
+      "action": "rcon",
+      "command": "rbh lore Admin 0",
+      "output": "lore player=Admin slot=0 type=GOLD_HOE data=0 amount=1 name=\\u00A7c\\u00A7lCustomCrowbar lore=\\u00A75Spawners: \\u00A7a{\\u00A7c0\\u00A7a}|\\u00A75Portals: \\u00A7a{\\u00A7c2\\u00A7a}",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "setblock-frame-two",
+      "action": "rcon",
+      "command": "rbh setblock 1163 70 1100 ENDER_PORTAL_FRAME",
+      "output": "setblock 1163 70 1100 type=ENDER_PORTAL_FRAME",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "break-frame-two",
+      "action": "rcon",
+      "command": "rbh interact Admin 1163 70 1100",
+      "output": "interact Admin 1163 70 1100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "lore-after-frame-two",
+      "action": "rcon",
+      "command": "rbh lore Admin 0",
+      "output": "lore player=Admin slot=0 type=GOLD_HOE data=0 amount=1 name=\\u00A7c\\u00A7lCustomCrowbar lore=\\u00A75Spawners: \\u00A7a{\\u00A7c0\\u00A7a}|\\u00A75Portals: \\u00A7a{\\u00A7c1\\u00A7a}",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "setblock-frame-three",
+      "action": "rcon",
+      "command": "rbh setblock 1164 70 1100 ENDER_PORTAL_FRAME",
+      "output": "setblock 1164 70 1100 type=ENDER_PORTAL_FRAME",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "break-frame-three-depletes",
+      "action": "rcon",
+      "command": "rbh interact Admin 1164 70 1100",
+      "output": "interact Admin 1164 70 1100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "lore-after-depletion",
+      "action": "rcon",
+      "command": "rbh lore Admin 0",
+      "output": "lore player=Admin slot=0 type=- lore=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "query-frame-three-air",
+      "action": "rcon",
+      "command": "rbh block 1164 70 1100",
+      "output": "block 1164 70 1100 type=AIR",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "spawner-three",
+      "action": "rcon",
+      "command": "rbh spawner Admin 1165 70 1100 PIG",
+      "output": "spawner 1165 70 1100 type=PIG",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "break-spawner-three-after-depletion",
+      "action": "rcon",
+      "command": "rbh interact Admin 1165 70 1100 left",
+      "output": "interact Admin 1165 70 1100 block=MOB_SPAWNER cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "tp-admin-near-drops",
+      "action": "rcon",
+      "command": "rbh tp Admin 1170 70 1100",
+      "output": "teleport Admin 1170 70 1100",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nearby-custom-drops",
+      "action": "rcon",
+      "command": "rbh nearby Admin 15",
+      "output": "nearby Admin count=5 dead=false killer=-\nitem type=ENDER_PORTAL_FRAME;data=0;amount=1;name=-;owner=-\nitem type=ENDER_PORTAL_FRAME;data=0;amount=1;name=-;owner=-\nitem type=ENDER_PORTAL_FRAME;data=0;amount=1;name=-;owner=-\nitem type=MOB_SPAWNER;data=-;amount=1;name=\\u00A7b\\u00A7lSKELETON Spawner;owner=-\nitem type=MOB_SPAWNER;data=-;amount=1;name=\\u00A7b\\u00A7lZOMBIE Spawner;owner=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

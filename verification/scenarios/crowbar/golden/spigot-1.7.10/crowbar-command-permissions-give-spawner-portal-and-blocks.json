@@ -1,0 +1,412 @@
+{
+  "scenario": "crowbar-command-permissions-give-spawner-portal-and-blocks",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-crowbar-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/crowbar",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-crowbar-usage-no-args",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/crowbar",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /crowbar give <player>",
+            "plain": "Usage: /crowbar give <player>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-crowbar-usage-wrong-subcommand",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/crowbar other Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /crowbar give <player>",
+            "plain": "Usage: /crowbar give <player>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-crowbar-give-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/crowbar give Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-crowbar-give-player",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/crowbar give Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou gave §r§ccrowbar §r§eto §r§cPlayer§r§e.",
+            "plain": "You gave crowbar to Player."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYou have received §r§ccrowbar§r§e.",
+            "plain": "You have received crowbar."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lore-crowbar-initial",
+      "action": "rcon",
+      "command": "rbh lore Player 0",
+      "output": "lore player=Player slot=0 type=GOLD_HOE data=0 amount=1 name=\\u00A73\\u00A7lCrowbar lore=\\u00A75Spawners: \\u00A7a{\\u00A7c1\\u00A7a}|\\u00A75Portals: \\u00A7a{\\u00A7c6\\u00A7a}",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-crowbar",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=GOLD_HOE name=\\u00A73\\u00A7lCrowbar",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "spawner-pig",
+      "action": "rcon",
+      "command": "rbh spawner Player 1150 70 1100 PIG",
+      "output": "spawner 1150 70 1100 type=PIG",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "setblock-portal-frame",
+      "action": "rcon",
+      "command": "rbh setblock 1151 70 1100 ENDER_PORTAL_FRAME",
+      "output": "setblock 1151 70 1100 type=ENDER_PORTAL_FRAME",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "setblock-grass",
+      "action": "rcon",
+      "command": "rbh setblock 1152 70 1100 GRASS",
+      "output": "setblock 1152 70 1100 type=GRASS",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "setblock-stone",
+      "action": "rcon",
+      "command": "rbh setblock 1153 70 1100 STONE",
+      "output": "setblock 1153 70 1100 type=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "interact-spawner-left",
+      "action": "rcon",
+      "command": "rbh interact Player 1150 70 1100 left",
+      "output": "interact Player 1150 70 1100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "query-spawner-air",
+      "action": "rcon",
+      "command": "rbh block 1150 70 1100",
+      "output": "block 1150 70 1100 type=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "lore-after-spawner",
+      "action": "rcon",
+      "command": "rbh lore Player 0",
+      "output": "lore player=Player slot=0 type=GOLD_HOE data=0 amount=1 name=\\u00A73\\u00A7lCrowbar lore=\\u00A75Spawners: \\u00A7a{\\u00A7c0\\u00A7a}|\\u00A75Portals: \\u00A7a{\\u00A7c6\\u00A7a}",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "spawner-second",
+      "action": "rcon",
+      "command": "rbh spawner Player 1154 70 1100 ZOMBIE",
+      "output": "spawner 1154 70 1100 type=ZOMBIE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "interact-second-spawner-zero-uses",
+      "action": "rcon",
+      "command": "rbh interact Player 1154 70 1100 left",
+      "output": "interact Player 1154 70 1100 block=MOB_SPAWNER cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eThis §r§ccrowbar §r§ehas §r§c0 §r§emore usages for §r§cspawners§r§e!",
+            "plain": "This crowbar has 0 more usages for spawners!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "query-second-spawner-unchanged",
+      "action": "rcon",
+      "command": "rbh block 1154 70 1100",
+      "output": "block 1154 70 1100 type=MOB_SPAWNER",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "interact-portal-frame",
+      "action": "rcon",
+      "command": "rbh interact Player 1151 70 1100",
+      "output": "interact Player 1151 70 1100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "query-portal-frame-air",
+      "action": "rcon",
+      "command": "rbh block 1151 70 1100",
+      "output": "block 1151 70 1100 type=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "lore-after-portal-frame",
+      "action": "rcon",
+      "command": "rbh lore Player 0",
+      "output": "lore player=Player slot=0 type=GOLD_HOE data=0 amount=1 name=\\u00A73\\u00A7lCrowbar lore=\\u00A75Spawners: \\u00A7a{\\u00A7c0\\u00A7a}|\\u00A75Portals: \\u00A7a{\\u00A7c5\\u00A7a}",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "interact-grass-left-cancelled",
+      "action": "rcon",
+      "command": "rbh interact Player 1152 70 1100 left",
+      "output": "interact Player 1152 70 1100 block=GRASS cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "query-grass-unchanged",
+      "action": "rcon",
+      "command": "rbh block 1152 70 1100",
+      "output": "block 1152 70 1100 type=GRASS",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "interact-stone-right-allowed",
+      "action": "rcon",
+      "command": "rbh interact Player 1153 70 1100",
+      "output": "interact Player 1153 70 1100 block=STONE cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "query-stone-unchanged",
+      "action": "rcon",
+      "command": "rbh block 1153 70 1100",
+      "output": "block 1153 70 1100 type=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tp-player-near-drops",
+      "action": "rcon",
+      "command": "rbh tp Player 1160 70 1100",
+      "output": "teleport Player 1160 70 1100",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nearby-drops",
+      "action": "rcon",
+      "command": "rbh nearby Player 15",
+      "output": "nearby Player count=2 dead=false killer=-\nitem type=ENDER_PORTAL_FRAME;data=0;amount=1;name=-;owner=-\nitem type=MOB_SPAWNER;data=-;amount=1;name=\\u00A7a\\u00A7lPIG Spawner;owner=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
