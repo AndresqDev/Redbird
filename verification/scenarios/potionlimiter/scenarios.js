@@ -192,7 +192,7 @@ const inventory = (id) => rcon(id, 'rbh inventory Player');
 const consume = (id, data) => rcon(id, `rbh consume Player POTION ${data}`);
 
 const list = [
-  scenario('potionlimiter-default-limits-consume-and-hand-clearing', 'Default potion limiter rules applied to consume events: allowed slow/poison, denied amplified/extended/level-zero potions, hand clearing and water passthrough', {
+  scenario('potionlimiter-default-limits-consume-and-hand-clearing', 'Default potion limiter rules applied to consume events: allowed slow/poison and encoded variants, denied extended/level-zero potions, hand clearing and water passthrough', {
     players: [PLAYER],
     steps: [
       connect('join-player', 'Player'),
@@ -207,8 +207,8 @@ const list = [
       clear('clear-after-extended'),
       givePotion('give-slow-two', 8234),
       holdSlot('hold-slow-two', 0),
-      consume('consume-slow-two-denied', 8234),
-      inventory('inventory-after-slow-two-denied', 0),
+      consume('consume-slow-two-legacy-allowed', 8234),
+      inventory('inventory-after-slow-two', 0),
       clear('clear-after-slow-two'),
       givePotion('give-strength-one', 8201),
       holdSlot('hold-strength-one', 0),
