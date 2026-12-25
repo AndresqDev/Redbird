@@ -58,6 +58,12 @@ import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltRandom;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltSotw;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltStatistics;
+import me.qiooip.lazarus.compat.lazarus.LegacySalvageDrops;
+import me.qiooip.lazarus.compat.lazarus.LegacySalvageItems;
+import me.qiooip.lazarus.compat.lazarus.LegacySalvageMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacySalvageRandom;
+import me.qiooip.lazarus.compat.lazarus.LegacySalvageRecipes;
+import me.qiooip.lazarus.compat.lazarus.LegacySalvageServer;
 import me.qiooip.lazarus.compat.lazarus.LegacyReclaimBroadcasts;
 import me.qiooip.lazarus.compat.lazarus.LegacyReclaimChatPrefix;
 import me.qiooip.lazarus.compat.lazarus.LegacyReclaimDispatcher;
@@ -238,6 +244,8 @@ import me.qiooip.lazarus.modules.stats.StatsModule;
 import me.qiooip.lazarus.modules.logout.LogoutModule;
 import me.qiooip.lazarus.modules.autosmelt.AutoSmeltModule;
 import me.qiooip.lazarus.modules.autosmelt.api.AutoSmeltApi;
+import me.qiooip.lazarus.modules.salvage.SalvageModule;
+import me.qiooip.lazarus.modules.salvage.api.SalvageApi;
 import me.qiooip.lazarus.modules.reclaim.ReclaimModule;
 import me.qiooip.lazarus.modules.reclaim.api.ReclaimApi;
 import me.qiooip.lazarus.modules.purge.PurgeModule;
@@ -297,7 +305,6 @@ import me.qiooip.lazarus.handlers.manager.Handler;
 import me.qiooip.lazarus.handlers.manager.HandlerManager;
 import me.qiooip.lazarus.handlers.portal.EndPortalHandler;
 import me.qiooip.lazarus.handlers.rank.RankReviveHandler;
-import me.qiooip.lazarus.handlers.salvage.SalvageHandler;
 import me.qiooip.lazarus.handlers.staff.RebootHandler;
 import me.qiooip.lazarus.handlers.timer.EotwHandler;
 import me.qiooip.lazarus.handlers.timer.SotwHandler;
@@ -422,6 +429,7 @@ public class Lazarus extends JavaPlugin {
     private PurgeModule purgeModule;
     private ReclaimModule reclaimModule;
     private AutoSmeltModule autoSmeltModule;
+    private SalvageModule salvageModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -473,7 +481,7 @@ public class Lazarus extends JavaPlugin {
     private RankReviveHandler rankReviveHandler;
     private RebootHandler rebootHandler;
     private ReclaimApi reclaimHandler;
-    private SalvageHandler salvageHandler;
+    private SalvageApi salvageHandler;
     private SettingsApi settingsHandler;
     private SettingsModule settingsModule;
     private SotwHandler sotwHandler;
@@ -598,6 +606,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("purge");
         this.core.stop("reclaim");
         this.core.stop("autosmelt");
+        this.core.stop("salvage");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -757,6 +766,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == AutoSmeltModule.class) {
                 this.startAutoSmeltModule();
+                continue;
+            }
+            if(field.getType() == SalvageModule.class) {
+                this.startSalvageModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1113,6 +1126,22 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.autoSmeltModule = module;
         this.autoSmeltHandler = module;
+    }
+
+    private void startSalvageModule() {
+        SalvageModule module = new SalvageModule(
+            new LegacySalvageItems(),
+            new LegacySalvageRecipes(),
+            new LegacySalvageDrops(),
+            new LegacySalvageRandom(),
+            new LegacySalvageMessages(),
+            new LegacySalvageServer(),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.salvageModule = module;
+        this.salvageHandler = module;
     }
 
     private void startReclaimModule() {

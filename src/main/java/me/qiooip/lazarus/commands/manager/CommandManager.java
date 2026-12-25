@@ -60,7 +60,6 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new RankReviveCommand());
         this.commands.add(new ReportCommand());
         this.commands.add(new RequestCommand());
-        this.commands.add(new SalvageCommand());
         this.commands.add(new SotwCommand());
         this.commands.add(new SpawnCommand());
         this.commands.add(new SpawnCreditsCommand());
