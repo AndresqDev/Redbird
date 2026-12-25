@@ -99,7 +99,7 @@ public final class CombatLoggerService implements CombatLoggerApi, Listener {
     public void onPlayerQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
 
-        if(this.kickAll || player.getHealth() == 0.0
+        if(this.kickAll || this.protections.isZeroHealth(player)
             || player.hasPermission(BYPASS_PERMISSION)) return;
 
         if(this.metadata.hasLogoutMetadata(player)) {

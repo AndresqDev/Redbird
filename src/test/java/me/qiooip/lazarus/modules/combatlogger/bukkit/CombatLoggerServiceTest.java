@@ -68,7 +68,6 @@ class CombatLoggerServiceTest {
 
     private void configureHealthyQuit(Player target) {
         when(target.getUniqueId()).thenReturn(this.uuid);
-        when(target.getHealth()).thenReturn(20.0D);
         when(target.hasPermission(BYPASS)).thenReturn(false);
         when(target.getWorld()).thenReturn(this.world);
     }
@@ -144,7 +143,6 @@ class CombatLoggerServiceTest {
         Player target = mock(Player.class);
         Location location = mock(Location.class);
         when(target.getUniqueId()).thenReturn(this.uuid);
-        when(target.getHealth()).thenReturn(20.0D);
         when(target.hasPermission(BYPASS)).thenReturn(false);
         when(target.getWorld()).thenReturn(this.world);
         when(this.loggers.spawn(this.world, target)).thenReturn(handle);
@@ -196,7 +194,7 @@ class CombatLoggerServiceTest {
 
         this.service.onPlayerQuit(new PlayerQuitEvent(this.player, "quit"));
 
-        verify(this.player, never()).getHealth();
+        assertEquals(0, this.protections.zeroHealthChecks);
         verify(this.player, never()).hasPermission(anyString());
         assertTrue(this.metadata.hasChecks.isEmpty());
         assertTrue(this.protections.calls.isEmpty());
@@ -206,11 +204,11 @@ class CombatLoggerServiceTest {
 
     @Test
     void quitSkipsWhenHealthIsZero() {
-        when(this.player.getHealth()).thenReturn(0.0D);
+        this.protections.zeroHealth = true;
 
         this.service.onPlayerQuit(new PlayerQuitEvent(this.player, "quit"));
 
-        verify(this.player).getHealth();
+        assertEquals(1, this.protections.zeroHealthChecks);
         verify(this.player, never()).hasPermission(anyString());
         assertTrue(this.metadata.hasChecks.isEmpty());
         assertTrue(this.protections.calls.isEmpty());
@@ -219,7 +217,6 @@ class CombatLoggerServiceTest {
 
     @Test
     void quitSkipsWhenPlayerHasBypassPermission() {
-        when(this.player.getHealth()).thenReturn(20.0D);
         when(this.player.hasPermission(BYPASS)).thenReturn(true);
 
         this.service.onPlayerQuit(new PlayerQuitEvent(this.player, "quit"));
@@ -233,7 +230,6 @@ class CombatLoggerServiceTest {
 
     @Test
     void quitConsumesLogoutMetadataAndSkipsLoggerAndAllLaterGuards() {
-        when(this.player.getHealth()).thenReturn(20.0D);
         when(this.player.hasPermission(BYPASS)).thenReturn(false);
         this.metadata.logoutMetadata = true;
 
@@ -249,7 +245,6 @@ class CombatLoggerServiceTest {
 
     @Test
     void quitShortCircuitsAtPvpProtection() {
-        when(this.player.getHealth()).thenReturn(20.0D);
         when(this.player.hasPermission(BYPASS)).thenReturn(false);
         this.protections.pvpProtectionActive = true;
 
@@ -262,7 +257,6 @@ class CombatLoggerServiceTest {
 
     @Test
     void quitShortCircuitsAtSotwProtectionAfterPvpCheck() {
-        when(this.player.getHealth()).thenReturn(20.0D);
         when(this.player.hasPermission(BYPASS)).thenReturn(false);
         this.protections.underSotwProtection = true;
 
@@ -275,7 +269,6 @@ class CombatLoggerServiceTest {
 
     @Test
     void quitShortCircuitsAtStaffModeOrVanishAfterSotwCheck() {
-        when(this.player.getHealth()).thenReturn(20.0D);
         when(this.player.hasPermission(BYPASS)).thenReturn(false);
         this.protections.inStaffModeOrVanished = true;
 
@@ -288,7 +281,6 @@ class CombatLoggerServiceTest {
 
     @Test
     void quitShortCircuitsAtSafezoneAfterAllOtherProtectionChecks() {
-        when(this.player.getHealth()).thenReturn(20.0D);
         when(this.player.hasPermission(BYPASS)).thenReturn(false);
         this.protections.safezone = true;
 

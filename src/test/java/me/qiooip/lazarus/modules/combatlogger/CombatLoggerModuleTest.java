@@ -58,7 +58,6 @@ class CombatLoggerModuleTest {
     private Player newPlayer(UUID uuid) {
         Player player = mock(Player.class);
         when(player.getUniqueId()).thenReturn(uuid);
-        when(player.getHealth()).thenReturn(20.0D);
         when(player.hasPermission("lazarus.combatlogger.bypass")).thenReturn(false);
         when(player.getWorld()).thenReturn(mock(World.class));
         return player;

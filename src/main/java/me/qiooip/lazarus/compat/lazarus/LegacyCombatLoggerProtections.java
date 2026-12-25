@@ -9,6 +9,11 @@ import org.bukkit.entity.Player;
 public final class LegacyCombatLoggerProtections implements CombatLoggerProtections {
 
     @Override
+    public boolean isZeroHealth(Player player) {
+        return player.getHealth() == 0.0D;
+    }
+
+    @Override
     public boolean isPvpProtectionActive(Player player) {
         return TimerManager.getInstance().getPvpProtTimer().isActive(player);
     }

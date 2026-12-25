@@ -8,11 +8,19 @@ import java.util.List;
 
 public final class FakeCombatLoggerProtections implements CombatLoggerProtections {
 
+    public boolean zeroHealth;
+    public int zeroHealthChecks;
     public boolean pvpProtectionActive;
     public boolean underSotwProtection;
     public boolean inStaffModeOrVanished;
     public boolean safezone;
     public final List<String> calls = new ArrayList<>();
+
+    @Override
+    public boolean isZeroHealth(Player player) {
+        this.zeroHealthChecks++;
+        return this.zeroHealth;
+    }
 
     @Override
     public boolean isPvpProtectionActive(Player player) {
