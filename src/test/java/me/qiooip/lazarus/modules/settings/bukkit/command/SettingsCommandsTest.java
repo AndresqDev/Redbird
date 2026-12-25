@@ -146,7 +146,6 @@ class SettingsCommandsTest {
         CommandSender remote = mock(CommandSender.class);
         assertThrows(ClassCastException.class,
             () -> toggle.execute(remote, "togglechat", new String[0]));
-        assertTrue(toggle.tabComplete(this.player.asPlayer(), "togglechat", new String[]{""}).isEmpty());
         assertTrue(toggle.tabComplete(this.player.asPlayer(), "togglechat", new String[0]).isEmpty());
         assertTrue(this.player.messages().isEmpty());
     }

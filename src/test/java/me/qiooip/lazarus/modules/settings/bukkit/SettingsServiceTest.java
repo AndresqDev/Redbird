@@ -114,6 +114,7 @@ class SettingsServiceTest {
         this.profile.settings.setMessages(true);
         this.profile.settings.setCobble(false);
         this.server.onlinePlayers.add(this.player.asPlayer());
+        this.config.loadCalls = 0;
 
         SettingsService loaded = this.newService();
 
