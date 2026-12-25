@@ -71,7 +71,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit|portal|spawn|entitycount|vehicle|stack|living|killliving|rankannounce>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit|portal|spawn|entitycount|vehicle|stack|living|killliving|rankannounce|eotw>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -140,6 +140,10 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("rankannounce")) {
             handleRankAnnounce(sender);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("eotw")) {
+            handleEotw(sender);
             return true;
         }
         if (args[0].equalsIgnoreCase("staffstate")) {
@@ -1768,6 +1772,72 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             }
         } catch(Exception error) {
             sender.sendMessage("rankannounce error=" + error.getClass().getSimpleName());
+        }
+    }
+
+    private void handleEotw(CommandSender sender) {
+        try {
+            Object plugin = Class.forName("me.qiooip.lazarus.Lazarus")
+                .getMethod("getInstance").invoke(null);
+            Object handler = plugin.getClass().getMethod("getEotwHandler").invoke(plugin);
+            boolean active = (Boolean) invokeNoArg(handler, "isActive");
+            Object timerManager = Class.forName("me.qiooip.lazarus.timer.TimerManager")
+                .getMethod("getInstance").invoke(null);
+            Object eotwTimer = invokeNoArg(timerManager, "getEotwTimer");
+            boolean timerActive = (Boolean) invokeNoArg(eotwTimer, "isActive");
+            Object kothManager = plugin.getClass().getMethod("getKothManager").invoke(plugin);
+            Object runningKoth = kothManager.getClass()
+                .getMethod("getRunningKoth", String.class).invoke(kothManager, "EOTW");
+            Object factionsManager = Class.forName("me.qiooip.lazarus.factions.FactionsManager")
+                .getMethod("getInstance").invoke(null);
+            Object spawn = factionsManager.getClass()
+                .getMethod("getFactionByName", String.class).invoke(factionsManager, "Spawn");
+            boolean spawnSafezone = spawn != null
+                && (Boolean) invokeNoArg(spawn, "isSafezone");
+            boolean spawnDeathban = spawn != null
+                && (Boolean) invokeNoArg(spawn, "isDeathban");
+            sender.sendMessage("eotw active=" + active + " timer=" + timerActive
+                + " koth=" + (runningKoth != null));
+            sender.sendMessage("eotw spawn safezone=" + spawnSafezone
+                + " deathban=" + spawnDeathban);
+            Map<?, ?> factions = (Map<?, ?>) factionsManager.getClass()
+                .getMethod("getFactions").invoke(factionsManager);
+            Map<String, Object[]> playerFactions = new TreeMap<>();
+            for(Object faction : factions.values()) {
+                try {
+                    Method dtrMethod = faction.getClass().getMethod("getDtr");
+                    Method raidableMethod = faction.getClass().getMethod("isRaidable");
+                    String name = String.valueOf(invokeNoArg(faction, "getName"));
+                    playerFactions.put(name, new Object[] {
+                        dtrMethod.invoke(faction), raidableMethod.invoke(faction)
+                    });
+                } catch(NoSuchMethodException ignored) {
+                }
+            }
+            List<String> factionLines = new ArrayList<>();
+            for(Map.Entry<String, Object[]> entry : playerFactions.entrySet()) {
+                double dtr = ((Number) entry.getValue()[0]).doubleValue();
+                factionLines.add(entry.getKey() + "(dtr="
+                    + String.format(Locale.ROOT, "%.2f", dtr)
+                    + ",raidable=" + entry.getValue()[1] + ")");
+            }
+            sender.sendMessage("factions " + (factionLines.isEmpty()
+                ? "none" : String.join(", ", factionLines)));
+            Object pvpTimer = invokeNoArg(timerManager, "getPvpProtTimer");
+            Method pvpActive = pvpTimer.getClass().getMethod("isActive", Player.class);
+            Map<String, Boolean> pvpStates = new TreeMap<>();
+            for(Player player : Bukkit.getOnlinePlayers()) {
+                pvpStates.put(player.getName(),
+                    (Boolean) pvpActive.invoke(pvpTimer, player));
+            }
+            List<String> pvpLines = new ArrayList<>();
+            for(Map.Entry<String, Boolean> entry : pvpStates.entrySet()) {
+                pvpLines.add(entry.getKey() + "=" + entry.getValue());
+            }
+            sender.sendMessage("pvp " + (pvpLines.isEmpty()
+                ? "none" : String.join(", ", pvpLines)));
+        } catch(Exception error) {
+            sender.sendMessage("eotw error=" + error.getClass().getSimpleName());
         }
     }
 
