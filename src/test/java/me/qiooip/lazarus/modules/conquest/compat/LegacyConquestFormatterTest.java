@@ -41,6 +41,9 @@ class LegacyConquestFormatterTest {
             }
             ConquestData data = mock(ConquestData.class);
             when(data.getCuboids()).thenReturn(cuboids);
+            for(ZoneType type : ZoneType.values()) {
+                when(data.getLocationString(type)).thenReturn("Over 10, 20");
+            }
             LegacyConquestFormatter formatter = new LegacyConquestFormatter();
 
             assertTrue(formatter.isInteger("12"));

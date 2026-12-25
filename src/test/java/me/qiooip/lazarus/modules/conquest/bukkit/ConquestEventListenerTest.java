@@ -237,6 +237,7 @@ class ConquestEventListenerTest {
 
         when(meta.getDisplayName()).thenReturn("Conquest Cap Sign");
         when(meta.getLore()).thenReturn(Arrays.asList("only", "two"));
+        when(block.getState()).thenReturn(mock(Sign.class));
         BlockPlaceEvent shortLore = placeEvent(block, item, player);
         assertThrows(IndexOutOfBoundsException.class, () -> this.listener.onBlockPlace(shortLore));
     }

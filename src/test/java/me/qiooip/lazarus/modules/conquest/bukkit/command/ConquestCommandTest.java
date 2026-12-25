@@ -137,7 +137,7 @@ class ConquestCommandTest {
         when(this.api.getConquest()).thenReturn(data);
 
         this.execute(this.player.asPlayer(), "info");
-        assertEquals(Collections.singletonList("PNOT_SETUP"), this.player.messages());
+        assertEquals(Collections.singletonList("PINFO_NOT_SETUP"), this.player.messages());
 
         ConquestData full = this.dataWithAllZones();
         when(this.api.getConquest()).thenReturn(full);
@@ -277,13 +277,13 @@ class ConquestCommandTest {
 
         this.player.clearMessages();
         this.execute(sender, "setpoints", "Faction", "-7");
-        assertEquals(Collections.singletonList(-7), this.factions.pointAmounts.get(1));
+        assertEquals(-7, this.factions.pointAmounts.get(1));
         assertEquals(Collections.singletonList("LIVEPOINTS Faction -7"), this.player.messages());
 
         this.settings.pointsToWin = 0;
         this.player.clearMessages();
         this.execute(sender, "setpoints", "Faction", "5");
-        assertEquals(Collections.singletonList(-1), this.factions.pointAmounts.get(2));
+        assertEquals(-1, this.factions.pointAmounts.get(2));
     }
 
     @Test

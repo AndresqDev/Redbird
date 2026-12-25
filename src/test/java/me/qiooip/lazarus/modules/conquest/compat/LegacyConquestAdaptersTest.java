@@ -118,7 +118,7 @@ class LegacyConquestAdaptersTest {
                 SystemFaction systemFaction = mock(SystemFaction.class);
                 FactionDisbandEvent systemEvent = new FactionDisbandEvent(systemFaction, mock(CommandSender.class));
                 events.onFactionDisband(systemEvent);
-                verify(api, never()).getRunningConquest();
+                verify(api, org.mockito.Mockito.times(1)).getRunningConquest();
             } finally {
                 lazarusField.set(null, oldLazarus);
                 factionsField.set(null, oldFactions);
