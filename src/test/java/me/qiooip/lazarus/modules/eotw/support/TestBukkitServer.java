@@ -14,6 +14,7 @@ import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -81,8 +82,8 @@ public final class TestBukkitServer implements AutoCloseable {
         return this.events;
     }
 
-    public void setOnlinePlayers(Collection<? extends Player> players) {
-        when(this.server.getOnlinePlayers()).thenReturn(players);
+    public void setOnlinePlayers(Collection<Player> players) {
+        doReturn(players).when(this.server).getOnlinePlayers();
     }
 
     @Override
