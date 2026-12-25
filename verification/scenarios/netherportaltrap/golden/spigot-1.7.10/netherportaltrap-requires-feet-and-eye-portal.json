@@ -1,0 +1,219 @@
+{
+  "scenario": "netherportaltrap-requires-feet-and-eye-portal",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "setblock-portal-feet",
+      "action": "rcon",
+      "command": "rbh setblock 1100 70 1100 PORTAL raw",
+      "output": "setblock 1100 70 1100 type=PORTAL",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tp-player-feet-only",
+      "action": "rcon",
+      "command": "rbh tp Player 1100 70 1100",
+      "output": "teleport Player 1100 70 1100",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "right-click-feet-portal-eye-air-ignored",
+      "action": "rcon",
+      "command": "rbh interact Player 1100 70 1100",
+      "output": "interact Player 1100 70 1100 block=PORTAL cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "setblock-portal-eye",
+      "action": "rcon",
+      "command": "rbh setblock 1100 71 1100 PORTAL raw",
+      "output": "setblock 1100 71 1100 type=PORTAL",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "right-click-feet-and-eye-portal-messages",
+      "action": "rcon",
+      "command": "rbh interact Player 1100 70 1100",
+      "output": "interact Player 1100 70 1100 block=PORTAL cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cYou right clicked a portal! §r§eSome portal blocks have been removed so you can use commands.",
+            "plain": "You right clicked a portal! Some portal blocks have been removed so you can use commands."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tp-player-eye-only",
+      "action": "rcon",
+      "command": "rbh tp Player 1100 69 1100",
+      "output": "teleport Player 1100 69 1100",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "right-click-eye-portal-feet-air-ignored",
+      "action": "rcon",
+      "command": "rbh interact Player 1100 70 1100",
+      "output": "interact Player 1100 70 1100 block=PORTAL cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tp-player-leave-portal",
+      "action": "rcon",
+      "command": "rbh tp Player 100 70 100",
+      "output": "teleport Player 100 70 100",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eLeaving §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Wilderness (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Warzone (Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "where-player-away",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "where Player world:100.500,70.000,100.500",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
