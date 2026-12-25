@@ -1,0 +1,423 @@
+{
+  "scenario": "king-lifecycle-events",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "tp-player",
+      "action": "rcon",
+      "command": "rbh tp Player 1100 4 1100",
+      "output": "teleport Player 1100 4 1100",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-start",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/killtheking start Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§cKill the king has been started. §r§5King's §r§clocation: §r§b1100, 4, 1100 (World)§r§c.",
+            "plain": "[King] Kill the king has been started. King's location: 1100, 4, 1100 (World)."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§cKill the king has been started. §r§5King's §r§clocation: §r§b1100, 4, 1100 (World)§r§c.",
+            "plain": "[King] Kill the king has been started. King's location: 1100, 4, 1100 (World)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-player-king-kit",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=40\nslot=0;type=DIAMOND_SWORD;data=0;amount=1;name=§8[§d§lKing Sword§8];enchants=DAMAGE_ALL:10,DURABILITY:10\nslot=1;type=ENDER_PEARL;data=0;amount=64;name=-;enchants=-\nslot=2;type=STICK;data=0;amount=1;name=§8[§d§lKing Stick§8];enchants=KNOCKBACK:10\nslot=3;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=4;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=5;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=6;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=7;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=8;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=9;type=ENDER_PEARL;data=0;amount=64;name=-;enchants=-\nslot=10;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=11;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=12;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=13;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=14;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=15;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=16;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=17;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=18;type=ENDER_PEARL;data=0;amount=64;name=-;enchants=-\nslot=19;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=20;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=21;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=22;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=23;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=24;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=25;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=26;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=27;type=ENDER_PEARL;data=0;amount=64;name=-;enchants=-\nslot=28;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=29;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=30;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=31;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=32;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=33;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=34;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=35;type=POTION;data=16421;amount=64;name=-;enchants=-\nslot=36;type=DIAMOND_BOOTS;data=0;amount=1;name=§8[§d§lKing Boots§8];enchants=DURABILITY:10,PROTECTION_ENVIRONMENTAL:10\nslot=37;type=DIAMOND_LEGGINGS;data=0;amount=1;name=§8[§d§lKing Leggings§8];enchants=DURABILITY:10,PROTECTION_ENVIRONMENTAL:10\nslot=38;type=DIAMOND_CHESTPLATE;data=0;amount=1;name=§8[§d§lKing Chestplate§8];enchants=DURABILITY:10,PROTECTION_ENVIRONMENTAL:10\nslot=39;type=DIAMOND_HELMET;data=0;amount=1;name=§8[§d§lKing Helmet§8];enchants=DURABILITY:10,PROTECTION_ENVIRONMENTAL:10",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-usage-while-active",
+      "action": "chat",
+      "player": "Player",
+      "command": "/king",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§cKill the king is currently not running!",
+            "plain": "[King] Kill the king is currently not running!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-start-already-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/killtheking start Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§cKill the king is already running!",
+            "plain": "[King] Kill the king is already running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-start-unknown-already-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/killtheking start Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§cKill the king is already running!",
+            "plain": "[King] Kill the king is already running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-start-already-running",
+      "action": "rcon",
+      "command": "killtheking start Ghost",
+      "output": "§8[§5§lKing§8] §cKill the king is already running!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-player-slot-zero",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=DIAMOND_SWORD name=\\u00A78[\\u00A7d\\u00A7lKing Sword\\u00A78]",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "drop-player-king",
+      "action": "rcon",
+      "command": "rbh drop Player",
+      "output": "drop player=Player item=DIAMOND_SWORD cancelled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§cYou cannot drop items while you are §r§5King§r§c!",
+            "plain": "[King] You cannot drop items while you are King!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "give-admin-diamond",
+      "action": "rcon",
+      "command": "rbh give Admin DIAMOND 1",
+      "output": "gave Admin DIAMOND amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-admin-slot-zero",
+      "action": "rcon",
+      "command": "rbh hold Admin 0",
+      "output": "hold player=Admin slot=0 type=DIAMOND name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "drop-admin-not-king",
+      "action": "rcon",
+      "command": "rbh drop Admin",
+      "output": "drop player=Admin item=DIAMOND cancelled=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "food-player-king",
+      "action": "rcon",
+      "command": "rbh food Player 5",
+      "output": "food player=Player level=5 cancelled=true result=5",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "food-admin-not-king",
+      "action": "rcon",
+      "command": "rbh food Admin 5",
+      "output": "food player=Admin level=5 cancelled=false result=5",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-stop",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/killtheking stop",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§cKill the king has been stopped by §r§5Admin§r§c.",
+            "plain": "[King] Kill the king has been stopped by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§cKill the king has been stopped by §r§5Admin§r§c.",
+            "plain": "[King] Kill the king has been stopped by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-player-after-stop",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-stop-not-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/killtheking stop",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§cKill the king is currently not running!",
+            "plain": "[King] Kill the king is currently not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-start-again",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/killtheking start Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§cKill the king has been started. §r§5King's §r§clocation: §r§b1100, 4, 1100 (World)§r§c.",
+            "plain": "[King] Kill the king has been started. King's location: 1100, 4, 1100 (World)."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§cKill the king has been started. §r§5King's §r§clocation: §r§b1100, 4, 1100 (World)§r§c.",
+            "plain": "[King] Kill the king has been started. King's location: 1100, 4, 1100 (World)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "attack-king",
+      "action": "rcon",
+      "command": "rbh attack Admin Player",
+      "output": "attack attacker=Admin target=Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer§r§8[§r§40§r§8] §r§7was slain by §r§cAdmin§r§8[§r§41§r§8]§r§7.",
+            "plain": "Player[0] was slain by Admin[1]."
+          },
+          {
+            "formatted": "§eYou have been given §r§b1x §r§cCookie §r§eby §r§cCONSOLE§r§e.",
+            "plain": "You have been given 1x Cookie by CONSOLE."
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§cKing §r§5Player §r§chas been slain by §r§5Admin§r§c. Congratulations!",
+            "plain": "King Player has been slain by Admin. Congratulations!"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cPlayer§r§8[§r§40§r§8] §r§7was slain by §r§cAdmin§r§8[§r§41§r§8]§r§7.",
+            "plain": "Player[0] was slain by Admin[1]."
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§cKing §r§5Player §r§chas been slain by §r§5Admin§r§c. Congratulations!",
+            "plain": "King Player has been slain by Admin. Congratulations!"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-admin-after-reward",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=1\nslot=0;type=COOKIE;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-stop-not-running-after-death",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/killtheking stop",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§cKill the king is currently not running!",
+            "plain": "[King] Kill the king is currently not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

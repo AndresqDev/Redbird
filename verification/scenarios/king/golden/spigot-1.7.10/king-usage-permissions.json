@@ -1,0 +1,542 @@
+{
+  "scenario": "king-usage-permissions",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/killtheking",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§cKill the king is currently not running!",
+            "plain": "[King] Kill the king is currently not running!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-alias-ktk-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/ktk",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§cKill the king is currently not running!",
+            "plain": "[King] Kill the king is currently not running!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-alias-king-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/king",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§cKill the king is currently not running!",
+            "plain": "[King] Kill the king is currently not running!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/killtheking",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §5§lKill the king",
+            "plain": " Kill the king"
+          },
+          {
+            "formatted": "  §d/king start <king> §r§f- §r§7Start kill the king",
+            "plain": "  /king start <king> - Start kill the king"
+          },
+          {
+            "formatted": "  §d/king stop §r§f- §r§7Stop kill the king",
+            "plain": "  /king stop - Stop kill the king"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-alias-ktk-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/ktk",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §5§lKill the king",
+            "plain": " Kill the king"
+          },
+          {
+            "formatted": "  §d/king start <king> §r§f- §r§7Start kill the king",
+            "plain": "  /king start <king> - Start kill the king"
+          },
+          {
+            "formatted": "  §d/king stop §r§f- §r§7Stop kill the king",
+            "plain": "  /king stop - Stop kill the king"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-alias-king-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/king",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §5§lKill the king",
+            "plain": " Kill the king"
+          },
+          {
+            "formatted": "  §d/king start <king> §r§f- §r§7Start kill the king",
+            "plain": "  /king start <king> - Start kill the king"
+          },
+          {
+            "formatted": "  §d/king stop §r§f- §r§7Stop kill the king",
+            "plain": "  /king stop - Stop kill the king"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "tab-player-unprivileged",
+      "action": "tab",
+      "player": "Player",
+      "text": "/king ",
+      "matches": []
+    },
+    {
+      "id": "tab-admin-all",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/king ",
+      "matches": [
+        "start",
+        "stop"
+      ]
+    },
+    {
+      "id": "tab-admin-prefix-s",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/king s",
+      "matches": [
+        "start",
+        "stop"
+      ]
+    },
+    {
+      "id": "tab-admin-ktk-alias",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/ktk ",
+      "matches": [
+        "start",
+        "stop"
+      ]
+    },
+    {
+      "id": "player-unknown-subcommand",
+      "action": "chat",
+      "player": "Player",
+      "command": "/killtheking bogus",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§eCommand §r§cbogus §r§ecould not be found!",
+            "plain": "[King] Command bogus could not be found!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-start-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/killtheking start Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[King] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-stop-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/killtheking stop",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[King] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-start-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/killtheking start",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§cUsage: §r§5/§r§ckilltheking start §r§5<§r§cking§r§5>",
+            "plain": "[King] Usage: /killtheking start <king>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-stop-not-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/killtheking stop",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§cKill the king is currently not running!",
+            "plain": "[King] Kill the king is currently not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-start-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/killtheking start Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "[King] Player Ghost is not online!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-usage",
+      "action": "rcon",
+      "command": "killtheking",
+      "output": "§7§m                                                                                \n §5§lKill the king\n  §d/king start <king> §f- §7Start kill the king\n  §d/king stop §f- §7Stop kill the king\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-alias-usage",
+      "action": "rcon",
+      "command": "ktk",
+      "output": "§7§m                                                                                \n §5§lKill the king\n  §d/king start <king> §f- §7Start kill the king\n  §d/king stop §f- §7Stop kill the king\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-unknown-subcommand",
+      "action": "rcon",
+      "command": "killtheking bogus",
+      "output": "§8[§5§lKing§8] §eCommand §cbogus §ecould not be found!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-start-usage",
+      "action": "rcon",
+      "command": "killtheking start",
+      "output": "§8[§5§lKing§8] §cUsage: §5/§ckilltheking start §5<§cking§5>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-stop-not-running",
+      "action": "rcon",
+      "command": "killtheking stop",
+      "output": "§8[§5§lKing§8] §cKill the king is currently not running!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-start-unknown",
+      "action": "rcon",
+      "command": "killtheking start Ghost",
+      "output": "§8[§5§lKing§8] §ePlayer §cGhost §eis not online!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-player-start",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.killtheking.start",
+      "output": "grant lazarus.killtheking.start for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-start-unknown",
+      "action": "chat",
+      "player": "Player",
+      "command": "/killtheking start Ghost",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "[King] Player Ghost is not online!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-stop",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.killtheking.stop",
+      "output": "grant lazarus.killtheking.stop for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-stop-not-running",
+      "action": "chat",
+      "player": "Player",
+      "command": "/killtheking stop",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§5§lKing§r§8] §r§cKill the king is currently not running!",
+            "plain": "[King] Kill the king is currently not running!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-admin",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.killtheking.admin",
+      "output": "grant lazarus.killtheking.admin for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-usage-admin-after-grant",
+      "action": "chat",
+      "player": "Player",
+      "command": "/killtheking",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §5§lKill the king",
+            "plain": " Kill the king"
+          },
+          {
+            "formatted": "  §d/king start <king> §r§f- §r§7Start kill the king",
+            "plain": "  /king start <king> - Start kill the king"
+          },
+          {
+            "formatted": "  §d/king stop §r§f- §r§7Stop kill the king",
+            "plain": "  /king stop - Stop kill the king"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-player-granted-all",
+      "action": "tab",
+      "player": "Player",
+      "text": "/king ",
+      "matches": [
+        "start",
+        "stop"
+      ]
+    },
+    {
+      "id": "tab-player-granted-prefix-s",
+      "action": "tab",
+      "player": "Player",
+      "text": "/king S",
+      "matches": [
+        "start",
+        "stop"
+      ]
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
