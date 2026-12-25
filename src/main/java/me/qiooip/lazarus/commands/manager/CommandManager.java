@@ -90,7 +90,6 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new GodCommand());
         this.commands.add(new HealCommand());
         this.commands.add(new IgnoreCommand());
-        this.commands.add(new InvseeCommand());
         this.commands.add(new ItemCommand());
         this.commands.add(new KickallCommand());
         this.commands.add(new KillallCommand());

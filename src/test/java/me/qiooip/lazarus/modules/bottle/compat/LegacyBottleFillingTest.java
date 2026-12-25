@@ -2,7 +2,7 @@ package me.qiooip.lazarus.modules.bottle.compat;
 
 import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.compat.lazarus.LegacyBottleFilling;
-import me.qiooip.lazarus.handlers.InventoryHandler;
+import me.qiooip.lazarus.modules.inventory.api.InventoryApi;
 import org.bukkit.entity.Player;
 import org.junit.jupiter.api.Test;
 
@@ -21,7 +21,7 @@ class LegacyBottleFillingTest {
         Object old = field.get(null);
         try {
             Lazarus plugin = mock(Lazarus.class);
-            InventoryHandler inventoryHandler = mock(InventoryHandler.class);
+            InventoryApi inventoryHandler = mock(InventoryApi.class);
             Player player = mock(Player.class);
             when(plugin.getInventoryHandler()).thenReturn(inventoryHandler);
             field.set(null, plugin);

@@ -1,13 +1,14 @@
-package me.qiooip.lazarus.handlers;
+package me.qiooip.lazarus.modules.inventory.bukkit;
 
-import me.qiooip.lazarus.Lazarus;
-import me.qiooip.lazarus.config.Language;
-import me.qiooip.lazarus.handlers.manager.Handler;
-import me.qiooip.lazarus.utils.item.ItemBuilder;
-import me.qiooip.lazarus.utils.nms.NmsUtils;
+import me.qiooip.lazarus.modules.inventory.api.InventoryApi;
+import me.qiooip.lazarus.modules.inventory.api.InventoryItems;
+import me.qiooip.lazarus.modules.inventory.api.InventoryMessage;
+import me.qiooip.lazarus.modules.inventory.api.InventoryMessages;
+import me.qiooip.lazarus.modules.inventory.api.InventoryStatistics;
+import me.qiooip.lazarus.modules.profiles.api.ProfilesApi;
+import me.qiooip.lazarus.platform.bukkit.events.ListenerRegistrar;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
-import org.bukkit.Statistic;
 import org.bukkit.block.Block;
 import org.bukkit.block.Chest;
 import org.bukkit.entity.Player;
@@ -21,46 +22,77 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
-public class InventoryHandler extends Handler implements Listener {
+public final class InventoryService implements InventoryApi, Listener {
 
-    private final Set<UUID> invsee;
+    private final ProfilesApi profiles;
+    private final InventoryMessages messages;
+    private final InventoryItems items;
+    private final InventoryStatistics statistics;
+    private final ListenerRegistrar listenerRegistrar;
+    private final Set<UUID> invsee = new HashSet<>();
+    private boolean listenerRegistered;
 
-    public InventoryHandler() {
-        this.invsee = new HashSet<>();
+    public InventoryService(
+        ProfilesApi profiles,
+        InventoryMessages messages,
+        InventoryItems items,
+        InventoryStatistics statistics,
+        ListenerRegistrar listenerRegistrar
+    ) {
+        this.profiles = Objects.requireNonNull(profiles, "profiles");
+        this.messages = Objects.requireNonNull(messages, "messages");
+        this.items = Objects.requireNonNull(items, "items");
+        this.statistics = Objects.requireNonNull(statistics, "statistics");
+        this.listenerRegistrar = Objects.requireNonNull(listenerRegistrar, "listenerRegistrar");
+    }
+
+    public void start() {
+        this.listenerRegistrar.register(this);
+        this.listenerRegistered = true;
+    }
+
+    public void stop() {
+        this.invsee.clear();
+
+        if(this.listenerRegistered) {
+            this.listenerRegistrar.unregister(this);
+            this.listenerRegistered = false;
+        }
     }
 
     @Override
-    public void disable() {
-        this.invsee.clear();
-    }
-
     public void openInvseeInventory(Player player, Player target) {
         this.invsee.add(player.getUniqueId());
         player.openInventory(target.getInventory());
     }
 
+    @Override
     public void fillWaterBottles(Player player) {
         ItemStack item = player.getItemInHand();
 
         if(item == null || item.getType() != Material.GLASS_BOTTLE) {
-            player.sendMessage(Language.PREFIX + Language.FILL_BOTTLE_NO_GLASS_BOTTLE);
+            player.sendMessage(this.messages.prefix() + this.messages.message(
+                InventoryMessage.FILL_BOTTLE_NO_GLASS_BOTTLE));
             return;
         }
 
         Block block = player.getTargetBlock((HashSet<Byte>) null, 5);
 
         if(block == null || (block.getType() != Material.CHEST && block.getType() != Material.TRAPPED_CHEST)) {
-            player.sendMessage(Language.PREFIX + Language.FILL_BOTTLE_CHEST_NOT_FOUND);
+            player.sendMessage(this.messages.prefix() + this.messages.message(
+                InventoryMessage.FILL_BOTTLE_CHEST_NOT_FOUND));
             return;
         }
 
         Chest chest = (Chest) block.getState();
 
         if(chest.getInventory().firstEmpty() == -1) {
-            player.sendMessage(Language.PREFIX + Language.FILL_BOTTLE_ALREADY_FULL);
+            player.sendMessage(this.messages.prefix() + this.messages.message(
+                InventoryMessage.FILL_BOTTLE_ALREADY_FULL));
             return;
         }
 
@@ -69,7 +101,7 @@ public class InventoryHandler extends Handler implements Listener {
         for(int i = 0; i < item.getAmount(); i++) {
             if(chest.getInventory().firstEmpty() == -1) break;
 
-            chest.getInventory().addItem(new ItemBuilder(Material.POTION).build());
+            chest.getInventory().addItem(this.items.createWaterBottle());
             total++;
         }
 
@@ -79,16 +111,17 @@ public class InventoryHandler extends Handler implements Listener {
             item.setAmount(item.getAmount() - total);
         }
 
-        player.sendMessage(Language.PREFIX + Language.FILL_BOTTLE_FILLED.replace("<amount>", String.valueOf(total)));
+        player.sendMessage(this.messages.prefix() + this.messages.message(
+            InventoryMessage.FILL_BOTTLE_FILLED).replace("<amount>", String.valueOf(total)));
     }
 
     @EventHandler(ignoreCancelled = true)
     public void onBlockBreak(BlockBreakEvent event) {
         if(event.getPlayer().getGameMode() == GameMode.CREATIVE) return;
         if(event.getBlock().getType() != Material.STONE && event.getBlock().getType() != Material.COBBLESTONE) return;
-        if(Lazarus.getInstance().getUserdataManager().getUserdata(event.getPlayer()).getSettings().isCobble()) return;
+        if(this.profiles.getUserdata(event.getPlayer()).getSettings().isCobble()) return;
 
-        NmsUtils.getInstance().increaseStatistic(event.getPlayer(), Statistic.MINE_BLOCK, event.getBlock().getType());
+        this.statistics.increaseMineBlock(event.getPlayer(), event.getBlock().getType());
         event.getBlock().setType(Material.AIR);
 
         event.setCancelled(true);
@@ -97,7 +130,7 @@ public class InventoryHandler extends Handler implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void onPlayerPickupItem(PlayerPickupItemEvent event) {
         if(event.getItem().getItemStack().getType() != Material.COBBLESTONE) return;
-        if(Lazarus.getInstance().getUserdataManager().getUserdata(event.getPlayer()).getSettings().isCobble()) return;
+        if(this.profiles.getUserdata(event.getPlayer()).getSettings().isCobble()) return;
 
         event.setCancelled(true);
     }

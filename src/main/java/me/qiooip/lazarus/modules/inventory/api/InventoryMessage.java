@@ -1,0 +1,13 @@
+package me.qiooip.lazarus.modules.inventory.api;
+
+public enum InventoryMessage {
+
+    COMMANDS_NO_PERMISSION,
+    COMMANDS_FOR_PLAYERS_ONLY,
+    COMMANDS_PLAYER_NOT_ONLINE,
+    INVSEE_USAGE,
+    FILL_BOTTLE_NO_GLASS_BOTTLE,
+    FILL_BOTTLE_CHEST_NOT_FOUND,
+    FILL_BOTTLE_ALREADY_FULL,
+    FILL_BOTTLE_FILLED
+}

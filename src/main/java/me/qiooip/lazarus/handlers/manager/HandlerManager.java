@@ -8,7 +8,6 @@ import me.qiooip.lazarus.handlers.DisenchantHandler;
 import me.qiooip.lazarus.handlers.DynamicEventHandler;
 import me.qiooip.lazarus.handlers.ExpAmplifierHandler;
 import me.qiooip.lazarus.handlers.GlisteringMelonHandler;
-import me.qiooip.lazarus.handlers.InventoryHandler;
 import me.qiooip.lazarus.handlers.MapkitHandler;
 import me.qiooip.lazarus.handlers.MobStackHandler;
 import me.qiooip.lazarus.handlers.SpawnTeleportHandler;
@@ -81,7 +80,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new GlisteringMelonHandler());
         this.handlers.add(new GoldenAppleHandler());
         this.handlers.add(new HeadDropHandler());
-        this.handlers.add(new InventoryHandler());
         this.handlers.add(new KillstreakHandler());
         this.handlers.add(new LogoutHandler());
         this.handlers.add(new MapkitHandler());

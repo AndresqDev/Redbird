@@ -48,6 +48,10 @@ import me.qiooip.lazarus.compat.lazarus.LegacyStatsInventories;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyInventoryItems;
+import me.qiooip.lazarus.compat.lazarus.LegacyInventoryMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyInventoryServer;
+import me.qiooip.lazarus.compat.lazarus.LegacyInventoryStatistics;
 import me.qiooip.lazarus.compat.lazarus.LegacyBottleFilling;
 import me.qiooip.lazarus.compat.lazarus.LegacyBottleFormatter;
 import me.qiooip.lazarus.compat.lazarus.LegacyBottleItems;
@@ -188,6 +192,8 @@ import me.qiooip.lazarus.modules.leaderboard.LeaderboardModule;
 import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
 import me.qiooip.lazarus.modules.leaderboard.storage.JsonLeaderboardRepository;
 import me.qiooip.lazarus.modules.stats.StatsModule;
+import me.qiooip.lazarus.modules.inventory.InventoryModule;
+import me.qiooip.lazarus.modules.inventory.api.InventoryApi;
 import me.qiooip.lazarus.modules.bottle.BottleModule;
 import me.qiooip.lazarus.modules.bottle.api.BottleApi;
 import me.qiooip.lazarus.modules.foundore.FoundOreModule;
@@ -221,7 +227,6 @@ import me.qiooip.lazarus.modules.mountain.MountainModule;
 import me.qiooip.lazarus.modules.mountain.api.MountainApi;
 import me.qiooip.lazarus.modules.mountain.storage.JsonMountainRepository;
 import me.qiooip.lazarus.glass.GlassManager;
-import me.qiooip.lazarus.handlers.InventoryHandler;
 import me.qiooip.lazarus.handlers.MapkitHandler;
 import me.qiooip.lazarus.handlers.SpawnTeleportHandler;
 import me.qiooip.lazarus.handlers.block.AutoSmeltHandler;
@@ -388,7 +393,8 @@ public class Lazarus extends JavaPlugin {
     private FoundOreModule foundOreModule;
     private FreezeApi freezeHandler;
     private FreezeModule freezeModule;
-    private InventoryHandler inventoryHandler;
+    private InventoryApi inventoryHandler;
+    private InventoryModule inventoryModule;
     private KillstreakHandler killstreakHandler;
     private MapkitHandler mapkitHandler;
     private MessagingApi messagingHandler;
@@ -516,6 +522,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
+        this.core.stop("inventory");
         this.core.stop("messaging");
         this.core.stop("settings");
         this.glassManager.disable();
@@ -709,6 +716,10 @@ public class Lazarus extends JavaPlugin {
                 this.startFreezeModule();
                 continue;
             }
+            if(field.getType() == InventoryModule.class) {
+                this.startInventoryModule();
+                continue;
+            }
             if(field.getType() == StaffChatModule.class) {
                 this.startStaffChatModule();
                 continue;
@@ -899,6 +910,22 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.messagingModule = module;
         this.messagingHandler = module;
+    }
+
+    private void startInventoryModule() {
+        InventoryModule module = new InventoryModule(
+            this.userdataManager,
+            new LegacyInventoryMessages(),
+            new LegacyInventoryItems(),
+            new LegacyInventoryStatistics(),
+            new LegacyInventoryServer(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.inventoryModule = module;
+        this.inventoryHandler = module;
     }
 
     private void startBottleModule() {
