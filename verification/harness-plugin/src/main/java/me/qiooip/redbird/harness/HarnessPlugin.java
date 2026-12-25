@@ -19,12 +19,14 @@ import org.bukkit.entity.Item;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.block.SignChangeEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
@@ -61,6 +63,7 @@ import java.util.UUID;
 public final class HarnessPlugin extends JavaPlugin implements Listener {
 
     private final Map<UUID, List<PermissionAttachment>> attachments = new HashMap<>();
+    private final Map<String, String> lastDeath = new HashMap<>();
 
     @Override
     public void onEnable() {
@@ -70,7 +73,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|block|setblock|recipes|signlines|skull|nearby|worlditems|holo|world|dragonhit>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|block|setblock|recipes|signlines|skull|nearby|worlditems|deathinfo|holo|world|dragonhit>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -233,8 +236,21 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             handleWorldItems(sender, args);
             return true;
         }
+        if (args[0].equalsIgnoreCase("deathinfo")) {
+            handleDeathInfo(sender, args);
+            return true;
+        }
         sender.sendMessage("Unknown harness command: " + args[0]);
         return true;
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onDebugPlayerDeath(PlayerDeathEvent event) {
+        Player player = event.getEntity();
+        int count = player.getWorld().getEntitiesByClass(Item.class).size();
+        this.lastDeath.put(player.getName(), "killer="
+            + (player.getKiller() == null ? "-" : player.getKiller().getName())
+            + " items=" + count + " dead=" + player.isDead());
     }
 
     @EventHandler
@@ -1227,6 +1243,14 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         for (String line : lines) {
             sender.sendMessage("item " + line);
         }
+    }
+
+    private void handleDeathInfo(CommandSender sender, String[] args) {
+        if (args.length < 2) {
+            sender.sendMessage("Usage: /rbh deathinfo <player>");
+            return;
+        }
+        sender.sendMessage("deathinfo " + args[1] + " " + this.lastDeath.get(args[1]));
     }
 
     private void handleWorldItems(CommandSender sender, String[] args) {
