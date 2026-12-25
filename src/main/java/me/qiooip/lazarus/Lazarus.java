@@ -52,6 +52,12 @@ import me.qiooip.lazarus.compat.lazarus.LegacyLogoutMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyLogoutServer;
 import me.qiooip.lazarus.compat.lazarus.LegacyLogoutSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyLogoutTimers;
+import me.qiooip.lazarus.compat.lazarus.LegacyPurgeBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyPurgeDurationParser;
+import me.qiooip.lazarus.compat.lazarus.LegacyPurgeFormatter;
+import me.qiooip.lazarus.compat.lazarus.LegacyPurgeMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyPurgeServer;
+import me.qiooip.lazarus.compat.lazarus.LegacyPurgeTimers;
 import me.qiooip.lazarus.compat.lazarus.LegacyCobwebRemoverClock;
 import me.qiooip.lazarus.compat.lazarus.LegacyCobwebRemoverScheduler;
 import me.qiooip.lazarus.compat.lazarus.LegacyCobwebRemoverSettings;
@@ -218,6 +224,8 @@ import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
 import me.qiooip.lazarus.modules.leaderboard.storage.JsonLeaderboardRepository;
 import me.qiooip.lazarus.modules.stats.StatsModule;
 import me.qiooip.lazarus.modules.logout.LogoutModule;
+import me.qiooip.lazarus.modules.purge.PurgeModule;
+import me.qiooip.lazarus.modules.purge.api.PurgeApi;
 import me.qiooip.lazarus.modules.cobwebremover.CobwebRemoverModule;
 import me.qiooip.lazarus.modules.recipes.RecipesModule;
 import me.qiooip.lazarus.modules.netherportaltrap.NetherPortalTrapModule;
@@ -278,7 +286,6 @@ import me.qiooip.lazarus.handlers.rank.ReclaimHandler;
 import me.qiooip.lazarus.handlers.salvage.SalvageHandler;
 import me.qiooip.lazarus.handlers.staff.RebootHandler;
 import me.qiooip.lazarus.handlers.timer.EotwHandler;
-import me.qiooip.lazarus.handlers.timer.PurgeHandler;
 import me.qiooip.lazarus.handlers.timer.SotwHandler;
 import me.qiooip.lazarus.integration.vault.Economy_Lazarus;
 import me.qiooip.lazarus.lunarclient.LunarClientManager;
@@ -398,6 +405,7 @@ public class Lazarus extends JavaPlugin {
     private NetherPortalTrapModule netherPortalTrapModule;
     private RecipesModule recipesModule;
     private CobwebRemoverModule cobwebRemoverModule;
+    private PurgeModule purgeModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -445,7 +453,7 @@ public class Lazarus extends JavaPlugin {
     private NotesApi notesHandler;
     private NotesModule notesModule;
     private PotionLimiterHandler potionLimiterHandler;
-    private PurgeHandler purgeHandler;
+    private PurgeApi purgeHandler;
     private RankReviveHandler rankReviveHandler;
     private RebootHandler rebootHandler;
     private ReclaimHandler reclaimHandler;
@@ -571,6 +579,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("netherportaltrap");
         this.core.stop("recipes");
         this.core.stop("cobwebremover");
+        this.core.stop("purge");
         this.core.stop("filter");
         this.core.stop("foundore");
         this.core.stop("bottle");
@@ -718,6 +727,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == CobwebRemoverModule.class) {
                 this.startCobwebRemoverModule();
+                continue;
+            }
+            if(field.getType() == PurgeModule.class) {
+                this.startPurgeModule();
                 continue;
             }
             if(field.getType() == BottleModule.class) {
@@ -1058,6 +1071,22 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.filterModule = module;
         this.filterHandler = module;
+    }
+
+    private void startPurgeModule() {
+        PurgeModule module = new PurgeModule(
+            new LegacyPurgeMessages(),
+            new LegacyPurgeFormatter(),
+            new LegacyPurgeTimers(),
+            new LegacyPurgeBroadcasts(),
+            new LegacyPurgeDurationParser(),
+            new LegacyPurgeServer(),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.purgeModule = module;
+        this.purgeHandler = module;
     }
 
     private void startCobwebRemoverModule() {

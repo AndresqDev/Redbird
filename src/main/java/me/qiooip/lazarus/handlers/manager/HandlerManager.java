@@ -32,7 +32,6 @@ import me.qiooip.lazarus.handlers.staff.RebootHandler;
 import me.qiooip.lazarus.handlers.timer.CombatTagHandler;
 import me.qiooip.lazarus.handlers.timer.EnderPearlHandler;
 import me.qiooip.lazarus.handlers.timer.EotwHandler;
-import me.qiooip.lazarus.handlers.timer.PurgeHandler;
 import me.qiooip.lazarus.handlers.timer.PvpProtHandler;
 import me.qiooip.lazarus.handlers.timer.SotwHandler;
 import me.qiooip.lazarus.utils.ManagerEnabler;
@@ -68,7 +67,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new MinecartElevatorHandler());
         this.handlers.add(new PortalHandler());
         this.handlers.add(new PotionLimiterHandler());
-        this.handlers.add(new PurgeHandler());
         this.handlers.add(new PvpProtHandler());
         this.handlers.add(new RankReviveHandler());
         this.handlers.add(new RebootHandler());
