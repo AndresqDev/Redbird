@@ -1,0 +1,344 @@
+{
+  "scenario": "killstreak-disabled-config-ignores-kills-and-rewards",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITMAP_CLEAR_ITEMS.ENABLED": false,
+    "KITMAP_KILLSTREAK.ENABLED": false,
+    "KITMAP_KILLSTREAK.KILLS.3": [
+      "give <player> 1 2"
+    ],
+    "KITMAP_KILL_REWARD.ENABLED": false,
+    "KITMAP_MODE.ENABLED": true,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-victim-one",
+      "action": "connect",
+      "player": "VictimOne",
+      "messages": {
+        "Player": [],
+        "VictimOne": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome VictimOne to §r§6HCF §r§emap 1",
+            "plain": " Welcome VictimOne to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-victim-two",
+      "action": "connect",
+      "player": "VictimTwo",
+      "messages": {
+        "Player": [],
+        "VictimOne": [],
+        "VictimTwo": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome VictimTwo to §r§6HCF §r§emap 1",
+            "plain": " Welcome VictimTwo to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-victim-three",
+      "action": "connect",
+      "player": "VictimThree",
+      "messages": {
+        "Player": [],
+        "VictimOne": [],
+        "VictimTwo": [],
+        "VictimThree": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome VictimThree to §r§6HCF §r§emap 1",
+            "plain": " Welcome VictimThree to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "kill-one-disabled",
+      "action": "rcon",
+      "command": "rbh attack Player VictimOne",
+      "output": "attack attacker=Player target=VictimOne",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§cVictimOne§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§41§r§8]§r§7.",
+            "plain": "VictimOne[0] was slain by Player[1]."
+          }
+        ],
+        "VictimOne": [
+          {
+            "formatted": "§cVictimOne§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§41§r§8]§r§7.",
+            "plain": "VictimOne[0] was slain by Player[1]."
+          }
+        ],
+        "VictimTwo": [
+          {
+            "formatted": "§cVictimOne§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§41§r§8]§r§7.",
+            "plain": "VictimOne[0] was slain by Player[1]."
+          }
+        ],
+        "VictimThree": [
+          {
+            "formatted": "§cVictimOne§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§41§r§8]§r§7.",
+            "plain": "VictimOne[0] was slain by Player[1]."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kill-two-disabled",
+      "action": "rcon",
+      "command": "rbh attack Player VictimTwo",
+      "output": "attack attacker=Player target=VictimTwo",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§cVictimTwo§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§42§r§8]§r§7.",
+            "plain": "VictimTwo[0] was slain by Player[2]."
+          }
+        ],
+        "VictimOne": [
+          {
+            "formatted": "§cVictimTwo§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§42§r§8]§r§7.",
+            "plain": "VictimTwo[0] was slain by Player[2]."
+          }
+        ],
+        "VictimTwo": [
+          {
+            "formatted": "§cVictimTwo§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§42§r§8]§r§7.",
+            "plain": "VictimTwo[0] was slain by Player[2]."
+          }
+        ],
+        "VictimThree": [
+          {
+            "formatted": "§cVictimTwo§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§42§r§8]§r§7.",
+            "plain": "VictimTwo[0] was slain by Player[2]."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kill-three-disabled",
+      "action": "rcon",
+      "command": "rbh attack Player VictimThree",
+      "output": "attack attacker=Player target=VictimThree",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§cVictimThree§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§43§r§8]§r§7.",
+            "plain": "VictimThree[0] was slain by Player[3]."
+          }
+        ],
+        "VictimOne": [
+          {
+            "formatted": "§cVictimThree§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§43§r§8]§r§7.",
+            "plain": "VictimThree[0] was slain by Player[3]."
+          }
+        ],
+        "VictimTwo": [
+          {
+            "formatted": "§cVictimThree§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§43§r§8]§r§7.",
+            "plain": "VictimThree[0] was slain by Player[3]."
+          }
+        ],
+        "VictimThree": [
+          {
+            "formatted": "§cVictimThree§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§43§r§8]§r§7.",
+            "plain": "VictimThree[0] was slain by Player[3]."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-disabled",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=0",
+      "messages": {
+        "Player": [],
+        "VictimOne": [],
+        "VictimTwo": [],
+        "VictimThree": []
+      }
+    },
+    {
+      "id": "quit-player",
+      "action": "disconnect",
+      "player": "Player",
+      "messages": {
+        "Player": [],
+        "VictimOne": [],
+        "VictimTwo": [],
+        "VictimThree": []
+      }
+    },
+    {
+      "id": "profile-player-disabled",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/a01e3843-e521-3998-958a-f459800e4d11.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "a01e3843-e521-3998-958a-f459800e4d11",
+        "name": "Player",
+        "kills": 3,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [
+          "<date> - &cVictimThree&8[&40&8] &7was slain by &cPlayer&8[&43&8]&7.",
+          "<date> - &cVictimTwo&8[&40&8] &7was slain by &cPlayer&8[&42&8]&7.",
+          "<date> - &cVictimOne&8[&40&8] &7was slain by &cPlayer&8[&41&8]&7."
+        ],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {
+        "VictimOne": [],
+        "VictimTwo": [],
+        "VictimThree": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "VictimOne",
+        "VictimTwo",
+        "VictimThree"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
