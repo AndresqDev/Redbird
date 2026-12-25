@@ -4,11 +4,11 @@ import lombok.AllArgsConstructor;
 import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.games.conquest.ConquestData;
 import me.qiooip.lazarus.games.conquest.ZoneType;
-import me.qiooip.lazarus.games.dragon.EnderDragonManager;
 import me.qiooip.lazarus.games.koth.KothData;
 import me.qiooip.lazarus.games.koth.RunningKoth;
 import me.qiooip.lazarus.games.mountain.MountainData;
 import me.qiooip.lazarus.utils.StringUtils;
+import org.bukkit.Location;
 
 public class Placeholder {
 
@@ -129,21 +129,21 @@ public class Placeholder {
 
         private final String placeholder;
 
-        String getValue(EnderDragonManager manager) {
+        String getValue(Location spawnLocation) {
             switch(this) {
                 case MAX_HEALTH: return String.valueOf(Config.ENDER_DRAGON_HEALTH);
-                case DRAGON_WORLD: return StringUtils.getWorldName(manager.getSpawnLocation());
-                case DRAGON_X: return String.valueOf(manager.getSpawnLocation().getBlockX());
-                case DRAGON_Y: return String.valueOf(manager.getSpawnLocation().getBlockY());
-                case DRAGON_Z: return String.valueOf(manager.getSpawnLocation().getBlockZ());
+                case DRAGON_WORLD: return StringUtils.getWorldName(spawnLocation);
+                case DRAGON_X: return String.valueOf(spawnLocation.getBlockX());
+                case DRAGON_Y: return String.valueOf(spawnLocation.getBlockY());
+                case DRAGON_Z: return String.valueOf(spawnLocation.getBlockZ());
                 default: return "";
             }
         }
 
-        public static String parse(EnderDragonManager manager, String message) {
+        public static String parse(Location spawnLocation, String message) {
             for(EnderDragonReplacer placeholder : values()) {
                 if(!message.contains(placeholder.placeholder)) continue;
-                message = message.replace(placeholder.placeholder, placeholder.getValue(manager));
+                message = message.replace(placeholder.placeholder, placeholder.getValue(spawnLocation));
             }
 
             return message;

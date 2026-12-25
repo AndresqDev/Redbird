@@ -491,8 +491,8 @@ public class NmsUtils_1_7 extends NmsUtils implements Listener {
     }
 
     @Override
-    public EnderDragon spawnEnderDragon(Location location, LootData loot) {
-        return new EnderDragon_1_7(location, loot);
+    public EnderDragon spawnEnderDragon(Location location, LootData loot, String name, int health) {
+        return new EnderDragon_1_7(location, loot, name, health);
     }
 
     @Override

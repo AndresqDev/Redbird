@@ -9,7 +9,7 @@ import me.qiooip.lazarus.factions.claim.ClaimManager;
 import me.qiooip.lazarus.factions.type.PlayerFaction;
 import me.qiooip.lazarus.games.conquest.RunningConquest;
 import me.qiooip.lazarus.games.conquest.ZoneType;
-import me.qiooip.lazarus.games.dragon.EnderDragonManager;
+import me.qiooip.lazarus.modules.dragon.api.DragonApi;
 import me.qiooip.lazarus.modules.dtc.api.DtcApi;
 import me.qiooip.lazarus.modules.king.api.KingApi;
 import me.qiooip.lazarus.games.koth.RunningKoth;
@@ -200,7 +200,7 @@ public class ScoreboardUpdaterImpl implements ScoreboardUpdater {
             }
         }
 
-        EnderDragonManager dragon = Lazarus.getInstance().getEnderDragonManager();
+        DragonApi dragon = Lazarus.getInstance().getEnderDragonManager();
 
         if(dragon.isActive()) {
             scoreboard.add(Config.ENDER_DRAGON_PLACEHOLDER, dragon.getScoreboardEntry());

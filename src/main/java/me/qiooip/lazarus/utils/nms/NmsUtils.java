@@ -112,7 +112,7 @@ public abstract class NmsUtils {
 
     public abstract CombatLogger spawnCombatLogger(World world, Player player, CombatLoggerType loggerType);
 
-    public abstract EnderDragon spawnEnderDragon(Location location, LootData loot);
+    public abstract EnderDragon spawnEnderDragon(Location location, LootData loot, String name, int health);
 
     public abstract void sendHeaderAndFooter(Player player);
 

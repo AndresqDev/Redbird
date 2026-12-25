@@ -31,6 +31,13 @@ import me.qiooip.lazarus.compat.lazarus.LegacyConquestMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyConquestSelection;
 import me.qiooip.lazarus.compat.lazarus.LegacyConquestSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyConquestSigns;
+import me.qiooip.lazarus.compat.lazarus.LegacyDragonBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyDragonFactory;
+import me.qiooip.lazarus.compat.lazarus.LegacyDragonFormatter;
+import me.qiooip.lazarus.compat.lazarus.LegacyDragonMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyDragonPlayers;
+import me.qiooip.lazarus.compat.lazarus.LegacyDragonSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyDragonSpawnStorage;
 import me.qiooip.lazarus.compat.lazarus.LegacyMountainBroadcasts;
 import me.qiooip.lazarus.compat.lazarus.LegacyMountainClaims;
 import me.qiooip.lazarus.compat.lazarus.LegacyMountainFormatter;
@@ -116,11 +123,11 @@ import me.qiooip.lazarus.database.impl.MongoFactionsManager;
 import me.qiooip.lazarus.factions.FactionsManager;
 import me.qiooip.lazarus.factions.claim.ClaimManager;
 import me.qiooip.lazarus.factions.commands.FactionsCommandExecutor;
-import me.qiooip.lazarus.games.dragon.EnderDragonManager;
-import me.qiooip.lazarus.games.dragon.commands.EnderDragonCommandExecutor;
 import me.qiooip.lazarus.modules.conquest.ConquestModule;
 import me.qiooip.lazarus.modules.conquest.api.ConquestApi;
 import me.qiooip.lazarus.modules.conquest.storage.JsonConquestRepository;
+import me.qiooip.lazarus.modules.dragon.DragonModule;
+import me.qiooip.lazarus.modules.dragon.api.DragonApi;
 import me.qiooip.lazarus.modules.dtc.DtcModule;
 import me.qiooip.lazarus.modules.dtc.api.DtcApi;
 import me.qiooip.lazarus.modules.dtc.storage.JsonDtcRepository;
@@ -276,7 +283,8 @@ public class Lazarus extends JavaPlugin {
 
     private ConquestApi conquestManager;
     private ConquestModule conquestModule;
-    private EnderDragonManager enderDragonManager;
+    private DragonApi enderDragonManager;
+    private DragonModule dragonModule;
     private DtcApi dtcManager;
     private DtcModule dtcModule;
     private KingApi killTheKingManager;
@@ -290,7 +298,6 @@ public class Lazarus extends JavaPlugin {
     private ScheduleModule scheduleModule;
 
     private CommandManager commandManager;
-    private EnderDragonCommandExecutor enderDragonCommandExecutor;
     private FactionsCommandExecutor factionsCommandExecutor;
 
     private AutoSmeltHandler autoSmeltHandler;
@@ -432,7 +439,7 @@ public class Lazarus extends JavaPlugin {
 
     private void disableGameManagers() {
         this.core.stop("conquest");
-        this.enderDragonManager.disable();
+        this.core.stop("dragon");
         this.core.stop("dtc");
         this.core.stop("king");
         this.core.stop("koth");
@@ -443,7 +450,6 @@ public class Lazarus extends JavaPlugin {
 
     private void disableCommandManagers() {
         this.commandManager.disable();
-        this.enderDragonCommandExecutor.disable();
         this.factionsCommandExecutor.disable();
     }
 
@@ -555,6 +561,10 @@ public class Lazarus extends JavaPlugin {
                 this.startConquestModule();
                 continue;
             }
+            if(field.getType() == DragonModule.class) {
+                this.startDragonModule();
+                continue;
+            }
             if(field.getType() == DtcModule.class) {
                 this.startDtcModule();
                 continue;
@@ -608,6 +618,25 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.conquestModule = module;
         this.conquestManager = module;
+    }
+
+    private void startDragonModule() {
+        DragonModule module = new DragonModule(
+            new LegacyDragonSettings(),
+            new LegacyDragonMessages(),
+            new LegacyDragonBroadcasts(),
+            new LegacyDragonFormatter(),
+            new LegacyDragonFactory(),
+            new LegacyDragonSpawnStorage(),
+            new LegacyDragonPlayers(),
+            () -> this.lootManager,
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.dragonModule = module;
+        this.enderDragonManager = module;
     }
 
     private void startDeathbanModule() {
