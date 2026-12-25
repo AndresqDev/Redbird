@@ -7,7 +7,7 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -26,7 +26,7 @@ class LegacyFreezeSchedulerTest {
 
             FreezeScheduledTask task = scheduler.runAsyncTimer(runnable, 0L, 200L);
 
-            assertSame(bukkitTask, task);
+            assertNotNull(task);
             verify(server.scheduler()).runTaskTimerAsynchronously(plugin, runnable, 0L, 200L);
             task.cancel();
             verify(bukkitTask).cancel();

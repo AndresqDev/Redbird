@@ -46,6 +46,7 @@ class LegacyFreezeEventsTest {
 
             doAnswer(invocation -> {
                 Event event = invocation.getArgument(0);
+                server.events().add(event);
                 if(event instanceof Cancellable) {
                     ((Cancellable) event).setCancelled(true);
                 }

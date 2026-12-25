@@ -46,10 +46,14 @@ class FreezeCommandTest {
         this.messages.prefix = "LIVE";
         this.messages.put(FreezeMessage.COMMANDS_NO_PERMISSION, "DENIED");
 
-        this.freeze.execute(denied, "freeze", new String[]{"Target"});
-        this.freezeAll.execute(denied, "freezeall", new String[0]);
+        TestConsoleSender deniedFreeze = new TestConsoleSender();
+        TestConsoleSender deniedFreezeAll = new TestConsoleSender();
 
-        assertEquals(Collections.singletonList("LIVEDENIED"), denied.getMessages());
+        this.freeze.execute(deniedFreeze, "freeze", new String[]{"Target"});
+        this.freezeAll.execute(deniedFreezeAll, "freezeall", new String[0]);
+
+        assertEquals(Collections.singletonList("LIVEDENIED"), deniedFreeze.getMessages());
+        assertEquals(Collections.singletonList("LIVEDENIED"), deniedFreezeAll.getMessages());
         verifyNoInteractions(this.api);
     }
 
@@ -64,7 +68,7 @@ class FreezeCommandTest {
         this.freeze.execute(this.sender, "ss", new String[]{"Ghost"});
         assertEquals(Collections.singletonList("LIVEOFFLINE Ghost"), this.sender.getMessages());
 
-        this.target.permission("lazarus.freeze.bypass");
+        this.target.permission("lazarus.freeze.bypass").permission("lazarus.freeze");
         this.sender.clearMessages();
         this.freeze.execute(this.sender, "freeze", new String[]{"Target", "ignored"});
         assertEquals(Collections.singletonList("LIVECANNOT Target"), this.sender.getMessages());

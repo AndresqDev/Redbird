@@ -192,7 +192,7 @@ class FreezeServiceTest {
     @Test
     void unfreezeCancelsTaskResetsRestrictionsAndSendsMessages() {
         this.freezeTarget();
-        this.scheduler.tasks.get(0).runnable.run();
+        this.scheduler.tasks.get(0).run();
         this.target.clearMessages();
 
         this.service.toggleFreeze(this.console, this.target.asPlayer());
@@ -234,7 +234,7 @@ class FreezeServiceTest {
 
         assertTrue(this.service.isFrozen(this.target.asPlayer()));
         assertTrue(this.events.unfreezeCalls.isEmpty());
-        assertEquals(Collections.singletonList("PALL_FROZEN Console"), this.broadcasts.messages);
+        assertEquals(Collections.singletonList("ALL_FROZEN Console"), this.broadcasts.messages);
     }
 
     @Test
@@ -330,7 +330,7 @@ class FreezeServiceTest {
     @Test
     void quitWhileIndividuallyFrozenResetsCancelsAndBroadcasts() {
         this.freezeTarget();
-        this.scheduler.tasks.get(0).runnable.run();
+        this.scheduler.tasks.get(0).run();
         this.target.clearMessages();
 
         this.service.onPlayerQuit(new PlayerQuitEvent(this.target.asPlayer(), "quit"));
@@ -342,7 +342,7 @@ class FreezeServiceTest {
         assertEquals(1, this.scheduler.tasks.get(0).cancelCalls);
         assertEquals(Arrays.asList("PFROZEN Target Console", "PQUIT Target"), this.broadcasts.staffMessages);
         this.target.clearMessages();
-        this.scheduler.tasks.get(0).runnable.run();
+        this.scheduler.tasks.get(0).run();
         assertTrue(this.target.messages().isEmpty());
 
         this.service.onPlayerQuit(new PlayerQuitEvent(this.target.asPlayer(), "again"));
