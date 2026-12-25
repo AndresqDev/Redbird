@@ -16,7 +16,6 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -35,7 +34,6 @@ class EndPortalServiceTest {
         this.selections = new FakeEndPortalSelections();
         this.service = new EndPortalService(this.messages, this.selections);
         this.player = mock(Player.class);
-        doAnswer(invocation -> null).when(this.player).sendMessage(anyString());
     }
 
     @Test

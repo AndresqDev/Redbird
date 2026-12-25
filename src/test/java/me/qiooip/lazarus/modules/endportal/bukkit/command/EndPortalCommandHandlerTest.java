@@ -12,7 +12,6 @@ import org.mockito.InOrder;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -32,7 +31,6 @@ class EndPortalCommandHandlerTest {
         this.messages = new FakeEndPortalMessages();
         this.handler = new EndPortalCommandHandler(this.api, this.messages);
         this.player = mock(Player.class);
-        doAnswer(invocation -> null).when(this.player).sendMessage(anyString());
     }
 
     @Test
@@ -73,7 +71,6 @@ class EndPortalCommandHandlerTest {
     void nonPlayerSenderChecksPermissionBeforeCasting() {
         CommandSender sender = mock(CommandSender.class);
         when(sender.hasPermission("lazarus.endportal")).thenReturn(false);
-        doAnswer(invocation -> null).when(sender).sendMessage(anyString());
         assertTrue(this.handler.execute(sender, "endportal", new String[0]));
         verify(sender).sendMessage("PCOMMANDS_NO_PERMISSION");
         when(sender.hasPermission("lazarus.endportal")).thenReturn(true);
