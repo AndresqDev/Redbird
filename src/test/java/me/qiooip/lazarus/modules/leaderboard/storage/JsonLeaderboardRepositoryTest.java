@@ -138,7 +138,7 @@ class JsonLeaderboardRepositoryTest {
     }
 
     @Test
-    void loadPropagatesDeserializeFailureAfterCreatingFiles() {
+    void loadPropagatesDeserializeFailureAfterCreatingFiles() throws IOException {
         File playersFile = this.file("players.json");
         File factionsFile = this.file("factions.json");
         Files.createDirectories(playersFile.getParentFile().toPath());
