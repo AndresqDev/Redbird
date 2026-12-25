@@ -1,0 +1,564 @@
+{
+  "scenario": "stattrak-increments-frames-and-untracked-item",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "STAT_TRAK.KILL_STRING": "&e<player> &fwas slain by &e<killer>",
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-victim-one",
+      "action": "connect",
+      "player": "VictimOne",
+      "messages": {
+        "Player": [],
+        "VictimOne": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome VictimOne to §r§6HCF §r§emap 1",
+            "plain": " Welcome VictimOne to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-victim-two",
+      "action": "connect",
+      "player": "VictimTwo",
+      "messages": {
+        "Player": [],
+        "VictimOne": [],
+        "VictimTwo": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome VictimTwo to §r§6HCF §r§emap 1",
+            "plain": " Welcome VictimTwo to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-victim-three",
+      "action": "connect",
+      "player": "VictimThree",
+      "messages": {
+        "Player": [],
+        "VictimOne": [],
+        "VictimTwo": [],
+        "VictimThree": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome VictimThree to §r§6HCF §r§emap 1",
+            "plain": " Welcome VictimThree to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-stone-killer",
+      "action": "connect",
+      "player": "StoneKiller",
+      "messages": {
+        "Player": [],
+        "VictimOne": [],
+        "VictimTwo": [],
+        "VictimThree": [],
+        "StoneKiller": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome StoneKiller to §r§6HCF §r§emap 1",
+            "plain": " Welcome StoneKiller to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "give-diamond-sword",
+      "action": "rcon",
+      "command": "rbh give Player DIAMOND_SWORD 1",
+      "output": "gave Player DIAMOND_SWORD amount=1 data=0 leftover=0",
+      "messages": {
+        "Player": [],
+        "VictimOne": [],
+        "VictimTwo": [],
+        "VictimThree": [],
+        "StoneKiller": []
+      }
+    },
+    {
+      "id": "hold-diamond-sword",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=DIAMOND_SWORD name=-",
+      "messages": {
+        "Player": [],
+        "VictimOne": [],
+        "VictimTwo": [],
+        "VictimThree": [],
+        "StoneKiller": []
+      }
+    },
+    {
+      "id": "lore-before-kills",
+      "action": "rcon",
+      "command": "rbh lore Player 0",
+      "output": "lore player=Player slot=0 type=DIAMOND_SWORD data=0 amount=1 name=- lore=-",
+      "messages": {
+        "Player": [],
+        "VictimOne": [],
+        "VictimTwo": [],
+        "VictimThree": [],
+        "StoneKiller": []
+      }
+    },
+    {
+      "id": "tp-victim-one",
+      "action": "rcon",
+      "command": "rbh tp VictimOne 1100 4 1100",
+      "output": "teleport VictimOne 1100 4 1100",
+      "messages": {
+        "Player": [],
+        "VictimOne": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ],
+        "VictimTwo": [],
+        "VictimThree": [],
+        "StoneKiller": []
+      }
+    },
+    {
+      "id": "load-victim-one-chunk",
+      "action": "rcon",
+      "command": "rbh block 1100 4 1100",
+      "output": "block 1100 4 1100 type=AIR",
+      "messages": {
+        "Player": [],
+        "VictimOne": [],
+        "VictimTwo": [],
+        "VictimThree": [],
+        "StoneKiller": []
+      }
+    },
+    {
+      "id": "attack-first-kill",
+      "action": "rcon",
+      "command": "rbh attack Player VictimOne",
+      "output": "attack attacker=Player target=VictimOne",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§cVictimOne§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§41§r§8] §r§7using §r§bDiamond Sword§r§7.",
+            "plain": "VictimOne[0] was slain by Player[1] using Diamond Sword."
+          }
+        ],
+        "VictimOne": [
+          {
+            "formatted": "§cVictimOne§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§41§r§8] §r§7using §r§bDiamond Sword§r§7.",
+            "plain": "VictimOne[0] was slain by Player[1] using Diamond Sword."
+          }
+        ],
+        "VictimTwo": [
+          {
+            "formatted": "§cVictimOne§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§41§r§8] §r§7using §r§bDiamond Sword§r§7.",
+            "plain": "VictimOne[0] was slain by Player[1] using Diamond Sword."
+          }
+        ],
+        "VictimThree": [
+          {
+            "formatted": "§cVictimOne§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§41§r§8] §r§7using §r§bDiamond Sword§r§7.",
+            "plain": "VictimOne[0] was slain by Player[1] using Diamond Sword."
+          }
+        ],
+        "StoneKiller": [
+          {
+            "formatted": "§cVictimOne§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§41§r§8] §r§7using §r§bDiamond Sword§r§7.",
+            "plain": "VictimOne[0] was slain by Player[1] using Diamond Sword."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lore-after-first-kill",
+      "action": "rcon",
+      "command": "rbh lore Player 0",
+      "output": "lore player=Player slot=0 type=DIAMOND_SWORD data=0 amount=1 name=- lore=|\\u00A76\\u00A7lKills\\u00A77: \\u00A7b1||\\u00A7eVictimOne \\u00A7fwas slain by \\u00A7ePlayer",
+      "messages": {
+        "Player": [],
+        "VictimOne": [],
+        "VictimTwo": [],
+        "VictimThree": [],
+        "StoneKiller": []
+      }
+    },
+    {
+      "id": "tp-victim-two",
+      "action": "rcon",
+      "command": "rbh tp VictimTwo 1120 4 1100",
+      "output": "teleport VictimTwo 1120 4 1100",
+      "messages": {
+        "Player": [],
+        "VictimOne": [],
+        "VictimTwo": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ],
+        "VictimThree": [],
+        "StoneKiller": []
+      }
+    },
+    {
+      "id": "load-victim-two-chunk",
+      "action": "rcon",
+      "command": "rbh block 1120 4 1100",
+      "output": "block 1120 4 1100 type=AIR",
+      "messages": {
+        "Player": [],
+        "VictimOne": [],
+        "VictimTwo": [],
+        "VictimThree": [],
+        "StoneKiller": []
+      }
+    },
+    {
+      "id": "attack-second-kill",
+      "action": "rcon",
+      "command": "rbh attack Player VictimTwo",
+      "output": "attack attacker=Player target=VictimTwo",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§cVictimTwo§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§42§r§8] §r§7using §r§bDiamond Sword§r§7.",
+            "plain": "VictimTwo[0] was slain by Player[2] using Diamond Sword."
+          }
+        ],
+        "VictimOne": [
+          {
+            "formatted": "§cVictimTwo§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§42§r§8] §r§7using §r§bDiamond Sword§r§7.",
+            "plain": "VictimTwo[0] was slain by Player[2] using Diamond Sword."
+          }
+        ],
+        "VictimTwo": [
+          {
+            "formatted": "§cVictimTwo§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§42§r§8] §r§7using §r§bDiamond Sword§r§7.",
+            "plain": "VictimTwo[0] was slain by Player[2] using Diamond Sword."
+          }
+        ],
+        "VictimThree": [
+          {
+            "formatted": "§cVictimTwo§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§42§r§8] §r§7using §r§bDiamond Sword§r§7.",
+            "plain": "VictimTwo[0] was slain by Player[2] using Diamond Sword."
+          }
+        ],
+        "StoneKiller": [
+          {
+            "formatted": "§cVictimTwo§r§8[§r§40§r§8] §r§7was slain by §r§cPlayer§r§8[§r§42§r§8] §r§7using §r§bDiamond Sword§r§7.",
+            "plain": "VictimTwo[0] was slain by Player[2] using Diamond Sword."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lore-after-second-kill",
+      "action": "rcon",
+      "command": "rbh lore Player 0",
+      "output": "lore player=Player slot=0 type=DIAMOND_SWORD data=0 amount=1 name=- lore=|\\u00A76\\u00A7lKills\\u00A77: \\u00A7b2||\\u00A7eVictimTwo \\u00A7fwas slain by \\u00A7ePlayer|\\u00A7eVictimOne \\u00A7fwas slain by \\u00A7ePlayer",
+      "messages": {
+        "Player": [],
+        "VictimOne": [],
+        "VictimTwo": [],
+        "VictimThree": [],
+        "StoneKiller": []
+      }
+    },
+    {
+      "id": "give-stone-killer-stone",
+      "action": "rcon",
+      "command": "rbh give StoneKiller STONE 1",
+      "output": "gave StoneKiller STONE amount=1 data=0 leftover=0",
+      "messages": {
+        "Player": [],
+        "VictimOne": [],
+        "VictimTwo": [],
+        "VictimThree": [],
+        "StoneKiller": []
+      }
+    },
+    {
+      "id": "hold-stone-killer-stone",
+      "action": "rcon",
+      "command": "rbh hold StoneKiller 0",
+      "output": "hold player=StoneKiller slot=0 type=STONE name=-",
+      "messages": {
+        "Player": [],
+        "VictimOne": [],
+        "VictimTwo": [],
+        "VictimThree": [],
+        "StoneKiller": []
+      }
+    },
+    {
+      "id": "tp-victim-three",
+      "action": "rcon",
+      "command": "rbh tp VictimThree 1140 4 1100",
+      "output": "teleport VictimThree 1140 4 1100",
+      "messages": {
+        "Player": [],
+        "VictimOne": [],
+        "VictimTwo": [],
+        "VictimThree": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ],
+        "StoneKiller": []
+      }
+    },
+    {
+      "id": "load-victim-three-chunk",
+      "action": "rcon",
+      "command": "rbh block 1140 4 1100",
+      "output": "block 1140 4 1100 type=AIR",
+      "messages": {
+        "Player": [],
+        "VictimOne": [],
+        "VictimTwo": [],
+        "VictimThree": [],
+        "StoneKiller": []
+      }
+    },
+    {
+      "id": "attack-with-stone",
+      "action": "rcon",
+      "command": "rbh attack StoneKiller VictimThree",
+      "output": "attack attacker=StoneKiller target=VictimThree",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§cVictimThree§r§8[§r§40§r§8] §r§7was slain by §r§cStoneKiller§r§8[§r§41§r§8] §r§7using §r§bStone§r§7.",
+            "plain": "VictimThree[0] was slain by StoneKiller[1] using Stone."
+          }
+        ],
+        "VictimOne": [
+          {
+            "formatted": "§cVictimThree§r§8[§r§40§r§8] §r§7was slain by §r§cStoneKiller§r§8[§r§41§r§8] §r§7using §r§bStone§r§7.",
+            "plain": "VictimThree[0] was slain by StoneKiller[1] using Stone."
+          }
+        ],
+        "VictimTwo": [
+          {
+            "formatted": "§cVictimThree§r§8[§r§40§r§8] §r§7was slain by §r§cStoneKiller§r§8[§r§41§r§8] §r§7using §r§bStone§r§7.",
+            "plain": "VictimThree[0] was slain by StoneKiller[1] using Stone."
+          }
+        ],
+        "VictimThree": [
+          {
+            "formatted": "§cVictimThree§r§8[§r§40§r§8] §r§7was slain by §r§cStoneKiller§r§8[§r§41§r§8] §r§7using §r§bStone§r§7.",
+            "plain": "VictimThree[0] was slain by StoneKiller[1] using Stone."
+          }
+        ],
+        "StoneKiller": [
+          {
+            "formatted": "§cVictimThree§r§8[§r§40§r§8] §r§7was slain by §r§cStoneKiller§r§8[§r§41§r§8] §r§7using §r§bStone§r§7.",
+            "plain": "VictimThree[0] was slain by StoneKiller[1] using Stone."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lore-diamond-sword-after-stone-kill",
+      "action": "rcon",
+      "command": "rbh lore Player 0",
+      "output": "lore player=Player slot=0 type=DIAMOND_SWORD data=0 amount=1 name=- lore=|\\u00A76\\u00A7lKills\\u00A77: \\u00A7b2||\\u00A7eVictimTwo \\u00A7fwas slain by \\u00A7ePlayer|\\u00A7eVictimOne \\u00A7fwas slain by \\u00A7ePlayer",
+      "messages": {
+        "Player": [],
+        "VictimOne": [],
+        "VictimTwo": [],
+        "VictimThree": [],
+        "StoneKiller": []
+      }
+    },
+    {
+      "id": "lore-stone-untracked",
+      "action": "rcon",
+      "command": "rbh lore StoneKiller 0",
+      "output": "lore player=StoneKiller slot=0 type=STONE data=0 amount=1 name=- lore=-",
+      "messages": {
+        "Player": [],
+        "VictimOne": [],
+        "VictimTwo": [],
+        "VictimThree": [],
+        "StoneKiller": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Player",
+        "VictimOne",
+        "VictimTwo",
+        "VictimThree",
+        "StoneKiller"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
