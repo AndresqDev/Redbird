@@ -48,6 +48,14 @@ import me.qiooip.lazarus.compat.lazarus.LegacyStatsInventories;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyFreezeAttackers;
+import me.qiooip.lazarus.compat.lazarus.LegacyFreezeBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyFreezeEffects;
+import me.qiooip.lazarus.compat.lazarus.LegacyFreezeEvents;
+import me.qiooip.lazarus.compat.lazarus.LegacyFreezeMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyFreezeScheduler;
+import me.qiooip.lazarus.compat.lazarus.LegacyFreezeServer;
+import me.qiooip.lazarus.compat.lazarus.LegacyFreezeSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyNotesBroadcasts;
 import me.qiooip.lazarus.compat.lazarus.LegacyNotesFormatter;
 import me.qiooip.lazarus.compat.lazarus.LegacyNotesMessages;
@@ -149,6 +157,8 @@ import me.qiooip.lazarus.modules.leaderboard.LeaderboardModule;
 import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
 import me.qiooip.lazarus.modules.leaderboard.storage.JsonLeaderboardRepository;
 import me.qiooip.lazarus.modules.stats.StatsModule;
+import me.qiooip.lazarus.modules.freeze.FreezeModule;
+import me.qiooip.lazarus.modules.freeze.api.FreezeApi;
 import me.qiooip.lazarus.modules.notes.NotesModule;
 import me.qiooip.lazarus.modules.notes.api.NotesApi;
 import me.qiooip.lazarus.modules.stats.api.StatsApi;
@@ -187,7 +197,6 @@ import me.qiooip.lazarus.handlers.rank.RankReviveHandler;
 import me.qiooip.lazarus.handlers.rank.ReclaimHandler;
 import me.qiooip.lazarus.handlers.salvage.SalvageHandler;
 import me.qiooip.lazarus.handlers.settings.SettingsHandler;
-import me.qiooip.lazarus.handlers.staff.FreezeHandler;
 import me.qiooip.lazarus.handlers.staff.RebootHandler;
 import me.qiooip.lazarus.handlers.staff.StaffChatHandler;
 import me.qiooip.lazarus.handlers.timer.EotwHandler;
@@ -333,7 +342,8 @@ public class Lazarus extends JavaPlugin {
     private EndPortalHandler endPortalHandler;
     private EotwHandler eotwHandler;
     private FilterHandler filterHandler;
-    private FreezeHandler freezeHandler;
+    private FreezeApi freezeHandler;
+    private FreezeModule freezeModule;
     private InventoryHandler inventoryHandler;
     private KillstreakHandler killstreakHandler;
     private MapkitHandler mapkitHandler;
@@ -452,6 +462,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("stats");
         this.core.stop("warps");
         this.core.stop("notes");
+        this.core.stop("freeze");
         this.glassManager.disable();
         this.core.stop("restore");
         this.core.stop("kits");
@@ -611,6 +622,10 @@ public class Lazarus extends JavaPlugin {
                 this.startNotesModule();
                 continue;
             }
+            if(field.getType() == FreezeModule.class) {
+                this.startFreezeModule();
+                continue;
+            }
             if(field.getType() == DtcModule.class) {
                 this.startDtcModule();
                 continue;
@@ -745,6 +760,25 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.notesModule = module;
         this.notesHandler = module;
+    }
+
+    private void startFreezeModule() {
+        FreezeModule module = new FreezeModule(
+            new LegacyFreezeSettings(),
+            new LegacyFreezeMessages(),
+            new LegacyFreezeEvents(),
+            new LegacyFreezeBroadcasts(),
+            new LegacyFreezeServer(),
+            new LegacyFreezeScheduler(this),
+            new LegacyFreezeEffects(),
+            new LegacyFreezeAttackers(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.freezeModule = module;
+        this.freezeHandler = module;
     }
 
     private void startDeathbanModule() {

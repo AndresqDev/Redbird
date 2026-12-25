@@ -1,16 +1,18 @@
-package me.qiooip.lazarus.handlers.staff;
+package me.qiooip.lazarus.modules.freeze.bukkit;
 
-import me.qiooip.lazarus.Lazarus;
-import me.qiooip.lazarus.config.Config;
-import me.qiooip.lazarus.config.Language;
-import me.qiooip.lazarus.handlers.event.freeze.FreezePlayerEvent;
-import me.qiooip.lazarus.handlers.event.freeze.FreezeType;
-import me.qiooip.lazarus.handlers.event.freeze.UnfreezePlayerEvent;
-import me.qiooip.lazarus.handlers.manager.Handler;
-import me.qiooip.lazarus.utils.Messages;
-import me.qiooip.lazarus.utils.PlayerUtils;
-import me.qiooip.lazarus.utils.nms.NmsUtils;
-import org.bukkit.Bukkit;
+import me.qiooip.lazarus.modules.freeze.api.FreezeApi;
+import me.qiooip.lazarus.modules.freeze.api.FreezeAttackers;
+import me.qiooip.lazarus.modules.freeze.api.FreezeBroadcasts;
+import me.qiooip.lazarus.modules.freeze.api.FreezeEffects;
+import me.qiooip.lazarus.modules.freeze.api.FreezeEvents;
+import me.qiooip.lazarus.modules.freeze.api.FreezeMessage;
+import me.qiooip.lazarus.modules.freeze.api.FreezeMessages;
+import me.qiooip.lazarus.modules.freeze.api.FreezeScheduledTask;
+import me.qiooip.lazarus.modules.freeze.api.FreezeScheduler;
+import me.qiooip.lazarus.modules.freeze.api.FreezeScope;
+import me.qiooip.lazarus.modules.freeze.api.FreezeServer;
+import me.qiooip.lazarus.modules.freeze.api.FreezeSettings;
+import me.qiooip.lazarus.platform.bukkit.events.ListenerRegistrar;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -29,26 +31,65 @@ import org.bukkit.event.player.PlayerPickupItemEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 
-public class FreezeHandler extends Handler implements Listener {
+public final class FreezeService implements FreezeApi, Listener {
+
+    private final FreezeSettings settings;
+    private final FreezeMessages messages;
+    private final FreezeEvents events;
+    private final FreezeBroadcasts broadcasts;
+    private final FreezeServer server;
+    private final FreezeScheduler scheduler;
+    private final FreezeEffects effects;
+    private final FreezeAttackers attackers;
+    private final ListenerRegistrar listenerRegistrar;
+    private final Map<UUID, FrozenTask> frozen = new HashMap<>();
 
     private boolean freezeAll;
-    private final Map<UUID, FrozenTask> frozen;
+    private boolean listenerRegistered;
 
-    public FreezeHandler() {
-        this.frozen = new HashMap<>();
+    public FreezeService(
+        FreezeSettings settings,
+        FreezeMessages messages,
+        FreezeEvents events,
+        FreezeBroadcasts broadcasts,
+        FreezeServer server,
+        FreezeScheduler scheduler,
+        FreezeEffects effects,
+        FreezeAttackers attackers,
+        ListenerRegistrar listenerRegistrar
+    ) {
+        this.settings = Objects.requireNonNull(settings, "settings");
+        this.messages = Objects.requireNonNull(messages, "messages");
+        this.events = Objects.requireNonNull(events, "events");
+        this.broadcasts = Objects.requireNonNull(broadcasts, "broadcasts");
+        this.server = Objects.requireNonNull(server, "server");
+        this.scheduler = Objects.requireNonNull(scheduler, "scheduler");
+        this.effects = Objects.requireNonNull(effects, "effects");
+        this.attackers = Objects.requireNonNull(attackers, "attackers");
+        this.listenerRegistrar = Objects.requireNonNull(listenerRegistrar, "listenerRegistrar");
+    }
+
+    public void start() {
+        this.listenerRegistrar.register(this);
+        this.listenerRegistered = true;
+    }
+
+    public void stop() {
+        this.frozen.clear();
+
+        if(this.listenerRegistered) {
+            this.listenerRegistrar.unregister(this);
+            this.listenerRegistered = false;
+        }
     }
 
     @Override
-    public void disable() {
-        this.frozen.clear();
-    }
-
     public void toggleFreeze(CommandSender sender, Player target) {
         if(this.isFrozen(target)) {
             this.unfreezePlayer(sender, target);
@@ -59,8 +100,7 @@ public class FreezeHandler extends Handler implements Listener {
     }
 
     private void freezePlayer(CommandSender sender, Player target) {
-        FreezePlayerEvent event = new FreezePlayerEvent(sender, target, FreezeType.PLAYER);
-        if(event.isCancelled()) return;
+        if(this.events.fireFreeze(sender, target, FreezeScope.PLAYER)) return;
 
         this.frozen.put(target.getUniqueId(), new FrozenTask(target));
 
@@ -71,16 +111,15 @@ public class FreezeHandler extends Handler implements Listener {
         target.setFlying(false);
         target.addPotionEffect(new PotionEffect(PotionEffectType.JUMP, Integer.MAX_VALUE, 128));
 
-        Messages.sendMessage(Language.PREFIX + Language.FREEZE_FREEZED_STAFF_MESSAGE
+        this.broadcasts.sendStaffMessage(this.messages.prefix() + this.messages.message(
+            FreezeMessage.FREEZE_FREEZED_STAFF_MESSAGE)
             .replace("<target>", target.getName())
-            .replace("<player>", sender.getName()), "lazarus.staff");
+            .replace("<player>", sender.getName()));
     }
 
     private void unfreezePlayer(CommandSender sender, Player target) {
         if(this.freezeAll) return;
-
-        UnfreezePlayerEvent event = new UnfreezePlayerEvent(sender, target, FreezeType.PLAYER);
-        if(event.isCancelled()) return;
+        if(this.events.fireUnfreeze(sender, target, FreezeScope.PLAYER)) return;
 
         this.frozen.remove(target.getUniqueId()).cancel();
 
@@ -88,14 +127,16 @@ public class FreezeHandler extends Handler implements Listener {
         target.setFoodLevel(20);
         target.removePotionEffect(PotionEffectType.JUMP);
 
-        Messages.sendMessage(Language.PREFIX + Language.FREEZE_UNFREEZED_STAFF_MESSAGE
+        this.broadcasts.sendStaffMessage(this.messages.prefix() + this.messages.message(
+            FreezeMessage.FREEZE_UNFREEZED_STAFF_MESSAGE)
             .replace("<target>", target.getName())
-            .replace("<player>", sender.getName()), "lazarus.staff");
-
-        target.sendMessage(Language.PREFIX + Language.FREEZE_UNFREEZED_MESSAGE_TARGET
             .replace("<player>", sender.getName()));
+
+        target.sendMessage(this.messages.prefix() + this.messages.message(
+            FreezeMessage.FREEZE_UNFREEZED_MESSAGE_TARGET).replace("<player>", sender.getName()));
     }
 
+    @Override
     public void toggleFreezeAll(CommandSender sender) {
         if(this.freezeAll) {
             this.unfreezeAll(sender);
@@ -106,9 +147,7 @@ public class FreezeHandler extends Handler implements Listener {
 
     private void freezeAllPlayer(Player player) {
         if(player.hasPermission("lazarus.staff")) return;
-
-        FreezePlayerEvent event = new FreezePlayerEvent(Bukkit.getConsoleSender(), player, FreezeType.SERVER);
-        if(event.isCancelled()) return;
+        if(this.events.fireFreeze(this.server.getConsoleSender(), player, FreezeScope.SERVER)) return;
 
         this.frozen.put(player.getUniqueId(), null);
 
@@ -118,22 +157,21 @@ public class FreezeHandler extends Handler implements Listener {
         player.setAllowFlight(false);
         player.setFlying(false);
 
-        NmsUtils.getInstance().addPotionEffect(player, new PotionEffect(PotionEffectType.JUMP, Integer.MAX_VALUE, 128));
+        this.effects.addServerEffect(player, new PotionEffect(PotionEffectType.JUMP, Integer.MAX_VALUE, 128));
     }
 
     private void freezeAll(CommandSender sender) {
-        Bukkit.getOnlinePlayers().forEach(this::freezeAllPlayer);
+        this.server.getOnlinePlayers().forEach(this::freezeAllPlayer);
 
         this.freezeAll = true;
-        Messages.sendMessage(Language.FREEZE_FREEZED_ALL.replace("<player>", sender.getName()));
+        this.broadcasts.sendMessage(this.messages.message(FreezeMessage.FREEZE_FREEZED_ALL)
+            .replace("<player>", sender.getName()));
     }
 
     private void unfreezeAll(CommandSender sender) {
-        Bukkit.getOnlinePlayers().forEach(player -> {
+        this.server.getOnlinePlayers().forEach(player -> {
             if(!this.isFrozen(player)) return;
-
-            UnfreezePlayerEvent event = new UnfreezePlayerEvent(Bukkit.getConsoleSender(), player, FreezeType.SERVER);
-            if(event.isCancelled()) return;
+            if(this.events.fireUnfreeze(this.server.getConsoleSender(), player, FreezeScope.SERVER)) return;
 
             this.frozen.remove(player.getUniqueId());
             player.setWalkSpeed(0.2F);
@@ -142,9 +180,11 @@ public class FreezeHandler extends Handler implements Listener {
         });
 
         this.freezeAll = false;
-        Messages.sendMessage(Language.FREEZE_UNFREEZED_ALL.replace("<player>", sender.getName()));
+        this.broadcasts.sendMessage(this.messages.message(FreezeMessage.FREEZE_UNFREEZED_ALL)
+            .replace("<player>", sender.getName()));
     }
 
+    @Override
     public boolean isFrozen(Player player) {
         return this.frozen.containsKey(player.getUniqueId());
     }
@@ -155,21 +195,22 @@ public class FreezeHandler extends Handler implements Listener {
 
         Player player = (Player) event.getEntity();
 
-        Player attacker = PlayerUtils.getAttacker(event);
+        Player attacker = this.attackers.getAttacker(event);
         if(attacker == null) return;
 
         if(this.isFrozen(attacker)) {
             event.setCancelled(true);
 
-            attacker.sendMessage(Language.PREFIX + Language.FREEZE_PVP_DENY_MESSAGE_DAMAGER);
+            attacker.sendMessage(this.messages.prefix() + this.messages.message(
+                FreezeMessage.FREEZE_PVP_DENY_MESSAGE_DAMAGER));
             return;
         }
 
         if(this.isFrozen(player)) {
             event.setCancelled(true);
 
-            attacker.sendMessage(Language.PREFIX + Language.FREEZE_PVP_DENY_MESSAGE_VICTIM
-                .replace("<player>", player.getName()));
+            attacker.sendMessage(this.messages.prefix() + this.messages.message(
+                FreezeMessage.FREEZE_PVP_DENY_MESSAGE_VICTIM).replace("<player>", player.getName()));
         }
     }
 
@@ -195,11 +236,12 @@ public class FreezeHandler extends Handler implements Listener {
     public void onPlayerCommandPreprocess(PlayerCommandPreprocessEvent event) {
         if(!this.isFrozen(event.getPlayer())) return;
 
-        if(Config.FREEZE_DISABLED_COMMANDS.stream().noneMatch(command -> event
-        .getMessage().toLowerCase().startsWith(command.toLowerCase()))) return;
+        if(this.settings.disabledCommands().stream().noneMatch(command -> event
+            .getMessage().toLowerCase().startsWith(command.toLowerCase()))) return;
 
         event.setCancelled(true);
-        event.getPlayer().sendMessage(Language.PREFIX + Language.FREEZE_DISABLED_COMMAND_MESSAGE);
+        event.getPlayer().sendMessage(this.messages.prefix() + this.messages.message(
+            FreezeMessage.FREEZE_DISABLED_COMMAND_MESSAGE));
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -259,25 +301,31 @@ public class FreezeHandler extends Handler implements Listener {
 
         this.frozen.remove(player.getUniqueId());
 
-        Messages.sendMessage(Language.PREFIX + Language.FREEZE_QUIT_WHEN_FROZEN
-            .replace("<player>", player.getName()), "lazarus.staff");
+        this.broadcasts.sendStaffMessage(this.messages.prefix() + this.messages.message(
+            FreezeMessage.FREEZE_QUIT_WHEN_FROZEN).replace("<player>", player.getName()));
     }
 
-    static class FrozenTask extends BukkitRunnable {
+    private final class FrozenTask implements Runnable {
 
         private final UUID uuid;
+        private final FreezeScheduledTask task;
 
-        FrozenTask(Player player) {
+        private FrozenTask(Player player) {
             this.uuid = player.getUniqueId();
-            this.runTaskTimerAsynchronously(Lazarus.getInstance(), 0L, Config.FREEZE_MESSAGE_INTERVAL * 20L);
+            this.task = FreezeService.this.scheduler.runAsyncTimer(this, 0L,
+                FreezeService.this.settings.messageInterval() * 20L);
+        }
+
+        private void cancel() {
+            this.task.cancel();
         }
 
         @Override
         public void run() {
-            Player player = Bukkit.getPlayer(this.uuid);
+            Player player = FreezeService.this.server.getPlayer(this.uuid);
 
             if(player != null) {
-                Language.FROZEN_MESSAGE.forEach(player::sendMessage);
+                FreezeService.this.messages.frozenMessageLines().forEach(player::sendMessage);
             }
         }
     }
