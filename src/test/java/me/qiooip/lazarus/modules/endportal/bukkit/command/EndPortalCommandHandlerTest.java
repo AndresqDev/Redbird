@@ -69,7 +69,7 @@ class EndPortalCommandHandlerTest {
         assertTrue(local.execute(this.player, "alias", new String[] { "ignored" }));
 
         assertEquals(Arrays.asList("api",
-            "message:PENDPORTAL_SELECTOR_ADDED_TO_INVENTORY"), events);
+            "message:PSELECTOR_ADDED_TO_INVENTORY"), events);
     }
 
     @Test
