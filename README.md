@@ -54,6 +54,7 @@ Fork of Lazarus HCF Core under a behavior-preserving architectural refactor.
 - CobwebRemover cut complete: cobweb remover handler, scheduler/clock/settings ports and legacy adapters moved to `modules/cobwebremover`. 1394 unit/architecture tests green (21 new CobwebRemover); 2 cobwebremover scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
 - Purge cut complete: purge handler, `/purge` command, tab completion, timer/formatter/parser/broadcast/server ports and legacy adapters moved to `modules/purge`. 1418 unit/architecture tests green (24 new Purge); 2 purge scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
 - Reclaim cut complete: reclaim handler, `/reclaim` command, tab completion, rank/dispatcher/chat-prefix/broadcast/server ports and legacy adapters moved to `modules/reclaim`. 1437 unit/architecture tests green (19 new Reclaim); 2 reclaim scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
+- AutoSmelt cut complete: auto smelt handler, random/items/drops/statistics/experience/sotw ports and legacy adapters moved to `modules/autosmelt`. 1457 unit/architecture tests green (20 new AutoSmelt); 2 autosmelt scenarios pass on both servers (4/4), legacy control 4/4 and Redbird 4/4; verification complete.
 
 ## Build and tests
 
@@ -71,10 +72,10 @@ The reproducible build needs `PEX_JAR` or the local PermissionsEx 1.23.4 path do
 - `docs/decisions/0001-refactor-rules.md`: scope, naming, no-comment rule and module rules.
 - `docs/decisions/0002-testing-stack.md` and `0003-mockbukkit-spike-result.md`: testing decisions.
 - `docs/baseline/`: toolchain, artifacts, compile repairs and verified baseline.
-- `docs/decisions/0004-kits-vertical-slice.md` to `0045-reclaim-vertical-slice.md`: vertical slice decisions (Kits, Profiles, Economy/SignShop, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border, Logout, DisabledBlocks, Disenchant, ExpAmplifier, GoldenApple, NetherPortalTrap, Recipes, CobwebRemover, Purge and Reclaim) with real-server evidence.
+- `docs/decisions/0004-kits-vertical-slice.md` to `0046-autosmelt-vertical-slice.md`: vertical slice decisions (Kits, Profiles, Economy/SignShop, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border, Logout, DisabledBlocks, Disenchant, ExpAmplifier, GoldenApple, NetherPortalTrap, Recipes, CobwebRemover, Purge, Reclaim and AutoSmelt) with real-server evidence.
 - `docs/inventory/`: commands, configuration keys, persistence formats, events and tasks.
 - `docs/systems/`: system sheets for kits, factions, claims, profiles, timers, economy and games.
-- `docs/testing/`: real-server harness, differential scenario suites (Kits, Profiles, Economy, SignShops, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border, Logout, DisabledBlocks, Disenchant, ExpAmplifier, GoldenApple, NetherPortalTrap, Recipes, CobwebRemover, Purge, Reclaim) and Oracle VPS workflow.
+- `docs/testing/`: real-server harness, differential scenario suites (Kits, Profiles, Economy, SignShops, Schedule, Loot, Hologram, Staff, Deathban, DTC, KillTheKing, Mountain, Inventory Restore, KoTH, Conquest, EnderDragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border, Logout, DisabledBlocks, Disenchant, ExpAmplifier, GoldenApple, NetherPortalTrap, Recipes, CobwebRemover, Purge, Reclaim, AutoSmelt) and Oracle VPS workflow.
 
 ## Refactor rules
 
