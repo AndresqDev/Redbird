@@ -1,0 +1,866 @@
+{
+  "scenario": "freezeall-lifecycle-staff-bypass-console-and-restart",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "FREEZE.MESSAGE_INTERVAL": 3600,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-staff",
+      "action": "connect",
+      "player": "Staff",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Staff to §r§6HCF §r§emap 1",
+            "plain": " Welcome Staff to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-staff-permission",
+      "action": "rcon",
+      "command": "rbh perm Staff grant lazarus.staff",
+      "output": "grant lazarus.staff for Staff",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-freezeall-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/freezeall",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "staff-ssall-denied",
+      "action": "chat",
+      "player": "Staff",
+      "command": "/ssall",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-freezeall-on",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/ssall extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§c§lWhole server has been frozen by §r§e§lAdmin§r§c§l!",
+            "plain": "Whole server has been frozen by Admin!"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§c§lWhole server has been frozen by §r§e§lAdmin§r§c§l!",
+            "plain": "Whole server has been frozen by Admin!"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§c§lWhole server has been frozen by §r§e§lAdmin§r§c§l!",
+            "plain": "Whole server has been frozen by Admin!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "setblock-break-block",
+      "action": "rcon",
+      "command": "rbh setblock 1100 70 1100 DIRT",
+      "output": "setblock 1100 70 1100 type=DIRT",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "break-frozen-player",
+      "action": "rcon",
+      "command": "rbh break Player 1100 70 1100",
+      "output": "break Player 1100 70 1100 block=DIRT cancelled=true after=DIRT",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "break-staff-skipped",
+      "action": "rcon",
+      "command": "rbh break Staff 1100 70 1100",
+      "output": "break Staff 1100 70 1100 block=DIRT cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "setblock-break-block-again",
+      "action": "rcon",
+      "command": "rbh setblock 1100 70 1100 DIRT",
+      "output": "setblock 1100 70 1100 type=DIRT",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "place-frozen-player",
+      "action": "rcon",
+      "command": "rbh place Player 1101 70 1100 STONE",
+      "output": "place player=Player 1101 70 1100 material=STONE cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "place-staff-allowed",
+      "action": "rcon",
+      "command": "rbh place Staff 1101 70 1100 STONE",
+      "output": "place player=Staff 1101 70 1100 material=STONE cancelled=false after=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "break-staff-placed",
+      "action": "rcon",
+      "command": "rbh break Staff 1101 70 1100",
+      "output": "break Staff 1101 70 1100 block=STONE cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-freeze-while-freezeall",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/freeze Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "break-player-still-frozen",
+      "action": "rcon",
+      "command": "rbh break Player 1100 70 1100",
+      "output": "break Player 1100 70 1100 block=DIRT cancelled=true after=DIRT",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "late-join-during-freezeall",
+      "action": "connect",
+      "player": "Late",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [],
+        "Late": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Late to §r§6HCF §r§emap 1",
+            "plain": " Welcome Late to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "break-late-frozen",
+      "action": "rcon",
+      "command": "rbh break Late 1100 70 1100",
+      "output": "break Late 1100 70 1100 block=DIRT cancelled=true after=DIRT",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [],
+        "Late": []
+      }
+    },
+    {
+      "id": "place-late-frozen",
+      "action": "rcon",
+      "command": "rbh place Late 1102 70 1100 STONE",
+      "output": "place player=Late 1102 70 1100 material=STONE cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [],
+        "Late": []
+      }
+    },
+    {
+      "id": "quit-late-while-frozen",
+      "action": "disconnect",
+      "player": "Late",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§5Attention§r§e! §r§cLate §r§eleft while frozen!",
+            "plain": "Attention! Late left while frozen!"
+          }
+        ],
+        "Player": [],
+        "Staff": [
+          {
+            "formatted": "§5Attention§r§e! §r§cLate §r§eleft while frozen!",
+            "plain": "Attention! Late left while frozen!"
+          }
+        ],
+        "Late": []
+      }
+    },
+    {
+      "id": "late-rejoin-during-freezeall",
+      "action": "connect",
+      "player": "Late",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [],
+        "Late": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Late to §r§6HCF §r§emap 1",
+            "plain": " Welcome Late to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-freezeall-off",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/freezeall extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§a§lWhole server has been unfrozen by §r§e§lAdmin§r§a§l!",
+            "plain": "Whole server has been unfrozen by Admin!"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§a§lWhole server has been unfrozen by §r§e§lAdmin§r§a§l!",
+            "plain": "Whole server has been unfrozen by Admin!"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§a§lWhole server has been unfrozen by §r§e§lAdmin§r§a§l!",
+            "plain": "Whole server has been unfrozen by Admin!"
+          }
+        ],
+        "Late": [
+          {
+            "formatted": "§a§lWhole server has been unfrozen by §r§e§lAdmin§r§a§l!",
+            "plain": "Whole server has been unfrozen by Admin!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "break-player-unfrozen",
+      "action": "rcon",
+      "command": "rbh break Player 1100 70 1100",
+      "output": "break Player 1100 70 1100 block=DIRT cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [],
+        "Late": []
+      }
+    },
+    {
+      "id": "place-late-unfrozen",
+      "action": "rcon",
+      "command": "rbh place Late 1102 70 1100 STONE",
+      "output": "place player=Late 1102 70 1100 material=STONE cancelled=false after=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [],
+        "Late": []
+      }
+    },
+    {
+      "id": "place-player-unfrozen",
+      "action": "rcon",
+      "command": "rbh place Player 1101 70 1100 STONE",
+      "output": "place player=Player 1101 70 1100 material=STONE cancelled=false after=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [],
+        "Late": []
+      }
+    },
+    {
+      "id": "grant-player-freezeall",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.freezeall",
+      "output": "grant lazarus.freezeall for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [],
+        "Late": []
+      }
+    },
+    {
+      "id": "player-freezeall-granted",
+      "action": "chat",
+      "player": "Player",
+      "command": "/freezeall",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§c§lWhole server has been frozen by §r§e§lPlayer§r§c§l!",
+            "plain": "Whole server has been frozen by Player!"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§c§lWhole server has been frozen by §r§e§lPlayer§r§c§l!",
+            "plain": "Whole server has been frozen by Player!"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§c§lWhole server has been frozen by §r§e§lPlayer§r§c§l!",
+            "plain": "Whole server has been frozen by Player!"
+          }
+        ],
+        "Late": [
+          {
+            "formatted": "§c§lWhole server has been frozen by §r§e§lPlayer§r§c§l!",
+            "plain": "Whole server has been frozen by Player!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "setblock-before-granted-check",
+      "action": "rcon",
+      "command": "rbh setblock 1100 70 1100 DIRT",
+      "output": "setblock 1100 70 1100 type=DIRT",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [],
+        "Late": []
+      }
+    },
+    {
+      "id": "break-frozen-by-granted",
+      "action": "rcon",
+      "command": "rbh break Player 1100 70 1100",
+      "output": "break Player 1100 70 1100 block=DIRT cancelled=true after=DIRT",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [],
+        "Late": []
+      }
+    },
+    {
+      "id": "player-unfreezeall-alias",
+      "action": "chat",
+      "player": "Player",
+      "command": "/ssall",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§a§lWhole server has been unfrozen by §r§e§lPlayer§r§a§l!",
+            "plain": "Whole server has been unfrozen by Player!"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§a§lWhole server has been unfrozen by §r§e§lPlayer§r§a§l!",
+            "plain": "Whole server has been unfrozen by Player!"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§a§lWhole server has been unfrozen by §r§e§lPlayer§r§a§l!",
+            "plain": "Whole server has been unfrozen by Player!"
+          }
+        ],
+        "Late": [
+          {
+            "formatted": "§a§lWhole server has been unfrozen by §r§e§lPlayer§r§a§l!",
+            "plain": "Whole server has been unfrozen by Player!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "break-after-granted-unfreeze",
+      "action": "rcon",
+      "command": "rbh break Player 1100 70 1100",
+      "output": "break Player 1100 70 1100 block=DIRT cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [],
+        "Late": []
+      }
+    },
+    {
+      "id": "setblock-before-console-check",
+      "action": "rcon",
+      "command": "rbh setblock 1100 70 1100 DIRT",
+      "output": "setblock 1100 70 1100 type=DIRT",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [],
+        "Late": []
+      }
+    },
+    {
+      "id": "console-freezeall-on",
+      "action": "rcon",
+      "command": "freezeall",
+      "output": "",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§c§lWhole server has been frozen by §r§e§lRcon§r§c§l!",
+            "plain": "Whole server has been frozen by Rcon!"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§c§lWhole server has been frozen by §r§e§lRcon§r§c§l!",
+            "plain": "Whole server has been frozen by Rcon!"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§c§lWhole server has been frozen by §r§e§lRcon§r§c§l!",
+            "plain": "Whole server has been frozen by Rcon!"
+          }
+        ],
+        "Late": [
+          {
+            "formatted": "§c§lWhole server has been frozen by §r§e§lRcon§r§c§l!",
+            "plain": "Whole server has been frozen by Rcon!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "break-frozen-by-console",
+      "action": "rcon",
+      "command": "rbh break Player 1100 70 1100",
+      "output": "break Player 1100 70 1100 block=DIRT cancelled=true after=DIRT",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [],
+        "Late": []
+      }
+    },
+    {
+      "id": "console-freezeall-off",
+      "action": "rcon",
+      "command": "freezeall",
+      "output": "",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§a§lWhole server has been unfrozen by §r§e§lRcon§r§a§l!",
+            "plain": "Whole server has been unfrozen by Rcon!"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§a§lWhole server has been unfrozen by §r§e§lRcon§r§a§l!",
+            "plain": "Whole server has been unfrozen by Rcon!"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§a§lWhole server has been unfrozen by §r§e§lRcon§r§a§l!",
+            "plain": "Whole server has been unfrozen by Rcon!"
+          }
+        ],
+        "Late": [
+          {
+            "formatted": "§a§lWhole server has been unfrozen by §r§e§lRcon§r§a§l!",
+            "plain": "Whole server has been unfrozen by Rcon!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "break-after-console-unfreeze",
+      "action": "rcon",
+      "command": "rbh break Player 1100 70 1100",
+      "output": "break Player 1100 70 1100 block=DIRT cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [],
+        "Late": []
+      }
+    },
+    {
+      "id": "console-freezeall-before-restart",
+      "action": "rcon",
+      "command": "freezeall",
+      "output": "",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§c§lWhole server has been frozen by §r§e§lRcon§r§c§l!",
+            "plain": "Whole server has been frozen by Rcon!"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§c§lWhole server has been frozen by §r§e§lRcon§r§c§l!",
+            "plain": "Whole server has been frozen by Rcon!"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§c§lWhole server has been frozen by §r§e§lRcon§r§c§l!",
+            "plain": "Whole server has been frozen by Rcon!"
+          }
+        ],
+        "Late": [
+          {
+            "formatted": "§c§lWhole server has been frozen by §r§e§lRcon§r§c§l!",
+            "plain": "Whole server has been frozen by Rcon!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player",
+        "Staff",
+        "Late"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "rejoin-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rejoin-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "setblock-after-restart",
+      "action": "rcon",
+      "command": "rbh setblock 1100 70 1100 DIRT",
+      "output": "setblock 1100 70 1100 type=DIRT",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-after-restart",
+      "action": "rcon",
+      "command": "rbh break Player 1100 70 1100",
+      "output": "break Player 1100 70 1100 block=DIRT cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

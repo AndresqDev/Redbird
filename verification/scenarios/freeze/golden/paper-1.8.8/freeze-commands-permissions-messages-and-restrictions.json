@@ -1,0 +1,832 @@
+{
+  "scenario": "freeze-commands-permissions-messages-and-restrictions",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "FREEZE.MESSAGE_INTERVAL": 3600,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "setblock-break-block",
+      "action": "rcon",
+      "command": "rbh setblock 1100 70 1100 DIRT",
+      "output": "setblock 1100 70 1100 type=DIRT",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "give-player-item",
+      "action": "rcon",
+      "command": "rbh give Player STONE 1",
+      "output": "gave Player STONE amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-freeze-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/freeze Admin",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-ss-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/ss Admin",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-freezeall-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/freezeall",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-ssall-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/ssall",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-freeze-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/freeze",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /freeze <player>",
+            "plain": "Usage: /freeze <player>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-freeze-offline",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/freeze Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "tab-admin-freeze-all",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/freeze ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-admin-freeze-prefix",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/freeze Pl",
+      "matches": [
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-admin-freeze-extra-arg",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/freeze Player ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-admin-freezeall-all",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/freezeall ",
+      "matches": [
+        "Admin",
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-admin-ss-alias",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/ss Pl",
+      "matches": [
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-player-freeze-denied",
+      "action": "tab",
+      "player": "Player",
+      "text": "/freeze ",
+      "matches": []
+    },
+    {
+      "id": "admin-freeze-player",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/ss Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer §r§ehas been frozen by §r§cAdmin§r§e.",
+            "plain": "Player has been frozen by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "                          §4§lWARNING! WARNING!                        ",
+            "plain": "                          WARNING! WARNING!                        "
+          },
+          {
+            "formatted": "                         §bYou have been §r§cFROZEN§r§b.                    ",
+            "plain": "                         You have been FROZEN.                    "
+          },
+          {
+            "formatted": "                 §bJoin our teamspeak at: §r§cts.example.com             ",
+            "plain": "                 Join our teamspeak at: ts.example.com             "
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "frozen-block-query",
+      "action": "rcon",
+      "command": "rbh block 1100 70 1100",
+      "output": "block 1100 70 1100 type=DIRT",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "frozen-disabled-fhome",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f home",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou cannot use this §r§ccommand §r§ewhen frozen!",
+            "plain": "You cannot use this command when frozen!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "frozen-disabled-fhome-case",
+      "action": "chat",
+      "player": "Player",
+      "command": "/F HoMe",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou cannot use this §r§ccommand §r§ewhen frozen!",
+            "plain": "You cannot use this command when frozen!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "frozen-disabled-logout",
+      "action": "chat",
+      "player": "Player",
+      "command": "/logout",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou cannot use this §r§ccommand §r§ewhen frozen!",
+            "plain": "You cannot use this command when frozen!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "frozen-break",
+      "action": "rcon",
+      "command": "rbh break Player 1100 70 1100",
+      "output": "break Player 1100 70 1100 block=DIRT cancelled=true after=DIRT",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "frozen-place",
+      "action": "rcon",
+      "command": "rbh place Player 1101 70 1100 STONE",
+      "output": "place player=Player 1101 70 1100 material=STONE cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "frozen-interact",
+      "action": "rcon",
+      "command": "rbh interact Player 1100 70 1100",
+      "output": "interact Player 1100 70 1100 block=DIRT cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "frozen-drop",
+      "action": "rcon",
+      "command": "rbh drop Player",
+      "output": "drop player=Player item=STONE cancelled=true",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "frozen-inventory",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=STONE;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "frozen-click",
+      "action": "rcon",
+      "command": "rbh click Player outside",
+      "output": "click Player slot=outside slotType=OUTSIDE cancelled=true item=- name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "attack-frozen-attacker",
+      "action": "rcon",
+      "command": "rbh attack Player Admin",
+      "output": "attack attacker=Player target=Admin",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou cannot §r§cdamage §r§eother players while frozen!",
+            "plain": "You cannot damage other players while frozen!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "attack-frozen-victim",
+      "action": "rcon",
+      "command": "rbh attack Admin Player",
+      "output": "attack attacker=Admin target=Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer §r§eis frozen. You cannot §r§cdamage §r§ehim!",
+            "plain": "Player is frozen. You cannot damage him!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "online-after-attacks",
+      "action": "rcon",
+      "command": "rbh online",
+      "output": "Online: Admin, Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-unfreeze-player",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/freeze Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer §r§ehas been unfrozen by §r§cAdmin§r§e.",
+            "plain": "Player has been unfrozen by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYou have been unfrozen by §r§cAdmin§r§e.",
+            "plain": "You have been unfrozen by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "unfrozen-break",
+      "action": "rcon",
+      "command": "rbh break Player 1100 70 1100",
+      "output": "break Player 1100 70 1100 block=DIRT cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "unfrozen-place",
+      "action": "rcon",
+      "command": "rbh place Player 1101 70 1100 STONE",
+      "output": "place player=Player 1101 70 1100 material=STONE cancelled=false after=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "unfrozen-interact",
+      "action": "rcon",
+      "command": "rbh interact Player 1101 70 1100",
+      "output": "interact Player 1101 70 1100 block=STONE cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "unfrozen-drop",
+      "action": "rcon",
+      "command": "rbh drop Player",
+      "output": "drop player=Player item=STONE cancelled=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "unfrozen-inventory",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "unfrozen-click",
+      "action": "rcon",
+      "command": "rbh click Player outside",
+      "output": "click Player slot=outside slotType=OUTSIDE cancelled=false item=- name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-player-freeze",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.freeze",
+      "output": "grant lazarus.freeze for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-player-bypass",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.freeze.bypass",
+      "output": "grant lazarus.freeze.bypass for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-admin-bypass",
+      "action": "rcon",
+      "command": "rbh perm Admin grant lazarus.freeze.bypass",
+      "output": "grant lazarus.freeze.bypass for Admin",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "self-freeze-player",
+      "action": "chat",
+      "player": "Player",
+      "command": "/freeze Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer §r§ehas been frozen by §r§cPlayer§r§e.",
+            "plain": "Player has been frozen by Player."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "                          §4§lWARNING! WARNING!                        ",
+            "plain": "                          WARNING! WARNING!                        "
+          },
+          {
+            "formatted": "                         §bYou have been §r§cFROZEN§r§b.                    ",
+            "plain": "                         You have been FROZEN.                    "
+          },
+          {
+            "formatted": "                 §bJoin our teamspeak at: §r§cts.example.com             ",
+            "plain": "                 Join our teamspeak at: ts.example.com             "
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-cannot-freeze-bypass",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/freeze Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou cannot freeze §r§cPlayer§r§e!",
+            "plain": "You cannot freeze Player!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-cannot-freeze-admin-bypass",
+      "action": "chat",
+      "player": "Player",
+      "command": "/freeze Admin",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou cannot freeze §r§cAdmin§r§e!",
+            "plain": "You cannot freeze Admin!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "self-unfreeze-player",
+      "action": "chat",
+      "player": "Player",
+      "command": "/freeze Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer §r§ehas been unfrozen by §r§cPlayer§r§e.",
+            "plain": "Player has been unfrozen by Player."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYou have been unfrozen by §r§cPlayer§r§e.",
+            "plain": "You have been unfrozen by Player."
+          }
+        ]
+      }
+    },
+    {
+      "id": "revoke-player-bypass",
+      "action": "rcon",
+      "command": "rbh perm Player revoke lazarus.freeze.bypass",
+      "output": "revoke lazarus.freeze.bypass for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-freeze-player",
+      "action": "rcon",
+      "command": "freeze Player",
+      "output": "",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer §r§ehas been frozen by §r§cRcon§r§e.",
+            "plain": "Player has been frozen by Rcon."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "                          §4§lWARNING! WARNING!                        ",
+            "plain": "                          WARNING! WARNING!                        "
+          },
+          {
+            "formatted": "                         §bYou have been §r§cFROZEN§r§b.                    ",
+            "plain": "                         You have been FROZEN.                    "
+          },
+          {
+            "formatted": "                 §bJoin our teamspeak at: §r§cts.example.com             ",
+            "plain": "                 Join our teamspeak at: ts.example.com             "
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-unfreeze-player",
+      "action": "rcon",
+      "command": "freeze Player",
+      "output": "",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer §r§ehas been unfrozen by §r§cRcon§r§e.",
+            "plain": "Player has been unfrozen by Rcon."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYou have been unfrozen by §r§cRcon§r§e.",
+            "plain": "You have been unfrozen by Rcon."
+          }
+        ]
+      }
+    },
+    {
+      "id": "self-freeze-for-quit",
+      "action": "chat",
+      "player": "Player",
+      "command": "/ss Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer §r§ehas been frozen by §r§cPlayer§r§e.",
+            "plain": "Player has been frozen by Player."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "                          §4§lWARNING! WARNING!                        ",
+            "plain": "                          WARNING! WARNING!                        "
+          },
+          {
+            "formatted": "                         §bYou have been §r§cFROZEN§r§b.                    ",
+            "plain": "                         You have been FROZEN.                    "
+          },
+          {
+            "formatted": "                 §bJoin our teamspeak at: §r§cts.example.com             ",
+            "plain": "                 Join our teamspeak at: ts.example.com             "
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "quit-frozen-player",
+      "action": "disconnect",
+      "player": "Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§5Attention§r§e! §r§cPlayer §r§eleft while frozen!",
+            "plain": "Attention! Player left while frozen!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "setblock-after-quit",
+      "action": "rcon",
+      "command": "rbh setblock 1100 70 1100 DIRT",
+      "output": "setblock 1100 70 1100 type=DIRT",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "rejoin-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "break-after-rejoin",
+      "action": "rcon",
+      "command": "rbh break Player 1100 70 1100",
+      "output": "break Player 1100 70 1100 block=DIRT cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
