@@ -44,6 +44,11 @@ import me.qiooip.lazarus.compat.lazarus.LegacyLeaderboardJsonCodec;
 import me.qiooip.lazarus.compat.lazarus.LegacyLeaderboardLog;
 import me.qiooip.lazarus.compat.lazarus.LegacyLeaderboardMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyLeaderboardSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyStatsInventories;
+import me.qiooip.lazarus.compat.lazarus.LegacyStatsItems;
+import me.qiooip.lazarus.compat.lazarus.LegacyStatsMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyStatsSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyStatsStatistics;
 import me.qiooip.lazarus.compat.lazarus.LegacyMountainBroadcasts;
 import me.qiooip.lazarus.compat.lazarus.LegacyMountainClaims;
 import me.qiooip.lazarus.compat.lazarus.LegacyMountainFormatter;
@@ -137,6 +142,8 @@ import me.qiooip.lazarus.modules.dragon.api.DragonApi;
 import me.qiooip.lazarus.modules.leaderboard.LeaderboardModule;
 import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
 import me.qiooip.lazarus.modules.leaderboard.storage.JsonLeaderboardRepository;
+import me.qiooip.lazarus.modules.stats.StatsModule;
+import me.qiooip.lazarus.modules.stats.api.StatsApi;
 import me.qiooip.lazarus.modules.dtc.DtcModule;
 import me.qiooip.lazarus.modules.dtc.api.DtcApi;
 import me.qiooip.lazarus.modules.dtc.storage.JsonDtcRepository;
@@ -153,7 +160,6 @@ import me.qiooip.lazarus.handlers.BottleHandler;
 import me.qiooip.lazarus.handlers.InventoryHandler;
 import me.qiooip.lazarus.handlers.MapkitHandler;
 import me.qiooip.lazarus.handlers.SpawnTeleportHandler;
-import me.qiooip.lazarus.handlers.StatsHandler;
 import me.qiooip.lazarus.handlers.block.AutoSmeltHandler;
 import me.qiooip.lazarus.handlers.block.CrowbarHandler;
 import me.qiooip.lazarus.handlers.block.FilterHandler;
@@ -335,7 +341,8 @@ public class Lazarus extends JavaPlugin {
     private SotwHandler sotwHandler;
     private SpawnTeleportHandler spawnTeleportHandler;
     private StaffChatHandler staffChatHandler;
-    private StatsHandler statsHandler;
+    private StatsApi statsHandler;
+    private StatsModule statsModule;
     private WarpsHandler warpsHandler;
 
     @Override
@@ -432,6 +439,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("deathban");
         this.handlerManager.disable();
         this.core.stop("leaderboard");
+        this.core.stop("stats");
         this.glassManager.disable();
         this.core.stop("restore");
         this.core.stop("kits");
@@ -579,6 +587,10 @@ public class Lazarus extends JavaPlugin {
                 this.startLeaderboardModule();
                 continue;
             }
+            if(field.getType() == StatsModule.class) {
+                this.startStatsModule();
+                continue;
+            }
             if(field.getType() == DtcModule.class) {
                 this.startDtcModule();
                 continue;
@@ -668,6 +680,23 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.leaderboardModule = module;
         this.leaderboardHandler = module;
+    }
+
+    private void startStatsModule() {
+        StatsModule module = new StatsModule(
+            new LegacyStatsSettings(),
+            new LegacyStatsMessages(),
+            new LegacyStatsItems(),
+            new LegacyStatsInventories(),
+            new LegacyStatsStatistics(),
+            this.userdataManager,
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.statsModule = module;
+        this.statsHandler = module;
     }
 
     private void startDeathbanModule() {

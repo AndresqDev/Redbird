@@ -13,7 +13,6 @@ import me.qiooip.lazarus.handlers.InventoryHandler;
 import me.qiooip.lazarus.handlers.MapkitHandler;
 import me.qiooip.lazarus.handlers.MobStackHandler;
 import me.qiooip.lazarus.handlers.SpawnTeleportHandler;
-import me.qiooip.lazarus.handlers.StatsHandler;
 import me.qiooip.lazarus.handlers.block.AutoSmeltHandler;
 import me.qiooip.lazarus.handlers.block.CobwebRemoveHandler;
 import me.qiooip.lazarus.handlers.block.CrowbarHandler;
@@ -120,7 +119,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new SotwHandler());
         this.handlers.add(new SpawnTeleportHandler());
         this.handlers.add(new StaffChatHandler());
-        this.handlers.add(new StatsHandler());
         this.handlers.add(new StattrakHandler());
         this.handlers.add(new SubclaimHandler());
         this.handlers.add(new WarpsHandler());
