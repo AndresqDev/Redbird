@@ -23,7 +23,8 @@ function scenario(id, description, spec) {
 
 const connect = (id, player, options = {}) => Object.assign({ id, action: 'connect', player }, options);
 const rcon = (id, command, options = {}) => Object.assign({ id, action: 'rcon', command }, options);
-const recipes = (id, material) => rcon(id, `rbh recipes ${material}`);
+const recipes = (id, material, ingredient) => rcon(id,
+  ingredient ? `rbh recipes ${material} 0 ${ingredient}` : `rbh recipes ${material}`);
 const stop = (id = 'stop') => ({ id, action: 'stop' });
 
 const list = [
@@ -32,10 +33,10 @@ const list = [
     steps: [
       connect('join-admin', 'Admin'),
       recipes('recipes-speckled-melon-default', 'SPECKLED_MELON'),
-      recipes('recipes-chain-helmet', 'CHAINMAIL_HELMET'),
-      recipes('recipes-chain-chestplate', 'CHAINMAIL_CHESTPLATE'),
-      recipes('recipes-chain-leggings', 'CHAINMAIL_LEGGINGS'),
-      recipes('recipes-chain-boots', 'CHAINMAIL_BOOTS'),
+      recipes('recipes-chain-helmet', 'CHAINMAIL_HELMET', 'IRON_FENCE'),
+      recipes('recipes-chain-chestplate', 'CHAINMAIL_CHESTPLATE', 'IRON_FENCE'),
+      recipes('recipes-chain-leggings', 'CHAINMAIL_LEGGINGS', 'IRON_FENCE'),
+      recipes('recipes-chain-boots', 'CHAINMAIL_BOOTS', 'IRON_FENCE'),
       recipes('recipes-unrelated-bedrock', 'BEDROCK'),
       stop()
     ]
@@ -48,7 +49,7 @@ const list = [
     steps: [
       connect('join-admin', 'Admin'),
       recipes('recipes-speckled-melon-disabled', 'SPECKLED_MELON'),
-      recipes('recipes-chain-helmet-still-enabled', 'CHAINMAIL_HELMET'),
+      recipes('recipes-chain-helmet-still-enabled', 'CHAINMAIL_HELMET', 'IRON_FENCE'),
       stop()
     ]
   })
