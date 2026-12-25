@@ -1,0 +1,418 @@
+{
+  "scenario": "eotw-commands-permissions-and-missing-koth",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-eotw",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.eotw",
+      "output": "grant lazarus.eotw for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/eotw",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lEotw management",
+            "plain": " Eotw management"
+          },
+          {
+            "formatted": "  §e/eotw start <time>",
+            "plain": "  /eotw start <time>"
+          },
+          {
+            "formatted": "  §e/eotw stop",
+            "plain": "  /eotw stop"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-stop-not-running",
+      "action": "chat",
+      "player": "Player",
+      "command": "/eotw stop",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cEOTW §r§eis currently not active!",
+            "plain": "EOTW is currently not active!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-start-console-only",
+      "action": "chat",
+      "player": "Player",
+      "command": "/eotw start 5",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eThis command is for §r§cconsole §r§euse only!",
+            "plain": "This command is for console use only!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/eotw",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lEotw management",
+            "plain": " Eotw management"
+          },
+          {
+            "formatted": "  §e/eotw start <time>",
+            "plain": "  /eotw start <time>"
+          },
+          {
+            "formatted": "  §e/eotw stop",
+            "plain": "  /eotw stop"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-stop-extra-args",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/eotw stop extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lEotw management",
+            "plain": " Eotw management"
+          },
+          {
+            "formatted": "  §e/eotw start <time>",
+            "plain": "  /eotw start <time>"
+          },
+          {
+            "formatted": "  §e/eotw stop",
+            "plain": "  /eotw stop"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-start-missing-duration",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/eotw start",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lEotw management",
+            "plain": " Eotw management"
+          },
+          {
+            "formatted": "  §e/eotw start <time>",
+            "plain": "  /eotw start <time>"
+          },
+          {
+            "formatted": "  §e/eotw stop",
+            "plain": "  /eotw stop"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-start-extra-args",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/eotw start 5 extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lEotw management",
+            "plain": " Eotw management"
+          },
+          {
+            "formatted": "  §e/eotw start <time>",
+            "plain": "  /eotw start <time>"
+          },
+          {
+            "formatted": "  §e/eotw stop",
+            "plain": "  /eotw stop"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-stop-not-running",
+      "action": "rcon",
+      "command": "rbh console eotw stop",
+      "output": "§cEOTW §eis currently not active!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-start-missing-duration",
+      "action": "rcon",
+      "command": "rbh console eotw start",
+      "output": "§7§m                                                      \n §6§lEotw management\n  §e/eotw start <time>\n  §e/eotw stop\n§7§m                                                      ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-start-invalid-duration",
+      "action": "rcon",
+      "command": "rbh console eotw start bad",
+      "output": "§ePlease use a valid §ctime duration§e.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-start-missing-koth",
+      "action": "rcon",
+      "command": "rbh console eotw start 5",
+      "output": "§cYou cannot start §eEOTW task §cwithout §eEOTW koth§c!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-usage",
+      "action": "rcon",
+      "command": "rbh console eotw",
+      "output": "§7§m                                                      \n §6§lEotw management\n  §e/eotw start <time>\n  §e/eotw stop\n§7§m                                                      ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "direct-start-missing-koth",
+      "action": "rcon",
+      "command": "rbh eotwstart",
+      "output": "eotwstart done",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cYou cannot start §r§eEOTW task §r§cwithout §r§eEOTW koth§r§c!",
+            "plain": "You cannot start EOTW task without EOTW koth!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "state-after-missing-koth",
+      "action": "rcon",
+      "command": "rbh eotw",
+      "output": "eotw active=false timer=false koth=false\neotw spawn safezone=true deathban=false\nfactions none\npvp Admin=false, Player=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "revoke-player-eotw",
+      "action": "rcon",
+      "command": "rbh perm Player revoke lazarus.eotw",
+      "output": "revoke lazarus.eotw for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-denied-after-revoke",
+      "action": "chat",
+      "player": "Player",
+      "command": "/eotw",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-start-denied-after-revoke",
+      "action": "chat",
+      "player": "Player",
+      "command": "/eotw start 5",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "scenario": "eotw-pretimer-cancel-zero-start-and-disabled-deathban-clear",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "EOTW_TIMER.CLEAR_DEATHBANS_ON_START": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "KOTH.CAPPING_MESSAGE_INTERVAL": 0,
+    "KOTH.NOBODY_CAPPING_MESSAGE_INTERVAL": 0,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "deathban-initial",
+      "action": "state",
+      "path": "plugins/Lazarus/deathbans/deathbans.json",
+      "kind": "deathban",
+      "exists": true,
+      "empty": false,
+      "entries": [
+        {
+          "uuid": "48f83307-567a-33d7-8604-3b22ee4c1b84",
+          "reason": "Fixture",
+          "location": "world, 1, 64, 1",
+          "hasBannedUntil": true,
+          "active": true
+        }
+      ],
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-start-one-second",
+      "action": "rcon",
+      "command": "rbh console eotw start 1",
+      "output": "",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c!§r§8] §r§4EOTW §r§etimer has been activated. §r§4EOTW §r§ewill start in §r§c1 §r§eseconds! §r§8[§r§c!§r§8]",
+            "plain": "[!] EOTW timer has been activated. EOTW will start in 1 seconds! [!]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§c!§r§8] §r§4EOTW §r§etimer has been activated. §r§4EOTW §r§ewill start in §r§c1 §r§eseconds! §r§8[§r§c!§r§8]",
+            "plain": "[!] EOTW timer has been activated. EOTW will start in 1 seconds! [!]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-eotw-expiry",
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "id": "state-after-expiry-keeps-deathbans",
+      "action": "rcon",
+      "command": "rbh eotw",
+      "output": "eotw active=true timer=false koth=true\neotw spawn safezone=false deathban=true\nfactions Team(dtr=-6.50,raidable=true)\npvp Admin=false, Player=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "wait-deathban-settle",
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "id": "deathban-after-expiry",
+      "action": "state",
+      "path": "plugins/Lazarus/deathbans/deathbans.json",
+      "kind": "deathban",
+      "exists": true,
+      "empty": false,
+      "entries": [
+        {
+          "uuid": "48f83307-567a-33d7-8604-3b22ee4c1b84",
+          "reason": "Fixture",
+          "location": "world, 1, 64, 1",
+          "hasBannedUntil": true,
+          "active": true
+        }
+      ],
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-stop-after-expiry",
+      "action": "rcon",
+      "command": "rbh console eotw stop",
+      "output": "",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cEOTW §r§ehas been canceled.",
+            "plain": "EOTW has been canceled."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cEOTW §r§ehas been canceled.",
+            "plain": "EOTW has been canceled."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-stop-settle",
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "id": "state-after-stop",
+      "action": "rcon",
+      "command": "rbh eotw",
+      "output": "eotw active=false timer=false koth=false\neotw spawn safezone=true deathban=false\nfactions Team(dtr=1.10,raidable=false)\npvp Admin=false, Player=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-start-pretimer",
+      "action": "rcon",
+      "command": "rbh console eotw start 3",
+      "output": "",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c!§r§8] §r§4EOTW §r§etimer has been activated. §r§4EOTW §r§ewill start in §r§c3 §r§eseconds! §r§8[§r§c!§r§8]",
+            "plain": "[!] EOTW timer has been activated. EOTW will start in 3 seconds! [!]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§c!§r§8] §r§4EOTW §r§etimer has been activated. §r§4EOTW §r§ewill start in §r§c3 §r§eseconds! §r§8[§r§c!§r§8]",
+            "plain": "[!] EOTW timer has been activated. EOTW will start in 3 seconds! [!]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "state-while-pretimer",
+      "action": "rcon",
+      "command": "rbh eotw",
+      "output": "eotw active=false timer=true koth=false\neotw spawn safezone=true deathban=false\nfactions Team(dtr=1.10,raidable=false)\npvp Admin=false, Player=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-start-while-pretimer",
+      "action": "rcon",
+      "command": "rbh console eotw start 3",
+      "output": "§cEOTW §eis already active!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-stop-pretimer",
+      "action": "rcon",
+      "command": "rbh console eotw stop",
+      "output": "",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cEOTW §r§ehas been canceled.",
+            "plain": "EOTW has been canceled."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cEOTW §r§ehas been canceled.",
+            "plain": "EOTW has been canceled."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-past-cancelled-timer",
+      "action": "wait",
+      "ms": 3500
+    },
+    {
+      "id": "state-after-cancelled-timer",
+      "action": "rcon",
+      "command": "rbh eotw",
+      "output": "eotw active=false timer=false koth=false\neotw spawn safezone=true deathban=false\nfactions Team(dtr=1.10,raidable=false)\npvp Admin=false, Player=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-start-zero",
+      "action": "rcon",
+      "command": "rbh console eotw start 0",
+      "output": "",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c!§r§8] §r§4EOTW §r§etimer has been activated. §r§4EOTW §r§ewill start in §r§c0 §r§eseconds! §r§8[§r§c!§r§8]",
+            "plain": "[!] EOTW timer has been activated. EOTW will start in 0 seconds! [!]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§c!§r§8] §r§4EOTW §r§etimer has been activated. §r§4EOTW §r§ewill start in §r§c0 §r§eseconds! §r§8[§r§c!§r§8]",
+            "plain": "[!] EOTW timer has been activated. EOTW will start in 0 seconds! [!]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "state-after-zero-start",
+      "action": "rcon",
+      "command": "rbh eotw",
+      "output": "eotw active=false timer=false koth=false\neotw spawn safezone=true deathban=false\nfactions Team(dtr=1.10,raidable=false)\npvp Admin=false, Player=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-stop-after-zero",
+      "action": "rcon",
+      "command": "rbh console eotw stop",
+      "output": "§cEOTW §eis currently not active!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
