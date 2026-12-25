@@ -20,13 +20,13 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | `verification/scenarios/lib/yaml.js` | Reemplazo de escalares YAML por ruta punteada y resumen de `kits.yml` (`nombre`, `type`, `delay`). |
 | `verification/scenarios/lib/profile.js` | Resumen determinista de `userdata/<uuid>.json` para `state` con `kind: "profile"`: campos seleccionados sin timestamps y `kitDelays` clasificados como `permanent`, `future` o `expired`. |
 | `verification/scenarios/lib/ports.js` | Asignación de puertos libres por plantilla/escenario y comprobación de disponibilidad mediante bind TCP antes de arrancar. |
-| `verification/scenarios/lib/normalize.js` | Único normalizador explícito de trazas: duración restante en el mensaje de cooldown, hora/duración de Schedule y duraciones variables de Deathban. |
+| `verification/scenarios/lib/normalize.js` | Único normalizador explícito de trazas: duración restante en el mensaje de cooldown, hora/duración de Schedule y duraciones variables de Deathban, DTC, Mountain y uptime de victoria de KoTH. |
 | `verification/scenarios/kits/scenarios.js` | Definición de los 28 escenarios de Kits. |
 | `verification/scenarios/kits/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas, una por servidor y escenario. |
 | `verification/scenarios/profiles/scenarios.js` | Definición de los 6 escenarios de perfiles/userdata. |
 | `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
-| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain y Restore. |
-| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2). |
+| `verification/scenarios/schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js` | Definiciones de las suites de Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore y KoTH. |
+| `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2). |
 | `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
 | `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `armor`, `sign`, `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `click`, `hold`, `place`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `attack`, `block`, `setblock`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
@@ -658,6 +658,40 @@ node verification/scenarios/runner.js --suite restore \
   --server all --scenario all --write-golden --startup-timeout-ms 20000
 
 node verification/scenarios/runner.js --suite restore \
+  --plugin-jar /ruta/al/lazarus-refactorizado.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+## Suite `koth`
+
+La suite `verification/scenarios/koth/scenarios.js` contiene 4 escenarios centrados en `KothManager`, `RunningKoth`, `KothEventListeners`, `games/koths.json`, el comando `/koth` y los carteles de cap, ejecutados con el mismo motor, fixture aislado y contrato diferencial. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false`, `VANISH.VANISH_ON_JOIN_ENABLED: false`, `PVP_PROTECTION.DURATION: 0` y `DEATHBAN.ENABLED: false`; los escenarios con datos aportan `KothFaction` `Alpha`/`Beta`, `koths.json` con cuboides `1100..1102`/`1110..1112` y `loot.json` con loot vacío para ambos nombres. El runner descubre la suite automáticamente y lee sus dorados por defecto en `verification/scenarios/koth/golden/<servidor>/<escenario>.json`.
+
+Alcance cubierto: uso de `/koth` para Admin (`lazarus.koth.admin`) y jugador; subcomando desconocido; denegaciones de los 13 subcomandos por permiso y grants sucesivos a Player; aliases `new`, `remove`, `setpoints`, `tp`; validaciones de uso, koth inexistente, no en ejecución y número/duración inválidos; respuestas de consola RCON (uso, usos de subcomandos, `stopall` y `list` asíncrono con salida vacía); tabulación con y sin permisos, prefijos y orden de subcomandos; carga de fixture con puntos `0` inicializados a `FACTION_TOP.KOTH_CAP: 25`, koths con puntos no nulos conservados, orden de `list` y placeholders; `startingtime`, `factionpoints`, `settime`, `list`, `teleport`/`tp` con `rbh where`, `loot` con `rbh openinv`; `start` con duración por defecto/explicita, ya en ejecución y máximo alcanzado (prioridad del máximo); `stop`, `stopall` y `end` con difusión; `delete` con retirada de facción/loot/schedule y estado `loot.json`; persistencia diferida (archivo sin cambios hasta `stop`), guardado en `stop`, carga tras `restart`, borrado final y archivo vacío; `RunningKoth`: entrada a capzone con `YOU_STARTED_CAPPING`/`SOMEONE_STARTED_CAPPING`, salida con `KNOCKED`, reentrada, `end` y victoria con broadcast de `CAPPED_NO_FACTION`, `KothCappedEvent`, entrega de cartel en inventario, parada automática y reinicio/parada posterior; carteles: detección de línea `§ecapped by`, cancelación de `SignChangeEvent`, rotura con drops/cancelación y bloque no coincidente.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `koth-commands-permissions` | Comandos, permisos, aliases, consola, tabulación y persistencia vacía | Admin (op), Player (no op); sin koths: usos admin/jugador, desconocido, denegaciones de todos los subcomandos con permisos y aliases, `list` asíncrono vacío, `loot` uso/inexistente; comandos Admin sobre `Ghost` incluyendo inicio de selección de `create` y posiciones faltantes; tabulación de Player y Admin con prefijos; RCON de uso/unknown/subcomandos/`stopall`/`list`; grants sucesivos a Player y uso con todos; snapshots `koths.json` vacío antes/después de `stop` y tras `restart`, rejoin y `list` vacío. |
+| `koth-runtime-commands` | Listado con fixture, configuración, inicio/límites, parada, loot, teleport, borrado y persistencia | Admin (op), Player (no op); fixture Alpha/Beta y loot vacío con `FACTION_TOP.KOTH_CAP: 25`: `list` admin/jugador, `create`/`new` sobre existentes, `area`/`delete`/`end`/`settime` sobre `Ghost`, no en ejecución, `startingtime 45` y listado `45s`, `factionpoints 30` con broadcast, número inválido, `tp Alpha` + `where` al centro, `loot Alpha` + `openinv` para ambos, `start Alpha`/`Beta` con límite máximo y orden de comprobaciones, `settime 30`/inválido, `stop Beta`, `stopall` y repetido, `start`/`stop Alpha`, `delete Beta` con estado de `loot.json`, `list` restante, archivo antes de `stop` sin cambios, `stop`/`restart` con Alpha modificada persistida, borrado final y reinicio vacío. |
+| `koth-capping-knock-and-win` | Capping, knock, victoria, recompensa de cartel y ciclo posterior | Admin (op), Player (no op); fixture Alpha/Beta con intervalos de mensajes 0 y anti-spam 0: `start Alpha 60`, teletransporte de Player dentro (mensajes de inicio de cap), fuera (`KNOCKED`), dentro de nuevo, `end` + `COLLECT` capturando `ENDED` y líneas de `CAPPED_NO_FACTION` con uptime normalizado, inventario de Player con `SIGN` `KoTH Cap Sign`, `stop` no en ejecución, salida de Player, `start Alpha 5`, `stop Alpha`, `stopall` vacío y snapshot de `koths.json` tras `stop`. |
+| `koth-capped-sign-blocks` | Detección, cambio y rotura de carteles de cap | Admin (op), Player (no op); `setblock SIGN_POST`, `rbh sign` con línea `§ecapped by` en cartel nuevo (no cancela) y en cartel existente (cancela y conserva líneas), `rbh break` cancela/rompe el cartel coincidente y deja `AIR`, cartel con línea no coincidente no se cancela y se rompe normalmente. |
+
+Notas de la suite `koth`:
+
+- **Arnés y motor**: no se añadieron comandos nuevos al arnés; se reutilizan `rbh sign`, `rbh signlines`, `rbh break`, `rbh setblock`, `rbh openinv`, `rbh inventory`, `rbh tp` y `rbh where`. `engine.js` añade `state` con `kind: "koth"` y `summarizeKothJson` (entradas ordenadas por nombre con `name`, `factionId`, `captime`, `factionPoints` y `cuboid`); `lib/normalize.js` añade `KOTH_CAPPED_UPTIME`, restringido a líneas de bloque con valor de duración (`* <uptime>`).
+- **Fixture de facciones y loot**: las facciones `KothFaction` con UUID fijos permiten que `KothData.getFaction()` resuelva al cargar; `loot.json` aporta entradas `Alpha`/`Beta` vacías para que `LootTypeAdapter` enlace `KothData.loot` sin NPE al cap; el loot por defecto de `LootService` se crea al arrancar y se persiste en el borrado de loot.
+- **Tiempo y orden**: los intervalos de capping y de nadie capturando se ponen a 0 en los escenarios de runtime/capping para evitar mensajes periódicos variables; en `koth-capping-knock-and-win` el mensaje `ENDED` y la victoria se capturan en un único paso RCON con `quietMs` amplio, normalizando sólo el uptime. En el resto de escenarios el tiempo de `RunningKoth` no es visible en la traza.
+- **Exclusiones**: creación completa mediante dos posiciones de selección, éxito de `/koth area` con claim, colocación de cartel con item meta real y recompensa de loot/facción con jugador en facción se cubren con unitarias y dobles de puertos; los escenarios reales cubren la entrega de cartel en inventario, cambio/rotura de carteles y el resto de flujos.
+- **Dorados y resultados VPS (2026-12-25)**: 8/8 dorados generados con el JAR legado en `verification/scenarios/koth/golden/paper-1.8.8/` y `verification/scenarios/koth/golden/spigot-1.7.10/` (Paper 109,0 s, Spigot 114,0 s, total 223,0 s), con trazas idénticas entre servidores (`cross-server-diffs: []`). Control legado 8/8 PASS en 221,8 s (Paper 109,2 s, Spigot 112,6 s). Redbird con el JAR del corte de KoTH (`sha256 537d68941113264bacb63054fb3459bf1dbca79c52e9a79a9d66d6343f8e992c`): 8/8 PASS en 224,1 s (Paper 110,0 s, Spigot 114,1 s), sin diferencias frente a los dorados.
+- **Estado de dorados**: 8 dorados versionados en `verification/scenarios/koth/golden/` (4 por servidor). Comandos:
+
+```bash
+node verification/scenarios/runner.js --suite koth --list
+
+node verification/scenarios/runner.js --suite koth \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --write-golden --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite koth \
   --plugin-jar /ruta/al/lazarus-refactorizado.jar \
   --server all --scenario all --startup-timeout-ms 20000
 ```
