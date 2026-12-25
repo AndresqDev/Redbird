@@ -103,9 +103,11 @@ class NetherPortalTrapServiceTest {
 
     private void playerAt(int feetX, int feetY, int feetZ, int eyeY) {
         Location feet = mock(Location.class);
-        when(feet.getBlock()).thenReturn(this.block(feetX, feetY, feetZ));
+        Block feetBlock = this.block(feetX, feetY, feetZ);
+        when(feet.getBlock()).thenReturn(feetBlock);
         Location eye = mock(Location.class);
-        when(eye.getBlock()).thenReturn(this.block(feetX, eyeY, feetZ));
+        Block eyeBlock = this.block(feetX, eyeY, feetZ);
+        when(eye.getBlock()).thenReturn(eyeBlock);
         when(this.player.getLocation()).thenReturn(feet);
         when(this.player.getEyeLocation()).thenReturn(eye);
     }
