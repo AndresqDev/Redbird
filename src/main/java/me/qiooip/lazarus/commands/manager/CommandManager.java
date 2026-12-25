@@ -27,7 +27,6 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new AbilityCommand());
         this.commands.add(new AbilityTimerCommand());
 
-        this.commands.add(new ChatControlCommand());
         this.commands.add(new CopyInventoryCommand());
         this.commands.add(new CrowbarCommand());
         this.commands.add(new CustomTimerCommand());

@@ -48,6 +48,12 @@ import me.qiooip.lazarus.compat.lazarus.LegacyStatsInventories;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyChatControlBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyChatControlCooldowns;
+import me.qiooip.lazarus.compat.lazarus.LegacyChatControlFormatter;
+import me.qiooip.lazarus.compat.lazarus.LegacyChatControlMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyChatControlServer;
+import me.qiooip.lazarus.compat.lazarus.LegacyChatControlSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffChatBroadcasts;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffChatFormatter;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffChatMessages;
@@ -160,6 +166,8 @@ import me.qiooip.lazarus.modules.leaderboard.LeaderboardModule;
 import me.qiooip.lazarus.modules.leaderboard.api.LeaderboardApi;
 import me.qiooip.lazarus.modules.leaderboard.storage.JsonLeaderboardRepository;
 import me.qiooip.lazarus.modules.stats.StatsModule;
+import me.qiooip.lazarus.modules.chatcontrol.ChatControlModule;
+import me.qiooip.lazarus.modules.chatcontrol.api.ChatControlApi;
 import me.qiooip.lazarus.modules.staffchat.StaffChatModule;
 import me.qiooip.lazarus.modules.staffchat.api.StaffChatApi;
 import me.qiooip.lazarus.modules.freeze.FreezeModule;
@@ -188,7 +196,6 @@ import me.qiooip.lazarus.handlers.SpawnTeleportHandler;
 import me.qiooip.lazarus.handlers.block.AutoSmeltHandler;
 import me.qiooip.lazarus.handlers.block.CrowbarHandler;
 import me.qiooip.lazarus.handlers.block.FilterHandler;
-import me.qiooip.lazarus.handlers.chat.ChatControlHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.handlers.chat.MessagingHandler;
 import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
@@ -312,6 +319,8 @@ public class Lazarus extends JavaPlugin {
     private AbilitiesManager abilitiesManager;
     private ScoreboardManager scoreboardManager;
     @Setter private TabManager tabManager;
+    private ChatControlApi chatControlHandler;
+    private ChatControlModule chatControlModule;
     private HandlerManager handlerManager;
     private LeaderboardApi leaderboardHandler;
     private LeaderboardModule leaderboardModule;
@@ -339,7 +348,6 @@ public class Lazarus extends JavaPlugin {
 
     private AutoSmeltHandler autoSmeltHandler;
     private BottleHandler bottleHandler;
-    private ChatControlHandler chatControlHandler;
     private CombatLoggerHandler combatLoggerHandler;
     private CrowbarHandler crowbarHandler;
     private DeathMessageHandler deathMessageHandler;
@@ -469,6 +477,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("notes");
         this.core.stop("freeze");
         this.core.stop("staffchat");
+        this.core.stop("chatcontrol");
         this.glassManager.disable();
         this.core.stop("restore");
         this.core.stop("kits");
@@ -568,6 +577,10 @@ public class Lazarus extends JavaPlugin {
 
     private void setupManagers() throws Exception {
         for(Field field : this.getClass().getDeclaredFields()) {
+            if(field.getType() == ChatControlModule.class) {
+                this.startChatControlModule();
+                continue;
+            }
             if(field.getType() == DeathbanModule.class) {
                 this.startDeathbanModule();
                 continue;
@@ -789,6 +802,23 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.freezeModule = module;
         this.freezeHandler = module;
+    }
+
+    private void startChatControlModule() {
+        ChatControlModule module = new ChatControlModule(
+            new LegacyChatControlSettings(),
+            new LegacyChatControlMessages(),
+            new LegacyChatControlFormatter(),
+            new LegacyChatControlBroadcasts(),
+            new LegacyChatControlServer(),
+            new LegacyChatControlCooldowns(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.chatControlModule = module;
+        this.chatControlHandler = module;
     }
 
     private void startStaffChatModule() {

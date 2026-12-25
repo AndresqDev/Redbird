@@ -1,0 +1,15 @@
+package me.qiooip.lazarus.modules.chatcontrol.api;
+
+public enum ChatControlMessage {
+
+    COMMANDS_NO_PERMISSION,
+    COMMANDS_INVALID_DURATION,
+    CHAT_MUTED,
+    CHAT_UNMUTED,
+    CHAT_DELAY_BROADCAST,
+    CHAT_CLEAR_BROADCAST,
+    CHAT_EVENT_MUTED_MESSAGE,
+    CHAT_COOLDOWN_MESSAGE,
+    CHAT_FOUNDORE_ENABLED,
+    CHAT_FOUNDORE_DISABLED
+}

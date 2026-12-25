@@ -21,7 +21,6 @@ import me.qiooip.lazarus.handlers.block.FilterHandler;
 import me.qiooip.lazarus.handlers.block.FoundOreHandler;
 import me.qiooip.lazarus.handlers.block.SubclaimHandler;
 import me.qiooip.lazarus.handlers.chat.BlockedCommandsHandler;
-import me.qiooip.lazarus.handlers.chat.ChatControlHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.handlers.chat.MessagingHandler;
 import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
@@ -71,7 +70,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new BlockedCommandsHandler());
         this.handlers.add(new BorderHandler());
         this.handlers.add(new BottleHandler());
-        this.handlers.add(new ChatControlHandler());
         this.handlers.add(new ChatHandler());
         this.handlers.add(new CombatLoggerHandler());
         this.handlers.add(new CombatTagHandler());
