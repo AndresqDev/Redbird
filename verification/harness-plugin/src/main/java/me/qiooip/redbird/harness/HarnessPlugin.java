@@ -990,6 +990,12 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         World world = player.getWorld();
         Block block = world.getBlockAt(coordinates[0], coordinates[1], coordinates[2]);
         BlockState state = block.getState();
+        Material previousType = block.getType();
+        byte previousData = block.getData();
+        boolean placedState = args.length >= 7 && args[6].equalsIgnoreCase("placed");
+        if (placedState) {
+            block.setType(material);
+        }
         ItemStack hand = player.getItemInHand();
         if (hand == null || hand.getType() == Material.AIR) {
             hand = new ItemStack(material);
@@ -999,6 +1005,9 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         Bukkit.getPluginManager().callEvent(event);
         if (!event.isCancelled()) {
             block.setType(material);
+        } else if (placedState) {
+            block.setType(previousType);
+            block.setData(previousData);
         }
         sender.sendMessage("place player=" + player.getName() + " " + coordinates[0] + " "
             + coordinates[1] + " " + coordinates[2] + " material=" + material.name()
