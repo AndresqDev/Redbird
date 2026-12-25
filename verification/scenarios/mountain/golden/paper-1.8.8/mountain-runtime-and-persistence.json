@@ -1,0 +1,841 @@
+{
+  "scenario": "mountain-runtime-and-persistence",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "state-initial",
+      "action": "state",
+      "path": "plugins/Lazarus/games/mountains.json",
+      "kind": "mountain",
+      "exists": true,
+      "empty": false,
+      "entries": [
+        {
+          "id": 1,
+          "type": "GLOWSTONE",
+          "factionId": "00000000-0000-0000-0000-000000000011",
+          "cuboid": {
+            "worldName": "world",
+            "minX": 1100,
+            "maxX": 1101,
+            "minY": 4,
+            "maxY": 5,
+            "minZ": 1100,
+            "maxZ": 1100
+          },
+          "materials": []
+        },
+        {
+          "id": 2,
+          "type": "ORE",
+          "factionId": "00000000-0000-0000-0000-000000000012",
+          "cuboid": {
+            "worldName": "world",
+            "minX": 1102,
+            "maxX": 1102,
+            "minY": 4,
+            "maxY": 5,
+            "minZ": 1102,
+            "maxZ": 1102
+          },
+          "materials": []
+        }
+      ],
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "block-initial-glowstone",
+      "action": "rcon",
+      "command": "rbh block 1100 4 1100",
+      "output": "block 1100 4 1100 type=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-list-initial",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §5§lMountains List",
+            "plain": " Mountains List"
+          },
+          {
+            "formatted": "  §c- §r§71. §r§6Glowstone §r§7(World, 1101, 1100)",
+            "plain": "  - 1. Glowstone (World, 1101, 1100)"
+          },
+          {
+            "formatted": "  §c- §r§72. §r§bOre §r§7(World, 1102, 1102)",
+            "plain": "  - 2. Ore (World, 1102, 1102)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-list-initial",
+      "action": "chat",
+      "player": "Player",
+      "command": "/mountain list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §5§lMountains List",
+            "plain": " Mountains List"
+          },
+          {
+            "formatted": "  §c- §r§6Glowstone §r§7(World, 1101, 1100)",
+            "plain": "  - Glowstone (World, 1101, 1100)"
+          },
+          {
+            "formatted": "  §c- §r§bOre §r§7(World, 1102, 1102)",
+            "plain": "  - Ore (World, 1102, 1102)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-time-initial",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain time",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7* §r§eNext §r§6mountain §r§erespawn will commence in §r§3<duration>§r§e.",
+            "plain": "* Next mountain respawn will commence in <duration>."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-teleport-first",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain teleport 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "where-admin-after-first-teleport",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:1101.000,5.000,1100.500",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "set-glowstone-1",
+      "action": "rcon",
+      "command": "rbh setblock 1100 4 1100 GLOWSTONE",
+      "output": "setblock 1100 4 1100 type=GLOWSTONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "set-glowstone-2",
+      "action": "rcon",
+      "command": "rbh setblock 1101 4 1100 GLOWSTONE",
+      "output": "setblock 1101 4 1100 type=GLOWSTONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-update-first",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain update 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eYou have updated §r§6blocks §r§eof mountain with id §r§61§r§e.",
+            "plain": "[Mountain] You have updated blocks of mountain with id 1."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "state-after-update-before-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/games/mountains.json",
+      "kind": "mountain",
+      "exists": true,
+      "empty": false,
+      "entries": [
+        {
+          "id": 1,
+          "type": "GLOWSTONE",
+          "factionId": "00000000-0000-0000-0000-000000000011",
+          "cuboid": {
+            "worldName": "world",
+            "minX": 1100,
+            "maxX": 1101,
+            "minY": 4,
+            "maxY": 5,
+            "minZ": 1100,
+            "maxZ": 1100
+          },
+          "materials": []
+        },
+        {
+          "id": 2,
+          "type": "ORE",
+          "factionId": "00000000-0000-0000-0000-000000000012",
+          "cuboid": {
+            "worldName": "world",
+            "minX": 1102,
+            "maxX": 1102,
+            "minY": 4,
+            "maxY": 5,
+            "minZ": 1102,
+            "maxZ": 1102
+          },
+          "materials": []
+        }
+      ],
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "replace-with-stone",
+      "action": "rcon",
+      "command": "rbh setblock 1100 4 1100 STONE",
+      "output": "setblock 1100 4 1100 type=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "block-before-respawn",
+      "action": "rcon",
+      "command": "rbh block 1100 4 1100",
+      "output": "block 1100 4 1100 type=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-respawn-first",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain respawn 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§6Glowstone §r§ehas been respawned at §r§7World, 1101, 1100§r§e!",
+            "plain": "Glowstone has been respawned at World, 1101, 1100!"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§6Glowstone §r§ehas been respawned at §r§7World, 1101, 1100§r§e!",
+            "plain": "Glowstone has been respawned at World, 1101, 1100!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-after-respawn-1",
+      "action": "rcon",
+      "command": "rbh block 1100 4 1100",
+      "output": "block 1100 4 1100 type=GLOWSTONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "block-after-respawn-2",
+      "action": "rcon",
+      "command": "rbh block 1101 4 1100",
+      "output": "block 1101 4 1100 type=GLOWSTONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "state-after-first-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/games/mountains.json",
+      "kind": "mountain",
+      "exists": true,
+      "empty": false,
+      "entries": [
+        {
+          "id": 1,
+          "type": "GLOWSTONE",
+          "factionId": "00000000-0000-0000-0000-000000000011",
+          "cuboid": {
+            "worldName": "world",
+            "minX": 1100,
+            "maxX": 1101,
+            "minY": 4,
+            "maxY": 5,
+            "minZ": 1100,
+            "maxZ": 1100
+          },
+          "materials": [
+            {
+              "key": "world|1100.0|4.0|1100.0|0.0|0.0",
+              "value": "GLOWSTONE"
+            },
+            {
+              "key": "world|1101.0|4.0|1100.0|0.0|0.0",
+              "value": "GLOWSTONE"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "type": "ORE",
+          "factionId": "00000000-0000-0000-0000-000000000012",
+          "cuboid": {
+            "worldName": "world",
+            "minX": 1102,
+            "maxX": 1102,
+            "minY": 4,
+            "maxY": 5,
+            "minZ": 1102,
+            "maxZ": 1102
+          },
+          "materials": []
+        }
+      ],
+      "messages": {}
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "rejoin-admin-after-first-restart",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-glowstone-after-first-restart",
+      "action": "rcon",
+      "command": "rbh block 1100 4 1100",
+      "output": "block 1100 4 1100 type=GLOWSTONE",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "admin-delete-first",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain delete 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eMountain with id §r§61 §r§ehas been removed.",
+            "plain": "[Mountain] Mountain with id 1 has been removed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-list-after-delete",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §5§lMountains List",
+            "plain": " Mountains List"
+          },
+          {
+            "formatted": "  §c- §r§71. §r§bOre §r§7(World, 1102, 1102)",
+            "plain": "  - 1. Ore (World, 1102, 1102)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-after-delete",
+      "action": "rcon",
+      "command": "rbh block 1100 4 1100",
+      "output": "block 1100 4 1100 type=GLOWSTONE",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "admin-teleport-ore",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain tp 1",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "where-admin-after-ore-teleport",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:1102.500,5.000,1102.500",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "admin-respawn-ore",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain respawn 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§bOre §r§ehas been respawned at §r§7World, 1102, 1102§r§e!",
+            "plain": "Ore has been respawned at World, 1102, 1102!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-update-ore",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain update 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eYou have updated §r§6blocks §r§eof mountain with id §r§61§r§e.",
+            "plain": "[Mountain] You have updated blocks of mountain with id 1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "state-after-delete-before-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/games/mountains.json",
+      "kind": "mountain",
+      "exists": true,
+      "empty": false,
+      "entries": [
+        {
+          "id": 1,
+          "type": "GLOWSTONE",
+          "factionId": "00000000-0000-0000-0000-000000000011",
+          "cuboid": {
+            "worldName": "world",
+            "minX": 1100,
+            "maxX": 1101,
+            "minY": 4,
+            "maxY": 5,
+            "minZ": 1100,
+            "maxZ": 1100
+          },
+          "materials": [
+            {
+              "key": "world|1100.0|4.0|1100.0|0.0|0.0",
+              "value": "GLOWSTONE"
+            },
+            {
+              "key": "world|1101.0|4.0|1100.0|0.0|0.0",
+              "value": "GLOWSTONE"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "type": "ORE",
+          "factionId": "00000000-0000-0000-0000-000000000012",
+          "cuboid": {
+            "worldName": "world",
+            "minX": 1102,
+            "maxX": 1102,
+            "minY": 4,
+            "maxY": 5,
+            "minZ": 1102,
+            "maxZ": 1102
+          },
+          "materials": []
+        }
+      ],
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "state-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/games/mountains.json",
+      "kind": "mountain",
+      "exists": true,
+      "empty": false,
+      "entries": [
+        {
+          "id": 1,
+          "type": "ORE",
+          "factionId": "00000000-0000-0000-0000-000000000012",
+          "cuboid": {
+            "worldName": "world",
+            "minX": 1102,
+            "maxX": 1102,
+            "minY": 4,
+            "maxY": 5,
+            "minZ": 1102,
+            "maxZ": 1102
+          },
+          "materials": []
+        }
+      ],
+      "messages": {}
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "state-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/games/mountains.json",
+      "kind": "mountain",
+      "exists": true,
+      "empty": false,
+      "entries": [
+        {
+          "id": 1,
+          "type": "ORE",
+          "factionId": "00000000-0000-0000-0000-000000000012",
+          "cuboid": {
+            "worldName": "world",
+            "minX": 1102,
+            "maxX": 1102,
+            "minY": 4,
+            "maxY": 5,
+            "minZ": 1102,
+            "maxZ": 1102
+          },
+          "materials": []
+        }
+      ],
+      "messages": {}
+    },
+    {
+      "id": "rejoin-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-list-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §5§lMountains List",
+            "plain": " Mountains List"
+          },
+          {
+            "formatted": "  §c- §r§71. §r§bOre §r§7(World, 1102, 1102)",
+            "plain": "  - 1. Ore (World, 1102, 1102)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-glowstone-after-restart",
+      "action": "rcon",
+      "command": "rbh block 1100 4 1100",
+      "output": "block 1100 4 1100 type=GLOWSTONE",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "block-ore-after-restart",
+      "action": "rcon",
+      "command": "rbh block 1102 4 1102",
+      "output": "block 1102 4 1102 type=AIR",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "admin-time-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain time",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7* §r§eNext §r§6mountain §r§erespawn will commence in §r§3<duration>§r§e.",
+            "plain": "* Next mountain respawn will commence in <duration>."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-respawn-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain respawn 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§bOre §r§ehas been respawned at §r§7World, 1102, 1102§r§e!",
+            "plain": "Ore has been respawned at World, 1102, 1102!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

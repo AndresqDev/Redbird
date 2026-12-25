@@ -1,0 +1,1014 @@
+{
+  "scenario": "mountain-usage-permissions",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/mountain",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eThere are no §r§6mountains §r§edefined yet!",
+            "plain": "[Mountain] There are no mountains defined yet!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §6§lMountain Help",
+            "plain": " Mountain Help"
+          },
+          {
+            "formatted": "  §e/mountain create <type> §r§f- §r§7Create mountain",
+            "plain": "  /mountain create <type> - Create mountain"
+          },
+          {
+            "formatted": "  §e/mountain remove <id> §r§f- §r§7Delete mountain",
+            "plain": "  /mountain remove <id> - Delete mountain"
+          },
+          {
+            "formatted": "  §e/mountain respawn <id> §r§f- §r§7Force respawn mountain",
+            "plain": "  /mountain respawn <id> - Force respawn mountain"
+          },
+          {
+            "formatted": "  §e/mountain tp <id> §r§f- §r§7Teleport to the mountain",
+            "plain": "  /mountain tp <id> - Teleport to the mountain"
+          },
+          {
+            "formatted": "  §e/mountain update <id> §r§f- §r§7Update mountain blocks",
+            "plain": "  /mountain update <id> - Update mountain blocks"
+          },
+          {
+            "formatted": "  §e/mountain time §r§f- §r§7Info on next respawn",
+            "plain": "  /mountain time - Info on next respawn"
+          },
+          {
+            "formatted": "  §e/mountain list §r§f- §r§7List all mountains",
+            "plain": "  /mountain list - List all mountains"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "  §7* Type can be §r§6GLOWSTONE §r§7or §r§6ORE§r§7!",
+            "plain": "  * Type can be GLOWSTONE or ORE!"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "tab-player-unprivileged",
+      "action": "tab",
+      "player": "Player",
+      "text": "/mountain ",
+      "matches": [
+        "list"
+      ]
+    },
+    {
+      "id": "tab-admin-all",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/mountain ",
+      "matches": [
+        "create",
+        "delete",
+        "list",
+        "respawn",
+        "teleport",
+        "time",
+        "update"
+      ]
+    },
+    {
+      "id": "tab-admin-prefix-t",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/mountain t",
+      "matches": [
+        "teleport",
+        "time"
+      ]
+    },
+    {
+      "id": "tab-admin-prefix-re",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/mountain re",
+      "matches": [
+        "respawn"
+      ]
+    },
+    {
+      "id": "player-unknown-subcommand",
+      "action": "chat",
+      "player": "Player",
+      "command": "/mountain bogus",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eCommand §r§cbogus §r§ecould not be found!",
+            "plain": "[Mountain] Command bogus could not be found!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-create-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/mountain create glowstone",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Mountain] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-delete-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/mountain delete 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Mountain] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-respawn-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/mountain respawn 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Mountain] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-teleport-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/mountain tp 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Mountain] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-time-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/mountain time",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Mountain] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-update-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/mountain update 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "[Mountain] You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-list-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/mountain list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eThere are no §r§6mountains §r§edefined yet!",
+            "plain": "[Mountain] There are no mountains defined yet!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-create-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain create",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eUsage: §r§6/§r§emountain create §r§6<§r§etype§r§6>",
+            "plain": "[Mountain] Usage: /mountain create <type>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-create-incorrect-type",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain create stone",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§ePlease specify correct §r§cmountain type§r§e!",
+            "plain": "[Mountain] Please specify correct mountain type!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-create-selection-start",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain create glowstone",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§ePlease first make a §r§6selection§r§e.",
+            "plain": "[Mountain] Please first make a selection."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-create-selection-positions",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain create glowstone",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eYou first have to set §r§6both positions§r§e.",
+            "plain": "[Mountain] You first have to set both positions."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-new-alias-positions",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain new ore",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eYou first have to set §r§6both positions§r§e.",
+            "plain": "[Mountain] You first have to set both positions."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-delete-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain delete",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eUsage: §r§6/§r§emountain remove §r§6<§r§eid§r§6>",
+            "plain": "[Mountain] Usage: /mountain remove <id>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-delete-invalid",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain delete abc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "[Mountain] Please use a valid integer value."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-delete-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain delete 9 ignored",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eMountain with id §r§69 §r§edoesn't exists!",
+            "plain": "[Mountain] Mountain with id 9 doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-remove-alias-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain remove 9",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eMountain with id §r§69 §r§edoesn't exists!",
+            "plain": "[Mountain] Mountain with id 9 doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-respawn-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain respawn",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eUsage: §r§6/§r§emountain respawn §r§6<§r§eid§r§6>",
+            "plain": "[Mountain] Usage: /mountain respawn <id>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-respawn-invalid",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain respawn abc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "[Mountain] Please use a valid integer value."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-respawn-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain respawn 9",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eMountain with id §r§69 §r§edoesn't exists!",
+            "plain": "[Mountain] Mountain with id 9 doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-update-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain update",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eUsage: §r§6/§r§emountain update §r§6<§r§eid§r§6>",
+            "plain": "[Mountain] Usage: /mountain update <id>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-update-invalid",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain update abc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "[Mountain] Please use a valid integer value."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-update-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain update 9",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eMountain with id §r§69 §r§edoesn't exists!",
+            "plain": "[Mountain] Mountain with id 9 doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-teleport-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain teleport",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eUsage: §r§6/§r§emountain tp §r§6<§r§eid§r§6>",
+            "plain": "[Mountain] Usage: /mountain tp <id>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-teleport-invalid",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain teleport abc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "[Mountain] Please use a valid integer value."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-teleport-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain tp 9",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eMountain with id §r§69 §r§edoesn't exists!",
+            "plain": "[Mountain] Mountain with id 9 doesn't exists!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-time-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain time",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eThere are no §r§6mountains §r§edefined yet!",
+            "plain": "[Mountain] There are no mountains defined yet!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-list-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain list extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eThere are no §r§6mountains §r§edefined yet!",
+            "plain": "[Mountain] There are no mountains defined yet!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-usage",
+      "action": "rcon",
+      "command": "mountain",
+      "output": "§7§m                                                                                \n §6§lMountain Help\n  §e/mountain create <type> §f- §7Create mountain\n  §e/mountain remove <id> §f- §7Delete mountain\n  §e/mountain respawn <id> §f- §7Force respawn mountain\n  §e/mountain tp <id> §f- §7Teleport to the mountain\n  §e/mountain update <id> §f- §7Update mountain blocks\n  §e/mountain time §f- §7Info on next respawn\n  §e/mountain list §f- §7List all mountains\n\n  §7* Type can be §6GLOWSTONE §7or §6ORE§7!\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-unknown-subcommand",
+      "action": "rcon",
+      "command": "mountain bogus",
+      "output": "§8[§6§lMountain§8] §eCommand §cbogus §ecould not be found!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-create-player-only",
+      "action": "rcon",
+      "command": "mountain create",
+      "output": "§8[§6§lMountain§8] §eUsage: §6/§emountain create §6<§etype§6>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-new-player-only",
+      "action": "rcon",
+      "command": "mountain new ore",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-teleport-player-only",
+      "action": "rcon",
+      "command": "mountain tp 9",
+      "output": "§8[§6§lMountain§8] §eMountain with id §69 §edoesn't exists!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-list-empty",
+      "action": "rcon",
+      "command": "mountain list",
+      "output": "§8[§6§lMountain§8] §eThere are no §6mountains §edefined yet!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-time-empty",
+      "action": "rcon",
+      "command": "mountain time",
+      "output": "§8[§6§lMountain§8] §eThere are no §6mountains §edefined yet!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-delete-usage",
+      "action": "rcon",
+      "command": "mountain delete",
+      "output": "§8[§6§lMountain§8] §eUsage: §6/§emountain remove §6<§eid§6>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-delete-invalid",
+      "action": "rcon",
+      "command": "mountain delete abc",
+      "output": "§8[§6§lMountain§8] §ePlease use a valid §cinteger §evalue.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-delete-unknown",
+      "action": "rcon",
+      "command": "mountain delete 9",
+      "output": "§8[§6§lMountain§8] §eMountain with id §69 §edoesn't exists!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-respawn-unknown",
+      "action": "rcon",
+      "command": "mountain respawn 9",
+      "output": "§8[§6§lMountain§8] §eMountain with id §69 §edoesn't exists!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-update-unknown",
+      "action": "rcon",
+      "command": "mountain update 9",
+      "output": "§8[§6§lMountain§8] §eMountain with id §69 §edoesn't exists!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-player-create",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.mountain.create",
+      "output": "grant lazarus.mountain.create for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-create-selection-start",
+      "action": "chat",
+      "player": "Player",
+      "command": "/mountain create glowstone",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§ePlease first make a §r§6selection§r§e.",
+            "plain": "[Mountain] Please first make a selection."
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-delete",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.mountain.delete",
+      "output": "grant lazarus.mountain.delete for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-delete-unknown",
+      "action": "chat",
+      "player": "Player",
+      "command": "/mountain delete 9",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eMountain with id §r§69 §r§edoesn't exists!",
+            "plain": "[Mountain] Mountain with id 9 doesn't exists!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-respawn",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.mountain.respawn",
+      "output": "grant lazarus.mountain.respawn for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-respawn-unknown",
+      "action": "chat",
+      "player": "Player",
+      "command": "/mountain respawn 9",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eMountain with id §r§69 §r§edoesn't exists!",
+            "plain": "[Mountain] Mountain with id 9 doesn't exists!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-teleport",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.mountain.tp",
+      "output": "grant lazarus.mountain.tp for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-teleport-unknown",
+      "action": "chat",
+      "player": "Player",
+      "command": "/mountain tp 9",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eMountain with id §r§69 §r§edoesn't exists!",
+            "plain": "[Mountain] Mountain with id 9 doesn't exists!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-update",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.mountain.update",
+      "output": "grant lazarus.mountain.update for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-update-unknown",
+      "action": "chat",
+      "player": "Player",
+      "command": "/mountain update 9",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eMountain with id §r§69 §r§edoesn't exists!",
+            "plain": "[Mountain] Mountain with id 9 doesn't exists!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-time",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.mountain.time",
+      "output": "grant lazarus.mountain.time for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-time-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/mountain time",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eThere are no §r§6mountains §r§edefined yet!",
+            "plain": "[Mountain] There are no mountains defined yet!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-player-granted-all",
+      "action": "tab",
+      "player": "Player",
+      "text": "/mountain ",
+      "matches": [
+        "create",
+        "delete",
+        "list",
+        "respawn",
+        "teleport",
+        "time",
+        "update"
+      ]
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "state-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/games/mountains.json",
+      "kind": "mountain",
+      "exists": true,
+      "empty": false,
+      "entries": [],
+      "messages": {}
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "state-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/games/mountains.json",
+      "kind": "mountain",
+      "exists": true,
+      "empty": false,
+      "entries": [],
+      "messages": {}
+    },
+    {
+      "id": "rejoin-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-list-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/mountain list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§6§lMountain§r§8] §r§eThere are no §r§6mountains §r§edefined yet!",
+            "plain": "[Mountain] There are no mountains defined yet!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
