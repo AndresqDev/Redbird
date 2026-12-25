@@ -88,9 +88,12 @@ class NetherPortalTrapServiceTest {
         this.locations.put(key, location);
         when(block.getType()).thenAnswer(invocation -> this.types.getOrDefault(key, Material.AIR));
         when(block.getLocation()).thenReturn(location);
-        when(block.getRelative(anyInt(), anyInt(), anyInt())).thenAnswer(invocation ->
-            this.block(x + invocation.getArgument(0), y + invocation.getArgument(1),
-                z + invocation.getArgument(2)));
+        when(block.getRelative(anyInt(), anyInt(), anyInt())).thenAnswer(invocation -> {
+            int dx = invocation.getArgument(0);
+            int dy = invocation.getArgument(1);
+            int dz = invocation.getArgument(2);
+            return this.block(x + dx, y + dy, z + dz);
+        });
         return block;
     }
 
