@@ -101,6 +101,23 @@ function summarizeDeathbanJson(text, now) {
   });
 }
 
+function summarizeDtcJson(text) {
+  const trimmed = String(text == null ? '' : text).trim();
+  if (trimmed.length === 0) {
+    return { location: null };
+  }
+  const parsed = JSON.parse(trimmed);
+  if (parsed === null) {
+    return { location: null };
+  }
+  if (typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error('dtc.json is not an object');
+  }
+  return {
+    location: typeof parsed.location === 'string' ? parsed.location : null
+  };
+}
+
 function messageList(bot, startIndex) {
   return bot.messages.slice(startIndex).map((entry) => ({
     formatted: normalizeMessageText(entry.formatted),
@@ -545,6 +562,16 @@ class ScenarioEngine {
         result.exists = exists;
         result.empty = exists ? text.trim().length === 0 : true;
         result.entries = summarizeHologramJson(text);
+      } else if (step.kind === 'dtc') {
+        const fullPath = path.join(this.runtimeDir, step.path);
+        const exists = fs.existsSync(fullPath);
+        const text = exists ? fs.readFileSync(fullPath, 'utf8') : '';
+        const summary = summarizeDtcJson(text);
+        result.path = step.path;
+        result.kind = step.kind;
+        result.exists = exists;
+        result.empty = exists ? text.trim().length === 0 : true;
+        result.location = summary.location;
       } else if (step.kind === 'deathban') {
         const fullPath = path.join(this.runtimeDir, step.path);
         const exists = fs.existsSync(fullPath);

@@ -51,7 +51,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|sign|interact|break|place|hold|openinv|staffstate|cansee|bantime|kill|respawn|signlines|holo>");
+            sender.sendMessage("Usage: /rbh <perm|run|online|inventory|tp|where|clear|has|give|sign|interact|break|place|hold|openinv|staffstate|cansee|bantime|kill|respawn|lookat|signlines|holo>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -100,6 +100,10 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("respawn")) {
             handleRespawn(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("lookat")) {
+            handleLookAt(sender, args);
             return true;
         }
         if (args[0].equalsIgnoreCase("openinv")) {
@@ -571,6 +575,38 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         player.setHealth(player.getMaxHealth());
         sender.sendMessage("healed " + player.getName());
+    }
+
+    private void handleLookAt(CommandSender sender, String[] args) {
+        if (args.length < 5) {
+            sender.sendMessage("Usage: /rbh lookat <player> <x> <y> <z>");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        int x;
+        int y;
+        int z;
+        try {
+            x = Integer.parseInt(args[2]);
+            y = Integer.parseInt(args[3]);
+            z = Integer.parseInt(args[4]);
+        } catch (NumberFormatException error) {
+            sender.sendMessage("Invalid coordinates");
+            return;
+        }
+        Location current = player.getLocation();
+        double dx = x + 0.5D - current.getX();
+        double dy = y + 0.5D - (current.getY() + player.getEyeHeight());
+        double dz = z + 0.5D - current.getZ();
+        double horizontal = Math.sqrt(dx * dx + dz * dz);
+        current.setYaw((float) Math.toDegrees(Math.atan2(-dx, dz)));
+        current.setPitch((float) Math.toDegrees(-Math.atan2(dy, horizontal)));
+        player.teleport(current);
+        sender.sendMessage("lookat " + player.getName() + " " + x + " " + y + " " + z);
     }
 
     private void clearLoginInvulnerability(Player player) {
