@@ -32,6 +32,8 @@
 
 ## Integración requerida
 
+Aplicada en `57a35fe`; se conserva como referencia exacta.
+
 La rama funciona sin tocar `Lazarus` porque `new TimerManager()` auto-adjunta y arranca `LegacyTimersWiring.createModule()`; el JAR de la rama pasó los 6 escenarios reales con ese cableado. Para pasar a gestión explícita por `Core` y eliminar el constructor auto-adjunto en el bootstrap (el constructor sin argumentos puede conservarse para tests/consumidores), aplicar este parche exacto en `src/main/java/me/qiooip/lazarus/Lazarus.java`:
 
 1. Imports nuevos (junto a `LegacyFactionsWiring` y `FactionsModule`):
@@ -77,11 +79,15 @@ Orden obligatorio: el módulo debe crearse y arrancarse en el mismo punto en que
 - Dorados: 6/6 GOLDEN en 154,3 s (Paper 1.8.8 3/3 en 91,5 s; Spigot 1.7.10 3/3 en 62,8 s), con las 3 trazas idénticas entre servidores ignorando el campo `server`.
 - Control legado sin `--write-golden`: **6/6 PASS** en 178,6 s (Paper 3/3 en 88,9 s; Spigot 3/3 en 89,7 s).
 - Control del JAR de la rama con auto-adjunto: **6/6 PASS** en 158,4 s (Paper 3/3 en 64,4 s; Spigot 3/3 en 94,0 s), sin diferencias frente a los dorados.
+- Integración aplicada en `57a35fe`: `LegacyTimersWiring.createModule()` se registra y arranca en el mismo punto que `new TimerManager()` de `setupDatastore`, tras `TimerManager.attach(timersModule)`, y `onDisable()` conserva `TimerManager.getInstance().disable()` antes de `core.stop("profiles")`.
+- `mvn -B package` en la VPS con el cableado final: **2644/2644** pruebas verdes (2521 previas + 123 nuevas de Timers).
+- JAR integrado: `sha256 d68836993f3177392fa90abacaf9f186f1c19fd8ba3557f936458e2879bb2810`.
+- Suite `timers` contra el JAR integrado: **6/6 PASS** en 129,0 s (Paper 3/3 en 62,0 s; Spigot 3/3 en 67,0 s), sin diferencias frente a los dorados.
 - `verification/scenarios/lib/normalize.js` no se modificó; los `<time>` de `/pvp time` usan el normalizador `PVP_PROT_TIME_LEFT` ya existente y los estados `timers-yaml` usan el resumen `summarizeTimersYaml` existente (solo `positive`/tipos, sin valores dinámicos exactos).
 
 ## Límites conocidos
 
-- La integración explícita en `Lazarus.java` queda pendiente de que el lead aplique el parche de la sección anterior; en esta rama `new TimerManager()` sigue auto-adjuntando el módulo y el JAR de la rama se verificó con ese camino.
+- La integración explícita en `Lazarus.java` quedó aplicada y verificada en servidor real; el constructor sin argumentos de `TimerManager` conserva el auto-adjunto como compatibilidad para tests/consumidores legados hasta 0088.
 - Los constructores históricos de los temporizadores concretos que recibían `ScheduledExecutorService` se sustituyeron por constructores que reciben el core del módulo; ningún consumidor ni test existente los instanciaba directamente (todos los obtienen de `TimerManager` o los mockean).
 - `CustomTimer.getCustomTimers()` devuelve instantáneas (`CustomTimerData` con nombre, placeholder y tiempo restante congelados y `timer` nulo) en lugar de la lista interna viva; los comandos `/customtimer`, el listado y `handleScoreboardUpdate` sí delegan en el estado real del motor.
 - `TimerManager.getExecutor()` y `TimerManager.getTimersFile()` devuelven el executor/`ConfigFile` reales solo con el cableado legacy (`LegacyTimersExecutor`/`LegacyTimersPersistence`); con dobles de test devuelven `null`. Ningún consumidor los usa.
