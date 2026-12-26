@@ -847,6 +847,16 @@ node verification/scenarios/runner.js --suite factionscommands \
 
 Sin cambios de arnés ni normalizador nuevo. Dorados del legado: 6/6 GOLDEN en 195,4 s. Control legado: 6/6 PASS en 165,9 s. JAR de rama: 6/6 PASS en 171,2 s. Redbird con el JAR integrado (`sha256 9c7e18c21c6ef149038257e06deae0de2e9d011b614a9bd7dee5ad95c8d88a34`) en `3309d3d3`: 6/6 PASS en 185,1 s (Paper 90,8 s, Spigot 94,2 s). `mvn test` en la VPS: 2886/2886 (127 nuevas netas de FactionsCommands; `ArchitectureTest` 22/22).
 
+## Suite `abilities` (ADR 0084)
+
+```bash
+node verification/scenarios/runner.js --suite abilities \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+Sin cambios de arnés ni normalizador nuevo. Dorados del legado: 4×2 (6 originales + 2 del escenario `abilities-warmup-quit-rejoin-preserves-warmup`). Control legado original: 6/6 PASS. Redbird con el JAR integrado (`sha256 6f0c814abfa0057564d71df735807b2523e3d7086f92bc3cdf76de2dad4d234e`, commits `e6e9b49d`/`fe8a19c6`): 8/8 PASS en 166,6 s (Paper 82,0 s, Spigot 84,6 s). `mvn test` en la VPS: 3072/3072 (`ArchitectureTest` 21/21). Regresiones reales adicionales: display 6/6, enderpearl 4/4, topcommands 8/8, combatlogger 6/6, factions 6/6.
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).

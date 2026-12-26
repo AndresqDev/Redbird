@@ -63,7 +63,7 @@ Clases PvP:
 - `onPvpClassEquip`: crea `BardPower`/`MagePower` antes de consultar facción y límite; si límite alcanzado cancela evento y avisa sin retirar el poder recién creado. Sin facción no incrementa límite. `onPvpClassUnequip` elimina poderes y decrementa con `getOrDefault(id, 1) - 1`; sin facción no decrementa.
 - Límite de facción: `null` o `-1` sin límite; `getOrDefault(factionId, -1) >= limit`; disband solo afecta `PlayerFaction`; join facción desactiva si límite y avisa; leave ignora `DISBAND` y jugador nulo.
 - Leche (`PlayerItemConsumeEvent`, ignoreCancelled): `Tasks.sync` reaplica efectos pasivos y, para Miner, bonos por diamantes.
-- `onPlayerJoin`: elimina efectos con duración `>= 12000`, guarda snapshot de efectos y, si `hasPlayedBefore()`, revisa equipamiento de todas las clases. `onPlayerQuit`: elimina cache del restorer, cancela warmup activo por nombre de clase y retorna sin desactivar clase (ver Límites conocidos), o desactiva clase activa y limpia delays de mensajes de Bard.
+- `onPlayerJoin`: elimina efectos con duración `>= 12000`, guarda snapshot de efectos y, si `hasPlayedBefore()`, revisa equipamiento de todas las clases. `onPlayerQuit`: elimina cache del restorer, conserva el warmup activo igual que el legado (el wrapper `PvpClassWarmupTimer.isActive(Player)` nunca consultaba la tabla de warmups), desactiva la clase activa y limpia delays de mensajes de Bard.
 - `checkEquipmentChange`: armadura completa e inactivo → si `warmup <= 0` activa directo; si `warmup > 0` activa timer de warmup y avisa; armadura incompleta → si warmup activo cancela y avisa; si clase activa desactiva y avisa. `activateClass` exige jugador online, armadura completa y evento no cancelado; aplica efectos vía `NmsUtils` y bonos de Miner; `deactivateClass(disable=false)` quita del set, elimina efectos infinitos (y bonos Miner) y dispara `PvpClassUnequipEvent`.
 - `PotionEffectRestorer`: cache de 23 posiciones indexada por `potionEffectType.getId() - 1`; snapshot en constructor con jugadores online; `INFINITE_DURATION=12000`; cola de restauración guarda efecto actual si (`toAddAmp == currentAmp && diff < 5`) no se cumple y (`currentDuration < 12000 && toAddAmp <= currentAmp`) no se cumple; corrige duración restando `abs(now - timestamp)/50` ticks; restaura en `Tasks.sync` al expirar; `removePlayerEffect` quita o restaura según restorer; eventos `add/expire/remove` con `ignoreCancelled=true`; snapshot y cache se actualizan también en `remove` síncrono.
 - `Archer`: clickables `CLICKABLE_POTION_EFFECTS` (clave de cooldown = material), tag con flecha metadata `arrowForce` (FixedMetadataValue con fuerza float, lectura 0 si ausente), configuración `CAN_TAG_OTHER_ARCHERS`, `REQUIRE_FULL_FORCE` (<0.5 rechaza), `DURATION`, multiplicador de daño; respawn cancela tag; `EntityShootBowEvent` guarda fuerza; mensajes y `updateTabRelations`.
@@ -81,7 +81,7 @@ Comandos:
 
 ## Integración requerida
 
-Esta rama no cablea `modules/pvp` en `Lazarus` ni borra el legado; los parches siguientes los aplica el lead en una rama de integración.
+Aplicada en `e6e9b49d` (con el ajuste de compatibilidad `fe8a19c6`); se conserva como referencia exacta. La rama original no cableaba `modules/pvp` en `Lazarus` ni borraba el legado.
 
 ### 1. Modelos congelados y borrados
 
@@ -518,11 +518,20 @@ En `disableManagers()`:
 
 La regla `modulesDoNotDependOnAbilitiesAndClassesLegacyImplementation` se mantiene tal cual (sus nombres de paquete siguen siendo válidos aunque las carpetas se borren), por lo que los módulos no pueden volver a depender de `abilities.commands/type/reflection/utils` ni `classes.items/utils`. `AbilityType`, `AbilityItem`, eventos, `PvpClassType`, `PvpClass` y eventos de clases siguen permitidos como contrato congelado.
 
+### Ajustes de integración aplicados
+
+- `LegacyDisplayScoreboardPvpClass` (rama 0085/0086 paralela) se adaptó a `PvpApi` y `LegacyPvpScoreboard`, sin usar `PvpClassManager`.
+- `StaffModuleTest` retiró la aserción obsoleta sobre el campo legado `abilitiesManager`.
+- `FactionsPlayerListenerTest`/`TestProjectile` usan proxy para `ThrownPotion` en lugar de Mockito para evitar el `AbstractMethodError` de firmas puente sintéticas de Bukkit 1.8.8.
+- `PvpClassManagerService.onPlayerQuit` no cancela warmups: reproduce el comportamiento efectivo del legado (`PvpClassWarmupTimer.isActive(Player)` heredado de `PlayerTimer` nunca consultaba la tabla de warmups). El test del módulo se ajustó y se añadió el escenario real `abilities-warmup-quit-rejoin-preserves-warmup` con dorados del legado (4 escenarios, 8 dorados).
+
 ## Verificación
 
 - Suite completa en VPS (JDK8 + Maven 3.9.9, copia privada `/tmp/rb-abilities`): `mvn -B package` => **2821 tests, 0 fallos, 0 errores, 0 omitidos; `ArchitectureTest` 22/22**; JAR sombreado generado.
 - Pruebas nuevas (114 tests): `DomainTest` (parseo de duración, formato, decisión de pociones, energía), `AbilitiesServiceTest` (carga de 27, hash/guards, activación interact/damage, cancelaciones, timers globales/habilidad, refund, flags removeOneItem, delay 1s), `AbilitiesCommandsTest` (matriz de `/ability` y `/abilitytimer`, tab completions), `AbilityBehaviorsTest` (comportamiento y rarezas de las 27 habilidades), `PvpClassManagerTest` (orden, regla `addPotionEffect`, límites de facción, leche, join/quit, warmup, scoreboard, equip/unequip, stop), `PotionEffectRestorerTest` (cache 23, 12000, diff 5, expiración/remove, condición de clase activa), `ClassBehaviorsTest` (Archer, Bard, Bomber, Mage, Miner, Rogue), `PvpModuleTest` (ciclo, orden de listeners, comandos, `PvpApi`), `CompatAdaptersTest` (settings/mensajes/fachada de facción/scoreboard/tipos).
-- Escenarios reales en `verification/scenarios/abilities/scenarios.js` (3 escenarios x 2 servidores = 6 trazas):
+- **Integración aplicada (`e6e9b49d` + `fe8a19c6`)**: `mvn -B package` en la VPS (`/tmp/rb-pvp-integration`): **3072/3072** pruebas verdes; `ArchitectureTest` **21/21** tras retirar la regla de implementaciones concretas borradas. JAR integrado final: `sha256 6f0c814abfa0057564d71df735807b2523e3d7086f92bc3cdf76de2dad4d234e`.
+- **Escenarios integrados**: suite `abilities` con 4 escenarios x 2 servidores: **8/8 PASS** en 166,6 s (Paper 4/4 en 82,0 s; Spigot 4/4 en 84,6 s), incluido `abilities-warmup-quit-rejoin-preserves-warmup` (2 dorados nuevos generados con el JAR legado). Regresiones reales con el JAR integrado previo al ajuste `fe8a19c6` (solo afecta a la salida durante warmup): `display` 6/6 PASS en 121,9 s, `enderpearl` 4/4 PASS en 63,2 s, `topcommands` 8/8 PASS en 143,7 s, `combatlogger` 6/6 PASS en 71,9 s y `factions` 6/6 PASS en 150,9 s.
+- Escenarios originales de la rama en `verification/scenarios/abilities/scenarios.js` (3 escenarios x 2 servidores = 6 trazas):
   1. `abilities-commands-timers-and-cocaine-activation`: matriz de errores de `/ability` y `/abilitytimer`, tab completions, consumo de Cocaine, `/abilitytimer` set/clear, espera de expiración global y segunda activación.
   2. `pvp-classes-armor-warmup-activation-and-miner-effects`: armadura leather por reconnect inicia warmup Archer, wait 11.5s y daño 5 con resistencia (20 -> 18.559999), retirada de armadura, reconnect sin warmup, armadura gold inicia warmup Bard y `/minereffects` por consola y jugador.
   3. `abilities-second-chance-enderpearl-cooldown-flow`: SecondChance no consume sin timer de enderpearl, consume y cancela el timer cuando está activo, estado del timer y inventario.
@@ -530,8 +539,8 @@ La regla `modulesDoNotDependOnAbilitiesAndClassesLegacyImplementation` se mantie
 
 ## Límites conocidos
 
-- El módulo no está cableado en esta rama: `Lazarus` sigue usando `PvpClassManager`/`AbilitiesManager` legados y los escenarios sirven como dorados de control del legado. La verificación Redbird contra esos dorados se hace al aplicar los parches de integración.
-- El scout indicó que `onPlayerQuit` con warmup activo debe cancelar y retornar; el módulo lo implementa comprobando nombre por clase con `PvpTimers.isWarmupActive`. El wrapper legado real `PvpClassWarmupTimer.isActive(Player)` heredado de `PlayerTimer` no consulta la tabla de warmups, por lo que una salida durante warmup puede persistir en el control legado; los escenarios evitan ese camino para no fijar una divergencia no deseada y la integración debe decidir si se conserva el comportamiento efectivo del legado o la intención documentada.
+- La integración se aplicó en `e6e9b49d`; los escenarios originales de la rama se conservaron y se añadió el escenario de warmup/quit para cubrir la compatibilidad exacta del legado.
+- El scout indicó que `onPlayerQuit` con warmup activo debe cancelar y retornar; el legado real no cancela (el wrapper `PvpClassWarmupTimer.isActive(Player)` heredado de `PlayerTimer` no consulta la tabla de warmups). La integración conserva el comportamiento efectivo del legado y lo fija con `abilities-warmup-quit-rejoin-preserves-warmup`: tras rejoin antes de expirar, la clase se activa en el vencimiento original (daño mitigado por resistencia).
 - `Decoy` no marca `removeOneItem=false` en el código legado real, aunque el resumen del scout lo listaba; se conserva `true` para no cambiar el consumo. AggressivePearl sí lo marca `false` y se conserva.
 - Los wrappers congelados `AbilityItem`/`PvpClass` se crean por evento; si un consumidor externo compara identidades de instancia entre eventos debe usar el delegate o actualizar el wrapper según necesidad.
 - Los escenarios no pueden capturar mensajes emitidos exclusivamente durante una espera (`wait`) porque el runner toma el cursor de mensajes por paso; la activación de Archer se verifica por el daño mitigado con resistencia.
