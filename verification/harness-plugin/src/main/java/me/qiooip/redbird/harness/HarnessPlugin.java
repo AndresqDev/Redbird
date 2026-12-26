@@ -1339,8 +1339,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         Inventory anvil = Bukkit.createInventory(null,
             org.bukkit.event.inventory.InventoryType.ANVIL);
         anvil.setItem(2, item);
-        player.openInventory(anvil);
-        org.bukkit.inventory.InventoryView view = player.getOpenInventory();
+        org.bukkit.inventory.InventoryView view = new AnvilView(player, anvil);
         org.bukkit.event.inventory.InventoryClickEvent event =
             new org.bukkit.event.inventory.InventoryClickEvent(view,
                 org.bukkit.event.inventory.InventoryType.SlotType.RESULT, 2,
@@ -1384,10 +1383,40 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
                 lore = escapeText(String.join(";", meta.getLore()));
             }
         }
-        player.closeInventory();
         sender.sendMessage("anvil material=" + (result == null ? "-" : result.getType().name())
             + " enchants=" + enchants + " stored=" + stored + " lore=" + lore
             + " cancelled=" + event.isCancelled());
+    }
+
+    private static final class AnvilView extends org.bukkit.inventory.InventoryView {
+
+        private final Player player;
+        private final Inventory top;
+
+        private AnvilView(Player player, Inventory top) {
+            this.player = player;
+            this.top = top;
+        }
+
+        @Override
+        public Inventory getTopInventory() {
+            return this.top;
+        }
+
+        @Override
+        public Inventory getBottomInventory() {
+            return this.player.getInventory();
+        }
+
+        @Override
+        public org.bukkit.entity.HumanEntity getPlayer() {
+            return this.player;
+        }
+
+        @Override
+        public org.bukkit.event.inventory.InventoryType getType() {
+            return org.bukkit.event.inventory.InventoryType.ANVIL;
+        }
     }
 
     private void handleHealth(CommandSender sender, String[] args) {
