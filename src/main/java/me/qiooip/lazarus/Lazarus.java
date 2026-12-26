@@ -299,6 +299,9 @@ import me.qiooip.lazarus.compat.lazarus.LegacyBaseCommandsSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyBaseCommandsText;
 import me.qiooip.lazarus.compat.lazarus.LegacyBaseCommandsTimers;
 import me.qiooip.lazarus.compat.lazarus.LegacyBaseCommandsVitals;
+import me.qiooip.lazarus.compat.lazarus.LegacyClaimsWiring;
+import me.qiooip.lazarus.compat.lazarus.LegacyGlassWiring;
+import me.qiooip.lazarus.compat.lazarus.LegacySelectionWiring;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsBroadcasts;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsClock;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsCustomTimers;
@@ -428,13 +431,15 @@ import me.qiooip.lazarus.config.ConfigFile;
 import me.qiooip.lazarus.config.Language;
 import me.qiooip.lazarus.core.Core;
 import me.qiooip.lazarus.database.MongoManager;
-import me.qiooip.lazarus.database.impl.MongoClaimManager;
 import me.qiooip.lazarus.compat.lazarus.LegacyFactionsWiring;
 import me.qiooip.lazarus.factions.FactionsManager;
 import me.qiooip.lazarus.factions.claim.ClaimManager;
 import me.qiooip.lazarus.factions.commands.FactionsCommandExecutor;
 import me.qiooip.lazarus.compat.lazarus.LegacyTimersWiring;
 import me.qiooip.lazarus.modules.factions.FactionsModule;
+import me.qiooip.lazarus.modules.factions.claims.ClaimsModule;
+import me.qiooip.lazarus.modules.factions.glass.GlassModule;
+import me.qiooip.lazarus.modules.factions.selection.SelectionModule;
 import me.qiooip.lazarus.modules.timers.TimersModule;
 import me.qiooip.lazarus.modules.conquest.ConquestModule;
 import me.qiooip.lazarus.modules.conquest.api.ConquestApi;
@@ -636,6 +641,9 @@ public class Lazarus extends JavaPlugin {
     private RestoreModule restoreModule;
     private KitsModule kitsModule;
     private FactionsModule factionsModule;
+    private ClaimsModule claimsModule;
+    private GlassModule glassModule;
+    private SelectionModule selectionModule;
     private TimersModule timersModule;
     private Core core;
     private KitsApi kitsApi;
@@ -908,11 +916,11 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("inventory");
         this.core.stop("messaging");
         this.core.stop("settings");
-        this.glassManager.disable();
+        this.core.stop("glass");
         this.core.stop("restore");
         this.core.stop("kits");
         this.pvpClassManager.disable();
-        this.selectionManager.disable();
+        this.core.stop("selection");
         this.core.stop("sign-shop");
         this.core.stop("staff");
         this.core.stop("hologram");
@@ -980,7 +988,10 @@ public class Lazarus extends JavaPlugin {
             this.factionsModule = module;
             this.core.register(module);
             this.core.start();
-            new ClaimManager();
+            this.claimsModule = LegacyClaimsWiring.createJsonModule(this);
+            ClaimManager.attach(this.claimsModule);
+            this.core.register(this.claimsModule);
+            this.core.start();
             this.startProfilesModule(new JsonProfileStore(Config.USERDATA_DIR,
                 new LegacyProfileJsonCodec(this.getGson())));
         } else {
@@ -990,7 +1001,10 @@ public class Lazarus extends JavaPlugin {
             this.factionsModule = module;
             this.core.register(module);
             this.core.start();
-            new MongoClaimManager();
+            this.claimsModule = LegacyClaimsWiring.createMongoModule(this);
+            ClaimManager.attach(this.claimsModule);
+            this.core.register(this.claimsModule);
+            this.core.start();
             this.startProfilesModule(new MongoProfileStore(this.mongoManager.getUserdataRepo(), new SettingsCodec()));
         }
 
@@ -1019,6 +1033,24 @@ public class Lazarus extends JavaPlugin {
 
     private void setupManagers() throws Exception {
         for(Field field : this.getClass().getDeclaredFields()) {
+            if(field.getType() == GlassManager.class) {
+                field.setAccessible(true);
+                this.glassModule = LegacyGlassWiring.createModule(this);
+                this.glassManager = new GlassManager(this.glassModule);
+                this.core.register(this.glassModule);
+                this.core.start();
+                field.set(this, this.glassManager);
+                continue;
+            }
+            if(field.getType() == SelectionManager.class) {
+                field.setAccessible(true);
+                this.selectionModule = LegacySelectionWiring.createModule(this);
+                this.selectionManager = new SelectionManager(this.selectionModule);
+                this.core.register(this.selectionModule);
+                this.core.start();
+                field.set(this, this.selectionManager);
+                continue;
+            }
             if(field.getType() == ChatControlModule.class) {
                 this.startChatControlModule();
                 continue;

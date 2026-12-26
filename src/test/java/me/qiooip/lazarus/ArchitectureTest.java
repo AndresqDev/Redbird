@@ -4,6 +4,22 @@ import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.junit.AnalyzeClasses;
 import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
+import me.qiooip.lazarus.abilities.AbilitiesManager;
+import me.qiooip.lazarus.classes.Archer;
+import me.qiooip.lazarus.classes.Bard;
+import me.qiooip.lazarus.classes.Bomber;
+import me.qiooip.lazarus.classes.Mage;
+import me.qiooip.lazarus.classes.Miner;
+import me.qiooip.lazarus.classes.Rogue;
+import me.qiooip.lazarus.classes.manager.PvpClassManager;
+import me.qiooip.lazarus.lunarclient.LunarClientManager;
+import me.qiooip.lazarus.lunarclient.cooldown.CooldownManager;
+import me.qiooip.lazarus.lunarclient.task.TeamViewTask;
+import me.qiooip.lazarus.lunarclient.waypoint.WaypointManager;
+import me.qiooip.lazarus.scoreboard.ScoreboardManager;
+import me.qiooip.lazarus.scoreboard.task.ScoreboardUpdaterImpl;
+import me.qiooip.lazarus.tab.TabManager;
+import me.qiooip.lazarus.tab.task.TabUpdaterImpl;
 
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.fields;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
@@ -36,8 +52,6 @@ class ArchitectureTest {
         .that().resideInAPackage("..modules..")
         .should().dependOnClassesThat().resideInAnyPackage(
             "me.qiooip.lazarus.Lazarus",
-            "me.qiooip.lazarus.abilities..",
-            "me.qiooip.lazarus.classes..",
             "me.qiooip.lazarus.commands..",
             "me.qiooip.lazarus.config..",
             "me.qiooip.lazarus.database..",
@@ -47,7 +61,6 @@ class ArchitectureTest {
             "me.qiooip.lazarus.games.king.event..",
             "me.qiooip.lazarus.games.loot.commands..",
             "me.qiooip.lazarus.games.schedule..",
-            "me.qiooip.lazarus.glass..",
             "me.qiooip.lazarus.handlers",
             "me.qiooip.lazarus.handlers.block..",
             "me.qiooip.lazarus.handlers.chat..",
@@ -65,13 +78,62 @@ class ArchitectureTest {
             "me.qiooip.lazarus.handlers.timer..",
             "me.qiooip.lazarus.hologram..",
             "me.qiooip.lazarus.integration..",
-            "me.qiooip.lazarus.lunarclient..",
-            "me.qiooip.lazarus.scoreboard..",
-            "me.qiooip.lazarus.selection..",
             "me.qiooip.lazarus.staffmode..",
-            "me.qiooip.lazarus.tab..",
             "me.qiooip.lazarus.timer..",
             "me.qiooip.lazarus.utils.."
+        );
+
+
+    @ArchTest
+    static final ArchRule modulesDoNotDependOnAbilitiesAndClassesLegacyImplementation = noClasses()
+        .that().resideInAPackage("..modules..")
+        .should().dependOnClassesThat().resideInAnyPackage(
+            "me.qiooip.lazarus.abilities.commands..",
+            "me.qiooip.lazarus.abilities.type..",
+            "me.qiooip.lazarus.abilities.reflection..",
+            "me.qiooip.lazarus.abilities.utils..",
+            "me.qiooip.lazarus.classes.items..",
+            "me.qiooip.lazarus.classes.utils.."
+        );
+
+    @ArchTest
+    static final ArchRule modulesDoNotDependOnAbilitiesAndClassesLegacyConcreteImplementations = noClasses()
+        .that().resideInAPackage("..modules..")
+        .should().dependOnClassesThat().belongToAnyOf(
+            AbilitiesManager.class,
+            PvpClassManager.class,
+            Archer.class,
+            Bard.class,
+            Bomber.class,
+            Mage.class,
+            Miner.class,
+            Rogue.class
+        );
+
+    @ArchTest
+    static final ArchRule modulesDoNotDependOnScoreboardTabAndLunarClientLegacyImplementation = noClasses()
+        .that().resideInAPackage("..modules..")
+        .should().dependOnClassesThat().resideInAnyPackage(
+            "me.qiooip.lazarus.scoreboard.base..",
+            "me.qiooip.lazarus.scoreboard.nms..",
+            "me.qiooip.lazarus.scoreboard.reflection..",
+            "me.qiooip.lazarus.tab.nms..",
+            "me.qiooip.lazarus.tab.reflection..",
+            "me.qiooip.lazarus.tab.module.impl.."
+        );
+
+    @ArchTest
+    static final ArchRule modulesDoNotDependOnScoreboardTabAndLunarClientLegacyConcreteImplementations = noClasses()
+        .that().resideInAPackage("..modules..")
+        .should().dependOnClassesThat().belongToAnyOf(
+            ScoreboardManager.class,
+            ScoreboardUpdaterImpl.class,
+            TabManager.class,
+            TabUpdaterImpl.class,
+            LunarClientManager.class,
+            CooldownManager.class,
+            WaypointManager.class,
+            TeamViewTask.class
         );
 
     @ArchTest
@@ -79,11 +141,25 @@ class ArchitectureTest {
         .that().resideInAPackage("..modules..")
         .should().dependOnClassesThat().resideInAnyPackage(
             "me.qiooip.lazarus.factions.FactionsManager",
-            "me.qiooip.lazarus.factions.claim..",
             "me.qiooip.lazarus.factions.commands..",
             "me.qiooip.lazarus.factions.listeners..",
             "me.qiooip.lazarus.database.impl.MongoFactionsManager"
         );
+
+    @ArchTest
+    static final ArchRule modulesDoNotDependOnLegacyClaimManager = noClasses()
+        .that().resideInAPackage("..modules..")
+        .should().dependOnClassesThat().haveFullyQualifiedName("me.qiooip.lazarus.factions.claim.ClaimManager");
+
+    @ArchTest
+    static final ArchRule modulesDoNotDependOnLegacyGlassManager = noClasses()
+        .that().resideInAPackage("..modules..")
+        .should().dependOnClassesThat().haveFullyQualifiedName("me.qiooip.lazarus.glass.GlassManager");
+
+    @ArchTest
+    static final ArchRule modulesDoNotDependOnLegacySelectionManager = noClasses()
+        .that().resideInAPackage("..modules..")
+        .should().dependOnClassesThat().haveFullyQualifiedName("me.qiooip.lazarus.selection.SelectionManager");
 
     @ArchTest
     static final ArchRule modulesDoNotDependOnKothLegacyImplementation = noClasses()

@@ -1,0 +1,793 @@
+{
+  "scenario": "claims-wand-chunk-price-unclaim-refund",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "FACTION_CLAIM.MUST_BE_CONNECTED": true,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "SHOW_FACTION_INFO_ON_JOIN": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false,
+    "WARZONE_RADIUS.OVERWORLD": 8
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-leader",
+      "action": "connect",
+      "player": "Leader",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Leader to §r§6HCF §r§emap 1",
+            "plain": " Welcome Leader to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§aMember §r§eLeader §r§acame online.",
+            "plain": "Member Leader came online."
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-member",
+      "action": "connect",
+      "player": "Member",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§aMember §r§eMember §r§acame online.",
+            "plain": "Member Member came online."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Member to §r§6HCF §r§emap 1",
+            "plain": " Welcome Member to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§aMember §r§eMember §r§acame online.",
+            "plain": "Member Member came online."
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-admin-setbalance",
+      "action": "rcon",
+      "command": "rbh perm Admin grant lazarus.factions.setbalance",
+      "output": "grant lazarus.factions.setbalance for Admin",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": []
+      }
+    },
+    {
+      "id": "grant-admin-save",
+      "action": "rcon",
+      "command": "rbh perm Admin grant lazarus.factions.save",
+      "output": "grant lazarus.factions.save for Admin",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": []
+      }
+    },
+    {
+      "id": "admin-setbalance-team",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/f setbalance Team 1000",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cTeam's §r§ebalance to §r§a$c1000§r§e.",
+            "plain": "You set Team's balance to $c1000."
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§eYour faction's balance has been set to §r§a$§r§c1000 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your faction's balance has been set to $1000 by Admin."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§eYour faction's balance has been set to §r§a$§r§c1000 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your faction's balance has been set to $1000 by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "member-claim-denied-role",
+      "action": "chat",
+      "player": "Member",
+      "command": "/f claim",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [
+          {
+            "formatted": "§eYou must be at least §r§cCoLeader§r§e.",
+            "plain": "You must be at least CoLeader."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tp-leader-wilderness",
+      "action": "rcon",
+      "command": "rbh tp Leader 130 4 130",
+      "output": "teleport Leader 130 4 130",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": []
+      }
+    },
+    {
+      "id": "clear-leader",
+      "action": "rcon",
+      "command": "rbh clear Leader",
+      "output": "cleared Leader",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": []
+      }
+    },
+    {
+      "id": "leader-claim-wand",
+      "action": "chat",
+      "player": "Leader",
+      "command": "/f claim",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eClaiming wand added to inventory, read the item to understand how to claim. Alternatively you can use §r§b/f claimchunk§r§e.",
+            "plain": "Claiming wand added to inventory, read the item to understand how to claim. Alternatively you can use /f claimchunk."
+          }
+        ],
+        "Member": []
+      }
+    },
+    {
+      "id": "inventory-leader-wand",
+      "action": "rcon",
+      "command": "rbh inventory Leader",
+      "output": "inventory Leader count=1\nslot=0;type=GOLD_HOE;data=0;amount=1;name=§cClaim Wand;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": []
+      }
+    },
+    {
+      "id": "hold-leader-wand",
+      "action": "rcon",
+      "command": "rbh hold Leader 0",
+      "output": "hold player=Leader slot=0 type=GOLD_HOE name=\\u00A7cClaim Wand",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": []
+      }
+    },
+    {
+      "id": "leader-shift-click-unset",
+      "action": "rcon",
+      "command": "rbh interact Leader 100 4 100 left sneak",
+      "output": "interact Leader 100 4 100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§ePlease finish making §r§cclaim selection §r§ebefore claiming.",
+            "plain": "Please finish making claim selection before claiming."
+          }
+        ],
+        "Member": []
+      }
+    },
+    {
+      "id": "tp-leader-chunk",
+      "action": "rcon",
+      "command": "rbh tp Leader 100 4 100",
+      "output": "teleport Leader 100 4 100",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": []
+      }
+    },
+    {
+      "id": "leader-claimchunk",
+      "action": "chat",
+      "player": "Leader",
+      "command": "/f claimchunk",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cLeader §r§ehas claimed land between: §r§b96, 96 §r§eand §r§b111, 111§r§e.",
+            "plain": "Leader has claimed land between: 96, 96 and 111, 111."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§cLeader §r§ehas claimed land between: §r§b96, 96 §r§eand §r§b111, 111§r§e.",
+            "plain": "Leader has claimed land between: 96, 96 and 111, 111."
+          }
+        ]
+      }
+    },
+    {
+      "id": "leader-claimchunk-overlap",
+      "action": "chat",
+      "player": "Leader",
+      "command": "/f claimchunk",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eThis claim selection is §r§coverlapping §r§ewith other claims.",
+            "plain": "This claim selection is overlapping with other claims."
+          }
+        ],
+        "Member": []
+      }
+    },
+    {
+      "id": "leader-set-pos-one",
+      "action": "rcon",
+      "command": "rbh interact Leader 112 4 100 left",
+      "output": "interact Leader 112 4 100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eSet §r§cfirst §r§eclaim position. (§r§b112, 100§r§e)",
+            "plain": "Set first claim position. (112, 100)"
+          }
+        ],
+        "Member": []
+      }
+    },
+    {
+      "id": "leader-set-pos-two-min-size",
+      "action": "rcon",
+      "command": "rbh interact Leader 117 4 100",
+      "output": "interact Leader 117 4 100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eClaim must be at least §r§c5x5 blocks §r§ewide.",
+            "plain": "Claim must be at least 5x5 blocks wide."
+          }
+        ],
+        "Member": []
+      }
+    },
+    {
+      "id": "leader-set-pos-two-valid",
+      "action": "rcon",
+      "command": "rbh interact Leader 117 4 105",
+      "output": "interact Leader 117 4 105 block=AIR cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eSet §r§csecond §r§eclaim position. (§r§b117, 105§r§e)",
+            "plain": "Set second claim position. (117, 105)"
+          },
+          {
+            "formatted": "§bClaim selection cost: §r§a$12§r§b. Current size: (§r§f5, 5§r§b), §r§f25 §r§bblocks.",
+            "plain": "Claim selection cost: $12. Current size: (5, 5), 25 blocks."
+          }
+        ],
+        "Member": []
+      }
+    },
+    {
+      "id": "admin-empty-team-balance",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/f setbalance Team 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cTeam's §r§ebalance to §r§a$c0§r§e.",
+            "plain": "You set Team's balance to $c0."
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§eYour faction's balance has been set to §r§a$§r§c0 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your faction's balance has been set to $0 by Admin."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§eYour faction's balance has been set to §r§a$§r§c0 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your faction's balance has been set to $0 by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "leader-not-enough-money",
+      "action": "rcon",
+      "command": "rbh interact Leader 112 4 100 left sneak",
+      "output": "interact Leader 112 4 100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYour §r§cfaction §r§edoes not have enough money!",
+            "plain": "Your faction does not have enough money!"
+          }
+        ],
+        "Member": []
+      }
+    },
+    {
+      "id": "admin-fund-team",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/f setbalance Team 100",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cTeam's §r§ebalance to §r§a$c100§r§e.",
+            "plain": "You set Team's balance to $c100."
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§eYour faction's balance has been set to §r§a$§r§c100 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your faction's balance has been set to $100 by Admin."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§eYour faction's balance has been set to §r§a$§r§c100 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your faction's balance has been set to $100 by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "leader-purchase-claim",
+      "action": "rcon",
+      "command": "rbh interact Leader 112 4 100 left sneak",
+      "output": "interact Leader 112 4 100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cLeader §r§ehas claimed land between: §r§b112, 100 §r§eand §r§b117, 105§r§e.",
+            "plain": "Leader has claimed land between: 112, 100 and 117, 105."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§cLeader §r§ehas claimed land between: §r§b112, 100 §r§eand §r§b117, 105§r§e.",
+            "plain": "Leader has claimed land between: 112, 100 and 117, 105."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-leader-after-claim",
+      "action": "rcon",
+      "command": "rbh inventory Leader",
+      "output": "inventory Leader count=0",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": []
+      }
+    },
+    {
+      "id": "leader-balance-after-claim",
+      "action": "chat",
+      "player": "Leader",
+      "command": "/f balance",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYour faction's balance is §r§b$88§r§e.",
+            "plain": "Your faction's balance is $88."
+          }
+        ],
+        "Member": []
+      }
+    },
+    {
+      "id": "tp-leader-chunk-claim",
+      "action": "rcon",
+      "command": "rbh tp Leader 100 4 100",
+      "output": "teleport Leader 100 4 100",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": []
+      }
+    },
+    {
+      "id": "leader-unclaim-chunk",
+      "action": "chat",
+      "player": "Leader",
+      "command": "/f unclaim",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cLeader §r§ehas unclaimed faction §r§cclaim §r§eat §r§b104, 104§r§e.",
+            "plain": "Leader has unclaimed faction claim at 104, 104."
+          },
+          {
+            "formatted": "§eYou faction was refunded §r§a$§r§c56 §r§edue to claim removal.",
+            "plain": "You faction was refunded $56 due to claim removal."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§cLeader §r§ehas unclaimed faction §r§cclaim §r§eat §r§b104, 104§r§e.",
+            "plain": "Leader has unclaimed faction claim at 104, 104."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-unclaim-refund",
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "id": "leader-balance-after-unclaim",
+      "action": "chat",
+      "player": "Leader",
+      "command": "/f balance",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYour faction's balance is §r§b$144§r§e.",
+            "plain": "Your faction's balance is $144."
+          }
+        ],
+        "Member": []
+      }
+    },
+    {
+      "id": "leader-unclaimall",
+      "action": "chat",
+      "player": "Leader",
+      "command": "/f unclaimall",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cLeader §r§ehas unclaimed all faction §r§cclaims§r§e.",
+            "plain": "Leader has unclaimed all faction claims."
+          },
+          {
+            "formatted": "§eYou faction was refunded §r§a$§r§c6 §r§edue to claim removal.",
+            "plain": "You faction was refunded $6 due to claim removal."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§cLeader §r§ehas unclaimed all faction §r§cclaims§r§e.",
+            "plain": "Leader has unclaimed all faction claims."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-unclaimall-refund",
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "id": "leader-balance-after-unclaimall",
+      "action": "chat",
+      "player": "Leader",
+      "command": "/f balance",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYour faction's balance is §r§b$150§r§e.",
+            "plain": "Your faction's balance is $150."
+          }
+        ],
+        "Member": []
+      }
+    },
+    {
+      "id": "tp-leader-warzone",
+      "action": "rcon",
+      "command": "rbh tp Leader 5 4 5",
+      "output": "teleport Leader 5 4 5",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eLeaving §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Wilderness (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§aSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering Spawn (Non-Deathban)"
+          }
+        ],
+        "Member": []
+      }
+    },
+    {
+      "id": "leader-claim-warzone-denied",
+      "action": "chat",
+      "player": "Leader",
+      "command": "/f claim",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYou must be §r§c8 blocks §r§efrom spawn to claim land!",
+            "plain": "You must be 8 blocks from spawn to claim land!"
+          }
+        ],
+        "Member": []
+      }
+    },
+    {
+      "id": "admin-save",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/f save",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eSuccessfully §r§csaved §r§eall factions data.",
+            "plain": "Successfully saved all factions data."
+          }
+        ],
+        "Leader": [],
+        "Member": []
+      }
+    },
+    {
+      "id": "state-claims-json",
+      "action": "state",
+      "path": "plugins/Lazarus/factions/claims.json",
+      "kind": "claims-json",
+      "exists": true,
+      "empty": false,
+      "claims": [
+        {
+          "ownerId": "00000000-0000-0000-0000-000000000001",
+          "worldName": "world",
+          "minX": 0,
+          "maxX": 15,
+          "minZ": 0,
+          "maxZ": 15
+        }
+      ],
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": []
+      }
+    },
+    {
+      "id": "state-factions-json",
+      "action": "state",
+      "path": "plugins/Lazarus/factions/factions.json",
+      "kind": "factions-json",
+      "exists": true,
+      "empty": false,
+      "factions": [
+        {
+          "id": "faction-1",
+          "name": "Conquest",
+          "type": "ConquestFaction",
+          "deathban": true,
+          "color": "§5",
+          "safezone": false
+        },
+        {
+          "id": "faction-2",
+          "name": "DTC",
+          "type": "DtcFaction",
+          "deathban": true,
+          "color": "§c",
+          "safezone": false
+        },
+        {
+          "id": "faction-3",
+          "name": "EastRoad",
+          "type": "RoadFaction",
+          "deathban": true,
+          "color": "§c",
+          "safezone": false
+        },
+        {
+          "id": "faction-4",
+          "name": "Glowstone",
+          "type": "MountainFaction",
+          "deathban": true,
+          "color": "§6",
+          "safezone": false
+        },
+        {
+          "id": "faction-5",
+          "name": "NorthRoad",
+          "type": "RoadFaction",
+          "deathban": true,
+          "color": "§c",
+          "safezone": false
+        },
+        {
+          "id": "faction-6",
+          "name": "Ore",
+          "type": "MountainFaction",
+          "deathban": true,
+          "color": "§b",
+          "safezone": false
+        },
+        {
+          "id": "faction-7",
+          "name": "SouthRoad",
+          "type": "RoadFaction",
+          "deathban": true,
+          "color": "§c",
+          "safezone": false
+        },
+        {
+          "id": "00000000-0000-0000-0000-000000000001",
+          "name": "Spawn",
+          "type": "SpawnFaction",
+          "deathban": false,
+          "color": "§a",
+          "safezone": true
+        },
+        {
+          "id": "00000000-0000-0000-0000-0000000000a1",
+          "name": "Team",
+          "type": "PlayerFaction",
+          "deathban": false,
+          "color": null,
+          "safezone": null
+        },
+        {
+          "id": "faction-8",
+          "name": "WestRoad",
+          "type": "RoadFaction",
+          "deathban": true,
+          "color": "§c",
+          "safezone": false
+        }
+      ],
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Leader",
+        "Member"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

@@ -1,7 +1,5 @@
 package me.qiooip.lazarus.selection;
 
-import lombok.Getter;
-import lombok.Setter;
 import me.qiooip.lazarus.factions.Faction;
 import me.qiooip.lazarus.factions.claim.Claim;
 import me.qiooip.lazarus.games.Cuboid;
@@ -11,7 +9,6 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.UUID;
 
-@Getter
 public class Selection implements Cloneable {
 
     private final UUID playerId;
@@ -19,14 +16,46 @@ public class Selection implements Cloneable {
     private final SelectionCheck check;
     private final ItemStack wand;
 
-    @Setter private Location posOne;
-    @Setter private Location posTwo;
+    private Location posOne;
+    private Location posTwo;
 
-    Selection(Player player, SelectionType type, SelectionCheck check, ItemStack wand) {
+    public Selection(Player player, SelectionType type, SelectionCheck check, ItemStack wand) {
         this.playerId = player.getUniqueId();
         this.type = type;
         this.check = check;
         this.wand = wand;
+    }
+
+    public UUID getPlayerId() {
+        return this.playerId;
+    }
+
+    public SelectionType getType() {
+        return this.type;
+    }
+
+    public SelectionCheck getCheck() {
+        return this.check;
+    }
+
+    public ItemStack getWand() {
+        return this.wand;
+    }
+
+    public Location getPosOne() {
+        return this.posOne;
+    }
+
+    public void setPosOne(Location posOne) {
+        this.posOne = posOne;
+    }
+
+    public Location getPosTwo() {
+        return this.posTwo;
+    }
+
+    public void setPosTwo(Location posTwo) {
+        this.posTwo = posTwo;
     }
 
     public void clearSelection() {

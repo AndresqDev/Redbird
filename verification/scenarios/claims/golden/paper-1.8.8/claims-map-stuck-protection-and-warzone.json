@@ -1,0 +1,444 @@
+{
+  "scenario": "claims-map-stuck-protection-and-warzone",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "FACTION_CLAIM.MUST_BE_CONNECTED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "SHOW_FACTION_INFO_ON_JOIN": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false,
+    "WARZONE_RADIUS.OVERWORLD": 8
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-leader",
+      "action": "connect",
+      "player": "Leader",
+      "messages": {
+        "Leader": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Leader to §r§6HCF §r§emap 1",
+            "plain": " Welcome Leader to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§aMember §r§eLeader §r§acame online.",
+            "plain": "Member Leader came online."
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-raider",
+      "action": "connect",
+      "player": "Raider",
+      "messages": {
+        "Leader": [],
+        "Raider": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Raider to §r§6HCF §r§emap 1",
+            "plain": " Welcome Raider to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "tp-leader-own-claim",
+      "action": "rcon",
+      "command": "rbh tp Leader 110 4 110",
+      "output": "teleport Leader 110 4 110",
+      "messages": {
+        "Leader": [
+          {
+            "formatted": "§eLeaving §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Wilderness (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§aTeam §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering Team (Non-Deathban)"
+          }
+        ],
+        "Raider": []
+      }
+    },
+    {
+      "id": "raider-break-safezone-denied",
+      "action": "rcon",
+      "command": "rbh break Raider 5 3 5",
+      "output": "break Raider 5 3 5 block=GRASS cancelled=true after=GRASS",
+      "messages": {
+        "Leader": [],
+        "Raider": [
+          {
+            "formatted": "§eYou cannot build in the territory of §r§aSpawn§r§e.",
+            "plain": "You cannot build in the territory of Spawn."
+          }
+        ]
+      }
+    },
+    {
+      "id": "raider-place-safezone-denied",
+      "action": "rcon",
+      "command": "rbh place Raider 5 4 5 STONE",
+      "output": "place player=Raider 5 4 5 material=STONE cancelled=true after=AIR",
+      "messages": {
+        "Leader": [],
+        "Raider": [
+          {
+            "formatted": "§eYou cannot build in the territory of §r§aSpawn§r§e.",
+            "plain": "You cannot build in the territory of Spawn."
+          }
+        ]
+      }
+    },
+    {
+      "id": "leader-break-own-claim",
+      "action": "rcon",
+      "command": "rbh break Leader 110 3 110",
+      "output": "break Leader 110 3 110 block=GRASS cancelled=false after=AIR",
+      "messages": {
+        "Leader": [],
+        "Raider": []
+      }
+    },
+    {
+      "id": "raider-break-team-claim-denied",
+      "action": "rcon",
+      "command": "rbh break Raider 112 3 112",
+      "output": "break Raider 112 3 112 block=GRASS cancelled=true after=GRASS",
+      "messages": {
+        "Leader": [],
+        "Raider": [
+          {
+            "formatted": "§eYou cannot build in the territory of §r§cTeam§r§e.",
+            "plain": "You cannot build in the territory of Team."
+          }
+        ]
+      }
+    },
+    {
+      "id": "leader-break-enemy-claim-denied",
+      "action": "rcon",
+      "command": "rbh break Leader 205 3 205",
+      "output": "break Leader 205 3 205 block=GRASS cancelled=true after=GRASS",
+      "messages": {
+        "Leader": [
+          {
+            "formatted": "§eYou cannot build in the territory of §r§cEnemy§r§e.",
+            "plain": "You cannot build in the territory of Enemy."
+          }
+        ],
+        "Raider": []
+      }
+    },
+    {
+      "id": "raider-break-wilderness",
+      "action": "rcon",
+      "command": "rbh break Raider 150 3 150",
+      "output": "break Raider 150 3 150 block=GRASS cancelled=false after=AIR",
+      "messages": {
+        "Leader": [],
+        "Raider": []
+      }
+    },
+    {
+      "id": "raider-place-wilderness",
+      "action": "rcon",
+      "command": "rbh place Raider 151 4 151 STONE",
+      "output": "place player=Raider 151 4 151 material=STONE cancelled=false after=STONE",
+      "messages": {
+        "Leader": [],
+        "Raider": []
+      }
+    },
+    {
+      "id": "tp-leader-map-empty",
+      "action": "rcon",
+      "command": "rbh tp Leader 300 4 300",
+      "output": "teleport Leader 300 4 300",
+      "messages": {
+        "Leader": [
+          {
+            "formatted": "§eLeaving §r§aTeam §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Leaving Team (Non-Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ],
+        "Raider": []
+      }
+    },
+    {
+      "id": "leader-map-no-nearby-claims",
+      "action": "chat",
+      "player": "Leader",
+      "command": "/f map",
+      "messages": {
+        "Leader": [
+          {
+            "formatted": "§eThere are no §r§cnearby claims §r§ein radius of §r§b32 §r§eblocks.",
+            "plain": "There are no nearby claims in radius of 32 blocks."
+          }
+        ],
+        "Raider": []
+      }
+    },
+    {
+      "id": "tp-leader-map-claim",
+      "action": "rcon",
+      "command": "rbh tp Leader 110 4 110",
+      "output": "teleport Leader 110 4 110",
+      "messages": {
+        "Leader": [
+          {
+            "formatted": "§eLeaving §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Wilderness (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§aTeam §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering Team (Non-Deathban)"
+          }
+        ],
+        "Raider": []
+      }
+    },
+    {
+      "id": "leader-map-show-claims",
+      "action": "chat",
+      "player": "Leader",
+      "command": "/f map",
+      "messages": {
+        "Leader": [
+          {
+            "formatted": "§aTeam §r§eowns land marked with §r§bIronOre§r§e.",
+            "plain": "Team owns land marked with IronOre."
+          }
+        ],
+        "Raider": []
+      }
+    },
+    {
+      "id": "leader-map-hide-claims",
+      "action": "chat",
+      "player": "Leader",
+      "command": "/f map",
+      "messages": {
+        "Leader": [
+          {
+            "formatted": "§eAll claim pillars are now §r§chidden§r§e.",
+            "plain": "All claim pillars are now hidden."
+          }
+        ],
+        "Raider": []
+      }
+    },
+    {
+      "id": "leader-stuck-own-claim",
+      "action": "chat",
+      "player": "Leader",
+      "command": "/f stuck",
+      "messages": {
+        "Leader": [
+          {
+            "formatted": "§eYou cannot stuck from own §r§cterritory§r§e.",
+            "plain": "You cannot stuck from own territory."
+          }
+        ],
+        "Raider": []
+      }
+    },
+    {
+      "id": "tp-leader-wilderness-stuck",
+      "action": "rcon",
+      "command": "rbh tp Leader 150 4 150",
+      "output": "teleport Leader 150 4 150",
+      "messages": {
+        "Leader": [
+          {
+            "formatted": "§eLeaving §r§aTeam §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Leaving Team (Non-Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ],
+        "Raider": []
+      }
+    },
+    {
+      "id": "leader-stuck-wilderness",
+      "action": "chat",
+      "player": "Leader",
+      "command": "/f stuck",
+      "messages": {
+        "Leader": [
+          {
+            "formatted": "§eYou can only stuck from §r§cenemy territory§r§e.",
+            "plain": "You can only stuck from enemy territory."
+          }
+        ],
+        "Raider": []
+      }
+    },
+    {
+      "id": "tp-leader-enemy-claim-stuck",
+      "action": "rcon",
+      "command": "rbh tp Leader 205 4 205",
+      "output": "teleport Leader 205 4 205",
+      "messages": {
+        "Leader": [
+          {
+            "formatted": "§eLeaving §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Wilderness (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§cEnemy §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering Enemy (Non-Deathban)"
+          }
+        ],
+        "Raider": []
+      }
+    },
+    {
+      "id": "leader-stuck-enemy-claim",
+      "action": "chat",
+      "player": "Leader",
+      "command": "/f stuck",
+      "messages": {
+        "Leader": [
+          {
+            "formatted": "§eYou will be teleported to §r§csafe location §r§ein §r§b01:00§r§e.",
+            "plain": "You will be teleported to safe location in 01:00."
+          }
+        ],
+        "Raider": []
+      }
+    },
+    {
+      "id": "tp-leader-move-cancel-stuck",
+      "action": "rcon",
+      "command": "rbh tp Leader 205 4 220",
+      "output": "teleport Leader 205 4 220",
+      "messages": {
+        "Leader": [],
+        "Raider": []
+      }
+    },
+    {
+      "id": "tp-leader-warzone-chunk",
+      "action": "rcon",
+      "command": "rbh tp Leader -5 4 -5",
+      "output": "teleport Leader -5 4 -5",
+      "messages": {
+        "Leader": [
+          {
+            "formatted": "§cStuck teleport §r§ehas been cancelled because you moved more than §r§c5 blocks§r§e!",
+            "plain": "Stuck teleport has been cancelled because you moved more than 5 blocks!"
+          },
+          {
+            "formatted": "§eLeaving §r§cEnemy §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Leaving Enemy (Non-Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Warzone (Deathban)"
+          }
+        ],
+        "Raider": []
+      }
+    },
+    {
+      "id": "leader-claimchunk-warzone-denied",
+      "action": "chat",
+      "player": "Leader",
+      "command": "/f claimchunk",
+      "messages": {
+        "Leader": [
+          {
+            "formatted": "§eYou cannot claim land that belongs to §r§cWarzone§r§e!",
+            "plain": "You cannot claim land that belongs to Warzone!"
+          }
+        ],
+        "Raider": []
+      }
+    },
+    {
+      "id": "where-leader-final",
+      "action": "rcon",
+      "command": "rbh where Leader",
+      "output": "where Leader world:-4.500,4.000,-4.500",
+      "messages": {
+        "Leader": [],
+        "Raider": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Leader",
+        "Raider"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
