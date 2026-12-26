@@ -119,7 +119,8 @@ const list = [
       revoke('revoke-member-bypass', 'Member', 'lazarus.subclaim.bypass'),
       breakBlock('member-break-chest-denied', 'Member', 110, 4, 110),
       breakBlock('member-break-sign-denied', 'Member', 110, 5, 110),
-      breakBlock('player-break-sign-allowed', 'Player', 110, 5, 110),
+      breakBlock('player-break-leader-sign-denied', 'Player', 110, 5, 110),
+      breakBlock('admin-break-sign-allowed', 'Admin', 110, 5, 110),
       breakBlock('admin-break-chest-allowed', 'Admin', 110, 4, 110),
       stop()
     ]
