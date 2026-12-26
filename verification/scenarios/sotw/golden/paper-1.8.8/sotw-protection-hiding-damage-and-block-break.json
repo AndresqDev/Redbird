@@ -1,0 +1,703 @@
+{
+  "scenario": "sotw-protection-hiding-damage-and-block-break",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "SOTW_TIMER.DEFAULT_TIME": 10,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "cansee-admin-player-initial",
+      "action": "rcon",
+      "command": "rbh cansee Admin Player",
+      "output": "cansee viewer=Admin target=Player canSee=true",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "cansee-player-admin-initial",
+      "action": "rcon",
+      "command": "rbh cansee Player Admin",
+      "output": "cansee viewer=Player target=Admin canSee=true",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-start-sotw",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sotw start 10m",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§a!§r§8] §r§aSOTW §r§ehas been started at §r§b00:10:00§r§e. §r§e§lGood Luck! §r§8[§r§a!§r§8]",
+            "plain": "[!] SOTW has been started at 00:10:00. Good Luck! [!]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§a!§r§8] §r§aSOTW §r§ehas been started at §r§b00:10:00§r§e. §r§e§lGood Luck! §r§8[§r§a!§r§8]",
+            "plain": "[!] SOTW has been started at 00:10:00. Good Luck! [!]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-start-hide",
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "id": "tp-admin-safezone",
+      "action": "rcon",
+      "command": "rbh tp Admin 110 4 110",
+      "output": "teleport Admin 110 4 110",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§aSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering Spawn (Non-Deathban)"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "cansee-admin-player-after-admin-safe",
+      "action": "rcon",
+      "command": "rbh cansee Admin Player",
+      "output": "cansee viewer=Admin target=Player canSee=true",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "cansee-player-admin-after-admin-safe",
+      "action": "rcon",
+      "command": "rbh cansee Player Admin",
+      "output": "cansee viewer=Player target=Admin canSee=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tp-player-safezone",
+      "action": "rcon",
+      "command": "rbh tp Player 110 4 110",
+      "output": "teleport Player 110 4 110",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§aSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering Spawn (Non-Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cansee-admin-player-both-safe",
+      "action": "rcon",
+      "command": "rbh cansee Admin Player",
+      "output": "cansee viewer=Admin target=Player canSee=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "cansee-player-admin-both-safe",
+      "action": "rcon",
+      "command": "rbh cansee Player Admin",
+      "output": "cansee viewer=Player target=Admin canSee=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tp-admin-wilderness",
+      "action": "rcon",
+      "command": "rbh tp Admin 1100 4 1100",
+      "output": "teleport Admin 1100 4 1100",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eLeaving §r§aSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Leaving Spawn (Non-Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "cansee-admin-player-after-admin-out",
+      "action": "rcon",
+      "command": "rbh cansee Admin Player",
+      "output": "cansee viewer=Admin target=Player canSee=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "cansee-player-admin-after-admin-out",
+      "action": "rcon",
+      "command": "rbh cansee Player Admin",
+      "output": "cansee viewer=Player target=Admin canSee=true",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tp-player-wilderness",
+      "action": "rcon",
+      "command": "rbh tp Player 1100 4 1100",
+      "output": "teleport Player 1100 4 1100",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eLeaving §r§aSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Leaving Spawn (Non-Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cansee-admin-player-both-out",
+      "action": "rcon",
+      "command": "rbh cansee Admin Player",
+      "output": "cansee viewer=Admin target=Player canSee=true",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "cansee-player-admin-both-out",
+      "action": "rcon",
+      "command": "rbh cansee Player Admin",
+      "output": "cansee viewer=Player target=Admin canSee=true",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-hideplayers-disable",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sotw hideplayers",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§cdisabled §r§esotw §r§chide players §r§efeature.",
+            "plain": "You have disabled sotw hide players feature."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "cansee-admin-player-after-hideplayers-off",
+      "action": "rcon",
+      "command": "rbh cansee Admin Player",
+      "output": "cansee viewer=Admin target=Player canSee=true",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "cansee-player-admin-after-hideplayers-off",
+      "action": "rcon",
+      "command": "rbh cansee Player Admin",
+      "output": "cansee viewer=Player target=Admin canSee=true",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-hideplayers-enable",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sotw hideplayers",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§aenabled §r§esotw §r§chide players §r§efeature.",
+            "plain": "You have enabled sotw hide players feature."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "cansee-admin-player-after-hideplayers-on",
+      "action": "rcon",
+      "command": "rbh cansee Admin Player",
+      "output": "cansee viewer=Admin target=Player canSee=true",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "cansee-player-admin-after-hideplayers-on",
+      "action": "rcon",
+      "command": "rbh cansee Player Admin",
+      "output": "cansee viewer=Player target=Admin canSee=true",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tp-admin-safezone-again",
+      "action": "rcon",
+      "command": "rbh tp Admin 110 4 110",
+      "output": "teleport Admin 110 4 110",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eLeaving §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Wilderness (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§aSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering Spawn (Non-Deathban)"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "cansee-admin-player-hidden-again",
+      "action": "rcon",
+      "command": "rbh cansee Admin Player",
+      "output": "cansee viewer=Admin target=Player canSee=true",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "cansee-player-admin-hidden-again",
+      "action": "rcon",
+      "command": "rbh cansee Player Admin",
+      "output": "cansee viewer=Player target=Admin canSee=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tp-admin-wilderness-again",
+      "action": "rcon",
+      "command": "rbh tp Admin 1100 4 1100",
+      "output": "teleport Admin 1100 4 1100",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eLeaving §r§aSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Leaving Spawn (Non-Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "cansee-player-admin-shown-again",
+      "action": "rcon",
+      "command": "rbh cansee Player Admin",
+      "output": "cansee viewer=Player target=Admin canSee=true",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "health-player-before-protected-attack",
+      "action": "rcon",
+      "command": "rbh health Player",
+      "output": "health player=Player health=20.0 max=20.0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "attack-protected-pair",
+      "action": "rcon",
+      "command": "rbh attack Admin Player",
+      "output": "attack attacker=Admin target=Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "health-player-after-protected-attack",
+      "action": "rcon",
+      "command": "rbh health Player",
+      "output": "health player=Player health=20.0 max=20.0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-player-enable",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.sotw.enable",
+      "output": "grant lazarus.sotw.enable for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-disable-protection",
+      "action": "chat",
+      "player": "Player",
+      "command": "/sotw enable",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§cdisabled §r§eyour §r§csotw §r§edamage protection!",
+            "plain": "You have disabled your sotw damage protection!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "health-player-before-one-enabled-attack",
+      "action": "rcon",
+      "command": "rbh health Player",
+      "output": "health player=Player health=20.0 max=20.0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "attack-one-enabled",
+      "action": "rcon",
+      "command": "rbh attack Admin Player",
+      "output": "attack attacker=Admin target=Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "health-player-after-one-enabled-attack",
+      "action": "rcon",
+      "command": "rbh health Player",
+      "output": "health player=Player health=20.0 max=20.0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-disable-protection",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sotw enable",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§cdisabled §r§eyour §r§csotw §r§edamage protection!",
+            "plain": "You have disabled your sotw damage protection!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "damage-player-both-enabled",
+      "action": "rcon",
+      "command": "rbh damage Player 1",
+      "output": "damage player=Player amount=1.0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "health-player-after-both-enabled-damage",
+      "action": "rcon",
+      "command": "rbh health Player",
+      "output": "health player=Player health=19.0 max=20.0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "clear-player-inventory",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "give-player-pickaxe",
+      "action": "rcon",
+      "command": "rbh give Player DIAMOND_PICKAXE 1",
+      "output": "gave Player DIAMOND_PICKAXE amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-player-pickaxe",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=DIAMOND_PICKAXE name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "setblock-stone",
+      "action": "rcon",
+      "command": "rbh setblock 1102 4 1100 STONE",
+      "output": "setblock 1102 4 1100 type=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "break-stone-auto-inventory",
+      "action": "rcon",
+      "command": "rbh break Player 1102 4 1100",
+      "output": "break Player 1102 4 1100 block=STONE cancelled=true after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "query-stone-after-break",
+      "action": "rcon",
+      "command": "rbh block 1102 4 1100",
+      "output": "block 1102 4 1100 type=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "inventory-player-after-break",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=2\nslot=0;type=DIAMOND_PICKAXE;data=1;amount=1;name=-;enchants=-\nslot=1;type=COBBLESTONE;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-stop-sotw-final",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sotw stop",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c!§r§8] §r§aSOTW §r§ehas ended. Watch your back! §r§8[§r§c!§r§8]",
+            "plain": "[!] SOTW has ended. Watch your back! [!]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§c!§r§8] §r§aSOTW §r§ehas ended. Watch your back! §r§8[§r§c!§r§8]",
+            "plain": "[!] SOTW has ended. Watch your back! [!]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-final-stop",
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "id": "cansee-admin-player-after-stop",
+      "action": "rcon",
+      "command": "rbh cansee Admin Player",
+      "output": "cansee viewer=Admin target=Player canSee=true",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "cansee-player-admin-after-stop",
+      "action": "rcon",
+      "command": "rbh cansee Player Admin",
+      "output": "cansee viewer=Player target=Admin canSee=true",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "damage-player-after-stop",
+      "action": "rcon",
+      "command": "rbh damage Player 1",
+      "output": "damage player=Player amount=1.0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "health-player-after-stop-damage",
+      "action": "rcon",
+      "command": "rbh health Player",
+      "output": "health player=Player health=18.0 max=20.0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

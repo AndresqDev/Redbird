@@ -1,0 +1,572 @@
+{
+  "scenario": "sotw-commands-permissions-and-timer-lifecycle",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "SOTW_TIMER.DEFAULT_TIME": 2,
+    "SOTW_TIMER.HIDE_PLAYERS": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/sotw",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          },
+          {
+            "formatted": " §c/sotw enable §r§f- §r§7Disable SOTW protection",
+            "plain": " /sotw enable - Disable SOTW protection"
+          },
+          {
+            "formatted": " §c/sotw time §r§f- §r§7Check SOTW time left",
+            "plain": " /sotw time - Check SOTW time left"
+          },
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-start-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/sotw start",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-stop-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/sotw stop",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-hideplayers-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/sotw hideplayers",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-enable-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/sotw enable",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-time-not-running",
+      "action": "chat",
+      "player": "Player",
+      "command": "/sotw time",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cSotw timer §r§eis currently not running!",
+            "plain": "Sotw timer is currently not running!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sotw",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          },
+          {
+            "formatted": " §6§lSotw management",
+            "plain": " Sotw management"
+          },
+          {
+            "formatted": "  §e/sotw start [time]",
+            "plain": "  /sotw start [time]"
+          },
+          {
+            "formatted": "  §e/sotw stop",
+            "plain": "  /sotw stop"
+          },
+          {
+            "formatted": "  §e/sotw hideplayers",
+            "plain": "  /sotw hideplayers"
+          },
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-enable-players-only",
+      "action": "rcon",
+      "command": "rbh console sotw enable",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-start-default",
+      "action": "rcon",
+      "command": "rbh console sotw start",
+      "output": "",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§a!§r§8] §r§aSOTW §r§ehas been started at §r§b00:02:00§r§e. §r§e§lGood Luck! §r§8[§r§a!§r§8]",
+            "plain": "[!] SOTW has been started at 00:02:00. Good Luck! [!]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§a!§r§8] §r§aSOTW §r§ehas been started at §r§b00:02:00§r§e. §r§e§lGood Luck! §r§8[§r§a!§r§8]",
+            "plain": "[!] SOTW has been started at 00:02:00. Good Luck! [!]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-start-already-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sotw start",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eThere is §r§csotw timer §r§ealready running!",
+            "plain": "There is sotw timer already running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-time-active",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sotw time",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eRemaining §r§cSOTW §r§etimer time is: §r§c<time>",
+            "plain": "Remaining SOTW timer time is: <time>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-time-active",
+      "action": "chat",
+      "player": "Player",
+      "command": "/sotw time",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eRemaining §r§cSOTW §r§etimer time is: §r§c<time>",
+            "plain": "Remaining SOTW timer time is: <time>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-enable",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.sotw.enable",
+      "output": "grant lazarus.sotw.enable for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-enable-protection",
+      "action": "chat",
+      "player": "Player",
+      "command": "/sotw enable",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§cdisabled §r§eyour §r§csotw §r§edamage protection!",
+            "plain": "You have disabled your sotw damage protection!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-enable-protection-again",
+      "action": "chat",
+      "player": "Player",
+      "command": "/sotw enable",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have already §r§cdisabled §r§eyour §r§csotw §r§edamage protection!",
+            "plain": "You have already disabled your sotw damage protection!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-stop-active",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sotw stop",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c!§r§8] §r§aSOTW §r§ehas ended. Watch your back! §r§8[§r§c!§r§8]",
+            "plain": "[!] SOTW has ended. Watch your back! [!]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§c!§r§8] §r§aSOTW §r§ehas ended. Watch your back! §r§8[§r§c!§r§8]",
+            "plain": "[!] SOTW has ended. Watch your back! [!]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-enable-not-running",
+      "action": "chat",
+      "player": "Player",
+      "command": "/sotw enable",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cSotw timer §r§eis currently not running!",
+            "plain": "Sotw timer is currently not running!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-stop-not-running",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sotw stop",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cSotw timer §r§eis currently not running!",
+            "plain": "Sotw timer is currently not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-stop-not-running",
+      "action": "rcon",
+      "command": "rbh console sotw stop",
+      "output": "§cSotw timer §eis currently not running!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-start-invalid",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sotw start bad",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlease use a valid §r§ctime duration§r§e.",
+            "plain": "Please use a valid time duration."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-start-90",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sotw start 90",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§a!§r§8] §r§aSOTW §r§ehas been started at §r§b00:01:30§r§e. §r§e§lGood Luck! §r§8[§r§a!§r§8]",
+            "plain": "[!] SOTW has been started at 00:01:30. Good Luck! [!]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§a!§r§8] §r§aSOTW §r§ehas been started at §r§b00:01:30§r§e. §r§e§lGood Luck! §r§8[§r§a!§r§8]",
+            "plain": "[!] SOTW has been started at 00:01:30. Good Luck! [!]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-time-90",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sotw time",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eRemaining §r§cSOTW §r§etimer time is: §r§c<time>",
+            "plain": "Remaining SOTW timer time is: <time>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-stop-90",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sotw stop",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§c!§r§8] §r§aSOTW §r§ehas ended. Watch your back! §r§8[§r§c!§r§8]",
+            "plain": "[!] SOTW has ended. Watch your back! [!]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§c!§r§8] §r§aSOTW §r§ehas ended. Watch your back! §r§8[§r§c!§r§8]",
+            "plain": "[!] SOTW has ended. Watch your back! [!]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-start-zero",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sotw start 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§a!§r§8] §r§aSOTW §r§ehas been started at §r§b00:00:00§r§e. §r§e§lGood Luck! §r§8[§r§a!§r§8]",
+            "plain": "[!] SOTW has been started at 00:00:00. Good Luck! [!]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§a!§r§8] §r§aSOTW §r§ehas been started at §r§b00:00:00§r§e. §r§e§lGood Luck! §r§8[§r§a!§r§8]",
+            "plain": "[!] SOTW has been started at 00:00:00. Good Luck! [!]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-time-after-zero",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sotw time",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cSotw timer §r§eis currently not running!",
+            "plain": "Sotw timer is currently not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-stop-after-zero",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sotw stop",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cSotw timer §r§eis currently not running!",
+            "plain": "Sotw timer is currently not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-hideplayers-on",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sotw hideplayers",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§aenabled §r§esotw §r§chide players §r§efeature.",
+            "plain": "You have enabled sotw hide players feature."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-hideplayers-off",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sotw hideplayers",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§cdisabled §r§esotw §r§chide players §r§efeature.",
+            "plain": "You have disabled sotw hide players feature."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
