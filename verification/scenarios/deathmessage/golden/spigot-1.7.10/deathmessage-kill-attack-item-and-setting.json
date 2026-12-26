@@ -1,0 +1,308 @@
+{
+  "scenario": "deathmessage-kill-attack-item-and-setting",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-viewer",
+      "action": "connect",
+      "player": "Viewer",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Viewer": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Viewer to §r§6HCF §r§emap 1",
+            "plain": " Welcome Viewer to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "viewer-toggle-off",
+      "action": "chat",
+      "player": "Viewer",
+      "command": "/toggledeathmessages",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Viewer": [
+          {
+            "formatted": "§eYou have toggled §r§coff death messages§r§e.",
+            "plain": "You have toggled off death messages."
+          }
+        ]
+      }
+    },
+    {
+      "id": "give-admin-sword",
+      "action": "rcon",
+      "command": "rbh give Admin DIAMOND_SWORD 1",
+      "output": "gave Admin DIAMOND_SWORD amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "hold-admin-sword",
+      "action": "rcon",
+      "command": "rbh hold Admin 0",
+      "output": "hold player=Admin slot=0 type=DIAMOND_SWORD name=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "admin-kills-player-with-sword",
+      "action": "rcon",
+      "command": "rbh attack Admin Player",
+      "output": "attack attacker=Admin target=Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer§r§8[§r§40§r§8] §r§7was slain by §r§cAdmin§r§8[§r§41§r§8] §r§7using §r§bDiamond Sword§r§7.",
+            "plain": "Player[0] was slain by Admin[1] using Diamond Sword."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cPlayer§r§8[§r§40§r§8] §r§7was slain by §r§cAdmin§r§8[§r§41§r§8] §r§7using §r§bDiamond Sword§r§7.",
+            "plain": "Player[0] was slain by Admin[1] using Diamond Sword."
+          }
+        ],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "respawn-player",
+      "action": "rcon",
+      "command": "rbh respawn Player",
+      "output": "respawned Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "viewer-toggle-on",
+      "action": "chat",
+      "player": "Viewer",
+      "command": "/toggledeathmessages",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Viewer": [
+          {
+            "formatted": "§eYou have toggled §r§aon §r§cdeath messages§r§e.",
+            "plain": "You have toggled on death messages."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-kills-admin-empty-hand",
+      "action": "rcon",
+      "command": "rbh attack Player Admin",
+      "output": "attack attacker=Player target=Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cAdmin§r§8[§r§41§r§8] §r§7was slain by §r§cPlayer§r§8[§r§41§r§8]§r§7.",
+            "plain": "Admin[1] was slain by Player[1]."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cAdmin§r§8[§r§41§r§8] §r§7was slain by §r§cPlayer§r§8[§r§41§r§8]§r§7.",
+            "plain": "Admin[1] was slain by Player[1]."
+          }
+        ],
+        "Viewer": [
+          {
+            "formatted": "§cAdmin§r§8[§r§41§r§8] §r§7was slain by §r§cPlayer§r§8[§r§41§r§8]§r§7.",
+            "plain": "Admin[1] was slain by Player[1]."
+          }
+        ]
+      }
+    },
+    {
+      "id": "respawn-admin",
+      "action": "rcon",
+      "command": "rbh respawn Admin",
+      "output": "respawned Admin",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "viewer-kills-self",
+      "action": "rcon",
+      "command": "rbh kill Viewer",
+      "output": "killed Viewer",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cViewer§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Viewer[0] died."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cViewer§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Viewer[0] died."
+          }
+        ],
+        "Viewer": [
+          {
+            "formatted": "§cViewer§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Viewer[0] died."
+          }
+        ]
+      }
+    },
+    {
+      "id": "respawn-viewer",
+      "action": "rcon",
+      "command": "rbh respawn Viewer",
+      "output": "respawned Viewer",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player",
+        "Viewer"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

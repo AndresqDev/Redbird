@@ -1,0 +1,249 @@
+{
+  "scenario": "deathmessage-setting-suppresses-and-restores-custom-kills",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-viewer",
+      "action": "connect",
+      "player": "Viewer",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Viewer": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Viewer to §r§6HCF §r§emap 1",
+            "plain": " Welcome Viewer to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "viewer-toggle-off",
+      "action": "chat",
+      "player": "Viewer",
+      "command": "/toggledeathmessages",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Viewer": [
+          {
+            "formatted": "§eYou have toggled §r§coff death messages§r§e.",
+            "plain": "You have toggled off death messages."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kill-player-muted-viewer",
+      "action": "rcon",
+      "command": "rbh kill Player",
+      "output": "killed Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Player[0] died."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cPlayer§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Player[0] died."
+          }
+        ],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "respawn-player",
+      "action": "rcon",
+      "command": "rbh respawn Player",
+      "output": "respawned Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "viewer-toggle-on",
+      "action": "chat",
+      "player": "Viewer",
+      "command": "/toggledeathmessages",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Viewer": [
+          {
+            "formatted": "§eYou have toggled §r§aon §r§cdeath messages§r§e.",
+            "plain": "You have toggled on death messages."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kill-player-unmuted-viewer",
+      "action": "rcon",
+      "command": "rbh kill Player",
+      "output": "killed Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Player[0] died."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cPlayer§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Player[0] died."
+          }
+        ],
+        "Viewer": [
+          {
+            "formatted": "§cPlayer§r§8[§r§40§r§8] §r§7died.",
+            "plain": "Player[0] died."
+          }
+        ]
+      }
+    },
+    {
+      "id": "respawn-player-again",
+      "action": "rcon",
+      "command": "rbh respawn Player",
+      "output": "respawned Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player",
+        "Viewer"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
