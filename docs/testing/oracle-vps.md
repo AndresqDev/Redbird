@@ -807,6 +807,16 @@ node verification/scenarios/runner.js --suite timers \
 
 Sin cambios de arnés ni normalizador nuevo para el corte. Dorados del legado: 6/6 GOLDEN en 154,3 s. Control legado: 6/6 PASS en 178,6 s. Redbird con el JAR integrado (`sha256 d68836993f3177392fa90abacaf9f186f1c19fd8ba3557f936458e2879bb2810`): 6/6 PASS en 129,0 s (Paper 62,0 s, Spigot 67,0 s). `mvn test` en la VPS: 2644/2644 (123 nuevas de Timers).
 
+## Suite `display` (ADR 0085/0086)
+
+```bash
+node verification/scenarios/runner.js --suite display \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+Sin cambios de arnés ni normalizador nuevo. Dorados del legado: 6/6 GOLDEN en 141,0 s; control legado: 6/6 PASS en 141,4 s. Redbird con el JAR integrado (`sha256 906bcefbd2ab86cedacac047917f94f1db3fd9edc6e58803817735616682ff34`, commit `c3923c04`): 6/6 PASS en 107,9 s (Paper 53,6 s, Spigot 54,2 s). Regresiones con el mismo JAR: `staff` 10/10 PASS en 201,4 s y `factionscommands` 6/6 PASS en 167,7 s. `mvn test` en la VPS: 2959/2959 (73 nuevas de Display; `ArchitectureTest` 22/22).
+
 ## Suite `claims` (ADR 0081)
 
 ```bash
