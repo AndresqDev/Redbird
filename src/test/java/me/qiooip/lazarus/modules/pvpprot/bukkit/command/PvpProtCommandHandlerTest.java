@@ -110,7 +110,7 @@ class PvpProtCommandHandlerTest {
         assertTrue(this.handler.execute(player, "pvp", new String[] { "BOGUS", "extra" }));
 
         assertEquals(Arrays.asList("pvp1", "pvp2", "pvp1", "pvp2", "pvp1", "pvp2"), sent);
-        verify(player).hasPermission("lazarus.pvp");
+        verify(player, org.mockito.Mockito.times(3)).hasPermission("lazarus.pvp");
     }
 
     @Test
@@ -123,6 +123,7 @@ class PvpProtCommandHandlerTest {
         assertTrue(this.timers.cancellations.isEmpty());
 
         sent.clear();
+        this.timers.calls.clear();
         this.timers.active.add(player);
         assertTrue(this.handler.execute(player, "pvp", new String[] { "ENABLE", "extra" }));
 

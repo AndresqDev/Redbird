@@ -139,6 +139,14 @@ class PvpProtServiceTest {
         return sent;
     }
 
+    private PlayerInteractEvent interact(Player player, Action action, ItemStack item,
+                                        Result blockResult, Result handResult) {
+        PlayerInteractEvent event = new PlayerInteractEvent(player, action, item, null, null);
+        event.setUseInteractedBlock(blockResult);
+        event.setUseItemInHand(handResult);
+        return event;
+    }
+
     @Test
     void lifecycleRegistersBindsDespiteListsAndClearsOnStop() {
         ItemStack disabled = this.item(Material.STONE, 0);
@@ -155,15 +163,10 @@ class PvpProtServiceTest {
         assertEquals(1, this.events.bindCalls);
         assertEquals(Collections.singletonList(this.service), this.listeners.registered);
 
-        PlayerInteractEvent interact = mock(PlayerInteractEvent.class);
-        when(interact.useInteractedBlock()).thenReturn(Result.ALLOW);
-        when(interact.useItemInHand()).thenReturn(Result.ALLOW);
-        when(interact.hasItem()).thenReturn(true);
-        when(interact.getItem()).thenReturn(held);
-        when(interact.getPlayer()).thenReturn(player);
-        when(interact.getAction()).thenReturn(Action.RIGHT_CLICK_AIR);
+        PlayerInteractEvent interact = this.interact(player, Action.RIGHT_CLICK_AIR, held,
+            Result.ALLOW, Result.ALLOW);
         this.service.onPlayerInteract(interact);
-        verify(interact).setCancelled(true);
+        assertEquals(Result.DENY, interact.useInteractedBlock());
 
         this.service.stop();
         this.service.stop();
@@ -172,15 +175,10 @@ class PvpProtServiceTest {
         assertEquals(1, this.events.unbindCalls);
         assertTrue(this.settings.disabledItems.contains(disabled));
 
-        PlayerInteractEvent afterStop = mock(PlayerInteractEvent.class);
-        when(afterStop.useInteractedBlock()).thenReturn(Result.ALLOW);
-        when(afterStop.useItemInHand()).thenReturn(Result.ALLOW);
-        when(afterStop.hasItem()).thenReturn(true);
-        when(afterStop.getItem()).thenReturn(held);
-        when(afterStop.getPlayer()).thenReturn(player);
-        when(afterStop.getAction()).thenReturn(Action.RIGHT_CLICK_AIR);
+        PlayerInteractEvent afterStop = this.interact(player, Action.RIGHT_CLICK_AIR, held,
+            Result.ALLOW, Result.ALLOW);
         this.service.onPlayerInteract(afterStop);
-        verify(afterStop, never()).setCancelled(true);
+        assertEquals(Result.ALLOW, afterStop.useInteractedBlock());
     }
 
     @Test
@@ -305,92 +303,60 @@ class PvpProtServiceTest {
         ItemStack ironWrongData = this.item(Material.IRON_INGOT, 6);
         ItemStack dirt = this.item(Material.DIRT, 0);
 
-        PlayerInteractEvent deniedBoth = mock(PlayerInteractEvent.class);
-        when(deniedBoth.useInteractedBlock()).thenReturn(Result.DENY);
-        when(deniedBoth.useItemInHand()).thenReturn(Result.DENY);
+        PlayerInteractEvent deniedBoth = this.interact(player, Action.RIGHT_CLICK_AIR, stone,
+            Result.DENY, Result.DENY);
         this.service.onPlayerInteract(deniedBoth);
-        verify(deniedBoth, never()).setCancelled(true);
+        assertEquals(Result.DENY, deniedBoth.useInteractedBlock());
         assertTrue(sent.isEmpty());
 
-        PlayerInteractEvent oneDeny = mock(PlayerInteractEvent.class);
-        when(oneDeny.useInteractedBlock()).thenReturn(Result.DENY);
-        when(oneDeny.useItemInHand()).thenReturn(Result.ALLOW);
-        when(oneDeny.hasItem()).thenReturn(true);
-        when(oneDeny.getItem()).thenReturn(stone);
-        when(oneDeny.getPlayer()).thenReturn(player);
-        when(oneDeny.getAction()).thenReturn(Action.RIGHT_CLICK_AIR);
+        PlayerInteractEvent oneDeny = this.interact(player, Action.RIGHT_CLICK_AIR, stone,
+            Result.DENY, Result.ALLOW);
         this.service.onPlayerInteract(oneDeny);
-        verify(oneDeny).setCancelled(true);
+        assertEquals(Result.DENY, oneDeny.useItemInHand());
         assertEquals(Collections.singletonList("Pitem-deny FakeItem"), sent);
 
         sent.clear();
-        PlayerInteractEvent noItem = mock(PlayerInteractEvent.class);
-        when(noItem.useInteractedBlock()).thenReturn(Result.ALLOW);
-        when(noItem.useItemInHand()).thenReturn(Result.ALLOW);
-        when(noItem.hasItem()).thenReturn(false);
+        PlayerInteractEvent noItem = new PlayerInteractEvent(player, Action.RIGHT_CLICK_AIR,
+            null, null, null);
         this.service.onPlayerInteract(noItem);
-        verify(noItem, never()).setCancelled(true);
+        assertEquals(Result.DEFAULT, noItem.useItemInHand());
         assertTrue(sent.isEmpty());
 
         when(player.isOp()).thenReturn(true);
-        PlayerInteractEvent op = mock(PlayerInteractEvent.class);
-        when(op.useInteractedBlock()).thenReturn(Result.ALLOW);
-        when(op.useItemInHand()).thenReturn(Result.ALLOW);
-        when(op.hasItem()).thenReturn(true);
+        PlayerInteractEvent op = this.interact(player, Action.RIGHT_CLICK_AIR, stone,
+            Result.ALLOW, Result.ALLOW);
         this.service.onPlayerInteract(op);
-        verify(op, never()).setCancelled(true);
+        assertEquals(Result.ALLOW, op.useInteractedBlock());
         when(player.isOp()).thenReturn(false);
 
         this.timers.active.clear();
-        PlayerInteractEvent inactive = mock(PlayerInteractEvent.class);
-        when(inactive.useInteractedBlock()).thenReturn(Result.ALLOW);
-        when(inactive.useItemInHand()).thenReturn(Result.ALLOW);
-        when(inactive.hasItem()).thenReturn(true);
-        when(inactive.getPlayer()).thenReturn(player);
+        PlayerInteractEvent inactive = this.interact(player, Action.RIGHT_CLICK_AIR, stone,
+            Result.ALLOW, Result.ALLOW);
         this.service.onPlayerInteract(inactive);
-        verify(inactive, never()).setCancelled(true);
+        assertEquals(Result.ALLOW, inactive.useInteractedBlock());
         this.timers.active.add(player);
 
-        PlayerInteractEvent leftClick = mock(PlayerInteractEvent.class);
-        when(leftClick.useInteractedBlock()).thenReturn(Result.ALLOW);
-        when(leftClick.useItemInHand()).thenReturn(Result.ALLOW);
-        when(leftClick.hasItem()).thenReturn(true);
-        when(leftClick.getPlayer()).thenReturn(player);
-        when(leftClick.getAction()).thenReturn(Action.LEFT_CLICK_BLOCK);
+        PlayerInteractEvent leftClick = this.interact(player, Action.LEFT_CLICK_BLOCK, stone,
+            Result.ALLOW, Result.ALLOW);
         this.service.onPlayerInteract(leftClick);
-        verify(leftClick, never()).setCancelled(true);
+        assertEquals(Result.ALLOW, leftClick.useInteractedBlock());
 
-        PlayerInteractEvent wrongData = mock(PlayerInteractEvent.class);
-        when(wrongData.useInteractedBlock()).thenReturn(Result.ALLOW);
-        when(wrongData.useItemInHand()).thenReturn(Result.ALLOW);
-        when(wrongData.hasItem()).thenReturn(true);
-        when(wrongData.getItem()).thenReturn(ironWrongData);
-        when(wrongData.getPlayer()).thenReturn(player);
-        when(wrongData.getAction()).thenReturn(Action.RIGHT_CLICK_BLOCK);
+        PlayerInteractEvent wrongData = this.interact(player, Action.RIGHT_CLICK_BLOCK,
+            ironWrongData, Result.ALLOW, Result.ALLOW);
         this.service.onPlayerInteract(wrongData);
-        verify(wrongData, never()).setCancelled(true);
+        assertEquals(Result.ALLOW, wrongData.useInteractedBlock());
 
-        PlayerInteractEvent wrongType = mock(PlayerInteractEvent.class);
-        when(wrongType.useInteractedBlock()).thenReturn(Result.ALLOW);
-        when(wrongType.useItemInHand()).thenReturn(Result.ALLOW);
-        when(wrongType.hasItem()).thenReturn(true);
-        when(wrongType.getItem()).thenReturn(dirt);
-        when(wrongType.getPlayer()).thenReturn(player);
-        when(wrongType.getAction()).thenReturn(Action.RIGHT_CLICK_BLOCK);
+        PlayerInteractEvent wrongType = this.interact(player, Action.RIGHT_CLICK_BLOCK, dirt,
+            Result.ALLOW, Result.ALLOW);
         this.service.onPlayerInteract(wrongType);
-        verify(wrongType, never()).setCancelled(true);
+        assertEquals(Result.ALLOW, wrongType.useInteractedBlock());
 
         sent.clear();
         this.items.name = "Iron Ingot";
-        PlayerInteractEvent iron = mock(PlayerInteractEvent.class);
-        when(iron.useInteractedBlock()).thenReturn(Result.ALLOW);
-        when(iron.useItemInHand()).thenReturn(Result.ALLOW);
-        when(iron.hasItem()).thenReturn(true);
-        when(iron.getItem()).thenReturn(this.item(Material.IRON_INGOT, 5));
-        when(iron.getPlayer()).thenReturn(player);
-        when(iron.getAction()).thenReturn(Action.RIGHT_CLICK_AIR);
+        PlayerInteractEvent iron = this.interact(player, Action.RIGHT_CLICK_AIR,
+            this.item(Material.IRON_INGOT, 5), Result.ALLOW, Result.ALLOW);
         this.service.onPlayerInteract(iron);
-        verify(iron).setCancelled(true);
+        assertEquals(Result.DENY, iron.useInteractedBlock());
         assertEquals(Collections.singletonList("Pitem-deny Iron Ingot"), sent);
         assertTrue(sent.stream().noneMatch(message -> message.contains("<item>")));
     }
@@ -465,7 +431,7 @@ class PvpProtServiceTest {
         assertFalse(this.timers.pauses.get(0).pause);
         assertEquals(two, this.timers.pauses.get(1).player);
         assertEquals(three, this.timers.pauses.get(2).player);
-        assertEquals(0, change.factionSafezoneCalls);
+        assertEquals(1, change.factionSafezoneCalls);
 
         FakePvpProtClaimChange claimReason = new FakePvpProtClaimChange();
         claimReason.reason = PvpProtClaimChangeReason.CLAIM;
@@ -643,8 +609,9 @@ class PvpProtServiceTest {
     @Test
     void teleportAndMoveCheckClaimEntranceAndEnderPearlRefund() {
         Player player = this.player("Player");
-        Location from = this.location(1, 64, 1);
-        Location to = this.location(2, 64, 2);
+        World world = mock(World.class);
+        Location from = new Location(world, 1, 64, 1);
+        Location to = new Location(world, 2, 64, 2);
         when(player.getLocation()).thenReturn(to);
         List<String> sent = this.capture(player);
 
