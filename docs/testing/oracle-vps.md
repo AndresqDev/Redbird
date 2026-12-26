@@ -757,6 +757,16 @@ node verification/scenarios/runner.js --suite chat \
 
 No requiere cambios de arnés ni normalizador nuevo. Dorados del legado: 4/4 GOLDEN en 55,5 s (Paper 24,6 s, Spigot 30,9 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 56,6 s (Paper 31,1 s, Spigot 25,4 s). Redbird con el JAR integrado (`sha256 8e43aba9f6a36e9dd430dcd0049602e7b046f89f73918d4474fa08791f829f6a`): 4/4 PASS en 78,1 s (Paper 32,3 s, Spigot 45,8 s). `mvn test` en la VPS: 2151/2151 (51 nuevas de Chat).
 
+## Suite `staffcommands`
+
+```bash
+node verification/scenarios/runner.js --suite staffcommands \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+No requiere cambios de arnés ni normalizador nuevo. Dorados del legado: 6/6 GOLDEN (3 escenarios × 2 servidores). Control legado: 6/6 PASS en 181,4 s (Paper 96,6 s, Spigot 84,8 s). Redbird con el JAR integrado (`sha256 0a86aea7bab5af189f6860a31cfca3c3783c34ba462aa5ce2bb40f8beae00bed`): 6/6 PASS en 164,3 s (Paper 81,5 s, Spigot 82,9 s). `mvn test` en la VPS: 2298/2298 (147 nuevas de StaffCommands).
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).

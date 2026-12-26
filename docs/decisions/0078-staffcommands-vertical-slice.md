@@ -1,6 +1,6 @@
 # ADR 0078: corte de comandos de staff
 
-- Estado: aceptada, integración pendiente en archivos compartidos
+- Estado: aceptada, verificada en servidor real
 - Fecha: 2026-12-26
 
 ## Contexto
@@ -52,6 +52,8 @@ Los comandos también dependían del `setPermission` del `Command` de Bukkit par
 - **ViewDistance**: el estado `running` es por handler; el constructor de la tarea fija la distancia del servidor antes de hacer la instantánea de UUID, marca `running = true` y programa cada tick; el mensaje de inicio consulta el número de jugadores en línea por cada línea de `VIEW_DISTANCE_STARTED` (división entera `/20`); cada tick elimina el primer UUID aunque el jugador ya no esté conectado; la tarea se cancela y envía `VIEW_DISTANCE_FINISHED` en el tick siguiente a quedar vacía, y solo después pone `running = false` (si el envío lanza, sigue marcada como en ejecución). No se cancela al parar el módulo.
 
 ## Integración requerida
+
+La integración se aplicó en `67b4cdc` y se conserva aquí como referencia exacta.
 
 1. En `Lazarus.java` añadir imports:
 ```java
@@ -125,6 +127,10 @@ private void startStaffCommandsModule() {
 - Suite `staffcommands` (3 escenarios × 2 servidores): dorados del legado 6/6 `GOLDEN` con `Lazarus-1.4.6-baseline.jar`. La plantilla de mundo inicial necesitó más de 20 s en un `verification/out` vacío; con la plantilla ya creada, la generación definitiva con `--startup-timeout-ms 20000` fue 6/6. Las trazas de Paper 1.8.8 y Spigot 1.7.10 son idénticas salvo el campo `server` (`cross-server-diffs: 0`).
 - Control legado sin `--write-golden` en la VPS: **6/6 PASS** (Paper 3/3, 96,6 s; Spigot 3/3, 84,8 s; total 181,4 s).
 - Control con el JAR de la rama (`/tmp/rb-staffcommands/target/Lazarus.jar`): **6/6 PASS** (Paper 3/3, 81,0 s; Spigot 3/3, 84,3 s; total 165,3 s). En la rama los comandos legados siguen activos porque `Lazarus`/`CommandManager` están reservados al lead; estos controles validan los dorados, no la activación del módulo nuevo. La activación del módulo queda cubierta por las 147 pruebas unitarias/de adaptadores y debe revalidarse con la suite completa tras aplicar el parche de integración.
+- Integración aplicada en `67b4cdc`: `StaffCommandsModule` arranca tras `MountainModule` y antes de `CommandManager`, se detiene con `core.stop("staffcommands")`, se retiran las 16 altas de `CommandManager` y se borran los 16 comandos legados.
+- `mvn -B package` en la VPS con el cableado final: **2298/2298** pruebas verdes (2151 previas + 147 nuevas).
+- JAR integrado: `sha256 0a86aea7bab5af189f6860a31cfca3c3783c34ba462aa5ce2bb40f8beae00bed`.
+- Suite `staffcommands` contra el JAR integrado: **6/6 PASS** en 164,3 s (Paper 3/3 en 81,5 s; Spigot 3/3 en 82,9 s), sin diferencias frente a los dorados.
 - Escenarios:
   - `staffcommands-usage-permissions-history-and-tab`: permisos denegados de los 16 comandos, guardas de consola, usos y errores, `customtimer` (inicio/listado/parada/cancelación), historiales `lastdeaths`/`lastkills` con fixture de perfil, `setreclaim` con estado persistido tras parada, `sale` (formas silenciosas, tipos inválidos, duración inválida y `start ... 0` con `00:00`), `exit`/`setexit`/`setspawn` (usos y guardas de mundo), `timer` (set/clear), `viewdistance` (uso, inválido y tarea completa), `staffscoreboard` (alias `staffsb`) y tabulación (permisos, fallback de jugadores, nombres de timer, HardReset en consola no disponible desde bot).
   - `staffcommands-inventory-teleports-and-sale-lifecycle`: `copyinv`/`cpi` con contenido y armadura, `setexit nether`/`end`, `exit nether` y `exit` por defecto a End, `setspawn world` y mensajes de mundo incorrecto, `timers.yml` con `SaleTimer`/`KeySaleTimer` activos (ya en ejecución, parada y difusión), `start ... 0` con `00:00`, y persistencia tras `restart` de `WORLD_SPAWN`, `NETHER_EXIT` y `END_EXIT` verificada con `/spawn`, `/exit` y `rbh where`.
@@ -132,7 +138,7 @@ private void startStaffCommandsModule() {
 
 ## Límites conocidos
 
-- La integración en `Lazarus.java` y `CommandManager.java` no se aplicó en esta rama por ser archivos compartidos del lead; el JAR de rama mantiene los comandos legados activos. Hay que aplicar el parche anterior y volver a ejecutar `mvn test`, los escenarios contra los dorados y comprobar el arranque real del módulo.
+- La integración quedó aplicada y verificada en servidor real; los comandos legados de `commands/staff` fueron eliminados y el módulo nuevo registra los 16 comandos con sus alias originales.
 - No se ejercitan en escenarios reales los comandos con salida dinámica: `/lag` con éxito (TPS, uptime, memoria, chunks y entidades), `/playtime` con éxito (ticks), `/sale start` con duración positiva (tiempo restante dinámico) y `/timer` con `PVPPROT` sobre localizaciones cambiantes. Se cubren con pruebas unitarias y de adaptadores.
 - `/setslots` con éxito no se incluye en los escenarios porque en Spigot 1.7.10 el `NmsUtils_1_7.changeServerSlots` legado lanza `NoSuchMethodError` (`CraftServer.getHandle`); el corte conserva esa llamada y la rareza mediante `LegacyStaffCommandsServer`. Los escenarios cubren uso y número inválido; la delegación de éxito está en las pruebas.
 - Las ramas `hardreset factionpoints` y `hardreset all` se prueban en unitarias (orden exacto de llamadas), no en escenarios; `playerfactions`, `timers`, `userdata`, `deathbans` y `leaderboards` sí están en escenario. La eliminación de claims de `playerfactions` se verifica en la unitaria/adaptador, no por estado de archivo en escenario.
