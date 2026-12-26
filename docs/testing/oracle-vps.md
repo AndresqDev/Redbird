@@ -707,6 +707,16 @@ node verification/scenarios/runner.js --suite deathmessage \\
 
 No requiere cambios de arnés adicionales. Dorados del legado: 4/4 GOLDEN (Paper 18,4 s, Spigot 19,9 s, total 38,3 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 63,6 s (Paper 18,8 s, Spigot 44,8 s por arranque lento). Redbird con el JAR del corte (`sha256 fe09821aba252cc365841a7c6b2e58632266e15300cbd2c9e3851e6dac8d4320`): 4/4 PASS en 38,8 s (Paper 19,2 s, Spigot 19,6 s). `mvn test` en la VPS: 1979/1979 (17 nuevas de DeathMessage).
 
+## Suite `subclaim`
+
+```bash
+node verification/scenarios/runner.js --suite subclaim \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+No requiere cambios de arnés adicionales. Dorados del legado: 4/4 GOLDEN (Paper 25,5 s, Spigot 25,7 s, total 51,2 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 51,3 s (Paper 25,5 s, Spigot 25,8 s). Redbird con el JAR del corte (`sha256 f2b20f3863dfd62fc32be147a48af39a9fb8178983dca8078507c396a97a2aa8`): 4/4 PASS en 51,9 s (Paper 25,7 s, Spigot 26,2 s). `mvn test` en la VPS: 1997/1997 (18 nuevas de Subclaim).
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).
