@@ -68,6 +68,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
@@ -658,7 +659,7 @@ class DynamicServiceTest {
         assertSame(worldSpawn, fallback.getRespawnLocation());
 
         this.settings.commandsCooldown = 0;
-        PlayerCommandPreprocessEvent zero = new PlayerCommandPreprocessEvent(player, "/x");
+        PlayerCommandPreprocessEvent zero = new PlayerCommandPreprocessEvent(player, "/x", new HashSet<>());
         this.service.onPlayerCommandPreprocess(zero);
         assertFalse(zero.isCancelled());
         verify(player, never()).hasPermission("lazarus.command.cooldown.bypass");
@@ -667,21 +668,21 @@ class DynamicServiceTest {
 
         this.settings.commandsCooldown = 2;
         when(player.hasPermission("lazarus.command.cooldown.bypass")).thenReturn(true);
-        PlayerCommandPreprocessEvent bypass = new PlayerCommandPreprocessEvent(player, "/x");
+        PlayerCommandPreprocessEvent bypass = new PlayerCommandPreprocessEvent(player, "/x", new HashSet<>());
         this.service.onPlayerCommandPreprocess(bypass);
         assertFalse(bypass.isCancelled());
         assertTrue(this.timers.calls.isEmpty());
         when(player.hasPermission("lazarus.command.cooldown.bypass")).thenReturn(false);
 
         this.timers.active = true;
-        PlayerCommandPreprocessEvent denied = new PlayerCommandPreprocessEvent(player, "/x");
+        PlayerCommandPreprocessEvent denied = new PlayerCommandPreprocessEvent(player, "/x", new HashSet<>());
         this.service.onPlayerCommandPreprocess(denied);
         assertTrue(denied.isCancelled());
         verify(player).sendMessage("Pcooldown");
         assertNull(this.timers.activatedSeconds);
 
         this.timers.active = false;
-        PlayerCommandPreprocessEvent allowed = new PlayerCommandPreprocessEvent(player, "/x");
+        PlayerCommandPreprocessEvent allowed = new PlayerCommandPreprocessEvent(player, "/x", new HashSet<>());
         this.service.onPlayerCommandPreprocess(allowed);
         assertFalse(allowed.isCancelled());
         assertEquals(2, this.timers.activatedSeconds.intValue());
