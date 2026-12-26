@@ -140,12 +140,12 @@ class KillCommandsTest extends BaseCommandsTestSupport {
     void killallTabCompletionMatchesLegacyFilterAndSorting() {
         KillallCommandHandler handler = new KillallCommandHandler(this.context());
         FakeBaseCommandsPlayer denied = this.join("Denied");
-        assertNull(handler.tabComplete(denied.asPlayer(), "killall", new String[]{"a"}));
+        assertTrue(handler.tabComplete(denied.asPlayer(), "killall", new String[]{"a"}).isEmpty());
 
         FakeBaseCommandsPlayer sender = this.join("Sender").permission("lazarus.killall");
-        assertNull(handler.tabComplete(sender.asPlayer(), "killall", new String[0]));
-        assertNull(handler.tabComplete(sender.asPlayer(), "killall",
-            new String[]{"a", "extra"}));
+        assertTrue(handler.tabComplete(sender.asPlayer(), "killall", new String[0]).isEmpty());
+        assertTrue(handler.tabComplete(sender.asPlayer(), "killall",
+            new String[]{"a", "extra"}).isEmpty());
 
         List<String> expected = new ArrayList<>();
         for(String killType : Arrays.asList("ALL", "MOBS", "ANIMALS", "ITEMS")) {

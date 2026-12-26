@@ -123,10 +123,10 @@ class InteractionCommandsTest extends BaseCommandsTestSupport {
         assertEquals(Collections.singletonList(message("SPAWNER_UPDATED ZOMBIE")),
             player.messages());
 
-        assertNull(handler.tabComplete(denied.asPlayer(), "spawner", new String[]{"z"}));
-        assertNull(handler.tabComplete(player.asPlayer(), "spawner", new String[0]));
-        assertNull(handler.tabComplete(player.asPlayer(), "spawner",
-            new String[]{"z", "extra"}));
+        assertTrue(handler.tabComplete(denied.asPlayer(), "spawner", new String[]{"z"}).isEmpty());
+        assertTrue(handler.tabComplete(player.asPlayer(), "spawner", new String[0]).isEmpty());
+        assertTrue(handler.tabComplete(player.asPlayer(), "spawner",
+            new String[]{"z", "extra"}).isEmpty());
         List<String> expected = new ArrayList<>();
         for(EntityType type : EntityType.values()) {
             if(type.isAlive() && type.name().startsWith("Z")) {

@@ -9,6 +9,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public final class EnchantCommandHandler extends BaseCommandHandler {
@@ -64,8 +65,8 @@ public final class EnchantCommandHandler extends BaseCommandHandler {
     }
 
     @Override
-    public List<String> tabComplete(CommandSender sender, String label, String[] args) {
-        if(args.length != 1 || !sender.hasPermission("lazarus.enchant")) return null;
+    protected List<String> tabCompleteCommand(CommandSender sender, String label, String[] args) {
+        if(args.length != 1) return Collections.emptyList();
 
         List<String> completions = new ArrayList<>();
 

@@ -8,6 +8,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.ConsoleCommandSender;
 import org.bukkit.entity.Player;
 
+import java.util.Collections;
 import java.util.List;
 
 abstract class BaseCommandHandler implements CommandHandler {
@@ -57,7 +58,14 @@ abstract class BaseCommandHandler implements CommandHandler {
     protected abstract void handle(CommandSender sender, String[] args);
 
     @Override
-    public List<String> tabComplete(CommandSender sender, String alias, String[] args) {
+    public final List<String> tabComplete(CommandSender sender, String alias, String[] args) {
+        if(this.permission != null && !sender.hasPermission(this.permission)) {
+            return Collections.emptyList();
+        }
+        return this.tabCompleteCommand(sender, alias, args);
+    }
+
+    protected List<String> tabCompleteCommand(CommandSender sender, String alias, String[] args) {
         return null;
     }
 

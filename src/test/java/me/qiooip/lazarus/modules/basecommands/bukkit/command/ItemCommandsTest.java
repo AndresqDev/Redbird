@@ -87,10 +87,10 @@ class ItemCommandsTest extends BaseCommandsTestSupport {
         assertEquals(Collections.singletonList(message("REMOVED Sword ESharp")),
             player.messages());
 
-        assertNull(handler.tabComplete(denied.asPlayer(), "enchant", new String[]{"s"}));
-        assertNull(handler.tabComplete(player.asPlayer(), "enchant", new String[0]));
-        assertNull(handler.tabComplete(player.asPlayer(), "enchant",
-            new String[]{"sharpness", "1"}));
+        assertTrue(handler.tabComplete(denied.asPlayer(), "enchant", new String[]{"s"}).isEmpty());
+        assertTrue(handler.tabComplete(player.asPlayer(), "enchant", new String[0]).isEmpty());
+        assertTrue(handler.tabComplete(player.asPlayer(), "enchant",
+            new String[]{"sharpness", "1"}).isEmpty());
         assertEquals(Collections.singletonList("SHARPNESS"),
             handler.tabComplete(player.asPlayer(), "enchant", new String[]{"s"}));
         assertEquals(Collections.singletonList("AQUA_AFFINITY"),
