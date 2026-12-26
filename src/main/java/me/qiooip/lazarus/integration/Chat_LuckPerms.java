@@ -1,6 +1,6 @@
 package me.qiooip.lazarus.integration;
 
-import me.qiooip.lazarus.handlers.chat.ChatHandler;
+import me.qiooip.lazarus.modules.chat.api.ChatRanks;
 import net.luckperms.api.LuckPerms;
 import net.luckperms.api.cacheddata.CachedMetaData;
 import net.luckperms.api.model.user.User;
@@ -10,7 +10,7 @@ import org.bukkit.entity.Player;
 
 import java.util.Optional;
 
-public class Chat_LuckPerms extends ChatHandler {
+public class Chat_LuckPerms implements ChatRanks {
 
     private final LuckPerms luckPerms;
 
@@ -35,7 +35,7 @@ public class Chat_LuckPerms extends ChatHandler {
     }
 
     @Override
-    public String getRankName(Player player) {
+    public String rankName(Player player) {
         User user = this.luckPerms.getUserManager().getUser(player.getUniqueId());
 
         if(user == null) {
@@ -46,14 +46,29 @@ public class Chat_LuckPerms extends ChatHandler {
     }
 
     @Override
-    public String getPrefix(Player player) {
+    public String tag(Player player) {
+        return "";
+    }
+
+    @Override
+    public String prefix(Player player) {
         String prefix = this.getMetaData(player).getPrefix();
         return prefix == null ? "" : prefix;
     }
 
     @Override
-    protected String getSuffix(Player player) {
+    public String nameColor(Player player) {
+        return "";
+    }
+
+    @Override
+    public String suffix(Player player) {
         String prefix = this.getMetaData(player).getSuffix();
         return prefix == null ? "" : prefix;
+    }
+
+    @Override
+    public String chatColor(Player player) {
+        return "";
     }
 }

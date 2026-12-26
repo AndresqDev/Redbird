@@ -1,11 +1,11 @@
 package me.qiooip.lazarus.integration;
 
 import com.github.gustav9797.PowerfulPerms.PowerfulPerms;
-import me.qiooip.lazarus.handlers.chat.ChatHandler;
+import me.qiooip.lazarus.modules.chat.api.ChatRanks;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
-public class Chat_PowerfulPerms extends ChatHandler {
+public class Chat_PowerfulPerms implements ChatRanks {
 
     private final PowerfulPerms powerfulPerms;
 
@@ -14,17 +14,32 @@ public class Chat_PowerfulPerms extends ChatHandler {
     }
 
     @Override
-    public String getRankName(Player player) {
+    public String rankName(Player player) {
         return this.powerfulPerms.getPermissionManager().getPermissionPlayer(player.getUniqueId()).getPrimaryGroup().getName();
     }
 
     @Override
-    public String getPrefix(Player player) {
+    public String tag(Player player) {
+        return "";
+    }
+
+    @Override
+    public String prefix(Player player) {
         return this.powerfulPerms.getPermissionManager().getPermissionPlayer(player.getUniqueId()).getPrefix();
     }
 
     @Override
-    protected String getSuffix(Player player) {
+    public String nameColor(Player player) {
+        return "";
+    }
+
+    @Override
+    public String suffix(Player player) {
         return this.powerfulPerms.getPermissionManager().getPermissionPlayer(player.getUniqueId()).getSuffix();
+    }
+
+    @Override
+    public String chatColor(Player player) {
+        return "";
     }
 }

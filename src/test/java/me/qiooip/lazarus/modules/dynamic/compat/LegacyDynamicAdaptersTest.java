@@ -24,9 +24,9 @@ import me.qiooip.lazarus.factions.Faction;
 import me.qiooip.lazarus.factions.claim.ClaimManager;
 import me.qiooip.lazarus.factions.type.ConquestFaction;
 import me.qiooip.lazarus.factions.type.KothFaction;
-import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.handlers.event.LazarusKickEvent;
 import me.qiooip.lazarus.handlers.event.LazarusKickEvent.KickType;
+import me.qiooip.lazarus.modules.chat.api.ChatApi;
 import me.qiooip.lazarus.modules.dynamic.api.DynamicKick;
 import me.qiooip.lazarus.modules.dynamic.support.FakeDynamicListenerRegistrar;
 import me.qiooip.lazarus.modules.pvpprot.support.TestPvpProtBukkitServer;
@@ -445,18 +445,10 @@ class LegacyDynamicAdaptersTest {
         LegacyDynamicColors colors = new LegacyDynamicColors();
         assertEquals("§aHi §lThere", colors.translate("&aHi &lThere"));
 
-        Field chatField = ChatHandler.class.getDeclaredField("instance");
-        chatField.setAccessible(true);
-        Object oldChat = chatField.get(null);
-        try {
-            ChatHandler handler = mock(ChatHandler.class);
-            Player player = mock(Player.class);
-            when(handler.getPrefix(player)).thenReturn("&c[Rank]");
-            chatField.set(null, handler);
-            assertEquals("§c[Rank]", new LegacyDynamicChat().rankPrefix(player));
-        } finally {
-            chatField.set(null, oldChat);
-        }
+        ChatApi chat = mock(ChatApi.class);
+        Player player = mock(Player.class);
+        when(chat.prefix(player)).thenReturn("&c[Rank]");
+        assertEquals("§c[Rank]", new LegacyDynamicChat(chat).rankPrefix(player));
     }
 
     @Test

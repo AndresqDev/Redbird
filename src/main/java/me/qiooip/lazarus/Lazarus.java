@@ -276,6 +276,15 @@ import me.qiooip.lazarus.compat.lazarus.LegacyChatControlFormatter;
 import me.qiooip.lazarus.compat.lazarus.LegacyChatControlMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyChatControlServer;
 import me.qiooip.lazarus.compat.lazarus.LegacyChatControlSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyChatBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyChatColors;
+import me.qiooip.lazarus.compat.lazarus.LegacyChatFactions;
+import me.qiooip.lazarus.compat.lazarus.LegacyChatMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyChatProfiles;
+import me.qiooip.lazarus.compat.lazarus.LegacyChatRanks;
+import me.qiooip.lazarus.compat.lazarus.LegacyChatServer;
+import me.qiooip.lazarus.compat.lazarus.LegacyChatSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyChatTimers;
 import me.qiooip.lazarus.compat.lazarus.LegacySpawnTeleportMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacySpawnTeleportProfiles;
 import me.qiooip.lazarus.compat.lazarus.LegacySpawnTeleportSettings;
@@ -441,6 +450,8 @@ import me.qiooip.lazarus.modules.filter.api.FilterApi;
 import me.qiooip.lazarus.modules.blockedcommands.BlockedCommandsModule;
 import me.qiooip.lazarus.modules.chatcontrol.ChatControlModule;
 import me.qiooip.lazarus.modules.chatcontrol.api.ChatControlApi;
+import me.qiooip.lazarus.modules.chat.ChatModule;
+import me.qiooip.lazarus.modules.chat.api.ChatApi;
 import me.qiooip.lazarus.modules.spawnteleport.SpawnTeleportModule;
 import me.qiooip.lazarus.modules.staffchat.StaffChatModule;
 import me.qiooip.lazarus.modules.staffchat.api.StaffChatApi;
@@ -476,7 +487,6 @@ import me.qiooip.lazarus.modules.mountain.MountainModule;
 import me.qiooip.lazarus.modules.mountain.api.MountainApi;
 import me.qiooip.lazarus.modules.mountain.storage.JsonMountainRepository;
 import me.qiooip.lazarus.glass.GlassManager;
-import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.handlers.manager.Handler;
 import me.qiooip.lazarus.handlers.manager.HandlerManager;
 import me.qiooip.lazarus.integration.vault.Economy_Lazarus;
@@ -592,6 +602,8 @@ public class Lazarus extends JavaPlugin {
     @Setter private TabManager tabManager;
     private ChatControlApi chatControlHandler;
     private ChatControlModule chatControlModule;
+    private ChatApi chatHandler;
+    private ChatModule chatModule;
     private BlockedCommandsModule blockedCommandsModule;
     private BorderModule borderModule;
     private LogoutModule logoutModule;
@@ -802,6 +814,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("freeze");
         this.core.stop("staffchat");
         this.core.stop("chatcontrol");
+        this.core.stop("chat");
         this.core.stop("blockedcommands");
         this.core.stop("border");
         this.core.stop("logout");
@@ -874,7 +887,6 @@ public class Lazarus extends JavaPlugin {
     }
 
     private void beforeInit() {
-        ChatHandler.setup();
         ItemUtils.setupItemStackMaps();
         PlayerUtils.setupMetadataValue();
 
@@ -943,6 +955,10 @@ public class Lazarus extends JavaPlugin {
         for(Field field : this.getClass().getDeclaredFields()) {
             if(field.getType() == ChatControlModule.class) {
                 this.startChatControlModule();
+                continue;
+            }
+            if(field.getType() == ChatModule.class) {
+                this.startChatModule();
                 continue;
             }
             if(field.getType() == BlockedCommandsModule.class) {
@@ -1380,7 +1396,7 @@ public class Lazarus extends JavaPlugin {
         MessagingModule module = new MessagingModule(
             this.userdataManager,
             new LegacyMessagingMessages(),
-            new LegacyMessagingPrefix(),
+            new LegacyMessagingPrefix(this.chatHandler),
             new LegacyMessagingFormatter(),
             new LegacyMessagingServer(),
             new LegacyMessagingVanish(),
@@ -1574,7 +1590,7 @@ public class Lazarus extends JavaPlugin {
             new LegacyDynamicServer(),
             new LegacyDynamicBroadcasts(),
             new LegacyDynamicColors(),
-            new LegacyDynamicChat(),
+            new LegacyDynamicChat(this.chatHandler),
             new LegacyDynamicEvents(listenerRegistrar),
             listenerRegistrar);
 
@@ -1916,7 +1932,7 @@ public class Lazarus extends JavaPlugin {
             new LegacyReclaimRanks(),
             new LegacyReclaimMessages(),
             new LegacyReclaimDispatcher(),
-            new LegacyReclaimChatPrefix(),
+            new LegacyReclaimChatPrefix(this.chatHandler),
             new LegacyReclaimBroadcasts(),
             new LegacyReclaimServer(),
             new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS));
@@ -2060,6 +2076,27 @@ public class Lazarus extends JavaPlugin {
         this.core.register(module);
         this.core.start();
         this.blockedCommandsModule = module;
+    }
+
+    private void startChatModule() {
+        ChatModule module = new ChatModule(
+            new LegacyChatSettings(),
+            new LegacyChatMessages(),
+            new LegacyChatRanks(),
+            new LegacyChatColors(),
+            new LegacyChatFactions(),
+            new LegacyChatProfiles(),
+            new LegacyChatServer(),
+            new LegacyChatBroadcasts(),
+            new LegacyChatTimers(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(),
+                () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.chatModule = module;
+        this.chatHandler = module;
     }
 
     private void startChatControlModule() {

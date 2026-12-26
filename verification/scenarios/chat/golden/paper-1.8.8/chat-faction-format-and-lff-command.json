@@ -1,0 +1,493 @@
+{
+  "scenario": "chat-faction-format-and-lff-command",
+  "server": "paper-1.8.8",
+  "config": {
+    "CHAT_FORMAT.ENABLED": true,
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§aMember §r§ePlayer §r§acame online.",
+            "plain": "Member Player came online."
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §aTeam §r§7[1/2] §r§e- Home: §r§7None",
+            "plain": " Team [1/2] - Home: None"
+          },
+          {
+            "formatted": " §eAuto revive: §r§7Disabled",
+            "plain": " Auto revive: Disabled"
+          },
+          {
+            "formatted": " §eFaction lives: §r§70",
+            "plain": " Faction lives: 0"
+          },
+          {
+            "formatted": " §eTotal Kills: §r§70",
+            "plain": " Total Kills: 0"
+          },
+          {
+            "formatted": " §ePoints: §r§70",
+            "plain": " Points: 0"
+          },
+          {
+            "formatted": " §eKoTH captures: §r§70",
+            "plain": " KoTH captures: 0"
+          },
+          {
+            "formatted": " §eBalance: §r§7$0",
+            "plain": " Balance: $0"
+          },
+          {
+            "formatted": " §eLeader: §r§aPlayer§r§e[§r§a0§r§e]",
+            "plain": " Leader: Player[0]"
+          },
+          {
+            "formatted": " §eDTR: §r§a1.1§r§e▲§r§7/§r§a1.8 §r§eRaidable: §r§aNo",
+            "plain": " DTR: 1.1▲/1.8 Raidable: No"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-member",
+      "action": "connect",
+      "player": "Member",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§aMember §r§eMember §r§acame online.",
+            "plain": "Member Member came online."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Member to §r§6HCF §r§emap 1",
+            "plain": " Welcome Member to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§aMember §r§eMember §r§acame online.",
+            "plain": "Member Member came online."
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §aTeam §r§7[2/2] §r§e- Home: §r§7None",
+            "plain": " Team [2/2] - Home: None"
+          },
+          {
+            "formatted": " §eAuto revive: §r§7Disabled",
+            "plain": " Auto revive: Disabled"
+          },
+          {
+            "formatted": " §eFaction lives: §r§70",
+            "plain": " Faction lives: 0"
+          },
+          {
+            "formatted": " §eTotal Kills: §r§70",
+            "plain": " Total Kills: 0"
+          },
+          {
+            "formatted": " §ePoints: §r§70",
+            "plain": " Points: 0"
+          },
+          {
+            "formatted": " §eKoTH captures: §r§70",
+            "plain": " KoTH captures: 0"
+          },
+          {
+            "formatted": " §eBalance: §r§7$0",
+            "plain": " Balance: $0"
+          },
+          {
+            "formatted": " §eLeader: §r§aPlayer§r§e[§r§a0§r§e]",
+            "plain": " Leader: Player[0]"
+          },
+          {
+            "formatted": " §eCaptains: §r§aMember§r§e[§r§a0§r§e]",
+            "plain": " Captains: Member[0]"
+          },
+          {
+            "formatted": " §eDTR: §r§a1.1§r§e▲§r§7/§r§a1.8 §r§eRaidable: §r§aNo",
+            "plain": " DTR: 1.1▲/1.8 Raidable: No"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-staff",
+      "action": "connect",
+      "player": "Staff",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Staff": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Staff to §r§6HCF §r§emap 1",
+            "plain": " Welcome Staff to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-faction-message",
+      "action": "chat",
+      "player": "Player",
+      "command": "faction hello",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§6[§r§cTeam§r§6] Player§r§7: faction hello",
+            "plain": "[Team] Player: faction hello"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§6[§r§aTeam§r§6] Player§r§7: faction hello",
+            "plain": "[Team] Player: faction hello"
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§6[§r§aTeam§r§6] Player§r§7: faction hello",
+            "plain": "[Team] Player: faction hello"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§6[§r§cTeam§r§6] Player§r§7: faction hello",
+            "plain": "[Team] Player: faction hello"
+          }
+        ]
+      }
+    },
+    {
+      "id": "member-faction-message",
+      "action": "chat",
+      "player": "Member",
+      "command": "team message",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§6[§r§cTeam§r§6] Member§r§7: team message",
+            "plain": "[Team] Member: team message"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§6[§r§aTeam§r§6] Member§r§7: team message",
+            "plain": "[Team] Member: team message"
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§6[§r§aTeam§r§6] Member§r§7: team message",
+            "plain": "[Team] Member: team message"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§6[§r§cTeam§r§6] Member§r§7: team message",
+            "plain": "[Team] Member: team message"
+          }
+        ]
+      }
+    },
+    {
+      "id": "member-lff-denied",
+      "action": "chat",
+      "player": "Member",
+      "command": "/lff",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "grant-player-lff",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.lff",
+      "output": "grant lazarus.lff for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-lff-already-in-faction",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lff",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou are already in §r§cfaction§r§e!",
+            "plain": "You are already in faction!"
+          }
+        ],
+        "Member": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "console-lff",
+      "action": "rcon",
+      "command": "rbh console lff",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "grant-staff-lff",
+      "action": "rcon",
+      "command": "rbh perm Staff grant lazarus.lff",
+      "output": "grant lazarus.lff for Staff",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "staff-lff-broadcast",
+      "action": "chat",
+      "player": "Staff",
+      "command": "/lff",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§c§m   §r§7§m                                                        §r§c§m   ",
+            "plain": "                                                              "
+          },
+          {
+            "formatted": " §7§l* §r§eStaff §r§7is looking for §r§cfaction §r§7§l*",
+            "plain": " * Staff is looking for faction *"
+          },
+          {
+            "formatted": "§c§m   §r§7§m                                                        §r§c§m   ",
+            "plain": "                                                              "
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§c§m   §r§7§m                                                        §r§c§m   ",
+            "plain": "                                                              "
+          },
+          {
+            "formatted": " §7§l* §r§eStaff §r§7is looking for §r§cfaction §r§7§l*",
+            "plain": " * Staff is looking for faction *"
+          },
+          {
+            "formatted": "§c§m   §r§7§m                                                        §r§c§m   ",
+            "plain": "                                                              "
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§c§m   §r§7§m                                                        §r§c§m   ",
+            "plain": "                                                              "
+          },
+          {
+            "formatted": " §7§l* §r§eStaff §r§7is looking for §r§cfaction §r§7§l*",
+            "plain": " * Staff is looking for faction *"
+          },
+          {
+            "formatted": "§c§m   §r§7§m                                                        §r§c§m   ",
+            "plain": "                                                              "
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§c§m   §r§7§m                                                        §r§c§m   ",
+            "plain": "                                                              "
+          },
+          {
+            "formatted": " §7§l* §r§eStaff §r§7is looking for §r§cfaction §r§7§l*",
+            "plain": " * Staff is looking for faction *"
+          },
+          {
+            "formatted": "§c§m   §r§7§m                                                        §r§c§m   ",
+            "plain": "                                                              "
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player",
+        "Member",
+        "Staff"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

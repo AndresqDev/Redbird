@@ -1,35 +1,40 @@
 package me.qiooip.lazarus.integration;
 
 import club.frozed.core.ZoomAPI;
-import me.qiooip.lazarus.handlers.chat.ChatHandler;
+import me.qiooip.lazarus.modules.chat.api.ChatRanks;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 
-public class Chat_Zoom extends ChatHandler {
+public class Chat_Zoom implements ChatRanks {
 
     @Override
-    public String getRankName(Player player) {
+    public String rankName(Player player) {
         return ZoomAPI.getRankName(player);
     }
 
     @Override
-    public String getPrefix(Player player) {
+    public String tag(Player player) {
+        return "";
+    }
+
+    @Override
+    public String prefix(Player player) {
         return ZoomAPI.getRankPrefix(player);
     }
 
     @Override
-    public String getNameColor(Player player) {
+    public String nameColor(Player player) {
         ChatColor nameColor = ZoomAPI.getNameColor(player);
         return nameColor != null ? nameColor.toString() : "";
     }
 
     @Override
-    protected String getSuffix(Player player) {
+    public String suffix(Player player) {
         return ZoomAPI.getRankSuffix(player);
     }
 
     @Override
-    protected String getChatColor(Player player) {
+    public String chatColor(Player player) {
         ChatColor chatColor = ZoomAPI.getChatColor(player);
         return chatColor != null ? chatColor.toString() : "";
     }

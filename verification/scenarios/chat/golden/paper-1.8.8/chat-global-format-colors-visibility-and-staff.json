@@ -1,0 +1,459 @@
+{
+  "scenario": "chat-global-format-colors-visibility-and-staff",
+  "server": "paper-1.8.8",
+  "config": {
+    "CHAT_FORMAT.ENABLED": true,
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-staff",
+      "action": "connect",
+      "player": "Staff",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Staff to §r§6HCF §r§emap 1",
+            "plain": " Welcome Staff to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-ignorer",
+      "action": "connect",
+      "player": "Ignorer",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [],
+        "Ignorer": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Ignorer to §r§6HCF §r§emap 1",
+            "plain": " Welcome Ignorer to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-private",
+      "action": "connect",
+      "player": "Private",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [],
+        "Ignorer": [],
+        "Private": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Private to §r§6HCF §r§emap 1",
+            "plain": " Welcome Private to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-public-message",
+      "action": "chat",
+      "player": "Player",
+      "command": "hello everyone",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§6[§r§c*§r§6] Player§r§7: hello everyone",
+            "plain": "[*] Player: hello everyone"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§6[§r§c*§r§6] Player§r§7: hello everyone",
+            "plain": "[*] Player: hello everyone"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§6[§r§c*§r§6] Player§r§7: hello everyone",
+            "plain": "[*] Player: hello everyone"
+          }
+        ],
+        "Ignorer": [],
+        "Private": []
+      }
+    },
+    {
+      "id": "player-uncolored-message",
+      "action": "chat",
+      "player": "Player",
+      "command": "&auntranslated",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§6[§r§c*§r§6] Player§r§7: &auntranslated",
+            "plain": "[*] Player: &auntranslated"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§6[§r§c*§r§6] Player§r§7: &auntranslated",
+            "plain": "[*] Player: &auntranslated"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§6[§r§c*§r§6] Player§r§7: &auntranslated",
+            "plain": "[*] Player: &auntranslated"
+          }
+        ],
+        "Ignorer": [],
+        "Private": []
+      }
+    },
+    {
+      "id": "grant-player-chat-color",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.chat.color",
+      "output": "grant lazarus.chat.color for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [],
+        "Ignorer": [],
+        "Private": []
+      }
+    },
+    {
+      "id": "player-colored-message",
+      "action": "chat",
+      "player": "Player",
+      "command": "&aColored &lchat",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§6[§r§c*§r§6] Player§r§7: §r§aColored §r§a§lchat",
+            "plain": "[*] Player: Colored chat"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§6[§r§c*§r§6] Player§r§7: §r§aColored §r§a§lchat",
+            "plain": "[*] Player: Colored chat"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§6[§r§c*§r§6] Player§r§7: §r§aColored §r§a§lchat",
+            "plain": "[*] Player: Colored chat"
+          }
+        ],
+        "Ignorer": [],
+        "Private": []
+      }
+    },
+    {
+      "id": "grant-player-staff",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.staff",
+      "output": "grant lazarus.staff for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [],
+        "Ignorer": [],
+        "Private": []
+      }
+    },
+    {
+      "id": "player-staff-visible-message",
+      "action": "chat",
+      "player": "Player",
+      "command": "staff sees private",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§6[§r§c*§r§6] Player§r§7: staff sees private",
+            "plain": "[*] Player: staff sees private"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§6[§r§c*§r§6] Player§r§7: staff sees private",
+            "plain": "[*] Player: staff sees private"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§6[§r§c*§r§6] Player§r§7: staff sees private",
+            "plain": "[*] Player: staff sees private"
+          }
+        ],
+        "Ignorer": [],
+        "Private": [
+          {
+            "formatted": "§6[§r§c*§r§6] Player§r§7: staff sees private",
+            "plain": "[*] Player: staff sees private"
+          }
+        ]
+      }
+    },
+    {
+      "id": "staff-normal-message",
+      "action": "chat",
+      "player": "Staff",
+      "command": "staff normal",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§6[§r§c*§r§6] Staff§r§7: staff normal",
+            "plain": "[*] Staff: staff normal"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§6[§r§c*§r§6] Staff§r§7: staff normal",
+            "plain": "[*] Staff: staff normal"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§6[§r§c*§r§6] Staff§r§7: staff normal",
+            "plain": "[*] Staff: staff normal"
+          }
+        ],
+        "Ignorer": [
+          {
+            "formatted": "§6[§r§c*§r§6] Staff§r§7: staff normal",
+            "plain": "[*] Staff: staff normal"
+          }
+        ],
+        "Private": []
+      }
+    },
+    {
+      "id": "grant-staff-staff",
+      "action": "rcon",
+      "command": "rbh perm Staff grant lazarus.staff",
+      "output": "grant lazarus.staff for Staff",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [],
+        "Ignorer": [],
+        "Private": []
+      }
+    },
+    {
+      "id": "staff-staff-visible-message",
+      "action": "chat",
+      "player": "Staff",
+      "command": "staff bypass",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§6[§r§c*§r§6] Staff§r§7: staff bypass",
+            "plain": "[*] Staff: staff bypass"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§6[§r§c*§r§6] Staff§r§7: staff bypass",
+            "plain": "[*] Staff: staff bypass"
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§6[§r§c*§r§6] Staff§r§7: staff bypass",
+            "plain": "[*] Staff: staff bypass"
+          }
+        ],
+        "Ignorer": [
+          {
+            "formatted": "§6[§r§c*§r§6] Staff§r§7: staff bypass",
+            "plain": "[*] Staff: staff bypass"
+          }
+        ],
+        "Private": [
+          {
+            "formatted": "§6[§r§c*§r§6] Staff§r§7: staff bypass",
+            "plain": "[*] Staff: staff bypass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player",
+        "Staff",
+        "Ignorer",
+        "Private"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

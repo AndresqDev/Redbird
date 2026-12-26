@@ -2,7 +2,6 @@ package me.qiooip.lazarus.handlers.manager;
 
 import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.config.Config;
-import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.utils.ManagerEnabler;
 import org.bukkit.Bukkit;
 import org.bukkit.event.Listener;
@@ -16,9 +15,6 @@ public class HandlerManager implements ManagerEnabler {
 
     public HandlerManager() {
         this.handlers = new ArrayList<>();
-
-        this.handlers.add(new ChatHandler());
-
 
         this.handlers.stream().filter(handler -> handler instanceof Listener).forEach(handler ->
             Bukkit.getPluginManager().registerEvents((Listener) handler, Lazarus.getInstance()));

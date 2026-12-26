@@ -1,28 +1,38 @@
 package me.qiooip.lazarus.integration;
 
 import com.broustudio.AtomAPI.AtomAPI;
-import me.qiooip.lazarus.handlers.chat.ChatHandler;
+import me.qiooip.lazarus.modules.chat.api.ChatRanks;
 import org.bukkit.entity.Player;
 
-public class Chat_Atom extends ChatHandler {
+public class Chat_Atom implements ChatRanks {
 
     @Override
-    public String getRankName(Player player) {
+    public String rankName(Player player) {
         return AtomAPI.getInstance().rankManager.getRank(player.getUniqueId());
     }
 
     @Override
-    public String getPrefix(Player player) {
+    public String tag(Player player) {
+        return "";
+    }
+
+    @Override
+    public String prefix(Player player) {
         return AtomAPI.getInstance().rankManager.getRankPrefix(player.getUniqueId());
     }
 
     @Override
-    public String getNameColor(Player player) {
+    public String nameColor(Player player) {
         return AtomAPI.getInstance().rankManager.getRankColor(player.getUniqueId());
     }
 
     @Override
-    protected String getSuffix(Player player) {
+    public String suffix(Player player) {
         return AtomAPI.getInstance().rankManager.getRankSuffix(player.getUniqueId());
+    }
+
+    @Override
+    public String chatColor(Player player) {
+        return "";
     }
 }
