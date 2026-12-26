@@ -163,10 +163,13 @@ class DeathMessageServiceTest {
         this.service.onPlayerDeath(event);
         assertEquals("Victim[1] shot by Shooter[2]", event.getDeathMessage());
 
-        Entity skeleton = mock(Entity.class);
+        Entity skeleton = mock(Entity.class,
+            org.mockito.Mockito.withSettings().extraInterfaces(
+                org.bukkit.projectiles.ProjectileSource.class));
         when(skeleton.getType()).thenReturn(EntityType.SKELETON);
         Projectile other = mock(Projectile.class);
-        when(other.getShooter()).thenReturn(skeleton);
+        when(other.getShooter()).thenReturn(
+            (org.bukkit.projectiles.ProjectileSource) skeleton);
         PlayerDeathEvent entityShot = this.death(this.victim,
             this.byEntity(DamageCause.PROJECTILE, other));
         this.service.onPlayerDeath(entityShot);
