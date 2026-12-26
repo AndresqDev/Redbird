@@ -113,14 +113,14 @@ const list = [
       interact('member-open-denied', 'Member', 110, 4, 110),
       interact('player-open-denied', 'Player', 110, 4, 110),
       interact('admin-open-allowed', 'Admin', 110, 4, 110),
-      interact('viewer-open-allowed', 'Viewer', 110, 4, 110),
+      interact('viewer-open-claim-protection-denied', 'Viewer', 110, 4, 110),
       grant('grant-member-bypass', 'Member', 'lazarus.subclaim.bypass'),
       interact('member-open-bypass-allowed', 'Member', 110, 4, 110),
       revoke('revoke-member-bypass', 'Member', 'lazarus.subclaim.bypass'),
       breakBlock('member-break-chest-denied', 'Member', 110, 4, 110),
-      breakBlock('admin-break-chest-allowed', 'Admin', 110, 4, 110),
       breakBlock('member-break-sign-denied', 'Member', 110, 5, 110),
       breakBlock('player-break-sign-allowed', 'Player', 110, 5, 110),
+      breakBlock('admin-break-chest-allowed', 'Admin', 110, 4, 110),
       stop()
     ]
   }),
