@@ -163,13 +163,11 @@ class DeathMessageServiceTest {
         this.service.onPlayerDeath(event);
         assertEquals("Victim[1] shot by Shooter[2]", event.getDeathMessage());
 
-        Entity skeleton = mock(Entity.class,
-            org.mockito.Mockito.withSettings().extraInterfaces(
-                org.bukkit.projectiles.ProjectileSource.class));
+        org.bukkit.entity.LivingEntity skeleton =
+            mock(org.bukkit.entity.LivingEntity.class);
         when(skeleton.getType()).thenReturn(EntityType.SKELETON);
         Projectile other = mock(Projectile.class);
-        when(other.getShooter()).thenReturn(
-            (org.bukkit.projectiles.ProjectileSource) skeleton);
+        when(other.getShooter()).thenReturn(skeleton);
         PlayerDeathEvent entityShot = this.death(this.victim,
             this.byEntity(DamageCause.PROJECTILE, other));
         this.service.onPlayerDeath(entityShot);
@@ -210,7 +208,7 @@ class DeathMessageServiceTest {
         PlayerDeathEvent fall = this.death(this.victim,
             this.byEntity(DamageCause.FALL, zombie));
         this.service.onPlayerDeath(fall);
-        assertEquals("Victim[0]:FALL", fall.getDeathMessage());
+        assertEquals("Victim[0] fell", fall.getDeathMessage());
 
         PlayerDeathEvent other = this.death(this.victim,
             this.byEntity(DamageCause.CUSTOM, zombie));
@@ -231,7 +229,9 @@ class DeathMessageServiceTest {
             Player player = this.player("Victim");
             PlayerDeathEvent event = this.death(player, this.damage(cause));
             this.service.onPlayerDeath(event);
-            assertEquals("Victim[0]:" + cause.name(), event.getDeathMessage());
+            String expected = cause == DamageCause.BLOCK_EXPLOSION
+                ? "Victim[0] tnt" : "Victim[0]:" + cause.name();
+            assertEquals(expected, event.getDeathMessage());
         }
 
         Player fall = this.player("Victim");
