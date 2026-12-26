@@ -75,6 +75,18 @@ import me.qiooip.lazarus.compat.lazarus.LegacySubclaimEotw;
 import me.qiooip.lazarus.compat.lazarus.LegacySubclaimFactions;
 import me.qiooip.lazarus.compat.lazarus.LegacySubclaimMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacySubclaimSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacySotwAttackers;
+import me.qiooip.lazarus.compat.lazarus.LegacySotwBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacySotwClaims;
+import me.qiooip.lazarus.compat.lazarus.LegacySotwItems;
+import me.qiooip.lazarus.compat.lazarus.LegacySotwMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacySotwPlayers;
+import me.qiooip.lazarus.compat.lazarus.LegacySotwScheduler;
+import me.qiooip.lazarus.compat.lazarus.LegacySotwScoreboard;
+import me.qiooip.lazarus.compat.lazarus.LegacySotwSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacySotwSpawns;
+import me.qiooip.lazarus.compat.lazarus.LegacySotwTime;
+import me.qiooip.lazarus.compat.lazarus.LegacySotwTimers;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsInventories;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsMessages;
@@ -419,6 +431,8 @@ import me.qiooip.lazarus.modules.deathmessage.DeathMessageModule;
 import me.qiooip.lazarus.modules.deathmessage.api.DeathMessageApi;
 import me.qiooip.lazarus.modules.dtc.DtcModule;
 import me.qiooip.lazarus.modules.subclaim.SubclaimModule;
+import me.qiooip.lazarus.modules.sotw.SotwModule;
+import me.qiooip.lazarus.modules.sotw.api.SotwApi;
 import me.qiooip.lazarus.modules.enchantlimiter.EnchantLimiterModule;
 import me.qiooip.lazarus.modules.enderpearl.EnderPearlModule;
 import me.qiooip.lazarus.modules.eotw.EotwModule;
@@ -437,7 +451,6 @@ import me.qiooip.lazarus.glass.GlassManager;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.handlers.manager.Handler;
 import me.qiooip.lazarus.handlers.manager.HandlerManager;
-import me.qiooip.lazarus.handlers.timer.SotwHandler;
 import me.qiooip.lazarus.integration.vault.Economy_Lazarus;
 import me.qiooip.lazarus.lunarclient.LunarClientManager;
 import me.qiooip.lazarus.modules.deathban.DeathbanModule;
@@ -586,6 +599,7 @@ public class Lazarus extends JavaPlugin {
     private EnchantLimiterModule enchantLimiterModule;
     private HandlerManager handlerManager;
     private DeathMessageModule deathMessageModule;
+    private SotwModule sotwModule;
     private SubclaimModule subclaimModule;
     private KitmapModule kitmapModule;
     private MobStackModule mobStackModule;
@@ -642,7 +656,7 @@ public class Lazarus extends JavaPlugin {
     private SalvageApi salvageHandler;
     private SettingsApi settingsHandler;
     private SettingsModule settingsModule;
-    private SotwHandler sotwHandler;
+    private SotwApi sotwHandler;
     private StaffChatApi staffChatHandler;
     private StaffChatModule staffChatModule;
     private StatsApi statsHandler;
@@ -747,6 +761,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("enchantlimiter");
         this.handlerManager.disable();
         this.core.stop("deathmessage");
+        this.core.stop("sotw");
         this.core.stop("subclaim");
         this.core.stop("leaderboard");
         this.core.stop("stats");
@@ -1044,6 +1059,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == DeathMessageModule.class) {
                 this.startDeathMessageModule();
+                continue;
+            }
+            if(field.getType() == SotwModule.class) {
+                this.startSotwModule();
                 continue;
             }
             if(field.getType() == SubclaimModule.class) {
@@ -1497,6 +1516,30 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.deathMessageModule = module;
         this.deathMessageHandler = module;
+    }
+
+    private void startSotwModule() {
+        SotwModule module = new SotwModule(
+            new LegacySotwSettings(),
+            new LegacySotwTimers(),
+            new LegacySotwTime(),
+            new LegacySotwClaims(),
+            new LegacySotwPlayers(),
+            new LegacySotwScoreboard(),
+            new LegacySotwBroadcasts(),
+            new LegacySotwScheduler(),
+            new LegacySotwItems(),
+            new LegacySotwSpawns(),
+            new LegacySotwAttackers(),
+            new LegacySotwMessages(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(),
+                () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.sotwModule = module;
+        this.sotwHandler = module;
     }
 
     private void startSubclaimModule() {

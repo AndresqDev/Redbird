@@ -2,7 +2,7 @@ package me.qiooip.lazarus.modules.autosmelt.compat;
 
 import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.compat.lazarus.LegacyAutoSmeltSotw;
-import me.qiooip.lazarus.handlers.timer.SotwHandler;
+import me.qiooip.lazarus.modules.sotw.api.SotwApi;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Field;
@@ -21,7 +21,7 @@ class LegacyAutoSmeltSotwTest {
         Object old = field.get(null);
         try {
             Lazarus lazarus = mock(Lazarus.class);
-            SotwHandler sotw = mock(SotwHandler.class);
+            SotwApi sotw = mock(SotwApi.class);
             when(lazarus.getSotwHandler()).thenReturn(sotw);
             when(sotw.isActive()).thenReturn(true, false);
             field.set(null, lazarus);

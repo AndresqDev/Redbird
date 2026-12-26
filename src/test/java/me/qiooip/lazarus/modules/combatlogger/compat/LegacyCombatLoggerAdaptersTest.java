@@ -11,7 +11,7 @@ import me.qiooip.lazarus.factions.claim.ClaimManager;
 import me.qiooip.lazarus.handlers.event.CombatLoggerSpawnEvent;
 import me.qiooip.lazarus.handlers.logger.CombatLogger;
 import me.qiooip.lazarus.handlers.logger.CombatLoggerType;
-import me.qiooip.lazarus.handlers.timer.SotwHandler;
+import me.qiooip.lazarus.modules.sotw.api.SotwApi;
 import me.qiooip.lazarus.modules.combatlogger.api.CombatLoggerHandle;
 import me.qiooip.lazarus.modules.combatlogger.support.TestBukkitServer;
 import me.qiooip.lazarus.modules.staff.api.StaffModeApi;
@@ -123,7 +123,7 @@ class LegacyCombatLoggerAdaptersTest {
             PvpProtTimer pvp = mock(PvpProtTimer.class);
             ClaimManager claims = mock(ClaimManager.class);
             Faction faction = mock(Faction.class);
-            SotwHandler sotw = mock(SotwHandler.class);
+            SotwApi sotw = mock(SotwApi.class);
             StaffModeApi staff = mock(StaffModeApi.class);
             Player player = mock(Player.class);
             when(plugin.getSotwHandler()).thenReturn(sotw);
