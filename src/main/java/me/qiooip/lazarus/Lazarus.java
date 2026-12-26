@@ -299,6 +299,19 @@ import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsScoreboards;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsServer;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsUserdata;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsWorld;
+import me.qiooip.lazarus.compat.lazarus.LegacyTopCommandsBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyTopCommandsClock;
+import me.qiooip.lazarus.compat.lazarus.LegacyTopCommandsConfig;
+import me.qiooip.lazarus.compat.lazarus.LegacyTopCommandsCooldowns;
+import me.qiooip.lazarus.compat.lazarus.LegacyTopCommandsFactions;
+import me.qiooip.lazarus.compat.lazarus.LegacyTopCommandsFormatter;
+import me.qiooip.lazarus.compat.lazarus.LegacyTopCommandsMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyTopCommandsMinerEffects;
+import me.qiooip.lazarus.compat.lazarus.LegacyTopCommandsPlugin;
+import me.qiooip.lazarus.compat.lazarus.LegacyTopCommandsProfiles;
+import me.qiooip.lazarus.compat.lazarus.LegacyTopCommandsScheduler;
+import me.qiooip.lazarus.compat.lazarus.LegacyTopCommandsServer;
+import me.qiooip.lazarus.compat.lazarus.LegacyTopCommandsVanish;
 import me.qiooip.lazarus.compat.lazarus.LegacySpawnTeleportMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacySpawnTeleportProfiles;
 import me.qiooip.lazarus.compat.lazarus.LegacySpawnTeleportSettings;
@@ -539,6 +552,7 @@ import me.qiooip.lazarus.modules.restore.storage.JsonRestoreRepository;
 import me.qiooip.lazarus.modules.schedule.ScheduleModule;
 import me.qiooip.lazarus.modules.schedule.api.ScheduleApi;
 import me.qiooip.lazarus.modules.staffcommands.StaffCommandsModule;
+import me.qiooip.lazarus.modules.topcommands.TopCommandsModule;
 import me.qiooip.lazarus.modules.schedule.storage.JsonScheduleRepository;
 import me.qiooip.lazarus.modules.staff.StaffModule;
 import me.qiooip.lazarus.modules.staff.api.StaffModeApi;
@@ -682,6 +696,7 @@ public class Lazarus extends JavaPlugin {
     private LootApi lootManager;
     private LootModule lootModule;
     private ScheduleModule scheduleModule;
+    private TopCommandsModule topCommandsModule;
     private StaffCommandsModule staffCommandsModule;
 
     private CommandManager commandManager;
@@ -880,6 +895,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("sign-shop");
         this.core.stop("staff");
         this.core.stop("hologram");
+        this.core.stop("topcommands");
         this.abilitiesManager.disable();
 
         if(this.lunarClientManager != null) {
@@ -1256,6 +1272,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == StaffCommandsModule.class) {
                 this.startStaffCommandsModule();
+                continue;
+            }
+            if(field.getType() == TopCommandsModule.class) {
+                this.startTopCommandsModule();
                 continue;
             }
             if(!ManagerEnabler.class.isAssignableFrom(field.getType()) && field.getType().getSuperclass() != SubCommandExecutor.class) continue;
@@ -2411,6 +2431,29 @@ public class Lazarus extends JavaPlugin {
         this.core.register(module);
         this.core.start();
         this.staffCommandsModule = module;
+    }
+
+    private void startTopCommandsModule() {
+        TopCommandsModule module = new TopCommandsModule(
+            new LegacyTopCommandsMessages(),
+            new LegacyTopCommandsConfig(),
+            new LegacyTopCommandsServer(),
+            new LegacyTopCommandsScheduler(),
+            new LegacyTopCommandsClock(),
+            new LegacyTopCommandsFormatter(),
+            new LegacyTopCommandsBroadcasts(),
+            new LegacyTopCommandsCooldowns(),
+            new LegacyTopCommandsFactions(),
+            new LegacyTopCommandsVanish(),
+            new LegacyTopCommandsMinerEffects(),
+            new LegacyTopCommandsProfiles(),
+            new LegacyTopCommandsPlugin(),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(),
+                () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.topCommandsModule = module;
     }
 
     private void setupHandlers() throws Exception {

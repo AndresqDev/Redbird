@@ -1,0 +1,872 @@
+{
+  "scenario": "topcommands-focus-unfocus-telllocation-faction",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          },
+          {
+            "formatted": "§aMember §r§eAdmin §r§acame online.",
+            "plain": "Member Admin came online."
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §aTeam §r§7[1/3] §r§e- Home: §r§7None",
+            "plain": " Team [1/3] - Home: None"
+          },
+          {
+            "formatted": " §eAuto revive: §r§7Disabled",
+            "plain": " Auto revive: Disabled"
+          },
+          {
+            "formatted": " §eFaction lives: §r§70",
+            "plain": " Faction lives: 0"
+          },
+          {
+            "formatted": " §eTotal Kills: §r§70",
+            "plain": " Total Kills: 0"
+          },
+          {
+            "formatted": " §ePoints: §r§70",
+            "plain": " Points: 0"
+          },
+          {
+            "formatted": " §eKoTH captures: §r§70",
+            "plain": " KoTH captures: 0"
+          },
+          {
+            "formatted": " §eBalance: §r§7$0",
+            "plain": " Balance: $0"
+          },
+          {
+            "formatted": " §eLeader: §r§aAdmin§r§e[§r§a0§r§e]",
+            "plain": " Leader: Admin[0]"
+          },
+          {
+            "formatted": " §eDTR: §r§a1.1§r§e▲§r§7/§r§a2.7 §r§eRaidable: §r§aNo",
+            "plain": " DTR: 1.1▲/2.7 Raidable: No"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§aMember §r§ePlayer §r§acame online.",
+            "plain": "Member Player came online."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§aMember §r§ePlayer §r§acame online.",
+            "plain": "Member Player came online."
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §aTeam §r§7[2/3] §r§e- Home: §r§7None",
+            "plain": " Team [2/3] - Home: None"
+          },
+          {
+            "formatted": " §eAuto revive: §r§7Disabled",
+            "plain": " Auto revive: Disabled"
+          },
+          {
+            "formatted": " §eFaction lives: §r§70",
+            "plain": " Faction lives: 0"
+          },
+          {
+            "formatted": " §eTotal Kills: §r§70",
+            "plain": " Total Kills: 0"
+          },
+          {
+            "formatted": " §ePoints: §r§70",
+            "plain": " Points: 0"
+          },
+          {
+            "formatted": " §eKoTH captures: §r§70",
+            "plain": " KoTH captures: 0"
+          },
+          {
+            "formatted": " §eBalance: §r§7$0",
+            "plain": " Balance: $0"
+          },
+          {
+            "formatted": " §eLeader: §r§aAdmin§r§e[§r§a0§r§e]",
+            "plain": " Leader: Admin[0]"
+          },
+          {
+            "formatted": " §eCaptains: §r§aPlayer§r§e[§r§a0§r§e]",
+            "plain": " Captains: Player[0]"
+          },
+          {
+            "formatted": " §eDTR: §r§a1.1§r§e▲§r§7/§r§a2.7 §r§eRaidable: §r§aNo",
+            "plain": " DTR: 1.1▲/2.7 Raidable: No"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-member",
+      "action": "connect",
+      "player": "Member",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§aMember §r§eMember §r§acame online.",
+            "plain": "Member Member came online."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§aMember §r§eMember §r§acame online.",
+            "plain": "Member Member came online."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Member to §r§6HCF §r§emap 1",
+            "plain": " Welcome Member to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§aMember §r§eMember §r§acame online.",
+            "plain": "Member Member came online."
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §aTeam §r§7[3/3] §r§e- Home: §r§7None",
+            "plain": " Team [3/3] - Home: None"
+          },
+          {
+            "formatted": " §eAuto revive: §r§7Disabled",
+            "plain": " Auto revive: Disabled"
+          },
+          {
+            "formatted": " §eFaction lives: §r§70",
+            "plain": " Faction lives: 0"
+          },
+          {
+            "formatted": " §eTotal Kills: §r§70",
+            "plain": " Total Kills: 0"
+          },
+          {
+            "formatted": " §ePoints: §r§70",
+            "plain": " Points: 0"
+          },
+          {
+            "formatted": " §eKoTH captures: §r§70",
+            "plain": " KoTH captures: 0"
+          },
+          {
+            "formatted": " §eBalance: §r§7$0",
+            "plain": " Balance: $0"
+          },
+          {
+            "formatted": " §eLeader: §r§aAdmin§r§e[§r§a0§r§e]",
+            "plain": " Leader: Admin[0]"
+          },
+          {
+            "formatted": " §eCaptains: §r§aPlayer§r§e[§r§a0§r§e]",
+            "plain": " Captains: Player[0]"
+          },
+          {
+            "formatted": " §eMembers: §r§aMember§r§e[§r§a0§r§e]",
+            "plain": " Members: Member[0]"
+          },
+          {
+            "formatted": " §eDTR: §r§a1.1§r§e▲§r§7/§r§a2.7 §r§eRaidable: §r§aNo",
+            "plain": " DTR: 1.1▲/2.7 Raidable: No"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-target",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "tp-admin",
+      "action": "rcon",
+      "command": "rbh tp Admin 10 70 20",
+      "output": "teleport Admin 10 70 20",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "tp-player",
+      "action": "rcon",
+      "command": "rbh tp Player 30 70 40",
+      "output": "teleport Player 30 70 40",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "tp-target",
+      "action": "rcon",
+      "command": "rbh tp Target 50 70 60",
+      "output": "teleport Target 50 70 60",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "member-focus-role-denied",
+      "action": "chat",
+      "player": "Member",
+      "command": "/focus Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [
+          {
+            "formatted": "§eYou must be at least §r§cCaptain§r§e.",
+            "plain": "You must be at least Captain."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-focus-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/focus",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /focus <player>",
+            "plain": "Usage: /focus <player>"
+          }
+        ],
+        "Member": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-focus-offline-target",
+      "action": "chat",
+      "player": "Player",
+      "command": "/focus Ghost",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Member": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-focus-faction-member-cannot",
+      "action": "chat",
+      "player": "Player",
+      "command": "/focus Admin",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou cannot focus this §r§cplayer§r§e.",
+            "plain": "You cannot focus this player."
+          }
+        ],
+        "Member": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-focus-target-success",
+      "action": "chat",
+      "player": "Player",
+      "command": "/focus Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7§l* §r§b§lYour faction is now focusing on §r§a§lTarget§r§b§l.",
+            "plain": "* Your faction is now focusing on Target."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7§l* §r§b§lYour faction is now focusing on §r§a§lTarget§r§b§l.",
+            "plain": "* Your faction is now focusing on Target."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7§l* §r§b§lYour faction is now focusing on §r§a§lTarget§r§b§l.",
+            "plain": "* Your faction is now focusing on Target."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-focus-target-already",
+      "action": "chat",
+      "player": "Player",
+      "command": "/focus Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou are already focusing §r§cTarget§r§e.",
+            "plain": "You are already focusing Target."
+          }
+        ],
+        "Member": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "target-focus-no-faction",
+      "action": "chat",
+      "player": "Target",
+      "command": "/focus Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Target": [
+          {
+            "formatted": "§eYou are not in a §r§cfaction§r§e.",
+            "plain": "You are not in a faction."
+          }
+        ]
+      }
+    },
+    {
+      "id": "member-unfocus-role-denied",
+      "action": "chat",
+      "player": "Member",
+      "command": "/unfocus",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [
+          {
+            "formatted": "§eYou must be at least §r§cCaptain§r§e.",
+            "plain": "You must be at least Captain."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "target-unfocus-no-faction",
+      "action": "chat",
+      "player": "Target",
+      "command": "/unfocus",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Target": [
+          {
+            "formatted": "§eYou are not in a §r§cfaction§r§e.",
+            "plain": "You are not in a faction."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-unfocus-success",
+      "action": "chat",
+      "player": "Player",
+      "command": "/unfocus",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§bYou are no longer focusing §r§eTarget§r§b.",
+            "plain": "You are no longer focusing Target."
+          }
+        ],
+        "Member": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-unfocus-not-focusing",
+      "action": "chat",
+      "player": "Player",
+      "command": "/unfocus",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cYou are currently §r§enot focusing §r§canyone.",
+            "plain": "You are currently not focusing anyone."
+          }
+        ],
+        "Member": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-telllocation-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/telllocation",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Member": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-player-telllocation",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.telllocation",
+      "output": "grant lazarus.telllocation for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-telllocation-self",
+      "action": "chat",
+      "player": "Player",
+      "command": "/telllocation",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§bTL§r§8] §r§cPlayer's §r§elocation: §r§730, 70, 40 [§r§cWorld§r§7]",
+            "plain": "[TL] Player's location: 30, 70, 40 [World]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§bTL§r§8] §r§cPlayer's §r§elocation: §r§730, 70, 40 [§r§cWorld§r§7]",
+            "plain": "[TL] Player's location: 30, 70, 40 [World]"
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§8[§r§bTL§r§8] §r§cPlayer's §r§elocation: §r§730, 70, 40 [§r§cWorld§r§7]",
+            "plain": "[TL] Player's location: 30, 70, 40 [World]"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-telllocation-args-ignored-without-others",
+      "action": "chat",
+      "player": "Player",
+      "command": "/telllocation Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§bTL§r§8] §r§cPlayer's §r§elocation: §r§730, 70, 40 [§r§cWorld§r§7]",
+            "plain": "[TL] Player's location: 30, 70, 40 [World]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§bTL§r§8] §r§cPlayer's §r§elocation: §r§730, 70, 40 [§r§cWorld§r§7]",
+            "plain": "[TL] Player's location: 30, 70, 40 [World]"
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§8[§r§bTL§r§8] §r§cPlayer's §r§elocation: §r§730, 70, 40 [§r§cWorld§r§7]",
+            "plain": "[TL] Player's location: 30, 70, 40 [World]"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-player-telllocation-others",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.telllocation.others",
+      "output": "grant lazarus.telllocation.others for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-telllocation-other-same-faction",
+      "action": "chat",
+      "player": "Player",
+      "command": "/telllocation Admin",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§bTL§r§8] §r§cAdmin's §r§elocation: §r§710, 70, 20 [§r§cWorld§r§7]",
+            "plain": "[TL] Admin's location: 10, 70, 20 [World]"
+          }
+        ],
+        "Member": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-telllocation-other-other-faction",
+      "action": "chat",
+      "player": "Player",
+      "command": "/telllocation Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cTarget §r§eis not in your faction.",
+            "plain": "Player Target is not in your faction."
+          }
+        ],
+        "Member": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-telllocation-ghost",
+      "action": "chat",
+      "player": "Player",
+      "command": "/telllocation Ghost",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Member": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-telllocation-alias-tl",
+      "action": "chat",
+      "player": "Player",
+      "command": "/tl Admin",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§bTL§r§8] §r§cAdmin's §r§elocation: §r§710, 70, 20 [§r§cWorld§r§7]",
+            "plain": "[TL] Admin's location: 10, 70, 20 [World]"
+          }
+        ],
+        "Member": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-telllocation-alias-tellloc",
+      "action": "chat",
+      "player": "Player",
+      "command": "/tellloc Admin",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§8[§r§bTL§r§8] §r§cAdmin's §r§elocation: §r§710, 70, 20 [§r§cWorld§r§7]",
+            "plain": "[TL] Admin's location: 10, 70, 20 [World]"
+          }
+        ],
+        "Member": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-telllocation-no-args-with-others-permission",
+      "action": "chat",
+      "player": "Player",
+      "command": "/tl",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§bTL§r§8] §r§cPlayer's §r§elocation: §r§730, 70, 40 [§r§cWorld§r§7]",
+            "plain": "[TL] Player's location: 30, 70, 40 [World]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§bTL§r§8] §r§cPlayer's §r§elocation: §r§730, 70, 40 [§r§cWorld§r§7]",
+            "plain": "[TL] Player's location: 30, 70, 40 [World]"
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§8[§r§bTL§r§8] §r§cPlayer's §r§elocation: §r§730, 70, 40 [§r§cWorld§r§7]",
+            "plain": "[TL] Player's location: 30, 70, 40 [World]"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-focus-players-only",
+      "action": "rcon",
+      "command": "rbh console focus",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-unfocus-players-only",
+      "action": "rcon",
+      "command": "rbh console unfocus",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-telllocation-players-only",
+      "action": "rcon",
+      "command": "rbh console telllocation",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "tab-player-focus-default",
+      "action": "tab",
+      "player": "Player",
+      "text": "/focus ",
+      "matches": [
+        "Admin",
+        "Member",
+        "Player",
+        "Target"
+      ]
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player",
+        "Member",
+        "Target"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

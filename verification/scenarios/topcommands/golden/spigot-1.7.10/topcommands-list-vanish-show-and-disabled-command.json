@@ -1,0 +1,286 @@
+{
+  "scenario": "topcommands-list-vanish-show-and-disabled-command",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "DISABLED_LAZARUS_COMMANDS": [
+      "coords"
+    ],
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "LIST_COMMAND.NO_STAFF_ONLINE": "Nobody at all",
+    "LIST_COMMAND.SHOW_VANISHED_STAFF": true,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-staff",
+      "action": "connect",
+      "player": "Staff",
+      "messages": {
+        "Player": [],
+        "Staff": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Staff to §r§6HCF §r§emap 1",
+            "plain": " Welcome Staff to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-plain",
+      "action": "connect",
+      "player": "Plain",
+      "messages": {
+        "Player": [],
+        "Staff": [],
+        "Plain": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Plain to §r§6HCF §r§emap 1",
+            "plain": " Welcome Plain to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-list",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.list",
+      "output": "grant lazarus.list for Player",
+      "messages": {
+        "Player": [],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "player-list-no-staff",
+      "action": "chat",
+      "player": "Player",
+      "command": "/list",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eThere is currently §r§c§l3§r§e/§r§c§l20 §r§eplayers online.",
+            "plain": " There is currently 3/20 players online."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §eStaff Online:",
+            "plain": " Staff Online:"
+          },
+          {
+            "formatted": " §f- §r§7Nobody at all",
+            "plain": " - Nobody at all"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "grant-staff-staff",
+      "action": "rcon",
+      "command": "rbh perm Staff grant lazarus.staff",
+      "output": "grant lazarus.staff for Staff",
+      "messages": {
+        "Player": [],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "grant-staff-vanish",
+      "action": "rcon",
+      "command": "rbh perm Staff grant lazarus.vanish",
+      "output": "grant lazarus.vanish for Staff",
+      "messages": {
+        "Player": [],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "staff-vanish",
+      "action": "chat",
+      "player": "Staff",
+      "command": "/vanish",
+      "messages": {
+        "Player": [],
+        "Staff": [
+          {
+            "formatted": "§eYou have §r§aenabled §r§evanish.",
+            "plain": "You have enabled vanish."
+          }
+        ],
+        "Plain": []
+      }
+    },
+    {
+      "id": "player-list-vanished-visible",
+      "action": "chat",
+      "player": "Player",
+      "command": "/list",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eThere is currently §r§c§l3§r§e/§r§c§l20 §r§eplayers online.",
+            "plain": " There is currently 3/20 players online."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §eStaff Online:",
+            "plain": " Staff Online:"
+          },
+          {
+            "formatted": " §f- §r§7Staff",
+            "plain": " - Staff"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "disabled-coords-dispatch",
+      "action": "rcon",
+      "command": "rbh run Player coords",
+      "output": "dispatch Player /coords handled=false",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "Unknown command. Type \"/help\" for help.",
+            "plain": "Unknown command. Type \"/help\" for help."
+          }
+        ],
+        "Staff": [],
+        "Plain": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Player",
+        "Staff",
+        "Plain"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

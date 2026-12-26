@@ -308,7 +308,8 @@ class StaffModuleTest {
         assertThrows(ClassNotFoundException.class,
             () -> Class.forName("me.qiooip.lazarus.commands.staff.RandomTeleportCommand"));
         assertNotNull(Class.forName("me.qiooip.lazarus.staffmode.event.StaffModeToggleEvent"));
-        assertNotNull(Class.forName("me.qiooip.lazarus.commands.ListCommand"));
+        assertThrows(ClassNotFoundException.class,
+            () -> Class.forName("me.qiooip.lazarus.commands.ListCommand"));
     }
 
     private static final class TraceModule implements Module {

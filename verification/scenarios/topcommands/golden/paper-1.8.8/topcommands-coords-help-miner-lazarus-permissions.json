@@ -1,0 +1,895 @@
+{
+  "scenario": "topcommands-coords-help-miner-lazarus-permissions",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "LIST_COMMAND.SHOW_VANISHED_STAFF": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-staff",
+      "action": "connect",
+      "player": "Staff",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Staff to §r§6HCF §r§emap 1",
+            "plain": " Welcome Staff to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-coords-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/coords",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "grant-player-coords",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.coords",
+      "output": "grant lazarus.coords for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-coords-allowed-extra-args",
+      "action": "chat",
+      "player": "Player",
+      "command": "/coords extra",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §e§lSpawns (x,z)",
+            "plain": " Spawns (x,z)"
+          },
+          {
+            "formatted": "  §aMain spawn§r§7: 0 , 0",
+            "plain": "  Main spawn: 0 , 0"
+          },
+          {
+            "formatted": "  §aNether spawn§r§7: 0 , 0",
+            "plain": "  Nether spawn: 0 , 0"
+          },
+          {
+            "formatted": "  §aEnd spawn§r§7: 0 , 0",
+            "plain": "  End spawn: 0 , 0"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §e§lKoths (x,z)",
+            "plain": " Koths (x,z)"
+          },
+          {
+            "formatted": "  §3Towers Koth§r§7: 500 , 500",
+            "plain": "  Towers Koth: 500 , 500"
+          },
+          {
+            "formatted": "  §3Islands Koth§r§7: -500 , 500",
+            "plain": "  Islands Koth: -500 , 500"
+          },
+          {
+            "formatted": "  §3Moon Koth§r§7: 500 , -500",
+            "plain": "  Moon Koth: 500 , -500"
+          },
+          {
+            "formatted": "  §3End Koth§r§7: -80, 90 (End)",
+            "plain": "  End Koth: -80, 90 (End)"
+          },
+          {
+            "formatted": "  §3§lConquest§r§7: -500 , -500",
+            "plain": "  Conquest: -500 , -500"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §e§lPortals (x,z)",
+            "plain": " Portals (x,z)"
+          },
+          {
+            "formatted": "  §cEnd Portals§r§7: 700 , 700 (All quadrants)",
+            "plain": "  End Portals: 700 , 700 (All quadrants)"
+          },
+          {
+            "formatted": "  §cEnd Exit§r§7: 0 , 200 (South road)",
+            "plain": "  End Exit: 0 , 200 (South road)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "console-coords",
+      "action": "rcon",
+      "command": "rbh console coords",
+      "output": "§7§m                                                                                \n §e§lSpawns (x,z)\n  §aMain spawn§7: 0 , 0\n  §aNether spawn§7: 0 , 0\n  §aEnd spawn§7: 0 , 0\n\n §e§lKoths (x,z)\n  §3Towers Koth§7: 500 , 500\n  §3Islands Koth§7: -500 , 500\n  §3Moon Koth§7: 500 , -500\n  §3End Koth§7: -80, 90 (End)\n  §3§lConquest§7: -500 , -500\n\n §e§lPortals (x,z)\n  §cEnd Portals§7: 700 , 700 (All quadrants)\n  §cEnd Exit§7: 0 , 200 (South road)\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-help-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/help",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "grant-player-help",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.help",
+      "output": "grant lazarus.help for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-help-allowed",
+      "action": "chat",
+      "player": "Player",
+      "command": "/help",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §c§lUseful commands:",
+            "plain": " Useful commands:"
+          },
+          {
+            "formatted": "  §e/faction §r§f- §r§7Use to see all factions related commands.",
+            "plain": "  /faction - Use to see all factions related commands."
+          },
+          {
+            "formatted": "  §e/koth §r§f- §r§7Use to see all koth related commands.",
+            "plain": "  /koth - Use to see all koth related commands."
+          },
+          {
+            "formatted": "  §e/lives §r§f- §r§7Use to check your lives amount.",
+            "plain": "  /lives - Use to check your lives amount."
+          },
+          {
+            "formatted": "  §e/mapkit §r§f- §r§7Use to check this map kit.",
+            "plain": "  /mapkit - Use to check this map kit."
+          },
+          {
+            "formatted": "  §e/coords §r§f- §r§7Use to see all important coordinates.",
+            "plain": "  /coords - Use to see all important coordinates."
+          },
+          {
+            "formatted": "  §e/subclaim §r§f- §r§7Tutorial on how to make subclaimed chests.",
+            "plain": "  /subclaim - Tutorial on how to make subclaimed chests."
+          },
+          {
+            "formatted": "  §e/logout §r§f- §r§7Logout countdown for safe logout.",
+            "plain": "  /logout - Logout countdown for safe logout."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §c§lMax Enchantments:",
+            "plain": " Max Enchantments:"
+          },
+          {
+            "formatted": "  §eSharpness I",
+            "plain": "  Sharpness I"
+          },
+          {
+            "formatted": "  §eProtection I",
+            "plain": "  Protection I"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §eFor further assistance use §r§c/request§r§3.",
+            "plain": " For further assistance use /request."
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-help-alias",
+      "action": "chat",
+      "player": "Player",
+      "command": "/?",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §c§lUseful commands:",
+            "plain": " Useful commands:"
+          },
+          {
+            "formatted": "  §e/faction §r§f- §r§7Use to see all factions related commands.",
+            "plain": "  /faction - Use to see all factions related commands."
+          },
+          {
+            "formatted": "  §e/koth §r§f- §r§7Use to see all koth related commands.",
+            "plain": "  /koth - Use to see all koth related commands."
+          },
+          {
+            "formatted": "  §e/lives §r§f- §r§7Use to check your lives amount.",
+            "plain": "  /lives - Use to check your lives amount."
+          },
+          {
+            "formatted": "  §e/mapkit §r§f- §r§7Use to check this map kit.",
+            "plain": "  /mapkit - Use to check this map kit."
+          },
+          {
+            "formatted": "  §e/coords §r§f- §r§7Use to see all important coordinates.",
+            "plain": "  /coords - Use to see all important coordinates."
+          },
+          {
+            "formatted": "  §e/subclaim §r§f- §r§7Tutorial on how to make subclaimed chests.",
+            "plain": "  /subclaim - Tutorial on how to make subclaimed chests."
+          },
+          {
+            "formatted": "  §e/logout §r§f- §r§7Logout countdown for safe logout.",
+            "plain": "  /logout - Logout countdown for safe logout."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §c§lMax Enchantments:",
+            "plain": " Max Enchantments:"
+          },
+          {
+            "formatted": "  §eSharpness I",
+            "plain": "  Sharpness I"
+          },
+          {
+            "formatted": "  §eProtection I",
+            "plain": "  Protection I"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §eFor further assistance use §r§c/request§r§3.",
+            "plain": " For further assistance use /request."
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "console-help",
+      "action": "rcon",
+      "command": "rbh console help",
+      "output": "§7§m                                                                                \n §c§lUseful commands:\n  §e/faction §f- §7Use to see all factions related commands.\n  §e/koth §f- §7Use to see all koth related commands.\n  §e/lives §f- §7Use to check your lives amount.\n  §e/mapkit §f- §7Use to check this map kit.\n  §e/coords §f- §7Use to see all important coordinates.\n  §e/subclaim §f- §7Tutorial on how to make subclaimed chests.\n  §e/logout §f- §7Logout countdown for safe logout.\n\n §c§lMax Enchantments:\n  §eSharpness I\n  §eProtection I\n\n §eFor further assistance use §c/request§3.\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-minereffects",
+      "action": "chat",
+      "player": "Player",
+      "command": "/minereffects",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §6§lMiner Effects",
+            "plain": " Miner Effects"
+          },
+          {
+            "formatted": "  §eBasic Miner",
+            "plain": "  Basic Miner"
+          },
+          {
+            "formatted": "  §f- §r§7Diamonds: §r§c250",
+            "plain": "  - Diamonds: 250"
+          },
+          {
+            "formatted": "  §f- §r§7Effects: §r§cSpeed",
+            "plain": "  - Effects: Speed"
+          },
+          {
+            "formatted": "  §eRegular Miner",
+            "plain": "  Regular Miner"
+          },
+          {
+            "formatted": "  §f- §r§7Diamonds: §r§c500",
+            "plain": "  - Diamonds: 500"
+          },
+          {
+            "formatted": "  §f- §r§7Effects: §r§cSpeed, Haste III, Saturation",
+            "plain": "  - Effects: Speed, Haste III, Saturation"
+          },
+          {
+            "formatted": "  §eAdvanced Miner",
+            "plain": "  Advanced Miner"
+          },
+          {
+            "formatted": "  §f- §r§7Diamonds: §r§c1000",
+            "plain": "  - Diamonds: 1000"
+          },
+          {
+            "formatted": "  §f- §r§7Effects: §r§cSpeed II, Resistance, Haste III, Saturation",
+            "plain": "  - Effects: Speed II, Resistance, Haste III, Saturation"
+          },
+          {
+            "formatted": "  §eExpert Miner",
+            "plain": "  Expert Miner"
+          },
+          {
+            "formatted": "  §f- §r§7Diamonds: §r§c1500",
+            "plain": "  - Diamonds: 1500"
+          },
+          {
+            "formatted": "  §f- §r§7Effects: §r§cSpeed II, Resistance, Haste IV, Saturation II",
+            "plain": "  - Effects: Speed II, Resistance, Haste IV, Saturation II"
+          },
+          {
+            "formatted": "  §eElite Miner",
+            "plain": "  Elite Miner"
+          },
+          {
+            "formatted": "  §f- §r§7Diamonds: §r§c2000",
+            "plain": "  - Diamonds: 2000"
+          },
+          {
+            "formatted": "  §f- §r§7Effects: §r§cSpeed II, Resistance II, Haste IV, Saturation III",
+            "plain": "  - Effects: Speed II, Resistance II, Haste IV, Saturation III"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-minereffect-alias",
+      "action": "chat",
+      "player": "Player",
+      "command": "/minereffect extra",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §6§lMiner Effects",
+            "plain": " Miner Effects"
+          },
+          {
+            "formatted": "  §eBasic Miner",
+            "plain": "  Basic Miner"
+          },
+          {
+            "formatted": "  §f- §r§7Diamonds: §r§c250",
+            "plain": "  - Diamonds: 250"
+          },
+          {
+            "formatted": "  §f- §r§7Effects: §r§cSpeed",
+            "plain": "  - Effects: Speed"
+          },
+          {
+            "formatted": "  §eRegular Miner",
+            "plain": "  Regular Miner"
+          },
+          {
+            "formatted": "  §f- §r§7Diamonds: §r§c500",
+            "plain": "  - Diamonds: 500"
+          },
+          {
+            "formatted": "  §f- §r§7Effects: §r§cSpeed, Haste III, Saturation",
+            "plain": "  - Effects: Speed, Haste III, Saturation"
+          },
+          {
+            "formatted": "  §eAdvanced Miner",
+            "plain": "  Advanced Miner"
+          },
+          {
+            "formatted": "  §f- §r§7Diamonds: §r§c1000",
+            "plain": "  - Diamonds: 1000"
+          },
+          {
+            "formatted": "  §f- §r§7Effects: §r§cSpeed II, Resistance, Haste III, Saturation",
+            "plain": "  - Effects: Speed II, Resistance, Haste III, Saturation"
+          },
+          {
+            "formatted": "  §eExpert Miner",
+            "plain": "  Expert Miner"
+          },
+          {
+            "formatted": "  §f- §r§7Diamonds: §r§c1500",
+            "plain": "  - Diamonds: 1500"
+          },
+          {
+            "formatted": "  §f- §r§7Effects: §r§cSpeed II, Resistance, Haste IV, Saturation II",
+            "plain": "  - Effects: Speed II, Resistance, Haste IV, Saturation II"
+          },
+          {
+            "formatted": "  §eElite Miner",
+            "plain": "  Elite Miner"
+          },
+          {
+            "formatted": "  §f- §r§7Diamonds: §r§c2000",
+            "plain": "  - Diamonds: 2000"
+          },
+          {
+            "formatted": "  §f- §r§7Effects: §r§cSpeed II, Resistance II, Haste IV, Saturation III",
+            "plain": "  - Effects: Speed II, Resistance II, Haste IV, Saturation III"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "console-minereffects",
+      "action": "rcon",
+      "command": "rbh console minereffects",
+      "output": "§7§m                                                                                \n §6§lMiner Effects\n  §eBasic Miner\n  §f- §7Diamonds: §c250\n  §f- §7Effects: §cSpeed\n  §eRegular Miner\n  §f- §7Diamonds: §c500\n  §f- §7Effects: §cSpeed, Haste III, Saturation\n  §eAdvanced Miner\n  §f- §7Diamonds: §c1000\n  §f- §7Effects: §cSpeed II, Resistance, Haste III, Saturation\n  §eExpert Miner\n  §f- §7Diamonds: §c1500\n  §f- §7Effects: §cSpeed II, Resistance, Haste IV, Saturation II\n  §eElite Miner\n  §f- §7Diamonds: §c2000\n  §f- §7Effects: §cSpeed II, Resistance II, Haste IV, Saturation III\n§7§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "grant-player-list",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.list",
+      "output": "grant lazarus.list for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-list-before-vanish",
+      "action": "chat",
+      "player": "Player",
+      "command": "/list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eThere is currently §r§c§l3§r§e/§r§c§l20 §r§eplayers online.",
+            "plain": " There is currently 3/20 players online."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §eStaff Online:",
+            "plain": " Staff Online:"
+          },
+          {
+            "formatted": " §f- §r§7Admin",
+            "plain": " - Admin"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "grant-staff-staff",
+      "action": "rcon",
+      "command": "rbh perm Staff grant lazarus.staff",
+      "output": "grant lazarus.staff for Staff",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "grant-staff-vanish",
+      "action": "rcon",
+      "command": "rbh perm Staff grant lazarus.vanish",
+      "output": "grant lazarus.vanish for Staff",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "staff-vanish",
+      "action": "chat",
+      "player": "Staff",
+      "command": "/vanish",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cStaff §r§ehas vanished! :O",
+            "plain": "Player Staff has vanished! :O"
+          }
+        ],
+        "Player": [],
+        "Staff": [
+          {
+            "formatted": "§eYou have §r§aenabled §r§evanish.",
+            "plain": "You have enabled vanish."
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-list-hidden-vanished",
+      "action": "chat",
+      "player": "Player",
+      "command": "/list",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eThere is currently §r§c§l2§r§e/§r§c§l20 §r§eplayers online.",
+            "plain": " There is currently 2/20 players online."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §eStaff Online:",
+            "plain": " Staff Online:"
+          },
+          {
+            "formatted": " §f- §r§7Admin",
+            "plain": " - Admin"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-lazarus-info",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lazarus",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§4§m---§r§8§m------------------------------------§r§4§m---",
+            "plain": "------------------------------------------"
+          },
+          {
+            "formatted": " §7Lazarus core made by: §r§cqIooIp",
+            "plain": " Lazarus core made by: qIooIp"
+          },
+          {
+            "formatted": " §7Plugin version: §r§c1.4.6",
+            "plain": " Plugin version: 1.4.6"
+          },
+          {
+            "formatted": "§4§m---§r§8§m------------------------------------§r§4§m---",
+            "plain": "------------------------------------------"
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-lazarus-reload-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lazarus reload",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§4§m---§r§8§m------------------------------------§r§4§m---",
+            "plain": "------------------------------------------"
+          },
+          {
+            "formatted": " §7Lazarus core made by: §r§cqIooIp",
+            "plain": " Lazarus core made by: qIooIp"
+          },
+          {
+            "formatted": " §7Plugin version: §r§c1.4.6",
+            "plain": " Plugin version: 1.4.6"
+          },
+          {
+            "formatted": "§4§m---§r§8§m------------------------------------§r§4§m---",
+            "plain": "------------------------------------------"
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-lazarus-extra-args-info",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lazarus reload extra",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§4§m---§r§8§m------------------------------------§r§4§m---",
+            "plain": "------------------------------------------"
+          },
+          {
+            "formatted": " §7Lazarus core made by: §r§cqIooIp",
+            "plain": " Lazarus core made by: qIooIp"
+          },
+          {
+            "formatted": " §7Plugin version: §r§c1.4.6",
+            "plain": " Plugin version: 1.4.6"
+          },
+          {
+            "formatted": "§4§m---§r§8§m------------------------------------§r§4§m---",
+            "plain": "------------------------------------------"
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "grant-player-reload",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.reload",
+      "output": "grant lazarus.reload for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "player-lazarus-reload-allowed",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lazarus RELOAD",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eLazarus reload completed.",
+            "plain": "Lazarus reload completed."
+          }
+        ],
+        "Staff": []
+      }
+    },
+    {
+      "id": "console-lazarus-info",
+      "action": "rcon",
+      "command": "rbh console lazarus",
+      "output": "§4§m---§8§m------------------------------------§4§m---\n §7Lazarus core made by: §cqIooIp\n §7Plugin version: §c1.4.6\n§4§m---§8§m------------------------------------§4§m---",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "console-lazarus-reload",
+      "action": "rcon",
+      "command": "rbh console lazarus reload",
+      "output": "§eLazarus reload completed.",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player",
+        "Staff"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

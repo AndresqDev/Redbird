@@ -1,0 +1,1017 @@
+{
+  "scenario": "topcommands-report-request-spawncredits-permissions",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "REPORT_COMMAND.COOLDOWN": 0,
+    "REQUEST_COMMAND.COOLDOWN": 0,
+    "SPAWN_CREDITS.INITIAL_SPAWN_CREDITS": 7,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-receiver",
+      "action": "connect",
+      "player": "Receiver",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Receiver": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Receiver to §r§6HCF §r§emap 1",
+            "plain": " Welcome Receiver to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-target",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Receiver": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-report-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/report Target reason",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-player-report",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.report",
+      "output": "grant lazarus.report for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-receiver-report",
+      "action": "rcon",
+      "command": "rbh perm Receiver grant lazarus.report.receive",
+      "output": "grant lazarus.report.receive for Receiver",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-report-usage-empty",
+      "action": "chat",
+      "player": "Player",
+      "command": "/report",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /report <player> <reason>",
+            "plain": "Usage: /report <player> <reason>"
+          }
+        ],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-report-usage-one-arg",
+      "action": "chat",
+      "player": "Player",
+      "command": "/report Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /report <player> <reason>",
+            "plain": "Usage: /report <player> <reason>"
+          }
+        ],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-report-offline-target",
+      "action": "chat",
+      "player": "Player",
+      "command": "/report Ghost reason",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-report-first",
+      "action": "chat",
+      "player": "Player",
+      "command": "/report Target spam reason",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §f* §r§eReporter§r§7: §r§aPlayer",
+            "plain": " * Reporter: Player"
+          },
+          {
+            "formatted": " §f* §r§eSuspect§r§7: §r§cTarget",
+            "plain": " * Suspect: Target"
+          },
+          {
+            "formatted": " §f* §r§eReason§r§7: spam reason",
+            "plain": " * Reason: spam reason"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYou have successfully reported §r§cTarget§r§e.",
+            "plain": "You have successfully reported Target."
+          }
+        ],
+        "Receiver": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §f* §r§eReporter§r§7: §r§aPlayer",
+            "plain": " * Reporter: Player"
+          },
+          {
+            "formatted": " §f* §r§eSuspect§r§7: §r§cTarget",
+            "plain": " * Suspect: Target"
+          },
+          {
+            "formatted": " §f* §r§eReason§r§7: spam reason",
+            "plain": " * Reason: spam reason"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-report-second-zero-cooldown",
+      "action": "chat",
+      "player": "Player",
+      "command": "/report Target again",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §f* §r§eReporter§r§7: §r§aPlayer",
+            "plain": " * Reporter: Player"
+          },
+          {
+            "formatted": " §f* §r§eSuspect§r§7: §r§cTarget",
+            "plain": " * Suspect: Target"
+          },
+          {
+            "formatted": " §f* §r§eReason§r§7: again",
+            "plain": " * Reason: again"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYou have successfully reported §r§cTarget§r§e.",
+            "plain": "You have successfully reported Target."
+          }
+        ],
+        "Receiver": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §f* §r§eReporter§r§7: §r§aPlayer",
+            "plain": " * Reporter: Player"
+          },
+          {
+            "formatted": " §f* §r§eSuspect§r§7: §r§cTarget",
+            "plain": " * Suspect: Target"
+          },
+          {
+            "formatted": " §f* §r§eReason§r§7: again",
+            "plain": " * Reason: again"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-report-players-only",
+      "action": "rcon",
+      "command": "rbh console report Target reason",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "tab-admin-report-default",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/report ",
+      "matches": [
+        "Admin",
+        "Player",
+        "Receiver",
+        "Target"
+      ]
+    },
+    {
+      "id": "player-request-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/request hello",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-player-request",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.request",
+      "output": "grant lazarus.request for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-receiver-request",
+      "action": "rcon",
+      "command": "rbh perm Receiver grant lazarus.request.receive",
+      "output": "grant lazarus.request.receive for Receiver",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-request-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/request",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /request <message>",
+            "plain": "Usage: /request <message>"
+          }
+        ],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-request-first",
+      "action": "chat",
+      "player": "Player",
+      "command": "/request hello world",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§eRequest§r§8] §r§3Player§r§7: §r§chello world",
+            "plain": "[Request] Player: hello world"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour §r§crequest §r§ehas been successfully sent.",
+            "plain": "Your request has been successfully sent."
+          }
+        ],
+        "Receiver": [
+          {
+            "formatted": "§8[§r§eRequest§r§8] §r§3Player§r§7: §r§chello world",
+            "plain": "[Request] Player: hello world"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-request-alias-helpop",
+      "action": "chat",
+      "player": "Player",
+      "command": "/helpop second request",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§eRequest§r§8] §r§3Player§r§7: §r§csecond request",
+            "plain": "[Request] Player: second request"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour §r§crequest §r§ehas been successfully sent.",
+            "plain": "Your request has been successfully sent."
+          }
+        ],
+        "Receiver": [
+          {
+            "formatted": "§8[§r§eRequest§r§8] §r§3Player§r§7: §r§csecond request",
+            "plain": "[Request] Player: second request"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-request-players-only",
+      "action": "rcon",
+      "command": "rbh console request hello",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-spawncredits-check-self-no-perm",
+      "action": "chat",
+      "player": "Player",
+      "command": "/spawncredits check",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§b7 §r§espawn credits.",
+            "plain": "You have 7 spawn credits."
+          }
+        ],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-spawncredits-check-other-no-perm",
+      "action": "chat",
+      "player": "Player",
+      "command": "/spawncredits check Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§bTarget §r§ehave §r§b7 §r§espawn credits.",
+            "plain": "Target have 7 spawn credits."
+          }
+        ],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-spawncredits-add-no-perm",
+      "action": "chat",
+      "player": "Player",
+      "command": "/spawncredits add Target 5",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eUsage: /spawncredits check <player>",
+            "plain": "Usage: /spawncredits check <player>"
+          }
+        ],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-spawncredits-check-self",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawncredits check",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§b7 §r§espawn credits.",
+            "plain": "You have 7 spawn credits."
+          }
+        ],
+        "Player": [],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-spawncredits-check-player",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawncredits check Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§bPlayer §r§ehave §r§b7 §r§espawn credits.",
+            "plain": "Player have 7 spawn credits."
+          }
+        ],
+        "Player": [],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-spawncredits-check-ghost",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawncredits check Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Player": [],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-spawncredits-usage-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawncredits",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lSpawn credits management",
+            "plain": " Spawn credits management"
+          },
+          {
+            "formatted": "  §e/spawncredits check <player>",
+            "plain": "  /spawncredits check <player>"
+          },
+          {
+            "formatted": "  §e/spawncredits add <player> <amount>",
+            "plain": "  /spawncredits add <player> <amount>"
+          },
+          {
+            "formatted": "  §e/spawncredits remove <player> <amount>",
+            "plain": "  /spawncredits remove <player> <amount>"
+          },
+          {
+            "formatted": "  §e/spawncredits set <player> <amount>",
+            "plain": "  /spawncredits set <player> <amount>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": [],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-spawncredits-usage-two-args",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawncredits set Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lSpawn credits management",
+            "plain": " Spawn credits management"
+          },
+          {
+            "formatted": "  §e/spawncredits check <player>",
+            "plain": "  /spawncredits check <player>"
+          },
+          {
+            "formatted": "  §e/spawncredits add <player> <amount>",
+            "plain": "  /spawncredits add <player> <amount>"
+          },
+          {
+            "formatted": "  §e/spawncredits remove <player> <amount>",
+            "plain": "  /spawncredits remove <player> <amount>"
+          },
+          {
+            "formatted": "  §e/spawncredits set <player> <amount>",
+            "plain": "  /spawncredits set <player> <amount>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": [],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-spawncredits-invalid-number",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawncredits set Target abc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ],
+        "Player": [],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-spawncredits-offline-target",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawncredits add Ghost 5",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Player": [],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-spawncredits-add",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawncredits add Target 5",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cTarget's §r§espawn credits amount changed by §r§cAdmin§r§e. New amount: §r§a12§r§e.",
+            "plain": "Target's spawn credits amount changed by Admin. New amount: 12."
+          }
+        ],
+        "Player": [],
+        "Receiver": [],
+        "Target": [
+          {
+            "formatted": "§eYour spawn credits amount has been changed by §r§cAdmin§r§e. New amount: §r§a12§r§e.",
+            "plain": "Your spawn credits amount has been changed by Admin. New amount: 12."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-spawncredits-remove",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawncredits remove Target 3",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cTarget's §r§espawn credits amount changed by §r§cAdmin§r§e. New amount: §r§a9§r§e.",
+            "plain": "Target's spawn credits amount changed by Admin. New amount: 9."
+          }
+        ],
+        "Player": [],
+        "Receiver": [],
+        "Target": [
+          {
+            "formatted": "§eYour spawn credits amount has been changed by §r§cAdmin§r§e. New amount: §r§a9§r§e.",
+            "plain": "Your spawn credits amount has been changed by Admin. New amount: 9."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-spawncredits-set",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawncredits set Target 2",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cTarget's §r§espawn credits amount changed by §r§cAdmin§r§e. New amount: §r§a2§r§e.",
+            "plain": "Target's spawn credits amount changed by Admin. New amount: 2."
+          }
+        ],
+        "Player": [],
+        "Receiver": [],
+        "Target": [
+          {
+            "formatted": "§eYour spawn credits amount has been changed by §r§cAdmin§r§e. New amount: §r§a2§r§e.",
+            "plain": "Your spawn credits amount has been changed by Admin. New amount: 2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-spawncredits-give-negative-uppercase",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawncredits GIVE Target -4",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cTarget's §r§espawn credits amount changed by §r§cAdmin§r§e. New amount: §r§a6§r§e.",
+            "plain": "Target's spawn credits amount changed by Admin. New amount: 6."
+          }
+        ],
+        "Player": [],
+        "Receiver": [],
+        "Target": [
+          {
+            "formatted": "§eYour spawn credits amount has been changed by §r§cAdmin§r§e. New amount: §r§a6§r§e.",
+            "plain": "Your spawn credits amount has been changed by Admin. New amount: 6."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-spawncredits-remove-absolute",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawncredits remove Target 10",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cTarget's §r§espawn credits amount changed by §r§cAdmin§r§e. New amount: §r§a4§r§e.",
+            "plain": "Target's spawn credits amount changed by Admin. New amount: 4."
+          }
+        ],
+        "Player": [],
+        "Receiver": [],
+        "Target": [
+          {
+            "formatted": "§eYour spawn credits amount has been changed by §r§cAdmin§r§e. New amount: §r§a4§r§e.",
+            "plain": "Your spawn credits amount has been changed by Admin. New amount: 4."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-spawncredits-unknown-subcommand",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawncredits bogus Target 1",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lSpawn credits management",
+            "plain": " Spawn credits management"
+          },
+          {
+            "formatted": "  §e/spawncredits check <player>",
+            "plain": "  /spawncredits check <player>"
+          },
+          {
+            "formatted": "  §e/spawncredits add <player> <amount>",
+            "plain": "  /spawncredits add <player> <amount>"
+          },
+          {
+            "formatted": "  §e/spawncredits remove <player> <amount>",
+            "plain": "  /spawncredits remove <player> <amount>"
+          },
+          {
+            "formatted": "  §e/spawncredits set <player> <amount>",
+            "plain": "  /spawncredits set <player> <amount>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": [],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-spawncredits-check-target-final",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawncredits check Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§bTarget §r§ehave §r§b4 §r§espawn credits.",
+            "plain": "Target have 4 spawn credits."
+          }
+        ],
+        "Player": [],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-spawncredits-check-target",
+      "action": "rcon",
+      "command": "rbh console spawncredits check Target",
+      "output": "§bTarget §ehave §b4 §espawn credits.",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-spawncredits-check-console",
+      "action": "rcon",
+      "command": "rbh console spawncredits check",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-spawncredits-set-target",
+      "action": "rcon",
+      "command": "rbh console spawncredits set Target 8",
+      "output": "§cTarget's §espawn credits amount changed by §cConsole§e. New amount: §a8§e.",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Receiver": [],
+        "Target": [
+          {
+            "formatted": "§eYour spawn credits amount has been changed by §r§cConsole§r§e. New amount: §r§a8§r§e.",
+            "plain": "Your spawn credits amount has been changed by Console. New amount: 8."
+          }
+        ]
+      }
+    },
+    {
+      "id": "disconnect-target",
+      "action": "disconnect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Receiver": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "profile-target-after-quit",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/db958d5e-bde2-36ef-8ccd-8577d5387953.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "db958d5e-bde2-36ef-8ccd-8577d5387953",
+        "name": "Target",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 0,
+        "spawnCredits": 8,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Receiver": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player",
+        "Receiver"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

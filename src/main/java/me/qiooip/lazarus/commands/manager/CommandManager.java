@@ -26,18 +26,6 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new AbilityCommand());
         this.commands.add(new AbilityTimerCommand());
 
-        this.commands.add(new CoordsCommand());
-        this.commands.add(new FocusCommand());
-        this.commands.add(new HelpCommand());
-        this.commands.add(new LazarusCommand());
-        this.commands.add(new ListCommand());
-        this.commands.add(new MinerEffectsCommand());
-        this.commands.add(new ReportCommand());
-        this.commands.add(new RequestCommand());
-        this.commands.add(new SpawnCreditsCommand());
-        this.commands.add(new TellLocationCommand());
-        this.commands.add(new UnfocusCommand());
-
         this.commands.add(new AdventureCommand());
         this.commands.add(new BackCommand());
         this.commands.add(new BroadcastCommand());
