@@ -32,6 +32,8 @@ En esta ola se extrae el núcleo y la persistencia de Facciones a `modules/facti
 
 ## Integración requerida
 
+La integración se aplicó en `c067f4a`; la verificación final se repitió tras estabilizar los dobles de test en `766df2a` y `a05320e`.
+
 La rama mantiene el comportamiento legado sin editar archivos compartidos: `new FactionsManager()` (JSON) y `new MongoFactionsManager()` (Mongo) auto-adjuntan y arrancan el módulo. Para cablearlo explícitamente en `Lazarus` y pasar a gestión por `Core` (+ tests de bootstrap), aplicar este parche mínimo (el `core` ya existe antes de `setupDatastore()`):
 
 ```java
@@ -123,10 +125,16 @@ Alternativa concisa usando el helper ya incluido en compat (equivale al bloque a
   - `factions-json-persistence-restart`: sethome, announcement, friendlyfire, autorevive, open, stats admin (`setdtr` con clamp a 1.8, adddtr, setpoints, setbalance, setlives, setkills), `color Spawn &c`, invite/join, `/f save`, `stop`, `restart`, reconexión, `show` con campos persistidos, `show Spawn` con color, `home` desde spawn y `where` en 110.5.
 - Control de dorados con JAR legado (sin `--write-golden`): 6/6 PASS en 149,1 s (Paper 73,9 s; Spigot 75,2 s).
 - Control de dorados con JAR de la rama (auto-adjunto): 6/6 PASS en 151,1 s (Paper 73,8 s; Spigot 77,2 s), sin diferencias frente a los dorados.
+- Integración en `Lazarus` aplicada en `c067f4a`: `setupDatastore` crea el módulo con `LegacyFactionsWiring` (JSON o Mongo), adjunta `FactionsManager`, lo registra en `Core` antes de `ClaimManager` y de `ProfilesModule`; se eliminan `new FactionsManager()`/`new MongoFactionsManager()` y el apagado conserva `ClaimManager.disable()` → `FactionsManager.disable()` → `TimerManager.disable()`.
+- `mvn -B package` en la VPS con el cableado final: **2471/2471** pruebas verdes.
+- JAR integrado: `sha256 34cf2d47d55ab978f2d0289124b369274de6858801b44e166a9e429e848aa407`.
+- Suite `factions` contra el JAR integrado: **6/6 PASS** en 176,5 s (Paper 3/3 en 74,2 s; Spigot 3/3 en 102,4 s), sin diferencias frente a los dorados.
+- Nota de infraestructura de pruebas: se sustituyeron los mocks Mockito de `Projectile`/`ThrownPotion` y los `mock(Server.class)` por dobles deterministas (`TestProjectile`, `TestServerProxy`) porque los métodos sintéticos 1.7 del jar de Paper 1.8.8 provocaban fallos intermitentes de `AbstractMethodError` según el orden de métodos resueltos por la JVM; los 2471 tests quedaron estables en ejecuciones repetidas.
 
 ## Límites conocidos
 
 - El backend Mongo no se ejecuta en los escenarios reales (no hay Mongo en el fixture de servidores reales); su mapeo de documentos, bulkWrite, upsert, drops y borrados async se cubre con 14 pruebas unitarias con colecciones/cursor simulados y dobles propios. El arranque real con `DATASTORE=MONGO` queda pendiente de una verificación con instancia Mongo.
+- Tras la integración, `MongoFactionsManager` queda como bootstrap sin uso desde `Lazarus`; su retiro corresponde a la limpieza de bootstrap (ADR 0088).
 - Los escenarios reales no ejercitan expiraciones de timers (freeze/rally/home warmup/stuck), pérdida de DTR por muerte/combate, cancelación de `HomeTimer` al perder claim, `showInformation` con aliado obsoleto, doble incremento de `onlineMemberCount` al recargar con jugadores online, monedas/economía de facción, ni todas las ramas de permisos de los 71 subcomandos; se cubren por unitarias o quedan para ADR 0081/0082/0083.
 - Los 3 listeners legados de facciones (`BlockEventListener`, `EntityEventListener`, `PlayerEventListener`) y `claim/`/`commands/` permanecen sin migrar por alcance (0081/0082); el módulo los registra a través de `LegacyFactionsListeners` y conserva sus interacciones por la fachada y `FactionsClaims`.
 - La fachada congela la superficie pública usada por consumidores (incluidos `getFactions/getFactionNames/getPlayers/getChatSpy/getStuckInit`); no expone los antiguos getters Lombok de ficheros/`saveTask` ni los métodos protegidos `loadFactions/loadPlayers/additionalFactionSetup/stripFactionColor`, ahora internos del módulo. `MongoFactionsManager` deja de ser subclase de `FactionsManager` (solo bootstrap legacy). Al cablear explícitamente el módulo en `Lazarus` deben retirarse los constructores auto-adjuntos para evitar doble arranque.
