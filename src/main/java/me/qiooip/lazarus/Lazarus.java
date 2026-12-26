@@ -415,10 +415,11 @@ import me.qiooip.lazarus.config.Language;
 import me.qiooip.lazarus.core.Core;
 import me.qiooip.lazarus.database.MongoManager;
 import me.qiooip.lazarus.database.impl.MongoClaimManager;
-import me.qiooip.lazarus.database.impl.MongoFactionsManager;
+import me.qiooip.lazarus.compat.lazarus.LegacyFactionsWiring;
 import me.qiooip.lazarus.factions.FactionsManager;
 import me.qiooip.lazarus.factions.claim.ClaimManager;
 import me.qiooip.lazarus.factions.commands.FactionsCommandExecutor;
+import me.qiooip.lazarus.modules.factions.FactionsModule;
 import me.qiooip.lazarus.modules.conquest.ConquestModule;
 import me.qiooip.lazarus.modules.conquest.api.ConquestApi;
 import me.qiooip.lazarus.modules.conquest.storage.JsonConquestRepository;
@@ -617,6 +618,7 @@ public class Lazarus extends JavaPlugin {
     private RestoreApi inventoryRestoreManager;
     private RestoreModule restoreModule;
     private KitsModule kitsModule;
+    private FactionsModule factionsModule;
     private Core core;
     private KitsApi kitsApi;
     private LunarClientManager lunarClientManager;
@@ -953,14 +955,21 @@ public class Lazarus extends JavaPlugin {
 
     private void setupDatastore() {
         if(Datastore.DATASTORE == Datastore.JSON) {
-            new FactionsManager();
+            FactionsModule module = LegacyFactionsWiring.createJsonModule(this);
+            FactionsManager.attach(module);
+            this.factionsModule = module;
+            this.core.register(module);
+            this.core.start();
             new ClaimManager();
             this.startProfilesModule(new JsonProfileStore(Config.USERDATA_DIR,
                 new LegacyProfileJsonCodec(this.getGson())));
         } else {
             this.mongoManager = new MongoManager();
-
-            new MongoFactionsManager();
+            FactionsModule module = LegacyFactionsWiring.createMongoModule(this);
+            FactionsManager.attach(module);
+            this.factionsModule = module;
+            this.core.register(module);
+            this.core.start();
             new MongoClaimManager();
             this.startProfilesModule(new MongoProfileStore(this.mongoManager.getUserdataRepo(), new SettingsCodec()));
         }

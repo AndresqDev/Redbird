@@ -43,7 +43,6 @@ class ArchitectureTest {
             "me.qiooip.lazarus.database..",
             "me.qiooip.lazarus.deathban.event..",
             "me.qiooip.lazarus.economy..",
-            "me.qiooip.lazarus.factions..",
             "me.qiooip.lazarus.games.dtc.event..",
             "me.qiooip.lazarus.games.king.event..",
             "me.qiooip.lazarus.games.loot.commands..",
@@ -73,6 +72,17 @@ class ArchitectureTest {
             "me.qiooip.lazarus.tab..",
             "me.qiooip.lazarus.timer..",
             "me.qiooip.lazarus.utils.."
+        );
+
+    @ArchTest
+    static final ArchRule modulesDoNotDependOnFactionsLegacyImplementation = noClasses()
+        .that().resideInAPackage("..modules..")
+        .should().dependOnClassesThat().resideInAnyPackage(
+            "me.qiooip.lazarus.factions.FactionsManager",
+            "me.qiooip.lazarus.factions.claim..",
+            "me.qiooip.lazarus.factions.commands..",
+            "me.qiooip.lazarus.factions.listeners..",
+            "me.qiooip.lazarus.database.impl.MongoFactionsManager"
         );
 
     @ArchTest

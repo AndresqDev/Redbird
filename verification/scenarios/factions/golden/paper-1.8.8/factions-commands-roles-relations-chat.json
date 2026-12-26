@@ -1,0 +1,1141 @@
+{
+  "scenario": "factions-commands-roles-relations-chat",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "FACTION_MAX_ALLIES": 2,
+    "FACTION_PLAYER.FACTION_LIMIT": 5,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "SHOW_FACTION_INFO_ON_JOIN": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-member",
+      "action": "connect",
+      "player": "Member",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Member to §r§6HCF §r§emap 1",
+            "plain": " Welcome Member to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-ally",
+      "action": "connect",
+      "player": "Ally",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Ally": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Ally to §r§6HCF §r§emap 1",
+            "plain": " Welcome Ally to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-other",
+      "action": "connect",
+      "player": "Other",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Ally": [],
+        "Other": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Other to §r§6HCF §r§emap 1",
+            "plain": " Welcome Other to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-team",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f create Team",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§aTeam §r§ewas created by §r§aPlayer",
+            "plain": "[*] Faction Team was created by Player"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§aTeam §r§ewas created by §r§aPlayer",
+            "plain": "[*] Faction Team was created by Player"
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§aTeam §r§ewas created by §r§aPlayer",
+            "plain": "[*] Faction Team was created by Player"
+          }
+        ],
+        "Ally": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§aTeam §r§ewas created by §r§aPlayer",
+            "plain": "[*] Faction Team was created by Player"
+          }
+        ],
+        "Other": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§aTeam §r§ewas created by §r§aPlayer",
+            "plain": "[*] Faction Team was created by Player"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-ally-team",
+      "action": "chat",
+      "player": "Ally",
+      "command": "/f create AllyTeam",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§aAllyTeam §r§ewas created by §r§aAlly",
+            "plain": "[*] Faction AllyTeam was created by Ally"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§aAllyTeam §r§ewas created by §r§aAlly",
+            "plain": "[*] Faction AllyTeam was created by Ally"
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§aAllyTeam §r§ewas created by §r§aAlly",
+            "plain": "[*] Faction AllyTeam was created by Ally"
+          }
+        ],
+        "Ally": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§aAllyTeam §r§ewas created by §r§aAlly",
+            "plain": "[*] Faction AllyTeam was created by Ally"
+          }
+        ],
+        "Other": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§aAllyTeam §r§ewas created by §r§aAlly",
+            "plain": "[*] Faction AllyTeam was created by Ally"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-duplicate",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f create Team",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eFaction with name §r§cTeam §r§ealready exists!",
+            "plain": "Faction with name Team already exists!"
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "invite-member",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f invite Member",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cMember §r§ehas been invited to faction.",
+            "plain": "Player Member has been invited to faction."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§eYou have been invited to faction §cTeam§e.",
+            "plain": "You have been invited to faction Team."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "member-join",
+      "action": "chat",
+      "player": "Member",
+      "command": "/f join Team",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cMember §r§ehas joined faction.",
+            "plain": "Player Member has joined faction."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§ePlayer §r§cMember §r§ehas joined faction.",
+            "plain": "Player Member has joined faction."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "promote-member",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f promote Member",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cMember §r§ehas been promoted to §r§cCaptain§r§e.",
+            "plain": "Member has been promoted to Captain."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§cMember §r§ehas been promoted to §r§cCaptain§r§e.",
+            "plain": "Member has been promoted to Captain."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "member-invite-other",
+      "action": "chat",
+      "player": "Member",
+      "command": "/f invite Other",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas been invited to faction.",
+            "plain": "Player Other has been invited to faction."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas been invited to faction.",
+            "plain": "Player Other has been invited to faction."
+          }
+        ],
+        "Ally": [],
+        "Other": [
+          {
+            "formatted": "§eYou have been invited to faction §cTeam§e.",
+            "plain": "You have been invited to faction Team."
+          }
+        ]
+      }
+    },
+    {
+      "id": "other-join",
+      "action": "chat",
+      "player": "Other",
+      "command": "/f join Team",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas joined faction.",
+            "plain": "Player Other has joined faction."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas joined faction.",
+            "plain": "Player Other has joined faction."
+          }
+        ],
+        "Ally": [],
+        "Other": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas joined faction.",
+            "plain": "Player Other has joined faction."
+          }
+        ]
+      }
+    },
+    {
+      "id": "member-kick-other",
+      "action": "chat",
+      "player": "Member",
+      "command": "/f kick Other",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas been kicked from faction.",
+            "plain": "Player Other has been kicked from faction."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas been kicked from faction.",
+            "plain": "Player Other has been kicked from faction."
+          }
+        ],
+        "Ally": [],
+        "Other": [
+          {
+            "formatted": "§eYou have been kicked from faction §r§cTeam§r§e.",
+            "plain": "You have been kicked from faction Team."
+          }
+        ]
+      }
+    },
+    {
+      "id": "other-join-not-invited",
+      "action": "chat",
+      "player": "Other",
+      "command": "/f join Team",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Ally": [],
+        "Other": [
+          {
+            "formatted": "§eYou are not invited to faction §r§cTeam§r§e.",
+            "plain": "You are not invited to faction Team."
+          }
+        ]
+      }
+    },
+    {
+      "id": "demote-member",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f demote Member",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cMember §r§ehas been demoted to §r§cMember§r§e.",
+            "plain": "Member has been demoted to Member."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§cMember §r§ehas been demoted to §r§cMember§r§e.",
+            "plain": "Member has been demoted to Member."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "member-invite-denied",
+      "action": "chat",
+      "player": "Member",
+      "command": "/f invite Other",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [
+          {
+            "formatted": "§eYou must be at least §r§cCaptain§r§e.",
+            "plain": "You must be at least Captain."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "member-leave",
+      "action": "chat",
+      "player": "Member",
+      "command": "/f leave",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cMember §r§ehas left the faction.",
+            "plain": "Player Member has left the faction."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§eYou have left faction §r§cTeam§r§e.",
+            "plain": "You have left faction Team."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "member-join-not-invited",
+      "action": "chat",
+      "player": "Member",
+      "command": "/f join Team",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [
+          {
+            "formatted": "§eYou are not invited to faction §r§cTeam§r§e.",
+            "plain": "You are not invited to faction Team."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "invite-member-again",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f invite Member",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cMember §r§ehas been invited to faction.",
+            "plain": "Player Member has been invited to faction."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§eYou have been invited to faction §cTeam§e.",
+            "plain": "You have been invited to faction Team."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "member-rejoin",
+      "action": "chat",
+      "player": "Member",
+      "command": "/f join Team",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cMember §r§ehas joined faction.",
+            "plain": "Player Member has joined faction."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§ePlayer §r§cMember §r§ehas joined faction.",
+            "plain": "Player Member has joined faction."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "promote-member-again",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f promote Member",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cMember §r§ehas been promoted to §r§cCaptain§r§e.",
+            "plain": "Member has been promoted to Captain."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§cMember §r§ehas been promoted to §r§cCaptain§r§e.",
+            "plain": "Member has been promoted to Captain."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "kick-member",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f kick Member",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cMember §r§ehas been kicked from faction.",
+            "plain": "Player Member has been kicked from faction."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§eYou have been kicked from faction §r§cTeam§r§e.",
+            "plain": "You have been kicked from faction Team."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "rename-team",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f rename Renamed",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cTeam §r§ewas renamed to §r§aRenamed",
+            "plain": "[*] Faction Team was renamed to Renamed"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cTeam §r§ewas renamed to §r§aRenamed",
+            "plain": "[*] Faction Team was renamed to Renamed"
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cTeam §r§ewas renamed to §r§aRenamed",
+            "plain": "[*] Faction Team was renamed to Renamed"
+          }
+        ],
+        "Ally": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cTeam §r§ewas renamed to §r§aRenamed",
+            "plain": "[*] Faction Team was renamed to Renamed"
+          }
+        ],
+        "Other": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cTeam §r§ewas renamed to §r§aRenamed",
+            "plain": "[*] Faction Team was renamed to Renamed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "show-team",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f show",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §aRenamed §r§7[1/1] §r§e- Home: §r§7None",
+            "plain": " Renamed [1/1] - Home: None"
+          },
+          {
+            "formatted": " §eAuto revive: §r§7Disabled",
+            "plain": " Auto revive: Disabled"
+          },
+          {
+            "formatted": " §eFaction lives: §r§70",
+            "plain": " Faction lives: 0"
+          },
+          {
+            "formatted": " §eTotal Kills: §r§70",
+            "plain": " Total Kills: 0"
+          },
+          {
+            "formatted": " §ePoints: §r§70",
+            "plain": " Points: 0"
+          },
+          {
+            "formatted": " §eKoTH captures: §r§70",
+            "plain": " KoTH captures: 0"
+          },
+          {
+            "formatted": " §eBalance: §r§7$0",
+            "plain": " Balance: $0"
+          },
+          {
+            "formatted": " §eLeader: §r§aPlayer§r§e[§r§a0§r§e]",
+            "plain": " Leader: Player[0]"
+          },
+          {
+            "formatted": " §eDTR: §r§a1.1◀§r§7/§r§a1.1 §r§eRaidable: §r§aNo",
+            "plain": " DTR: 1.1◀/1.1 Raidable: No"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "open-team",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f open",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cRenamed §r§eis now §r§aopened §r§eto the public.",
+            "plain": "[*] Faction Renamed is now opened to the public."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cRenamed §r§eis now §r§aopened §r§eto the public.",
+            "plain": "[*] Faction Renamed is now opened to the public."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cRenamed §r§eis now §r§aopened §r§eto the public.",
+            "plain": "[*] Faction Renamed is now opened to the public."
+          }
+        ],
+        "Ally": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cRenamed §r§eis now §r§aopened §r§eto the public.",
+            "plain": "[*] Faction Renamed is now opened to the public."
+          }
+        ],
+        "Other": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cRenamed §r§eis now §r§aopened §r§eto the public.",
+            "plain": "[*] Faction Renamed is now opened to the public."
+          }
+        ]
+      }
+    },
+    {
+      "id": "other-join-open",
+      "action": "chat",
+      "player": "Other",
+      "command": "/f join Renamed",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas joined faction.",
+            "plain": "Player Other has joined faction."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas joined faction.",
+            "plain": "Player Other has joined faction."
+          }
+        ]
+      }
+    },
+    {
+      "id": "other-leave",
+      "action": "chat",
+      "player": "Other",
+      "command": "/f leave",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas left the faction.",
+            "plain": "Player Other has left the faction."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": [
+          {
+            "formatted": "§eYou have left faction §r§cRenamed§r§e.",
+            "plain": "You have left faction Renamed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ally-request",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f ally AllyTeam",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eFaction §r§cAllyTeam §r§ewere informed that you wish to be §r§callies§r§e.",
+            "plain": "Faction AllyTeam were informed that you wish to be allies."
+          }
+        ],
+        "Member": [],
+        "Ally": [
+          {
+            "formatted": "§eFaction §r§cRenamed §r§ehas sent you alliance request.",
+            "plain": "Faction Renamed has sent you alliance request."
+          }
+        ],
+        "Other": []
+      }
+    },
+    {
+      "id": "ally-accept",
+      "action": "chat",
+      "player": "Ally",
+      "command": "/f ally Renamed",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour faction is now in alliance with §r§cAllyTeam§r§e.",
+            "plain": "Your faction is now in alliance with AllyTeam."
+          }
+        ],
+        "Member": [],
+        "Ally": [
+          {
+            "formatted": "§eYour faction is now in alliance with §r§cRenamed§r§e.",
+            "plain": "Your faction is now in alliance with Renamed."
+          }
+        ],
+        "Other": []
+      }
+    },
+    {
+      "id": "ally-already",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f ally AllyTeam",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou are already ally with §r§cAllyTeam§r§e.",
+            "plain": "You are already ally with AllyTeam."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "unally",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f unally AllyTeam",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour faction is no longer in alliance with §r§cAllyTeam§r§e.",
+            "plain": "Your faction is no longer in alliance with AllyTeam."
+          }
+        ],
+        "Member": [],
+        "Ally": [
+          {
+            "formatted": "§eYour faction is no longer in alliance with §r§cRenamed§r§e.",
+            "plain": "Your faction is no longer in alliance with Renamed."
+          }
+        ],
+        "Other": []
+      }
+    },
+    {
+      "id": "focus-ally-team",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f focus AllyTeam",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7§l* §r§b§lYour faction is now focusing on §r§a§lAllyTeam§r§b§l.",
+            "plain": "* Your faction is now focusing on AllyTeam."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "unfocus-ally-team",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f unfocus",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§bYou are no longer focusing §r§eAllyTeam§r§b.",
+            "plain": "You are no longer focusing AllyTeam."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "friendly-fire",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f friendlyfire",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour faction's friendly fire is now §r§cenabled§r§e!",
+            "plain": "Your faction's friendly fire is now enabled!"
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "announcement-set",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f announcement Welcome to Renamed",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eNew announcement: §r§bWelcome to Renamed",
+            "plain": "New announcement: Welcome to Renamed"
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "chat-toggle-faction",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f chat",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eChat type changed to §r§cFaction§r§e.",
+            "plain": "Chat type changed to Faction."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "chat-send-faction",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f chat hello team",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§a(Faction) Player§r§7: §r§ehello team",
+            "plain": "(Faction) Player: hello team"
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "chat-toggle-ally",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f chat ally",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eChat type changed to §r§cAlly§r§e.",
+            "plain": "Chat type changed to Ally."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "chat-toggle-public",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f chat p",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eChat type changed to §r§cPublic§r§e.",
+            "plain": "Chat type changed to Public."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "player-save-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/f save",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "grant-admin-save",
+      "action": "rcon",
+      "command": "rbh perm Admin grant lazarus.factions.save",
+      "output": "grant lazarus.factions.save for Admin",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "admin-save",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/f save",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eSuccessfully §r§csaved §r§eall factions data.",
+            "plain": "Successfully saved all factions data."
+          }
+        ],
+        "Player": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player",
+        "Member",
+        "Ally",
+        "Other"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
