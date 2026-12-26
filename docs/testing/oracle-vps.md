@@ -727,6 +727,16 @@ node verification/scenarios/runner.js --suite sotw \
 
 No requiere cambios de arnés adicionales; usa `rbh cansee`, `rbh setblock`, `rbh break`, `rbh give`, `rbh hold`, `rbh clear`, `rbh inventory`, `rbh block`, `rbh attack`, `rbh damage`, `rbh health`, `rbh tp` y `rbh console`. `lib/normalize.js` añade `SOTW_TIME_LEFT` para `<time>`. Dorados del legado: 4/4 GOLDEN (Paper 41,3 s, Spigot 42,7 s, total 84,0 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 83,2 s (Paper 41,0 s, Spigot 42,2 s). Redbird con el JAR del corte (`sha256 536b5cb81b36ac836d8bc19e93b38bbda3161e6dee63b3d679bb894e2ff0dd4c`): 4/4 PASS en 83,9 s (Paper 41,5 s, Spigot 42,5 s). `mvn test` en la VPS: 2036/2036 (39 nuevas de SOTW). La mutación asíncrona de visibilidad con tracker (que lanza `AsyncCatcher` en el legado) se evita en escenarios y se cubre en unitarias.
 
+## Suite `pvpprot`
+
+```bash
+node verification/scenarios/runner.js --suite pvpprot \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+No requiere cambios de arnés adicionales; usa `rbh perm`, `rbh food`, `rbh health`, `rbh attack`, `rbh damage`, `rbh portal`, `rbh tp`, `rbh where` y `rbh console`. `lib/normalize.js` añade `PVP_PROT_TIME_LEFT` para `<time>`. Dorados del legado: 4/4 GOLDEN (Paper 30,1 s, Spigot 31,1 s, total 61,2 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 61,9 s (Paper 30,7 s, Spigot 31,2 s). Redbird con el JAR del corte (`sha256 4f8074e3a626e7e830511f19d628626a2a8bda1c881f715d8d210899fccf9eb4`): 4/4 PASS en 62,5 s (Paper 30,8 s, Spigot 31,7 s). `mvn test` en la VPS: 2070/2070 (34 nuevas de PvpProt).
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).
