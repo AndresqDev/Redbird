@@ -717,6 +717,16 @@ node verification/scenarios/runner.js --suite subclaim \
 
 No requiere cambios de arnés adicionales. Dorados del legado: 4/4 GOLDEN (Paper 25,5 s, Spigot 25,7 s, total 51,2 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 51,3 s (Paper 25,5 s, Spigot 25,8 s). Redbird con el JAR del corte (`sha256 f2b20f3863dfd62fc32be147a48af39a9fb8178983dca8078507c396a97a2aa8`): 4/4 PASS en 51,9 s (Paper 25,7 s, Spigot 26,2 s). `mvn test` en la VPS: 1997/1997 (18 nuevas de Subclaim).
 
+## Suite `sotw`
+
+```bash
+node verification/scenarios/runner.js --suite sotw \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+No requiere cambios de arnés adicionales; usa `rbh cansee`, `rbh setblock`, `rbh break`, `rbh give`, `rbh hold`, `rbh clear`, `rbh inventory`, `rbh block`, `rbh attack`, `rbh damage`, `rbh health`, `rbh tp` y `rbh console`. `lib/normalize.js` añade `SOTW_TIME_LEFT` para `<time>`. Dorados del legado: 4/4 GOLDEN (Paper 41,3 s, Spigot 42,7 s, total 84,0 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 83,2 s (Paper 41,0 s, Spigot 42,2 s). Redbird con el JAR del corte (`sha256 536b5cb81b36ac836d8bc19e93b38bbda3161e6dee63b3d679bb894e2ff0dd4c`): 4/4 PASS en 83,9 s (Paper 41,5 s, Spigot 42,5 s). `mvn test` en la VPS: 2036/2036 (39 nuevas de SOTW). La mutación asíncrona de visibilidad con tracker (que lanza `AsyncCatcher` en el legado) se evita en escenarios y se cubre en unitarias.
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).
