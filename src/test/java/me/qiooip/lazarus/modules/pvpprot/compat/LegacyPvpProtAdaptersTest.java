@@ -278,7 +278,7 @@ class LegacyPvpProtAdaptersTest {
     }
 
     @Test
-    void eventsAdapterBindsUnbindsMapsReasonsAndKeepsLiveClaimsList() {
+    void eventsAdapterBindsUnbindsMapsReasonsAndKeepsLiveClaimsList() throws Exception {
         try(TestPvpProtBukkitServer server = TestPvpProtBukkitServer.install()) {
             FakePvpProtListenerRegistrar registrar = new FakePvpProtListenerRegistrar();
             LegacyPvpProtEvents events = new LegacyPvpProtEvents(registrar);
