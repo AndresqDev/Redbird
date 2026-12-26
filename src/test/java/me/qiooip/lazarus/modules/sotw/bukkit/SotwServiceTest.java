@@ -37,6 +37,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -630,7 +631,7 @@ class SotwServiceTest {
 
         LivingEntity entity = mock(LivingEntity.class);
         Player killer = this.player();
-        Inventory inventory = mock(Inventory.class);
+        PlayerInventory inventory = mock(PlayerInventory.class);
         when(killer.getInventory()).thenReturn(inventory);
         when(entity.getKiller()).thenReturn(killer);
         when(entity.getLocation()).thenReturn(deathLocation);
@@ -674,7 +675,7 @@ class SotwServiceTest {
     void blockBreakAutoInventoryHandlesInventoryFullSilkTouchOreAndGuards() {
         this.timers.active = true;
         Player player = this.player();
-        Inventory inventory = mock(Inventory.class);
+        PlayerInventory inventory = mock(PlayerInventory.class);
         when(player.getInventory()).thenReturn(inventory);
         when(player.getGameMode()).thenReturn(GameMode.SURVIVAL);
         ItemStack tool = mock(ItemStack.class);
