@@ -43,7 +43,7 @@ const rcon = (id, command, options = {}) => Object.assign({ id, action: 'rcon', 
 const wait = (id, ms) => ({ id, action: 'wait', ms });
 const stop = (id = 'stop') => ({ id, action: 'stop' });
 const grant = (id, player, node) => rcon(id, `rbh perm ${player} grant ${node}`);
-const sign = (id, player, x, y, z, lines) => rcon(id, `rbh sign ${player} ${x} ${y} ${z} ${lines}`);
+const sign = (id, player, x, y, z, lines) => rcon(id, `rbh sign ${player} ${x} ${y} ${z} raw ${lines}`);
 const signLines = (id, x, y, z) => rcon(id, `rbh signlines ${x} ${y} ${z}`);
 const setBlock = (id, x, y, z, material) => rcon(id, `rbh setblock ${x} ${y} ${z} ${material}`);
 const give = (id, player, material, amount = 1, data = 0) => rcon(id,
@@ -80,20 +80,22 @@ const list = [
       hold('hold-player-bow', 'Player', 0),
       interact('interact-bow-fence', 'Player', 112, 4, 110),
       interact('interact-bow-fence-left', 'Player', 112, 4, 110, { left: true }),
+      clear('clear-before-sword', 'Player'),
       give('give-player-sword', 'Player', 'DIAMOND_SWORD'),
       hold('hold-player-sword', 'Player', 0),
       interact('interact-sword-fence', 'Player', 112, 4, 110),
+      clear('clear-before-stick', 'Player'),
       give('give-player-stick', 'Player', 'STICK'),
       hold('hold-player-stick', 'Player', 0),
       interact('interact-stick-fence', 'Player', 112, 4, 110),
       clear('clear-player-inventory', 'Player'),
-      give('give-player-potion-stack', 'Player', 'POTION', 2, 1),
+      give('give-player-potion-stack', 'Player', 'POTION', 2, 8202),
       hold('hold-player-potion-stack', 'Player', 0),
       inventory('inventory-before-consume', 'Player'),
-      consume('consume-player-first', 'Player', 'POTION', 1),
+      consume('consume-player-first', 'Player', 'POTION', 8202),
       wait('wait-consume-first', 250),
       inventory('inventory-after-first-consume', 'Player'),
-      consume('consume-player-second', 'Player', 'POTION', 1),
+      consume('consume-player-second', 'Player', 'POTION', 8202),
       wait('wait-consume-second', 250),
       inventory('inventory-after-second-consume', 'Player'),
       give('give-player-water', 'Player', 'POTION', 1, 0),

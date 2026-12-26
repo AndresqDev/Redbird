@@ -649,7 +649,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
 
     private void handleSign(CommandSender sender, String[] args) {
         if (args.length < 6) {
-            sender.sendMessage("Usage: /rbh sign <player> <x> <y> <z> <line0>|<line1>|<line2>|<line3>");
+            sender.sendMessage("Usage: /rbh sign <player> <x> <y> <z> [raw] <line0>|<line1>|<line2>|<line3>");
             return;
         }
         Player player = Bukkit.getPlayerExact(args[1]);
@@ -662,7 +662,8 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             sender.sendMessage("Invalid coordinates");
             return;
         }
-        String[] lines = parseSignLines(args, 5);
+        boolean raw = args.length >= 7 && args[5].equalsIgnoreCase("raw");
+        String[] lines = parseSignLines(args, raw ? 6 : 5, raw);
         if (lines == null) {
             sender.sendMessage("Invalid lines: expected 4 pipe-separated lines");
             return;
@@ -2556,11 +2557,14 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
     }
 
-    private String[] parseSignLines(String[] args, int start) {
-        String raw = String.join(" ", Arrays.copyOfRange(args, start, args.length));
-        String[] parts = raw.split("\\|", -1);
+    private String[] parseSignLines(String[] args, int start, boolean raw) {
+        String value = String.join(" ", Arrays.copyOfRange(args, start, args.length));
+        String[] parts = value.split("\\|", -1);
         if (parts.length != 4) {
             return null;
+        }
+        if (raw) {
+            return parts;
         }
         for (int index = 0; index < parts.length; index++) {
             parts[index] = ChatColor.translateAlternateColorCodes('&', parts[index]);
