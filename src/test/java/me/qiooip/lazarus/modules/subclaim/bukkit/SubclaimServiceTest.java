@@ -106,14 +106,12 @@ class SubclaimServiceTest {
         when(signBlock.getState()).thenReturn(sign);
         when(signBlock.getRelative(BlockFace.DOWN)).thenReturn(chest);
         when(chest.getRelative(BlockFace.UP)).thenReturn(signBlock);
-        if(signLines != null) {
-            Chest chestState = mock(Chest.class);
-            Inventory inventory = mock(Inventory.class);
-            when(chestState.getInventory()).thenReturn(inventory);
-            when(inventory.getHolder()).thenReturn(mock(org.bukkit.inventory.InventoryHolder.class));
-            when(chestState.getBlock()).thenReturn(chest);
-            when(chest.getState()).thenReturn(chestState);
-        }
+        Chest chestState = mock(Chest.class);
+        Inventory inventory = mock(Inventory.class);
+        when(chestState.getInventory()).thenReturn(inventory);
+        when(inventory.getHolder()).thenReturn(mock(org.bukkit.inventory.InventoryHolder.class));
+        when(chestState.getBlock()).thenReturn(chest);
+        when(chest.getState()).thenReturn(chestState);
         return chest;
     }
 
@@ -193,6 +191,7 @@ class SubclaimServiceTest {
         assertTrue(wrongClaim.isCancelled());
         verify(this.member).sendMessage("PNOT_OWN");
 
+        this.factions.sameFaction = true;
         Block existingChest = this.chestWithSign(new String[] { "[Subclaim]", "Leader", "", "" });
         Block existingSign = this.signBlockAttachedTo(existingChest,
             new String[] { "[Subclaim]", "Leader", "", "" });
@@ -447,6 +446,8 @@ class SubclaimServiceTest {
         DoubleChest doubleChest = mock(DoubleChest.class);
         when(source.getHolder()).thenReturn(doubleChest);
         when(doubleChest.getLocation()).thenReturn(location);
+        when(doubleChest.getLeftSide()).thenReturn(chestState);
+        when(doubleChest.getRightSide()).thenReturn(chestState);
         when(destination.getType()).thenReturn(InventoryType.HOPPER);
         InventoryMoveItemEvent doubleEvent = new InventoryMoveItemEvent(source,
             mock(org.bukkit.inventory.ItemStack.class), destination, true);
