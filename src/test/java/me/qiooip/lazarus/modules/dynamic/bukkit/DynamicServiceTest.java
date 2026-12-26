@@ -68,6 +68,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumSet;
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -723,20 +724,20 @@ class DynamicServiceTest {
         InetAddress address = InetAddress.getLoopbackAddress();
 
         PlayerLoginEvent notFull = new PlayerLoginEvent(player, "localhost", address,
-            PlayerLoginEvent.Result.ALLOWED, "ok");
+            PlayerLoginEvent.Result.ALLOWED, "ok", address);
         this.service.onFullServerJoin(notFull);
         assertEquals(PlayerLoginEvent.Result.ALLOWED, notFull.getResult());
 
         when(player.hasPermission("lazarus.joinfullserver")).thenReturn(false);
         PlayerLoginEvent denied = new PlayerLoginEvent(player, "localhost", address,
-            PlayerLoginEvent.Result.KICK_FULL, "full");
+            PlayerLoginEvent.Result.KICK_FULL, "full", address);
         this.service.onFullServerJoin(denied);
         assertEquals(PlayerLoginEvent.Result.KICK_FULL, denied.getResult());
         assertEquals("Pfull", denied.getKickMessage());
 
         when(player.hasPermission("lazarus.joinfullserver")).thenReturn(true);
         PlayerLoginEvent allowed = new PlayerLoginEvent(player, "localhost", address,
-            PlayerLoginEvent.Result.KICK_FULL, "full");
+            PlayerLoginEvent.Result.KICK_FULL, "full", address);
         this.service.onFullServerJoin(allowed);
         assertEquals(PlayerLoginEvent.Result.ALLOWED, allowed.getResult());
 
