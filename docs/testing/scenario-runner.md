@@ -15,7 +15,7 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | Archivo | Responsabilidad |
 |---|---|
 | `verification/scenarios/runner.js` | CLI, selección de suite/servidores/escenarios (`--suite`, por defecto `kits`), manejo de señales, generación de plantilla de mundo, escritura de dorados, comparación con `diffValues`, resumen por servidor y código de salida. |
-| `verification/scenarios/lib/engine.js` | `ScenarioEngine`: prepara el fixture, arranca/detiene el servidor, ejecuta pasos `connect`, `disconnect`, `login-attempt`, `await-kick`, `chat`, `rcon`, `tab`, `state`, `stop`, `restart` y `wait`, y construye la traza. Incluye los resúmenes deterministas `summarizeFactionsJson`, `summarizeFactionPlayersJson`, `summarizeClaimsJson` y `summarizeTimersYaml`. |
+| `verification/scenarios/lib/engine.js` | `ScenarioEngine`: prepara el fixture, arranca/detiene el servidor, ejecuta pasos `connect`, `disconnect`, `login-attempt`, `await-kick`, `chat`, `rcon`, `tab`, `display`, `state`, `stop`, `restart` y `wait`, y construye la traza. Incluye los resúmenes deterministas `summarizeFactionsJson`, `summarizeFactionPlayersJson`, `summarizeClaimsJson` y `summarizeTimersYaml`; el paso `display` delega en `PlayerBot.getDisplaySnapshot()`. |
 | `verification/scenarios/lib/fixture.js` | Aislamiento por escenario: directorio de ejecución limpio, copia de JARs, `server.properties`, `ops.json`, recursos YAML del plugin, overrides de configuración, archivos del escenario y plantilla de mundo compartida. |
 | `verification/scenarios/lib/yaml.js` | Reemplazo de escalares YAML por ruta punteada, resumen de `kits.yml` (`nombre`, `type`, `delay`) y parser YAML mínimo para `timers.yml`. |
 | `verification/scenarios/lib/profile.js` | Resumen determinista de `userdata/<uuid>.json` para `state` con `kind: "profile"`: campos seleccionados sin timestamps y `kitDelays` clasificados como `permanent`, `future` o `expired`. |
@@ -27,7 +27,8 @@ El runner es diferencial: no declara aserciones sueltas, sino que fija el compor
 | `verification/scenarios/profiles/golden/<servidor>/<escenario>.json` | Trazas doradas de `profiles` (6 por servidor, generadas con el JAR legado en la VPS). |
 | `verification/scenarios/chat/scenarios.js`, `staffcommands/scenarios.js`, `topcommands/scenarios.js`, `basecommands/scenarios.js`, `factions/scenarios.js`, `schedule/scenarios.js`, `loot/scenarios.js`, `hologram/scenarios.js`, `staff/scenarios.js`, `deathban/scenarios.js`, `dtc/scenarios.js`, `king/scenarios.js`, `mountain/scenarios.js`, `restore/scenarios.js`, `koth/scenarios.js`, `conquest/scenarios.js`, `dragon/scenarios.js`, `leaderboard/scenarios.js`, `stats/scenarios.js`, `warps/scenarios.js`, `notes/scenarios.js`, `freeze/scenarios.js`, `staffchat/scenarios.js`, `chatcontrol/scenarios.js`, `blockedcommands/scenarios.js`, `filter/scenarios.js`, `messaging/scenarios.js`, `settings/scenarios.js`, `foundore/scenarios.js`, `bottle/scenarios.js`, `inventory/scenarios.js`, `border/scenarios.js`, `logout/scenarios.js`, `disabledblocks/scenarios.js`, `disenchant/scenarios.js`, `expamplifier/scenarios.js`, `goldenapple/scenarios.js`, `netherportaltrap/scenarios.js`, `recipes/scenarios.js`, `cobwebremover/scenarios.js`, `purge/scenarios.js`, `reclaim/scenarios.js`, `autosmelt/scenarios.js`, `salvage/scenarios.js`, `mapkit/scenarios.js`, `deathsign/scenarios.js`, `signelevator/scenarios.js`, `rankrevive/scenarios.js`, `headdrop/scenarios.js`, `stattrak/scenarios.js`, `crowbar/scenarios.js`, `killstreak/scenarios.js`, `combattag/scenarios.js`, `spawnteleport/scenarios.js`, `endportal/scenarios.js`, `reboot/scenarios.js`, `potionlimiter/scenarios.js`, `kitmap/scenarios.js`, `portal/scenarios.js`, `entitylimiter/scenarios.js`, `minecartelevator/scenarios.js`, `mobstack/scenarios.js`, `rankannouncer/scenarios.js`, `eotw/scenarios.js`, `combatlogger/scenarios.js`, `enderpearl/scenarios.js`, `enchantlimiter/scenarios.js`, `deathmessage/scenarios.js`, `subclaim/scenarios.js`, `sotw/scenarios.js`, `pvpprot/scenarios.js`, `dynamic/scenarios.js` | Definiciones de las suites de Chat, StaffCommands, TopCommands, BaseCommands, Factions, Schedule, Loot, Hologram, Staff, Deathban, DTC, King, Mountain, Restore, KoTH, Conquest, Dragon, Leaderboard, Stats, Warps, Notes, Freeze, StaffChat, ChatControl, BlockedCommands, Filter, Messaging, Settings, FoundOre, Bottle, Inventory, Border, Logout, DisabledBlocks, Disenchant, ExpAmplifier, GoldenApple, NetherPortalTrap, Recipes, CobwebRemover, Purge, Reclaim, AutoSmelt, Salvage, Mapkit, DeathSign, SignElevator, RankRevive, HeadDrop, Stattrak, Crowbar, Killstreak, CombatTag, SpawnTeleport, EndPortal, Reboot, PotionLimiter, Kitmap, Portal, EntityLimiter, MinecartElevator, MobStack, RankAnnouncer, EOTW, CombatLogger, EnderPearl, EnchantLimiter, DeathMessage, Subclaim, SOTW, PvpProt y DynamicEvent. |
 | `verification/scenarios/<suite>/golden/<servidor>/<escenario>.json` | Trazas doradas versionadas de cada suite (Schedule 10×2, Loot 8×2, Hologram 7×2, Staff 5×2, Deathban 6×2, DTC 3×2, King 3×2, Mountain 2×2, Restore 4×2, KoTH 4×2, Conquest 4×2, Dragon 4×2, Leaderboard 3×2, Stats 2×2, Warps 2×2, Notes 2×2, Freeze 2×2, StaffChat 2×2, ChatControl 2×2, BlockedCommands 2×2, Filter 2×2, Messaging 2×2, Settings 2×2, FoundOre 2×2, Bottle 2×2, Inventory 2×2, Border 2×2, Logout 2×2, DisabledBlocks 2×2, Disenchant 2×2, ExpAmplifier 2×2, GoldenApple 2×2, NetherPortalTrap 2×2, Recipes 2×2, CobwebRemover 2×2, Purge 2×2, Reclaim 2×2, AutoSmelt 2×2, Salvage 2×2, Mapkit 2×2, DeathSign 2×2, SignElevator 2×2, RankRevive 2×2, HeadDrop 2×2, Stattrak 2×2, Crowbar 2×2, Killstreak 2×2, CombatTag 2×2, SpawnTeleport 4×2, EndPortal 2×2, Reboot 2×2, PotionLimiter 2×2, Kitmap 2×2, Portal 2×2, EntityLimiter 2×2, MinecartElevator 2×2, MobStack 2×2, RankAnnouncer 3×2, EOTW 3×2, CombatLogger 3×2, EnderPearl 2×2, EnchantLimiter 2×2, DeathMessage 2×2, Subclaim 2×2, SOTW 2×2, PvpProt 2×2, DynamicEvent 2×2, Chat 2×2, StaffCommands 3×2, TopCommands 4×2, BaseCommands 4×2, Factions 3×2). |
-| `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. |
+| `verification/scenarios/display/scenarios.js`, `verification/scenarios/display/golden/<servidor>/<escenario>.json` | Suite `display` (3 escenarios de scoreboard/tab) y sus 6 dorados versionados. |
+| `verification/real_server/bot.js`, `server.js`, `rcon.js` | Arnés de jugador, proceso Java y cliente RCON reutilizados. `bot.js` mantiene por bot el estado de scoreboard/equipos/títulos/player list/tab para el step `display`. |
 | `verification/harness-plugin/` | Plugin `RedbirdHarness` (`rbh online`, `perm`, `inventory`, `tp`, `where`, `clear`, `has`, `run`, `give`, `armor`, `sign` (con modo opcional `raw` antes de las cuatro líneas para no traducir `&`; sin él traduce colores), `interact`, `break`, `signlines`, `holo dump/update`, `staffstate`, `cansee`, `openinv`, `click`, `hold`, `place` (con modo opcional `placed` para fijar el tipo del bloque antes del evento), `interact` (con modos opcionales `left` para `LEFT_CLICK_BLOCK` y `sneak` para fijar `setSneaking(true)` durante el evento y restaurar el estado previo), `breakexp`, `bantime`, `kill`, `respawn`, `lookat`, `drop`, `food`, `consume`, `attack`, `block`, `setblock` (con modo opcional `raw`), `recipes`; limpieza de attachments en `PlayerQuitEvent`). Su JAR compilado se toma de `verification/harness-plugin/target/RedbirdHarness.jar`. |
 
 Flujo de `runner.js`:
@@ -98,10 +99,81 @@ Los kinds `factions-json`, `factions-players-json`, `claims-json` y `timers-yaml
   - `chat`: `player`, `command`, `messages`.
   - `rcon`: `command`, `output`, `messages`.
   - `tab`: `player`, `text`, `matches`.
+  - `display`: `player`, `display` (snapshot determinista de scoreboard, equipos, título/subtítulo y player list/tab; sin `messages`). Detalle y formato exacto en la sección siguiente.
   - `state`: `path`, `kind`, `exists`, `empty` y `factions`/`players`/`claims`/`sections` u otro campo de resumen según el `kind` (`kits`, `profile`, `schedules`, `entries`, etc.), `messages`.
   - `stop`: `disconnected` (orden de conexión) y `exitCode`.
   - `restart`: `rcon` con el `rbh online` inicial.
   - `wait`: `ms` transcurridos; espera explícita sin capturar mensajes, usada solo para ventanas de expiración acotadas.
+
+### Step `display`
+
+Step opt-in para capturar el estado de display del cliente simulado sin ejecutar comandos ni enviar paquetes. No cambia el formato de los pasos existentes y no se usa en ninguna suite previa.
+
+```json
+{
+  "id": "display-leader-after-focus",
+  "action": "display",
+  "player": "Leader",
+  "options": { "settleMs": 1200 }
+}
+```
+
+- **Entrada**: `player` debe estar conectado; si no, el paso falla con `player not connected: <player>`. `options.settleMs` (o `step.settleMs` si no hay `options`) es opcional: número no negativo de milisegundos que se espera antes de tomar la instantánea; un valor inválido falla con `invalid display settleMs: <valor>`. El campo `options` no se copia a la traza.
+- **Salida**: `{ id, action: "display", player, display }`. El paso no incluye `messages`; los mensajes siguen capturándose en los pasos `connect`/`chat`/`rcon`/etc. No altera los pasos existentes ni sus dorados.
+
+Formato exacto de `display`:
+
+```json
+{
+  "id": "display-leader",
+  "action": "display",
+  "player": "Leader",
+  "display": {
+    "scoreboard": {
+      "objectives": [
+        {
+          "name": "lazarus",
+          "displayName": "§d§lHCF §8(§cMap I§8)",
+          "criterion": "integer",
+          "slot": "sidebar",
+          "scores": [
+            { "entry": "§1§7§m------", "score": 5 },
+            { "entry": "§c§lClaim§7: ", "score": 4 }
+          ]
+        }
+      ],
+      "teams": [
+        {
+          "name": "§8§3members",
+          "displayName": "§8§3members",
+          "prefix": "§a",
+          "suffix": "",
+          "nametagVisibility": "always",
+          "members": ["Leader", "Member"]
+        }
+      ]
+    },
+    "title": null,
+    "subtitle": null,
+    "playerList": {
+      "header": "\n§5§lLazarus HCF core\n",
+      "footer": "\n§bMC-Market: §r§fhttps://www.mc-market.org/resources/11362\n",
+      "entries": [
+        { "name": "Leader", "displayName": null }
+      ]
+    }
+  }
+}
+```
+
+Reglas de construcción y determinismo:
+
+- **Textos**: todos los campos de texto (`displayName`, `prefix`, `suffix`, `header`, `footer`, `title`, `subtitle` y `playerList.entries[].displayName`) se guardan como texto formateado canónico con códigos `§` usando el mismo parser de componentes JSON/legacy que los mensajes de chat (`formatMessage`), pero sin el objeto `plain` y sin pasar por `normalize.js`.
+- **Objetivos** (`scoreboard.objectives`, ordenados por `name`): cada uno tiene `name` (nombre interno), `displayName`, `criterion` (campo `type` de `scoreboard_objective` en 1.8; `null` en 1.7 porque el paquete no lo trae), `slot` (`list`, `sidebar`, `belowName`, `slot-<n>` o `null` si no está en ningún display slot) y `scores` (pares `{entry, score}` ordenados por `score` descendente y luego por `entry` ascendente, que es el orden visible en el sidebar). Se actualizan con acciones crear/modificar/eliminar de `scoreboard_objective`, `scoreboard_display_objective` y `scoreboard_score`. Una eliminación de score solo se aplica si `scoreName` coincide con un objetivo existente; el `resetScore` del legado envía objetivo `""` y por tanto las entradas antiguas permanecen visibles en el cliente (rarezas fijadas en `display-staff-vanish-placeholders`).
+- **Equipos** (`scoreboard.teams`, ordenados por `name`): `name` es el nombre de equipo del paquete, `displayName` el campo `name` del paquete, `prefix`/`suffix`, `nametagVisibility` (`nameTagVisibility` en 1.8; `null` en 1.7) y `members` (lista única ordenada alfabéticamente). Se procesan los modos crear/eliminar/actualizar/añadir/quitar; al añadir un miembro a un equipo se elimina de cualquier otro equipo para reproducir la exclusividad del scoreboard cliente. No se capturan `friendlyFire`, `color`, `ping` ni UUID.
+- **Título/subtítulo**: `title`/`subtitle` reflejan el último paquete `title` de 1.8 (acciones 0/1; 3 limpia título y 4 limpia ambos); en 1.7 y con el JAR legado que no emite títulos quedan `null`.
+- **Player list/tab**: `playerList.header` y `footer` salen de `playerlist_header` (solo 1.8; en 1.7 quedan `null` porque el protocolo no define el paquete y el servidor solo envía cabecera/pie a clientes >= 47). `entries` es una lista de `{name, displayName}` en orden de primera inserción de paquetes (sin reordenar): en 1.8 incluye jugadores reales y las 80 entradas falsas de la tab con su `displayName` actualizado por `update_display_name`; en 1.7 `displayName` es siempre `null` (el paquete 1.7 solo trae `playerName`/`online`/`ping`) y las líneas de la tab viven en `scoreboard.teams` (`§x§y§r` con prefijo/sufijo). Para hacer determinista 1.7 frente a la carrera de `player_info` reales con la limpieza de tab del plugin, el snapshot 1.7 solo incluye entradas respaldadas por un equipo homónimo (las 60 filas estables de tab) y omite las entradas reales volátiles; en 1.8 no se filtra ninguna entrada.
+- **Omitidos por volátiles**: `ping`, UUID (incluidos los UUID v4 aleatorios de perfiles falsos de 1.8), propiedades/skins, gamemode, tiempos de título y cualquier timestamp. El estado es por bot y no se comparte entre conexiones.
 
 ## Normalizadores
 
@@ -2501,6 +2573,34 @@ node verification/scenarios/runner.js --suite basecommands \
   --server all --scenario all --startup-timeout-ms 20000
 ```
 
+## Suite `display`
+
+La suite `verification/scenarios/display/scenarios.js` contiene 3 escenarios centrados en el estado observable de Scoreboard y Tab (ADR 0085/0086) mediante el step `display`. Usa el mismo motor, fixture aislado y contrato diferencial que el resto de suites; no modifica `normalize.js`, no añade comandos al plugin del arnés y no cambia los dorados existentes. Por defecto fija `KITS.FIRST_JOIN_KIT_ENABLED: false`, `VANISH.VANISH_ON_JOIN_ENABLED: false`, `PVP_PROTECTION.DURATION: 0`, `DEATHBAN.ENABLED: false`, `DEATH_SIGN.ENABLED: false`, `HEAD_DROP.ENABLED: false` y `SHOW_FACTION_INFO_ON_JOIN: false`. Todos los pasos `display` usan `options.settleMs: 1200` para esperar los ciclos del updater de tab (200 ms × 5 iteraciones con un jugador) y del updater de scoreboard (100 ms) antes de fotografiar el estado.
+
+| ID | Propósito | Jugadores / cobertura |
+|---|---|---|
+| `display-default-join-quit-relations` | Scoreboard por defecto, tab header/footer, layout de tab y equipos de relación en join/quit | Admin (op), Enemy: objetivo `lazarus` con título, criterio, slot y líneas (Claim/Warzone, footer), equipos `§8§3members`/`§8§5enemies`/resto de relación y `invis` con `never`, header/footer de 1.8, 80 filas falsas + entradas reales en 1.8 y 60 filas de tab en 1.7; snapshots antes/después de join y quit (incluida la entrada obsoleta en `enemies` tras el quit). |
+| `display-faction-relations-focus-tab` | Facción, claim, hogar, alianza, foco, rename y módulos de tab | Leader/Member (Team), Ally (AllyTeam), Enemy: fixture de facciones/claims con DTR lleno (1.8 y 1.1 para evitar regeneración), teleport a claim `100..120`, `/f sethome`, `/f ally` mutuo, `/f focus AllyTeam`, `/f unfocus`, `/f rename Renamed` y quit de Ally; snapshots de Leader y Ally con Claim en scoreboard, DTR/Home/PlayerList/NextKoth en tab, cambios de `teams` (`allies`, `enemies`, `focused`) y `Claim` renombrado. |
+| `display-staff-vanish-placeholders` | Placeholders de staff/vanish y toggle de staff scoreboard | Admin (op): `/vanish`, `/staffmode`, `/staffscoreboard` y vuelta a normal; snapshots con `Vanish Mode`, `Staff Mode`, `Visibility`, `ChatMode`, `GameMode`, `Online` y conservación de líneas obsoletas del legado (por el `resetScore` con objetivo vacío). |
+
+Notas de la suite `display`:
+
+- **Determinismo**: no se usan timers activos, tiempos de uptime ni ping; el fixture de facciones fija DTR en el máximo (`1.8` para Team de 2 miembros, `1.1` para AllyTeam solo) para que `DtrRegenTimer` no cambie el tab entre pasos; los dorados no dependen de UUID aleatorios ni de `ping`. En 1.7 se documenta y filtra la carrera de `player_info` reales descrita en la sección del step `display`. No se añadió ningún normalizador a `normalize.js`.
+- **Límites de captura**: en 1.7 `playerList.header`/`footer`, `title`/`subtitle`, `criterion` y `nametagVisibility` son `null` y `entries` solo muestra las filas estables de tab; las líneas de tab de 1.7 se verifican en `scoreboard.teams`. En 1.8 se capturan objetivo, equipos, cabecera/pie y entradas reales/falsas; el JAR legado no emite títulos. Solo se guarda el estado final tras `settleMs`, no la secuencia de paquetes ni el render gráfico.
+- **Dorados y resultados VPS (2026-12-26)**: `verification/scenarios/display/golden/` contiene 6 dorados (3 por servidor). Generación con JAR legado: 6/6 GOLDEN en 141,0 s (Paper 1.8.8 83,6 s; Spigot 1.7.10 57,4 s). Control del legado sin `--write-golden`: 6/6 PASS en 141,4 s (Paper 82,8 s; Spigot 58,5 s). Regresión de la suite `chat` con JAR legado: 4/4 PASS en 53,6 s (Paper 25,3 s; Spigot 28,3 s). No se ejecutó `--write-golden` con el JAR refactorizado.
+
+```bash
+node verification/scenarios/runner.js --suite display --list
+
+node verification/scenarios/runner.js --suite display \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --write-golden --startup-timeout-ms 20000
+
+node verification/scenarios/runner.js --suite display \
+  --plugin-jar /home/andresq/IdeaProjects/redbird-legacy-artifacts/Lazarus-1.4.6-baseline.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
 ## Rarezas de Kits observadas
 
 Las siguientes rarezas del JAR legado quedan fijadas por escenarios y no se corrigen durante la refactorización:
@@ -2519,7 +2619,7 @@ Las siguientes rarezas del JAR legado quedan fijadas por escenarios y no se corr
 - **Costo**: cada escenario arranca y detiene un servidor Java completo (6–18 s por escenario); una pasada completa de 28 escenarios en ambos servidores tarda ~8–10 minutos. Los puertos libres por escenario permitirían paralelizar en el futuro, pero el runner actual es secuencial.
 - **Dependencias locales**: requiere los JARs de servidor en `/home/andresq/IdeaProjects/redbird-test-servers`, JDK 8, `unzip` en `PATH`, Node con `minecraft-protocol` instalado y el JAR del arnés compilado. `servers.json` es la fuente de host, contraseña RCON, JDK y JAR legado; los puertos de cada servidor de prueba son dinámicos.
 - **Plantilla cacheada**: la plantilla de mundo usa semilla y configuración fijas, pero se guarda bajo `verification/out/` (ignorado). Si se borra, se regenera; el spawn de la plantilla actual queda fuera del claim seguro `0..63`, lo que produce los mensajes de salida/entrada de Warzone/Spawn en `kit-kitmap-mode-on-inside`. Un cambio de JAR de servidor o de generación podría cambiar coordenadas de spawn, aunque la traza no las registra.
-- **Jugador simulado**: `minecraft-protocol` no renderiza mundos, GUIs, títulos, scoreboard, partículas ni clics de inventario. Los 28 escenarios cubren comandos, permisos, cooldowns, listas, kitmap, primer ingreso, persistencia, tab completion e inventarios por RCON; no cubren edición de inventario GUI, carteles, eventos de bloque/entidad ni paquetes visuales.
+- **Jugador simulado**: `minecraft-protocol` no renderiza mundos, GUIs, partículas ni clics de inventario. El step `display` reconstruye el estado observable de scoreboard/tab/títulos desde los paquetes recibidos, pero no el render gráfico; los escenarios de Kits cubren comandos, permisos, cooldowns, listas, kitmap, primer ingreso, persistencia, tab completion e inventarios por RCON, y la suite `display` cubre el estado de display. No se cubren edición de inventario GUI, carteles ni eventos de bloque/entidad.
 - **Respuestas RCON grandes**: el cliente soporta respuestas fragmentadas en tramas de 4096 caracteres, pero los inventarios actuales (máximo ~2,6 KB en `Archer`) caben en una trama; no hay un escenario que fuerce multipaquete real. El drenaje usa 100 ms de espera tras la última trama.
 - **Normalizador de cooldown**: el valor numérico de la duración restante no se compara (se sustituye por `<duration>`); sí se comparan el kit, el texto y los colores. Los mensajes de `/kit delay` con valores fijos sí comparan la duración textual completa.
 - **Ventana de cooldown de kits KITMAP**: `Archer` tiene demora de 5 s y se espera que la lista siguiente ocurra dentro de esa ventana; en condiciones de extrema lentitud del host podría expirar antes del paso `list-after-archer` y fallar la comparación. Lo mismo aplica a `SlowKit` con 3600 s si el proceso superara una hora entre pasos (no esperado).

@@ -17,10 +17,25 @@ Todo el código del arnés vive en `verification/real_server/`.
 | `package.json`, `package-lock.json` | Fijan `minecraft-protocol` y su árbol exacto de dependencias. |
 | `servers.json` | Configuración de host, puerto de juego `25570`, RCON `25575`/`redbird`, JDK 8, JAR legado y datos de cada servidor. |
 | `rcon.js` | Cliente RCON propio en Node, sin dependencia adicional: autenticación (tipo 3), comandos (tipo 2), tramas little-endian y cierre. |
-| `bot.js` | `PlayerBot`: crea el cliente con `minecraft-protocol`, espera el paquete de login de juego, envía `chat`, captura paquetes `chat` y `kick_disconnect`, extrae texto de componentes JSON o legacy y desconecta limpiamente. |
+| `bot.js` | `PlayerBot`: crea el cliente con `minecraft-protocol`, espera el paquete de login de juego, envía `chat`, captura paquetes `chat` y `kick_disconnect`, extrae texto de componentes JSON o legacy, mantiene el estado de display por bot (scoreboard, equipos, título/subtítulo y player list/tab) y desconecta limpiamente. |
 | `server.js` | `MinecraftServer`: lanza Java 8 con el directorio del servidor como `cwd`, redirige stdout/stderr a un log, espera RCON con reintentos, ejecuta comandos y detiene con RCON `stop` verificando el código de salida. Mantiene `stdin` como tubería abierta. |
 | `smoke.js` | Prueba de humo de extremo a extremo: copia el JAR, arranca el servidor, conecta el bot, ejecuta comandos de jugador, comprueba respuestas y presencia en RCON, desconecta, consulta estado y detiene el servidor. Escribe una traza JSON. |
 | `player_cli.js` | Utilidad para conectarse a un servidor ya arrancado, ejecutar comandos de jugador, enviar comandos RCON opcionales y opcionalmente detener el servidor con `--stop-server`. |
+
+### Captura de estado de display (scoreboard y tab)
+
+`PlayerBot` mantiene un estado de display independiente por conexión y expone `getDisplaySnapshot()` para el step `display` del motor de escenarios (formato exacto en `docs/testing/scenario-runner.md`). El estado se actualiza con los paquetes de `minecraft-protocol` 1.68.0:
+
+- `scoreboard_objective` (crear, actualizar o eliminar objetivo; en 1.8 incluye `type` como criterio, en 1.7 no existe ese campo), `scoreboard_display_objective` (slot 0 `list`, 1 `sidebar`, 2 `belowName`), `scoreboard_score` (acción 0 fija/actualiza score y acción 1 lo elimina) y `scoreboard_team` (modos 0 crear, 1 eliminar, 2 actualizar prefijo/sufijo/visibilidad, 3 añadir miembros y 4 quitar miembros).
+- `player_info`: en 1.8 despacha `add_player`, `update_display_name` y `remove_player` con UUID; en 1.7 el paquete solo trae `playerName`, `online` y `ping`, por lo que no hay `displayName` ni UUID y las líneas de la tab se pintan mediante los equipos `§x§y§r` (prefijo/sufijo) del scoreboard.
+- `playerlist_header` y `title`: solo existen en el protocolo 1.8. En 1.7 `minecraft-protocol` no define esos paquetes y el servidor 1.7 no envía cabecera/pie de tab (el plugin solo llama a `sendHeaderAndFooter` si la versión de cliente es >= 47); el snapshot degrada a `playerList.header/footer = null`, `title = null` y `subtitle = null`. El JAR legado no emite `title` en 1.8 tampoco.
+
+Normalización y omisiones deliberadas del snapshot:
+
+- Se omiten los campos volátiles o no relevantes: `ping`, UUID (incluidos los UUID aleatorios v4 de los perfiles falsos de la tab 1.8), `properties`/skins, gamemode, tiempos de título y `friendlyFire`/color de equipo. Los textos se canonizan a formato `§` mediante `formatMessage` (componentes JSON de 1.8 y strings legacy), sin añadir normalizadores nuevos a `normalize.js`.
+- Los equipos y sus miembros se ordenan alfabéticamente y los scores por valor descendente y entrada; el orden de las entradas de `playerList.entries` conserva el orden de primera inserción de paquetes. Al añadir un miembro a un equipo se elimina de los demás equipos para reflejar la exclusividad del `Scoreboard` cliente.
+- En Spigot 1.7 el plugin elimina a los jugadores reales de la tab al cargarla (`PlayerTab_1_7.removePlayersFromTab`) y los `player_info` reales pueden reaparecer según la carrera de paquetes de join; para que las trazas sean deterministas, en protocolo 1.7 el snapshot solo expone las entradas estables respaldadas por un equipo homónimo (las 60 filas de tab), omitiendo esas entradas reales volátiles. Los equipos y filas de tab de 1.7 siguen visibles en `scoreboard.teams` y `playerList.entries`.
+- Las eliminaciones de score con `scoreName` vacío (el `resetScore` legado usa un `PacketPlayOutScoreboardScore` con objetivo `""`) no borran entradas de `lazarus` en el cliente y se conservan como líneas obsoletas visibles; es una rareza del legado que la suite `display` fija.
 
 ### Plugin `RedbirdHarness` en el servidor
 
@@ -175,10 +190,10 @@ Resultado (`exit 0`, salida del servidor `0`):
 
 ## Limitaciones
 
-- **Jugador simulado, no cliente real**: `minecraft-protocol` no renderiza el mundo ni valida efectos visuales (hologramas, scoreboard, tab, títulos, partículas, dragón, GUIs). Verifica el comportamiento del servidor y los paquetes recibidos, no lo que vería un cliente gráfico.
+- **Jugador simulado, no cliente real**: `minecraft-protocol` no renderiza el mundo ni valida efectos visuales (hologramas, partículas, dragón, GUIs). El estado de display de scoreboard/tab/títulos se reconstruye desde los paquetes recibidos y se expone con el step `display`, pero no se renderiza como en un cliente gráfico; en 1.7 la cabecera/pie de tab y los títulos no son observables porque el protocolo no define esos paquetes.
 - **Versiones legacy**: el arnés apunta a 1.7.10 (protocolo 5, vía versión `1.7` de `minecraft-protocol`) y 1.8.8 (protocolo 47). No hay chat firmado ni claves de sesión porque esos servidores no los usan; si se agrega una versión moderna habrá que manejar chat firmado y el estado de configuración.
 - **Diferencias de protocolo**: en 1.7.10 el paquete de chat no trae `position` y el login no trae `reducedDebugInfo`; en 1.8.8 ambos existen. El bot ya contempla esos campos opcionales y extrae texto de componentes JSON y de formato legacy con `§`.
-- **Cobertura de captura actual**: `bot.js` solo registra paquetes `chat` y `kick_disconnect`. Títulos, action bar, scoreboard, tab/lista de jugadores, inventarios, entidades y mensajes de plugin requieren listeners adicionales antes de usarlo para caracterización completa.
+- **Cobertura de captura actual**: `bot.js` registra `chat`, `kick_disconnect` y el estado de display (`scoreboard_*`, `player_info`, `playerlist_header`, `title`). Otros paquetes (action bar, inventarios, entidades, sonidos, hologramas) y mensajes de plugin siguen requiriendo listeners adicionales antes de usarlo para caracterización completa.
 - **Respuestas y tiempos**: `smoke.js` espera el primer mensaje posterior al comando y recolecta durante `--settle-ms`; mensajes más tardíos o asíncronos pueden requerir esperas específicas del escenario. También filtra el eco del propio jugador (`<username>`) y mensajes vacíos.
 - **Permisos y estado persistente**: el bot entra como jugador offline sin permisos especiales. Comandos como `/f create` modifican datos persistentes en `plugins/Lazarus`; los escenarios deberán restaurar una copia limpia o usar un directorio de datos aislado.
 - **Puertos y concurrencia**: ambos servidores usan `25570` y RCON `25575`, por lo que no deben ejecutarse a la vez. `smoke.js --server all` los ejecuta en secuencia.
@@ -188,7 +203,7 @@ Resultado (`exit 0`, salida del servidor `0`):
 
 ## Cómo construir escenarios y captura de trazas
 
-1. **Ampliar `PlayerBot`** para emitir un registro ordenado de paquetes relevantes con marca de tiempo y payload normalizado: chat, títulos/action bar, scoreboard, tab, lista de jugadores, inventario, entidades, sonidos, mensajes de plugin y desconexión.
+1. **Ampliar `PlayerBot`** para emitir un registro ordenado de paquetes relevantes con marca de tiempo y payload normalizado. Ya están cubiertos chat, desconexión y estado de display (scoreboard, equipos, tab/player list y títulos/subtítulos); quedan action bar, inventario, entidades, sonidos y mensajes de plugin.
 2. **Definir escenarios declarativos** con identificador estable, versión de servidor, nombre de jugador, pasos (conectar, esperar evento, enviar comando o chat, click de inventario, esperar mensaje, consultar estado por RCON, desconectar) y aserciones. El mismo escenario debe poder ejecutarse contra el JAR legado y contra Redbird con los mismos identificadores, según ADR 0001.
 3. **Capturar trazas doradas** en JSON versionado: metadatos de runtime y servidor, versión del plugin, paquetes recibidos normalizados, respuestas RCON, estado de jugadores y resultado final. Normalizar campos volátiles como timestamps, IDs de entidad, coordenadas de spawn y tiempos de plugin.
 4. **Comparar legado contra Redbird** con un diff de trazas que ignore solo campos declarados volátiles; cualquier diferencia restante debe clasificarse antes de aceptar el cambio.

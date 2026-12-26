@@ -899,6 +899,27 @@ class ScenarioEngine {
         matches
       };
     }
+    if (step.action === 'display') {
+      const bot = this.bots.get(step.player);
+      if (!bot) {
+        throw new Error(`player not connected: ${step.player}`);
+      }
+      const options = step.options && typeof step.options === 'object' ? step.options : {};
+      const rawSettle = options.settleMs !== undefined ? options.settleMs : (step.settleMs !== undefined ? step.settleMs : 0);
+      const settleMs = Number(rawSettle);
+      if (!Number.isFinite(settleMs) || settleMs < 0) {
+        throw new Error(`invalid display settleMs: ${rawSettle}`);
+      }
+      if (settleMs > 0) {
+        await sleep(settleMs);
+      }
+      return {
+        id: step.id,
+        action: 'display',
+        player: step.player,
+        display: bot.getDisplaySnapshot()
+      };
+    }
     if (step.action === 'state') {
       const cursors = this.snapshotCursors();
       const result = { id: step.id, action: 'state' };

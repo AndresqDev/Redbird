@@ -251,6 +251,368 @@ function extractText(message) {
   return formatMessage(message).plain;
 }
 
+function canonicalDisplayText(value) {
+  if (value === null || value === undefined) {
+    return null;
+  }
+  if (typeof value === 'string' && value.length === 0) {
+    return '';
+  }
+  return formatMessage(value).formatted;
+}
+
+function compareText(left, right) {
+  if (left < right) {
+    return -1;
+  }
+  if (left > right) {
+    return 1;
+  }
+  return 0;
+}
+
+function displaySlotName(position) {
+  if (position === 0) {
+    return 'list';
+  }
+  if (position === 1) {
+    return 'sidebar';
+  }
+  if (position === 2) {
+    return 'belowName';
+  }
+  return `slot-${position}`;
+}
+
+function createDisplayState() {
+  return {
+    objectives: new Map(),
+    displaySlots: new Map(),
+    teams: new Map(),
+    title: null,
+    subtitle: null,
+    playerList: {
+      header: null,
+      footer: null,
+      entries: new Map(),
+      order: []
+    }
+  };
+}
+
+function hasOwn(object, key) {
+  return Object.prototype.hasOwnProperty.call(object, key);
+}
+
+function uniqueStrings(values) {
+  const result = [];
+  const seen = new Set();
+  for (const value of values) {
+    const text = String(value);
+    if (!seen.has(text)) {
+      seen.add(text);
+      result.push(text);
+    }
+  }
+  return result;
+}
+
+function ensureDisplayObjective(state, name) {
+  let objective = state.objectives.get(name);
+  if (!objective) {
+    objective = {
+      name,
+      displayName: null,
+      criterion: null,
+      scores: new Map()
+    };
+    state.objectives.set(name, objective);
+  }
+  return objective;
+}
+
+function ensureDisplayTeam(state, name) {
+  let team = state.teams.get(name);
+  if (!team) {
+    team = {
+      name,
+      displayName: name,
+      prefix: '',
+      suffix: '',
+      nametagVisibility: null,
+      members: []
+    };
+    state.teams.set(name, team);
+  }
+  return team;
+}
+
+function addTeamMembers(state, team, values) {
+  for (const value of values) {
+    const member = String(value);
+    for (const other of state.teams.values()) {
+      if (other !== team) {
+        other.members = other.members.filter((entry) => entry !== member);
+      }
+    }
+    if (!team.members.includes(member)) {
+      team.members.push(member);
+    }
+  }
+}
+
+function applyDisplayPacket(state, name, data) {
+  if (!data || typeof data !== 'object') {
+    return;
+  }
+  if (name === 'scoreboard_objective') {
+    const objectiveName = String(data.name);
+    const action = Number(data.action);
+    if (action === 0) {
+      const objective = ensureDisplayObjective(state, objectiveName);
+      objective.displayName = canonicalDisplayText(data.displayText);
+      objective.criterion = typeof data.type === 'string' && data.type.length > 0 ? data.type : null;
+    } else if (action === 1) {
+      state.objectives.delete(objectiveName);
+      for (const [position, mapped] of Array.from(state.displaySlots.entries())) {
+        if (mapped === objectiveName) {
+          state.displaySlots.delete(position);
+        }
+      }
+    } else if (action === 2) {
+      const objective = ensureDisplayObjective(state, objectiveName);
+      if (hasOwn(data, 'displayText')) {
+        objective.displayName = canonicalDisplayText(data.displayText);
+      }
+      if (typeof data.type === 'string' && data.type.length > 0) {
+        objective.criterion = data.type;
+      }
+    }
+    return;
+  }
+  if (name === 'scoreboard_display_objective') {
+    const position = Number(data.position);
+    const objectiveName = data.name == null ? '' : String(data.name);
+    if (!Number.isFinite(position)) {
+      return;
+    }
+    if (objectiveName.length === 0) {
+      state.displaySlots.delete(position);
+    } else {
+      state.displaySlots.set(position, objectiveName);
+    }
+    return;
+  }
+  if (name === 'scoreboard_score') {
+    const objectiveName = data.scoreName == null ? '' : String(data.scoreName);
+    const entry = data.itemName == null ? '' : String(data.itemName);
+    const action = Number(data.action);
+    if (action === 1) {
+      const objective = state.objectives.get(objectiveName);
+      if (objective) {
+        objective.scores.delete(entry);
+      }
+      return;
+    }
+    if (action === 0) {
+      const objective = state.objectives.get(objectiveName);
+      if (objective) {
+        objective.scores.set(entry, Number(data.value));
+      }
+    }
+    return;
+  }
+  if (name === 'scoreboard_team') {
+    const teamName = String(data.team);
+    const mode = Number(data.mode);
+    if (mode === 0) {
+      const team = {
+        name: teamName,
+        displayName: canonicalDisplayText(hasOwn(data, 'name') ? data.name : teamName),
+        prefix: canonicalDisplayText(hasOwn(data, 'prefix') ? data.prefix : ''),
+        suffix: canonicalDisplayText(hasOwn(data, 'suffix') ? data.suffix : ''),
+        nametagVisibility: typeof data.nameTagVisibility === 'string' ? data.nameTagVisibility : null,
+        members: []
+      };
+      state.teams.set(teamName, team);
+      if (Array.isArray(data.players)) {
+        addTeamMembers(state, team, uniqueStrings(data.players));
+      }
+    } else if (mode === 1) {
+      state.teams.delete(teamName);
+    } else if (mode === 2) {
+      const team = ensureDisplayTeam(state, teamName);
+      if (hasOwn(data, 'name')) {
+        team.displayName = canonicalDisplayText(data.name);
+      }
+      if (hasOwn(data, 'prefix')) {
+        team.prefix = canonicalDisplayText(data.prefix);
+      }
+      if (hasOwn(data, 'suffix')) {
+        team.suffix = canonicalDisplayText(data.suffix);
+      }
+      if (hasOwn(data, 'nameTagVisibility')) {
+        team.nametagVisibility = typeof data.nameTagVisibility === 'string' ? data.nameTagVisibility : null;
+      }
+    } else if (mode === 3) {
+      const team = ensureDisplayTeam(state, teamName);
+      if (Array.isArray(data.players)) {
+        addTeamMembers(state, team, data.players);
+      }
+    } else if (mode === 4) {
+      const team = state.teams.get(teamName);
+      if (team && Array.isArray(data.players)) {
+        const removed = new Set(data.players.map((value) => String(value)));
+        team.members = team.members.filter((member) => !removed.has(member));
+      }
+    }
+    return;
+  }
+  if (name === 'player_info') {
+    const list = state.playerList;
+    if (typeof data.action === 'string' && Array.isArray(data.data)) {
+      for (const item of data.data) {
+        if (!item || item.uuid === undefined || item.uuid === null) {
+          continue;
+        }
+        const key = String(item.uuid);
+        if (data.action === 'add_player') {
+          let entry = list.entries.get(key);
+          if (!entry) {
+            entry = { name: null, displayName: null };
+            list.entries.set(key, entry);
+            list.order.push(key);
+          }
+          if (hasOwn(item, 'name')) {
+            entry.name = item.name == null ? null : String(item.name);
+          }
+          if (hasOwn(item, 'displayName')) {
+            entry.displayName = canonicalDisplayText(item.displayName);
+          }
+        } else if (data.action === 'update_display_name') {
+          const entry = list.entries.get(key);
+          if (entry) {
+            entry.displayName = canonicalDisplayText(item.displayName);
+          }
+        } else if (data.action === 'remove_player') {
+          if (list.entries.delete(key)) {
+            list.order = list.order.filter((value) => value !== key);
+          }
+        }
+      }
+    } else if (typeof data.playerName === 'string') {
+      const key = String(data.playerName);
+      if (data.online === false) {
+        if (list.entries.delete(key)) {
+          list.order = list.order.filter((value) => value !== key);
+        }
+      } else {
+        let entry = list.entries.get(key);
+        if (!entry) {
+          entry = { name: key, displayName: null };
+          list.entries.set(key, entry);
+          list.order.push(key);
+        }
+      }
+    }
+    return;
+  }
+  if (name === 'playerlist_header') {
+    if (hasOwn(data, 'header')) {
+      state.playerList.header = canonicalDisplayText(data.header);
+    }
+    if (hasOwn(data, 'footer')) {
+      state.playerList.footer = canonicalDisplayText(data.footer);
+    }
+    return;
+  }
+  if (name === 'title') {
+    const action = Number(data.action);
+    if (action === 0) {
+      state.title = canonicalDisplayText(data.text);
+    } else if (action === 1) {
+      state.subtitle = canonicalDisplayText(data.text);
+    } else if (action === 3) {
+      state.title = null;
+    } else if (action === 4) {
+      state.title = null;
+      state.subtitle = null;
+    }
+  }
+}
+
+function buildDisplaySnapshot(state, version) {
+  const slotPositions = Array.from(state.displaySlots.keys()).sort((left, right) => left - right);
+  const objectives = Array.from(state.objectives.values()).map((objective) => {
+    let slot = null;
+    for (const position of [0, 1, 2]) {
+      if (state.displaySlots.get(position) === objective.name) {
+        slot = displaySlotName(position);
+        break;
+      }
+    }
+    if (slot === null) {
+      for (const position of slotPositions) {
+        if (state.displaySlots.get(position) === objective.name) {
+          slot = displaySlotName(position);
+          break;
+        }
+      }
+    }
+    const scores = Array.from(objective.scores.entries()).map(([entry, score]) => ({
+      entry,
+      score
+    })).sort((left, right) => {
+      if (left.score !== right.score) {
+        return right.score - left.score;
+      }
+      return compareText(left.entry, right.entry);
+    });
+    return {
+      name: objective.name,
+      displayName: objective.displayName,
+      criterion: objective.criterion,
+      slot,
+      scores
+    };
+  }).sort((left, right) => compareText(left.name, right.name));
+  const teams = Array.from(state.teams.values()).map((team) => ({
+    name: team.name,
+    displayName: team.displayName,
+    prefix: team.prefix,
+    suffix: team.suffix,
+    nametagVisibility: team.nametagVisibility,
+    members: team.members.slice().sort(compareText)
+  })).sort((left, right) => compareText(left.name, right.name));
+  const isStableLegacyEntry = (entry) => {
+    if (version !== '1.7') {
+      return true;
+    }
+    const team = state.teams.get(entry.name);
+    return Boolean(team && team.members.includes(entry.name));
+  };
+  const entries = state.playerList.order.filter((key) => state.playerList.entries.has(key))
+    .map((key) => state.playerList.entries.get(key))
+    .filter((entry) => entry && isStableLegacyEntry(entry))
+    .map((entry) => ({
+      name: entry.name,
+      displayName: entry.displayName
+    }));
+  return {
+    scoreboard: {
+      objectives,
+      teams
+    },
+    title: state.title,
+    subtitle: state.subtitle,
+    playerList: {
+      header: state.playerList.header,
+      footer: state.playerList.footer,
+      entries
+    }
+  };
+}
+
 class PlayerBot extends EventEmitter {
   constructor(options) {
     super();
@@ -266,6 +628,7 @@ class PlayerBot extends EventEmitter {
     this.client = null;
     this.tabWaiters = [];
     this.kick = null;
+    this.display = createDisplayState();
   }
 
   connect() {
@@ -326,6 +689,12 @@ class PlayerBot extends EventEmitter {
         if (!meta || meta.state !== 'play') {
           return;
         }
+        if (meta.name === 'scoreboard_objective' || meta.name === 'scoreboard_display_objective'
+          || meta.name === 'scoreboard_score' || meta.name === 'scoreboard_team'
+          || meta.name === 'player_info' || meta.name === 'playerlist_header'
+          || meta.name === 'title') {
+          applyDisplayPacket(this.display, meta.name, data);
+        }
         if (meta.name === 'chat') {
           const formatted = formatMessage(data.message);
           const entry = {
@@ -370,6 +739,10 @@ class PlayerBot extends EventEmitter {
       clearTimeout(waiter.timer);
       waiter.reject(error);
     }
+  }
+
+  getDisplaySnapshot() {
+    return buildDisplaySnapshot(this.display, this.version);
   }
 
   sendChat(message) {
@@ -449,6 +822,8 @@ class PlayerBot extends EventEmitter {
 
 module.exports = {
   PlayerBot,
+  buildDisplaySnapshot,
+  canonicalDisplayText,
   extractText,
   formatMessage,
   normalizeVersion,
