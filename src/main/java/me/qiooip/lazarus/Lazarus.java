@@ -74,6 +74,21 @@ import me.qiooip.lazarus.compat.lazarus.LegacyLeaderboardSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacySubclaimEotw;
 import me.qiooip.lazarus.compat.lazarus.LegacySubclaimFactions;
 import me.qiooip.lazarus.compat.lazarus.LegacySubclaimMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyDynamicBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyDynamicChat;
+import me.qiooip.lazarus.compat.lazarus.LegacyDynamicClaims;
+import me.qiooip.lazarus.compat.lazarus.LegacyDynamicColors;
+import me.qiooip.lazarus.compat.lazarus.LegacyDynamicEvents;
+import me.qiooip.lazarus.compat.lazarus.LegacyDynamicItems;
+import me.qiooip.lazarus.compat.lazarus.LegacyDynamicMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyDynamicProfiles;
+import me.qiooip.lazarus.compat.lazarus.LegacyDynamicRandom;
+import me.qiooip.lazarus.compat.lazarus.LegacyDynamicRuntime;
+import me.qiooip.lazarus.compat.lazarus.LegacyDynamicScheduler;
+import me.qiooip.lazarus.compat.lazarus.LegacyDynamicServer;
+import me.qiooip.lazarus.compat.lazarus.LegacyDynamicSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyDynamicTimers;
+import me.qiooip.lazarus.compat.lazarus.LegacyDynamicTransfer;
 import me.qiooip.lazarus.compat.lazarus.LegacyPvpProtAttackers;
 import me.qiooip.lazarus.compat.lazarus.LegacyPvpProtClaims;
 import me.qiooip.lazarus.compat.lazarus.LegacyPvpProtClock;
@@ -441,6 +456,7 @@ import me.qiooip.lazarus.modules.combatlogger.api.CombatLoggerApi;
 import me.qiooip.lazarus.modules.deathmessage.DeathMessageModule;
 import me.qiooip.lazarus.modules.deathmessage.api.DeathMessageApi;
 import me.qiooip.lazarus.modules.dtc.DtcModule;
+import me.qiooip.lazarus.modules.dynamic.DynamicModule;
 import me.qiooip.lazarus.modules.pvpprot.PvpProtModule;
 import me.qiooip.lazarus.modules.subclaim.SubclaimModule;
 import me.qiooip.lazarus.modules.sotw.SotwModule;
@@ -610,6 +626,7 @@ public class Lazarus extends JavaPlugin {
     private EnderPearlModule enderPearlModule;
     private EnchantLimiterModule enchantLimiterModule;
     private HandlerManager handlerManager;
+    private DynamicModule dynamicModule;
     private DeathMessageModule deathMessageModule;
     private PvpProtModule pvpProtModule;
     private SotwModule sotwModule;
@@ -773,6 +790,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("enderpearl");
         this.core.stop("enchantlimiter");
         this.handlerManager.disable();
+        this.core.stop("dynamic");
         this.core.stop("deathmessage");
         this.core.stop("pvpprot");
         this.core.stop("sotw");
@@ -1069,6 +1087,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == EnchantLimiterModule.class) {
                 this.startEnchantLimiterModule();
+                continue;
+            }
+            if(field.getType() == DynamicModule.class) {
+                this.startDynamicModule();
                 continue;
             }
             if(field.getType() == DeathMessageModule.class) {
@@ -1534,6 +1556,31 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.deathMessageModule = module;
         this.deathMessageHandler = module;
+    }
+
+    private void startDynamicModule() {
+        BukkitListenerRegistrar listenerRegistrar = new BukkitListenerRegistrar(this);
+        DynamicModule module = new DynamicModule(
+            new LegacyDynamicSettings(),
+            new LegacyDynamicMessages(),
+            new LegacyDynamicClaims(),
+            new LegacyDynamicRuntime(),
+            new LegacyDynamicItems(),
+            new LegacyDynamicScheduler(),
+            new LegacyDynamicProfiles(),
+            new LegacyDynamicTimers(),
+            new LegacyDynamicRandom(),
+            new LegacyDynamicTransfer(),
+            new LegacyDynamicServer(),
+            new LegacyDynamicBroadcasts(),
+            new LegacyDynamicColors(),
+            new LegacyDynamicChat(),
+            new LegacyDynamicEvents(listenerRegistrar),
+            listenerRegistrar);
+
+        this.core.register(module);
+        this.core.start();
+        this.dynamicModule = module;
     }
 
     private void startPvpProtModule() {
