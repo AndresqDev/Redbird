@@ -1,5 +1,7 @@
 package me.qiooip.lazarus.modules.sotw.support;
 
+import me.qiooip.lazarus.testsupport.TestServerProxy;
+
 import org.bukkit.Bukkit;
 import org.bukkit.Server;
 import org.bukkit.command.ConsoleCommandSender;
@@ -47,13 +49,12 @@ public final class TestSotwBukkitServer implements AutoCloseable {
 
             when(server.getScheduler()).thenReturn(scheduler);
             when(server.getConsoleSender()).thenReturn(console);
-            when(server.getOnlinePlayers()).thenAnswer(invocation -> handle.online);
             doAnswer(invocation -> {
                 handle.consoleMessages.add(invocation.getArgument(0));
                 return null;
             }).when(console).sendMessage(anyString());
 
-            field.set(null, server);
+            field.set(null, TestServerProxy.wrap(server, () -> handle.online));
             return handle;
         } catch(ReflectiveOperationException error) {
             throw new IllegalStateException(error);

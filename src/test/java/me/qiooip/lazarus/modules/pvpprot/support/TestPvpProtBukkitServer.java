@@ -1,5 +1,7 @@
 package me.qiooip.lazarus.modules.pvpprot.support;
 
+import me.qiooip.lazarus.testsupport.TestServerProxy;
+
 import org.bukkit.Bukkit;
 import org.bukkit.Server;
 import org.bukkit.plugin.PluginManager;
@@ -37,7 +39,7 @@ public final class TestPvpProtBukkitServer implements AutoCloseable {
             PluginManager pluginManager = mock(PluginManager.class);
             when(server.getScheduler()).thenReturn(scheduler);
             when(server.getPluginManager()).thenReturn(pluginManager);
-            field.set(null, server);
+            field.set(null, TestServerProxy.wrap(server));
             return new TestPvpProtBukkitServer(field, previous, server, scheduler, pluginManager);
         } catch(ReflectiveOperationException error) {
             throw new IllegalStateException(error);

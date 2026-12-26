@@ -1,5 +1,7 @@
 package me.qiooip.lazarus.modules.combatlogger.support;
 
+import me.qiooip.lazarus.testsupport.TestServerProxy;
+
 import org.bukkit.Bukkit;
 import org.bukkit.Server;
 import org.bukkit.event.Event;
@@ -56,7 +58,7 @@ public final class TestBukkitServer implements AutoCloseable {
 
             TestBukkitServer handle = new TestBukkitServer(field, previous, server, scheduler,
                 pluginManager, events);
-            field.set(null, server);
+            field.set(null, TestServerProxy.wrap(server));
             return handle;
         } catch(ReflectiveOperationException error) {
             throw new IllegalStateException(error);

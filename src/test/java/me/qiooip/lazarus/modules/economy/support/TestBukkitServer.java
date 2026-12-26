@@ -1,5 +1,7 @@
 package me.qiooip.lazarus.modules.economy.support;
 
+import me.qiooip.lazarus.testsupport.TestServerProxy;
+
 import org.bukkit.Bukkit;
 import org.bukkit.Server;
 import org.bukkit.event.Event;
@@ -42,7 +44,7 @@ public final class TestBukkitServer implements AutoCloseable {
                 return null;
             }).when(pluginManager).callEvent(any(Event.class));
 
-            field.set(null, server);
+            field.set(null, TestServerProxy.wrap(server));
             return new TestBukkitServer(field, previous, events);
         } catch (ReflectiveOperationException error) {
             throw new IllegalStateException(error);
