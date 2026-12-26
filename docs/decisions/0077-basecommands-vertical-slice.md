@@ -34,6 +34,8 @@ Los 37 comandos eran: `Adventure`, `Back`, `Broadcast`, `BroadcastRaw`, `ClearIn
 
 ## Integración requerida
 
+Aplicada en `1f2093e`; la corrección de tabulación del módulo se aplicó en `9e79f5f`.
+
 1. En `src/main/java/me/qiooip/lazarus/Lazarus.java` añadir imports:
    - `me.qiooip.lazarus.modules.basecommands.BaseCommandsModule`
    - `me.qiooip.lazarus.compat.lazarus.LegacyBaseCommandsAsync`
@@ -124,6 +126,11 @@ private void disableCommandManagers() {
 - Los pasos masivos de jugador usan `rbh run <player> <comando>` para evitar el límite anti-spam de chat del servidor; cada escenario conserva además pasos `chat` reales de jugador y pasos RCON directos/`rbh console`.
 - Control legado con `Lazarus-1.4.6-baseline.jar` sin `--write-golden`: **8/8 PASS** (Paper 4/4 en 191,9 s, Spigot 4/4 en 168,0 s; total 359,9 s).
 - Control del JAR de la rama (`/tmp/rb-basecommands/target/Lazarus.jar`, `sha256 4af3dd7d1659e4cb889e5b8b9cfbdb9c26991c2f53a92b6512d0ece1d439781a`) sin `--write-golden`: **8/8 PASS** (Paper 4/4 en 190,5 s, Spigot 4/4 en 166,4 s; total 356,9 s); los comandos legados siguen activos en esta rama hasta aplicar la integración del lead.
+- Integración aplicada en `1f2093e`: `BaseCommandsModule` arranca tras `CommandManager`/`FactionsCommandExecutor`, se detiene al inicio de `disableCommandManagers`, se retiran las 37 altas de `CommandManager` y se borran los 37 comandos legados.
+- Corrección necesaria detectada por la suite integrada (`9e79f5f`): en el módulo, `BaseCommandHandler.tabComplete` comprueba el permiso del comando antes de delegar en la tabulación (equivale al filtro previo de `SimpleCommandMap` sobre `Command.getPermission()`), y las sobrescrituras de Enchant/Killall/Spawner devuelven lista vacía cuando no aplican. El legado devolvía `null` y `SimpleCommandMap` lo interpretaba como sin sugerencias; antes de la corrección, `DynamicBukkitCommand` caía al fallback de `BukkitCommand.tabComplete` y ofrecía nombres de jugadores online en denegaciones o argumentos extra.
+- `mvn -B package` en la VPS con el cableado final: **2521/2521** pruebas verdes (2471 previas + 50 nuevas de BaseCommands).
+- JAR integrado: `sha256 518055e9ced5cd85c9b46e5be11084f0aa0bd6aee1350b923acfa39b70d218cd`.
+- Suite `basecommands` contra el JAR integrado tras la corrección: **8/8 PASS** en 317,0 s (Paper 4/4 en 157,8 s; Spigot 4/4 en 159,2 s), sin diferencias frente a los dorados.
 
 ## Límites conocidos
 

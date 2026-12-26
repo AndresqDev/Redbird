@@ -787,6 +787,16 @@ node verification/scenarios/runner.js --suite factions \
 
 Sin cambios de arnés ni normalizador nuevo para este corte. Dorados del legado: 6/6 GOLDEN (3 escenarios × 2 servidores). Control legado: 6/6 PASS en 149,1 s. Redbird con el JAR integrado (`sha256 34cf2d47d55ab978f2d0289124b369274de6858801b44e166a9e429e848aa407`): 6/6 PASS en 176,5 s (Paper 74,2 s, Spigot 102,4 s). `mvn test` en la VPS: 2471/2471. Los dobles deterministas `TestProjectile` y `TestServerProxy` eliminan la flakiness de Mockito frente a métodos sintéticos 1.7 de Paper 1.8.8.
 
+## Suite `basecommands`
+
+```bash
+node verification/scenarios/runner.js --suite basecommands \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+Sin cambios de arnés ni normalizador nuevo. Dorados del legado: 8/8 GOLDEN. Control legado: 8/8 PASS en 359,9 s. Redbird con el JAR integrado tras la corrección de tabulación (`sha256 518055e9ced5cd85c9b46e5be11084f0aa0bd6aee1350b923acfa39b70d218cd`): 8/8 PASS en 317,0 s (Paper 157,8 s, Spigot 159,2 s). `mvn test` en la VPS: 2521/2521 (50 nuevas de BaseCommands).
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).
