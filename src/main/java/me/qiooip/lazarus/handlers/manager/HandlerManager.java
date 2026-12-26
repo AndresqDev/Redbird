@@ -5,7 +5,6 @@ import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.handlers.DynamicEventHandler;
 import me.qiooip.lazarus.handlers.block.SubclaimHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
-import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
 import me.qiooip.lazarus.handlers.timer.PvpProtHandler;
 import me.qiooip.lazarus.handlers.timer.SotwHandler;
 import me.qiooip.lazarus.utils.ManagerEnabler;
@@ -23,7 +22,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers = new ArrayList<>();
 
         this.handlers.add(new ChatHandler());
-        this.handlers.add(new DeathMessageHandler());
         this.handlers.add(new DynamicEventHandler());
         this.handlers.add(new PvpProtHandler());
         this.handlers.add(new SotwHandler());

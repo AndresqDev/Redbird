@@ -7,7 +7,7 @@ import me.qiooip.lazarus.config.Language;
 import me.qiooip.lazarus.factions.FactionsManager;
 import me.qiooip.lazarus.factions.type.PlayerFaction;
 import me.qiooip.lazarus.modules.conquest.api.ConquestApi;
-import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
+import me.qiooip.lazarus.modules.deathmessage.api.DeathMessageApi;
 import me.qiooip.lazarus.handlers.logger.CombatLogger;
 import me.qiooip.lazarus.timer.TimerManager;
 import me.qiooip.lazarus.userdata.Userdata;
@@ -219,7 +219,7 @@ public class VillagerCombatLogger_1_8 extends EntityVillager implements CombatLo
                 killerFaction.incrementPoints(Config.FACTION_TOP_KILL);
             }
 
-            DeathMessageHandler deathMessageHandler = Lazarus.getInstance().getDeathMessageHandler();
+            DeathMessageApi deathMessageHandler = Lazarus.getInstance().getDeathMessageHandler();
 
             reason = Language.DEATHMESSAGE_REASON_COMBATLOGGER_KILLER
                 .replace("<player>", deathMessageHandler.getPlayerName(this.player))

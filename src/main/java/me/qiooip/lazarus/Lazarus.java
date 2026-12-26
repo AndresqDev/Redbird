@@ -11,6 +11,9 @@ import me.qiooip.lazarus.commands.manager.SubCommandExecutor;
 import me.qiooip.lazarus.compat.lazarus.LegacyDeathbanJsonCodec;
 import me.qiooip.lazarus.compat.lazarus.LegacyDeathbanLives;
 import me.qiooip.lazarus.compat.lazarus.LegacyDeathbanMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyDeathMessageItems;
+import me.qiooip.lazarus.compat.lazarus.LegacyDeathMessageMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyDeathMessageProfiles;
 import me.qiooip.lazarus.compat.lazarus.LegacyDeathbanServer;
 import me.qiooip.lazarus.compat.lazarus.LegacyDeathbanSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyDtcBroadcasts;
@@ -408,6 +411,8 @@ import me.qiooip.lazarus.modules.warps.WarpModule;
 import me.qiooip.lazarus.modules.warps.api.WarpsApi;
 import me.qiooip.lazarus.modules.combatlogger.CombatLoggerModule;
 import me.qiooip.lazarus.modules.combatlogger.api.CombatLoggerApi;
+import me.qiooip.lazarus.modules.deathmessage.DeathMessageModule;
+import me.qiooip.lazarus.modules.deathmessage.api.DeathMessageApi;
 import me.qiooip.lazarus.modules.dtc.DtcModule;
 import me.qiooip.lazarus.modules.enchantlimiter.EnchantLimiterModule;
 import me.qiooip.lazarus.modules.enderpearl.EnderPearlModule;
@@ -425,7 +430,6 @@ import me.qiooip.lazarus.modules.mountain.api.MountainApi;
 import me.qiooip.lazarus.modules.mountain.storage.JsonMountainRepository;
 import me.qiooip.lazarus.glass.GlassManager;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
-import me.qiooip.lazarus.handlers.death.DeathMessageHandler;
 import me.qiooip.lazarus.handlers.manager.Handler;
 import me.qiooip.lazarus.handlers.manager.HandlerManager;
 import me.qiooip.lazarus.handlers.timer.SotwHandler;
@@ -576,6 +580,7 @@ public class Lazarus extends JavaPlugin {
     private EnderPearlModule enderPearlModule;
     private EnchantLimiterModule enchantLimiterModule;
     private HandlerManager handlerManager;
+    private DeathMessageModule deathMessageModule;
     private KitmapModule kitmapModule;
     private MobStackModule mobStackModule;
     private RankAnnouncerModule rankAnnouncerModule;
@@ -609,7 +614,7 @@ public class Lazarus extends JavaPlugin {
     private BottleModule bottleModule;
     private CombatLoggerApi combatLoggerHandler;
     private CrowbarApi crowbarHandler;
-    private DeathMessageHandler deathMessageHandler;
+    private DeathMessageApi deathMessageHandler;
     private EotwApi eotwHandler;
     private FilterApi filterHandler;
     private FilterModule filterModule;
@@ -735,6 +740,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("enderpearl");
         this.core.stop("enchantlimiter");
         this.handlerManager.disable();
+        this.core.stop("deathmessage");
         this.core.stop("leaderboard");
         this.core.stop("stats");
         this.core.stop("warps");
@@ -1027,6 +1033,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == EnchantLimiterModule.class) {
                 this.startEnchantLimiterModule();
+                continue;
+            }
+            if(field.getType() == DeathMessageModule.class) {
+                this.startDeathMessageModule();
                 continue;
             }
             if(field.getType() == EotwModule.class) {
@@ -1463,6 +1473,19 @@ public class Lazarus extends JavaPlugin {
         this.core.register(module);
         this.core.start();
         this.enchantLimiterModule = module;
+    }
+
+    private void startDeathMessageModule() {
+        DeathMessageModule module = new DeathMessageModule(
+            new LegacyDeathMessageMessages(),
+            new LegacyDeathMessageProfiles(),
+            new LegacyDeathMessageItems(),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.deathMessageModule = module;
+        this.deathMessageHandler = module;
     }
 
     private void startMobStackModule() {
