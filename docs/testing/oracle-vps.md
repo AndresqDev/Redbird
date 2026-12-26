@@ -857,6 +857,10 @@ node verification/scenarios/runner.js --suite abilities \
 
 Sin cambios de arnés ni normalizador nuevo. Dorados del legado: 4×2 (6 originales + 2 del escenario `abilities-warmup-quit-rejoin-preserves-warmup`). Control legado original: 6/6 PASS. Redbird con el JAR integrado (`sha256 6f0c814abfa0057564d71df735807b2523e3d7086f92bc3cdf76de2dad4d234e`, commits `e6e9b49d`/`fe8a19c6`): 8/8 PASS en 166,6 s (Paper 82,0 s, Spigot 84,6 s). `mvn test` en la VPS: 3072/3072 (`ArchitectureTest` 21/21). Regresiones reales adicionales: display 6/6, enderpearl 4/4, topcommands 8/8, combatlogger 6/6, factions 6/6.
 
+## Cierre ADR 0088 (bootstrap y persistencia)
+
+Reconstrucción canónica en `/tmp/redbird-mountain-test` desde `origin/refactor/redbird` (HEAD `34c03532`): `mvn -B package` **3071/3071** pruebas verdes (`ArchitectureTest` 21/21) y `RedbirdHarness.jar` recompilado; JAR final `sha256 7403d253cac75fb19ee3b36baedba87a30d4057d867302caf99b4353158e6881`. En el árbol idéntico de la rama (`/tmp/rb-0088`, commit `baeab62a`), JAR `sha256 0cdecbabd904059395316650064ebfc6de0d1d08112abc720974242c3cd5e7f3`, las suites de cierre pasaron **42/42**: `display` 6/6, `abilities` 8/8, `factionscommands` 6/6, `factions` 6/6, `claims` 6/6, `timers` 6/6 y `lunar` 4/4, sin tocar dorados ni `normalize.js`. El cierre no requiere cambios de arnés ni de escenarios: se reutilizan los goldens versionados. Regresión final sobre el JAR canónico `7403d253...`: **28/28 suites PASS, 260/260 ejecuciones (130 escenarios x 2 servidores), 0 fallos** (`chat`, `basecommands`, `staff`, `economy`, `profiles`, `topcommands`, `combatlogger`, `enderpearl`, `dynamic`, `restore`, `koth`, `conquest`, `dragon`, `leaderboard`, `stats`, `goldenapple`, `eotw`, `sotw`, `pvpprot`, `subclaim`, `kitmap`, `kits`, `schedule`, `loot`, `hologram`, `warps`, `notes`, `freeze`).
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).

@@ -1,8 +1,9 @@
 # ADR 0088: cierre de persistencia y bootstrap
 
-- Estado: aceptada, verificada en servidor real
+- Estado: aceptada, verificada en servidor real e integrada
 - Fecha: 2026-12-26
 - Base: `983ed52e` (`refactor/redbird`, cortes ADR 0004–0087 integrados)
+- Integración: aplicada en `34c03532` (`refactor/redbird`, sin cambios de contenido respecto al commit verificado `baeab62a`)
 
 ## Contexto
 
@@ -66,9 +67,10 @@ La limpieza debía conservar sin cambios el comportamiento observable, el orden 
 
 ## Verificación
 
+- **Integración (`34c03532`)**: reconstrucción canónica en `/tmp/redbird-mountain-test` desde `origin/refactor/redbird` (JDK 8, Maven 3.9.9): `mvn -B package` **3071/3071** pruebas verdes, `ArchitectureTest` **21/21**; `RedbirdHarness.jar` recompilado. JAR final canónico `sha256 7403d253cac75fb19ee3b36baedba87a30d4057d867302caf99b4353158e6881`.
 - `mvn -q -B -f verification/harness-plugin/pom.xml package` y `mvn -B package` en la VPS (`/tmp/rb-0088`, JDK 8, Maven 3.9.9): **BUILD SUCCESS**, **3071/3071** pruebas verdes; `ArchitectureTest` **21/21**. Sobre las 3072 previas el neto es -1: `LunarFacadeTest` pasa de 5 a 3 casos (-2) y `TimerManagerFacadeTest` añade 1 comprobación (+1); el resto de tests actualizados conserva su número.
 - JAR de la rama (reconstrucción final verificada en la VPS): `target/Lazarus.jar` `sha256 0cdecbabd904059395316650064ebfc6de0d1d08112abc720974242c3cd5e7f3`; `verification/harness-plugin/target/RedbirdHarness.jar` `sha256 feab2ac7f5aa2c56ef2f049ace010f98a26a8bc16c3eb15a68c0321cca9c04ee`.
-- Escenarios reales con `verification/scenarios/runner.js` bajo `flock /tmp/redbird-scenarios.lock` (`--server all --scenario all --startup-timeout-ms 20000`, sin `--write-golden`, sin tocar dorados ni `normalize.js`): **42/42 PASS**.
+- Escenarios reales con `verification/scenarios/runner.js` bajo `flock /tmp/redbird-scenarios.lock` (`--server all --scenario all --startup-timeout-ms 20000`, sin `--write-golden`, sin tocar dorados ni `normalize.js`): **42/42 PASS** en el árbol integrado (`baeab62a`/`34c03532`).
   - `display`: 6/6 PASS en 108,8 s (Paper 3/3 en 53,9 s; Spigot 3/3 en 54,9 s).
   - `abilities`: 8/8 PASS en 165,3 s (Paper 4/4 en 81,4 s; Spigot 4/4 en 83,9 s).
   - `factionscommands`: 6/6 PASS en 167,4 s (Paper 3/3 en 82,5 s; Spigot 3/3 en 84,9 s).
@@ -78,7 +80,8 @@ La limpieza debía conservar sin cambios el comportamiento observable, el orden 
   - `lunar`: 4/4 PASS en 49,5 s (Paper 2/2 en 24,3 s; Spigot 2/2 en 25,2 s).
   Los tiempos de pared de cada suite (199, 342, 394, 365, 326, 224 y 138 s respectivamente) incluyeron esperas de `flock` compartidas con la regresión concurrente; no quedaron procesos de escenarios ni servidores de prueba.
 - No se modificaron dorados ni `verification/scenarios/lib/normalize.js`; las ejecuciones reales usaron `--server all --scenario all --startup-timeout-ms 20000` bajo `flock /tmp/redbird-scenarios.lock` y sin `--write-golden`.
-- No se ejecutaron las suites opcionales adicionales (`economy`, `profiles`, `chat`, `staff`) por el tiempo consumido en la serialización con la regresión concurrente; las siete suites prioritarias de cierre quedaron cubiertas al 100 %.
+- Regresión final sobre el JAR canónico (`sha256 7403d253...`, HEAD `34c03532`): **28/28 suites PASS, 260/260 ejecuciones (130 escenarios x 2 servidores), 0 fallos** en ~4071 s acumulados del runner. Suites: `chat` 4, `basecommands` 8, `staff` 10, `economy` 18, `profiles` 12, `topcommands` 8, `combatlogger` 6, `enderpearl` 4, `dynamic` 4, `restore` 8, `koth` 8, `conquest` 8, `dragon` 8, `leaderboard` 6, `stats` 4, `goldenapple` 4, `eotw` 6, `sotw` 4, `pvpprot` 4, `subclaim` 4, `kitmap` 4, `kits` 56, `schedule` 20, `loot` 16, `hologram` 14, `warps` 4, `notes` 4 y `freeze` 4. Con las siete suites de cierre (42/42) el total validado sobre el código integrado es 35 suites / 302 ejecuciones PASS.
+- Las suites opcionales adicionales (`economy`, `profiles`, `chat`, `staff`) quedaron cubiertas al 100 % en la regresión final sobre el JAR canónico.
 - Verificación de reglas de código: sin comentarios nuevos en Java/JS migrado, sin Lombok nuevo, sin campos estáticos mutables nuevos en `modules`/`core`/`platform` y dependencias explícitas; `ArchitectureTest` 21/21.
 
 ## Límites
