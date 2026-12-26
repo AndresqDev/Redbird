@@ -692,7 +692,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
 
     private void handleInteract(CommandSender sender, String[] args) {
         if (args.length < 5) {
-            sender.sendMessage("Usage: /rbh interact <player> <x> <y> <z> [left]");
+            sender.sendMessage("Usage: /rbh interact <player> <x> <y> <z> [left] [sneak]");
             return;
         }
         Player player = Bukkit.getPlayerExact(args[1]);
@@ -705,12 +705,30 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
             sender.sendMessage("Invalid coordinates");
             return;
         }
+        Action action = Action.RIGHT_CLICK_BLOCK;
+        boolean sneak = false;
+        for (int index = 5; index < args.length; index++) {
+            if (args[index].equalsIgnoreCase("left")) {
+                action = Action.LEFT_CLICK_BLOCK;
+            } else if (args[index].equalsIgnoreCase("sneak")) {
+                sneak = true;
+            }
+        }
         Block block = player.getWorld().getBlockAt(coordinates[0], coordinates[1], coordinates[2]);
-        Action action = args.length >= 6 && args[5].equalsIgnoreCase("left")
-            ? Action.LEFT_CLICK_BLOCK : Action.RIGHT_CLICK_BLOCK;
-        PlayerInteractEvent event = new PlayerInteractEvent(player, action,
-            player.getItemInHand(), block, BlockFace.UP);
-        Bukkit.getPluginManager().callEvent(event);
+        boolean wasSneaking = player.isSneaking();
+        if (sneak) {
+            player.setSneaking(true);
+        }
+        PlayerInteractEvent event;
+        try {
+            event = new PlayerInteractEvent(player, action,
+                player.getItemInHand(), block, BlockFace.UP);
+            Bukkit.getPluginManager().callEvent(event);
+        } finally {
+            if (sneak) {
+                player.setSneaking(wasSneaking);
+            }
+        }
         sender.sendMessage("interact " + player.getName() + " " + coordinates[0] + " " + coordinates[1] + " "
             + coordinates[2] + " block=" + block.getType().name() + " cancelled=" + event.isCancelled()
             + " useInteractedBlock=" + event.useInteractedBlock().name());

@@ -22,6 +22,13 @@ Todo el código del arnés vive en `verification/real_server/`.
 | `smoke.js` | Prueba de humo de extremo a extremo: copia el JAR, arranca el servidor, conecta el bot, ejecuta comandos de jugador, comprueba respuestas y presencia en RCON, desconecta, consulta estado y detiene el servidor. Escribe una traza JSON. |
 | `player_cli.js` | Utilidad para conectarse a un servidor ya arrancado, ejecutar comandos de jugador, enviar comandos RCON opcionales y opcionalmente detener el servidor con `--stop-server`. |
 
+### Plugin `RedbirdHarness` en el servidor
+
+Los escenarios de `verification/scenarios/` cargan además `plugins/RedbirdHarness.jar` (código en `verification/harness-plugin/`), que expone comandos `rbh` por consola RCON para dirigir al jugador simulado y disparar eventos reales. Entre ellos:
+
+- `rbh interact <player> <x> <y> <z> [left] [sneak]`: construye y dispara `PlayerInteractEvent` sobre el bloque indicado. Sin opciones usa `Action.RIGHT_CLICK_BLOCK` y conserva el comportamiento original; `left` usa `Action.LEFT_CLICK_BLOCK` (por ejemplo, para la varita de claim o interacciones de clic izquierdo) y `sneak` fija `player.setSneaking(true)` antes de construir y disparar el evento, restaurando el estado anterior de `isSneaking()` en un bloque `finally` aunque el evento lance una excepción. Ambos modos son opcionales, se pueden combinar en cualquier orden (`left sneak` o `sneak left`) y la respuesta mantiene el formato `interact <player> <x> <y> <z> block=<tipo> cancelled=<bool> useInteractedBlock=<resultado>`.
+- El resto de comandos `rbh` (`perm`, `tp`, `where`, `give`, `inventory`, `sign`, `break`, `place`, `hold`, `openinv`, `click`, `kill`, `respawn`, `staffstate`, etc.) y los kinds de `state` del motor de escenarios (`factions-json`, `factions-players-json`, `claims-json`, `timers-yaml`, etc.) se documentan en `docs/testing/scenario-runner.md`.
+
 Flujo de `smoke.js`:
 
 1. Copia `Lazarus-1.4.6-baseline.jar` a `<servidor>/plugins/Lazarus.jar` salvo `--no-copy-plugin`.

@@ -95,4 +95,172 @@ function summarizeKitsYaml(text) {
   return kits;
 }
 
-module.exports = { overrideScalar, summarizeKitsYaml };
+function splitMappingLine(text) {
+  let quote = null;
+  for (let index = 0; index < text.length; index += 1) {
+    const character = text[index];
+    if (quote !== null) {
+      if (character === quote) {
+        if (quote === "'" && text[index + 1] === "'") {
+          index += 1;
+        } else {
+          quote = null;
+        }
+      }
+      continue;
+    }
+    if (character === '"' || character === "'") {
+      quote = character;
+      continue;
+    }
+    if (character === ':' && (index + 1 === text.length || /\s/.test(text[index + 1]))) {
+      return [text.slice(0, index).trim(), text.slice(index + 1).trim()];
+    }
+  }
+  return null;
+}
+
+function stripYamlComment(text) {
+  let quote = null;
+  for (let index = 0; index < text.length; index += 1) {
+    const character = text[index];
+    if (quote !== null) {
+      if (character === quote) {
+        if (quote === "'" && text[index + 1] === "'") {
+          index += 1;
+        } else {
+          quote = null;
+        }
+      }
+      continue;
+    }
+    if (character === '"' || character === "'") {
+      quote = character;
+      continue;
+    }
+    if (character === '#' && (index === 0 || /\s/.test(text[index - 1]))) {
+      return text.slice(0, index).trim();
+    }
+  }
+  return text.trim();
+}
+
+function unquoteYamlString(text) {
+  const value = text.trim();
+  if (value.length >= 2 && value.startsWith("'") && value.endsWith("'")) {
+    return value.slice(1, -1).replace(/''/g, "'");
+  }
+  if (value.length >= 2 && value.startsWith('"') && value.endsWith('"')) {
+    const inner = value.slice(1, -1);
+    try {
+      return JSON.parse(value);
+    } catch (error) {
+      return inner.replace(/\\"/g, '"').replace(/\\\\/g, '\\');
+    }
+  }
+  return value;
+}
+
+function parseYamlScalar(raw) {
+  const value = raw.trim();
+  if (value.length >= 2 && ((value.startsWith("'") && value.endsWith("'"))
+    || (value.startsWith('"') && value.endsWith('"')))) {
+    return unquoteYamlString(value);
+  }
+  const lowered = value.toLowerCase();
+  if (lowered === 'null' || lowered === '~') {
+    return null;
+  }
+  if (lowered === 'true') {
+    return true;
+  }
+  if (lowered === 'false') {
+    return false;
+  }
+  if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(value)) {
+    return Number(value);
+  }
+  return value;
+}
+
+function parseTimersYaml(text) {
+  const fileName = 'timers.yml';
+  const normalized = String(text == null ? '' : text)
+    .replace(/^\uFEFF/, '')
+    .replace(/\r\n/g, '\n')
+    .replace(/\r/g, '\n');
+  if (normalized.trim().length === 0) {
+    return {};
+  }
+  const lines = [];
+  normalized.split('\n').forEach((rawLine, index) => {
+    const trimmed = rawLine.trim();
+    if (trimmed.length === 0 || trimmed.startsWith('#') || trimmed === '---' || trimmed === '...') {
+      return;
+    }
+    const indentMatch = rawLine.match(/^(\s*)/);
+    if (indentMatch[1].includes('\t')) {
+      throw new Error(`${fileName} line ${index + 1}: tabs are not allowed`);
+    }
+    lines.push({
+      indent: indentMatch[1].length,
+      text: rawLine.slice(indentMatch[1].length),
+      lineNumber: index + 1
+    });
+  });
+  if (lines.length === 0) {
+    return {};
+  }
+  if (lines[0].indent !== 0) {
+    throw new Error(`${fileName} line ${lines[0].lineNumber}: unexpected indentation`);
+  }
+  let position = 0;
+  function parseMapping(indent) {
+    const map = {};
+    while (position < lines.length) {
+      const line = lines[position];
+      if (line.indent < indent) {
+        break;
+      }
+      if (line.indent > indent) {
+        throw new Error(`${fileName} line ${line.lineNumber}: unexpected indentation`);
+      }
+      if (line.text.startsWith('-')) {
+        throw new Error(`${fileName} line ${line.lineNumber}: lists are not supported`);
+      }
+      const pair = splitMappingLine(line.text);
+      if (pair === null) {
+        throw new Error(`${fileName} line ${line.lineNumber}: expected key: value`);
+      }
+      const key = unquoteYamlString(pair[0]);
+      if (key.length === 0) {
+        throw new Error(`${fileName} line ${line.lineNumber}: empty key`);
+      }
+      const rawValue = stripYamlComment(pair[1]);
+      position += 1;
+      if (rawValue.length === 0) {
+        if (position < lines.length && lines[position].indent > indent) {
+          map[key] = parseMapping(lines[position].indent);
+        } else {
+          map[key] = null;
+        }
+      } else if (rawValue === '{}') {
+        map[key] = {};
+      } else if (rawValue === '[]') {
+        map[key] = [];
+      } else if (rawValue.startsWith('{') || rawValue.startsWith('[')) {
+        throw new Error(`${fileName} line ${line.lineNumber}: unsupported flow collection`);
+      } else {
+        map[key] = parseYamlScalar(rawValue);
+      }
+    }
+    return map;
+  }
+  const root = parseMapping(0);
+  if (position < lines.length) {
+    throw new Error(`${fileName} line ${lines[position].lineNumber}: unexpected content`);
+  }
+  return root;
+}
+
+module.exports = { overrideScalar, summarizeKitsYaml, parseTimersYaml };

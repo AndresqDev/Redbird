@@ -8,7 +8,9 @@ const { prepareFixture } = require('./fixture');
 const { normalizeMessageText } = require('./normalize');
 const { waitForPortsFree } = require('./ports');
 const { summarizeProfile } = require('./profile');
-const { summarizeKitsYaml } = require('./yaml');
+const { summarizeKitsYaml, parseTimersYaml } = require('./yaml');
+
+const RANDOM_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function normalizeRcon(text) {
   return String(text == null ? '' : text).replace(/\r\n/g, '\n').replace(/\r/g, '\n').replace(/\n+$/, '');
@@ -247,6 +249,254 @@ function summarizeDtcJson(text) {
   return {
     location: typeof parsed.location === 'string' ? parsed.location : null
   };
+}
+
+function isRandomUuid(value) {
+  return typeof value === 'string' && RANDOM_UUID.test(value);
+}
+
+function compareStrings(left, right) {
+  if (left < right) {
+    return -1;
+  }
+  if (left > right) {
+    return 1;
+  }
+  return 0;
+}
+
+function compareValues(left, right) {
+  if (left === right) {
+    return 0;
+  }
+  if (left === null || left === undefined) {
+    return -1;
+  }
+  if (right === null || right === undefined) {
+    return 1;
+  }
+  if (typeof left === 'number' && typeof right === 'number') {
+    return left - right;
+  }
+  return compareStrings(String(left), String(right));
+}
+
+function compareSortableId(left, right) {
+  const leftRandom = isRandomUuid(left);
+  const rightRandom = isRandomUuid(right);
+  if (leftRandom !== rightRandom) {
+    return leftRandom ? 1 : -1;
+  }
+  if (leftRandom) {
+    return 0;
+  }
+  return compareValues(left, right);
+}
+
+function parseJsonArrayForSummary(text, fileName) {
+  const trimmed = String(text == null ? '' : text).trim();
+  if (trimmed.length === 0) {
+    return [];
+  }
+  const parsed = JSON.parse(trimmed);
+  if (!Array.isArray(parsed)) {
+    throw new Error(`${fileName} is not an array`);
+  }
+  return parsed;
+}
+
+function summarizeFactionsJson(text) {
+  const parsed = parseJsonArrayForSummary(text, 'factions.json');
+  const raw = parsed.map((entry, index) => {
+    if (entry === null || typeof entry !== 'object' || Array.isArray(entry)) {
+      throw new Error(`factions.json entry ${index} is not an object`);
+    }
+    if (entry.data !== undefined && entry.data !== null
+      && (typeof entry.data !== 'object' || Array.isArray(entry.data))) {
+      throw new Error(`factions.json entry ${index} data is not an object`);
+    }
+    const data = entry.data && typeof entry.data === 'object' ? entry.data : {};
+    return {
+      rawId: data.id === undefined || data.id === null ? null : String(data.id),
+      name: data.name === undefined ? null : data.name,
+      type: entry.type === undefined ? null : entry.type,
+      deathban: data.deathban === undefined ? null : data.deathban,
+      color: data.color === undefined ? null : data.color,
+      safezone: data.safezone === undefined ? null : data.safezone
+    };
+  });
+  raw.sort((left, right) => compareValues(left.name, right.name)
+    || compareValues(left.type, right.type)
+    || compareValues(left.deathban, right.deathban)
+    || compareValues(left.color, right.color)
+    || compareValues(left.safezone, right.safezone)
+    || compareSortableId(left.rawId, right.rawId));
+  let aliasCounter = 0;
+  const aliases = new Map();
+  return raw.map((entry) => {
+    let id = entry.rawId;
+    if (isRandomUuid(id)) {
+      if (!aliases.has(id)) {
+        aliasCounter += 1;
+        aliases.set(id, `faction-${aliasCounter}`);
+      }
+      id = aliases.get(id);
+    }
+    return {
+      id,
+      name: entry.name,
+      type: entry.type,
+      deathban: entry.deathban,
+      color: entry.color,
+      safezone: entry.safezone
+    };
+  });
+}
+
+function summarizeFactionPlayersJson(text) {
+  const parsed = parseJsonArrayForSummary(text, 'players.json');
+  const raw = parsed.map((entry, index) => {
+    if (entry === null || typeof entry !== 'object' || Array.isArray(entry)) {
+      throw new Error(`players.json entry ${index} is not an object`);
+    }
+    return {
+      uuid: entry.uuid === undefined ? null : entry.uuid,
+      rawFactionId: entry.factionId === undefined || entry.factionId === null
+        ? null : String(entry.factionId),
+      role: entry.role === undefined ? null : entry.role,
+      chatType: entry.chatType === undefined ? null : entry.chatType
+    };
+  });
+  raw.sort((left, right) => compareValues(left.uuid, right.uuid)
+    || compareValues(left.role, right.role)
+    || compareValues(left.chatType, right.chatType)
+    || compareSortableId(left.rawFactionId, right.rawFactionId));
+  let aliasCounter = 0;
+  const aliases = new Map();
+  const entries = raw.map((entry) => {
+    let factionId = entry.rawFactionId;
+    if (isRandomUuid(factionId)) {
+      if (!aliases.has(factionId)) {
+        aliasCounter += 1;
+        aliases.set(factionId, `faction-${aliasCounter}`);
+      }
+      factionId = aliases.get(factionId);
+    }
+    return {
+      uuid: entry.uuid,
+      factionId,
+      role: entry.role,
+      chatType: entry.chatType
+    };
+  });
+  entries.sort((left, right) => compareValues(left.uuid, right.uuid)
+    || compareValues(left.factionId, right.factionId)
+    || compareValues(left.role, right.role)
+    || compareValues(left.chatType, right.chatType));
+  return entries;
+}
+
+function summarizeClaimsJson(text) {
+  const parsed = parseJsonArrayForSummary(text, 'claims.json');
+  const raw = parsed.map((entry, index) => {
+    if (entry === null || typeof entry !== 'object' || Array.isArray(entry)) {
+      throw new Error(`claims.json entry ${index} is not an object`);
+    }
+    return {
+      rawOwnerId: entry.ownerId === undefined || entry.ownerId === null
+        ? null : String(entry.ownerId),
+      worldName: entry.worldName === undefined ? null : entry.worldName,
+      minX: entry.minX === undefined ? null : entry.minX,
+      maxX: entry.maxX === undefined ? null : entry.maxX,
+      minZ: entry.minZ === undefined ? null : entry.minZ,
+      maxZ: entry.maxZ === undefined ? null : entry.maxZ
+    };
+  });
+  raw.sort((left, right) => compareValues(left.worldName, right.worldName)
+    || compareValues(left.minX, right.minX)
+    || compareValues(left.maxX, right.maxX)
+    || compareValues(left.minZ, right.minZ)
+    || compareValues(left.maxZ, right.maxZ)
+    || compareSortableId(left.rawOwnerId, right.rawOwnerId));
+  let aliasCounter = 0;
+  const aliases = new Map();
+  const claims = raw.map((entry) => {
+    let ownerId = entry.rawOwnerId;
+    if (isRandomUuid(ownerId)) {
+      if (!aliases.has(ownerId)) {
+        aliasCounter += 1;
+        aliases.set(ownerId, `faction-${aliasCounter}`);
+      }
+      ownerId = aliases.get(ownerId);
+    }
+    return {
+      ownerId,
+      worldName: entry.worldName,
+      minX: entry.minX,
+      maxX: entry.maxX,
+      minZ: entry.minZ,
+      maxZ: entry.maxZ
+    };
+  });
+  claims.sort((left, right) => compareValues(left.worldName, right.worldName)
+    || compareValues(left.minX, right.minX)
+    || compareValues(left.maxX, right.maxX)
+    || compareValues(left.minZ, right.minZ)
+    || compareValues(left.maxZ, right.maxZ)
+    || compareValues(left.ownerId, right.ownerId));
+  return claims;
+}
+
+function describeYamlValueType(value) {
+  if (value === null || value === undefined) {
+    return 'null';
+  }
+  if (Array.isArray(value)) {
+    return 'list';
+  }
+  if (typeof value === 'object') {
+    return 'map';
+  }
+  return typeof value;
+}
+
+function summarizeTimersYaml(text) {
+  const parsed = parseTimersYaml(text);
+  return Object.keys(parsed).sort().map((name) => {
+    const value = parsed[name];
+    if (Array.isArray(value)) {
+      return { name, type: 'list', size: value.length };
+    }
+    if (value !== null && typeof value === 'object') {
+      const keys = Object.keys(value).map((key) => {
+        const entryValue = value[key];
+        const entryType = describeYamlValueType(entryValue);
+        const summary = {
+          key: isRandomUuid(key) ? '<random-uuid>' : key,
+          type: entryType
+        };
+        if (entryType === 'number') {
+          summary.positive = entryValue > 0;
+        } else if (entryType === 'boolean' || entryType === 'string') {
+          summary.value = entryValue;
+        }
+        return summary;
+      });
+      keys.sort((left, right) => compareValues(left.key, right.key)
+        || compareValues(left.type, right.type)
+        || compareValues(left.positive, right.positive)
+        || compareValues(left.value, right.value));
+      return { name, type: 'map', keys };
+    }
+    const type = describeYamlValueType(value);
+    const summary = { name, type };
+    if (type === 'number') {
+      summary.positive = value > 0;
+    } else if (type === 'boolean' || type === 'string') {
+      summary.value = value;
+    }
+    return summary;
+  });
 }
 
 function messageList(bot, startIndex) {
@@ -757,6 +1007,42 @@ class ScenarioEngine {
         result.exists = exists;
         result.empty = exists ? text.trim().length === 0 : true;
         result.entries = summarizeDeathbanJson(text);
+      } else if (step.kind === 'factions-json') {
+        const fullPath = path.join(this.runtimeDir, step.path);
+        const exists = fs.existsSync(fullPath);
+        const text = exists ? fs.readFileSync(fullPath, 'utf8') : '';
+        result.path = step.path;
+        result.kind = step.kind;
+        result.exists = exists;
+        result.empty = exists ? text.trim().length === 0 : true;
+        result.factions = summarizeFactionsJson(text);
+      } else if (step.kind === 'factions-players-json') {
+        const fullPath = path.join(this.runtimeDir, step.path);
+        const exists = fs.existsSync(fullPath);
+        const text = exists ? fs.readFileSync(fullPath, 'utf8') : '';
+        result.path = step.path;
+        result.kind = step.kind;
+        result.exists = exists;
+        result.empty = exists ? text.trim().length === 0 : true;
+        result.players = summarizeFactionPlayersJson(text);
+      } else if (step.kind === 'claims-json') {
+        const fullPath = path.join(this.runtimeDir, step.path);
+        const exists = fs.existsSync(fullPath);
+        const text = exists ? fs.readFileSync(fullPath, 'utf8') : '';
+        result.path = step.path;
+        result.kind = step.kind;
+        result.exists = exists;
+        result.empty = exists ? text.trim().length === 0 : true;
+        result.claims = summarizeClaimsJson(text);
+      } else if (step.kind === 'timers-yaml') {
+        const fullPath = path.join(this.runtimeDir, step.path);
+        const exists = fs.existsSync(fullPath);
+        const text = exists ? fs.readFileSync(fullPath, 'utf8') : '';
+        result.path = step.path;
+        result.kind = step.kind;
+        result.exists = exists;
+        result.empty = exists ? text.trim().length === 0 : true;
+        result.sections = summarizeTimersYaml(text);
       } else if (step.kind === 'exists') {
         result.path = step.path;
         result.kind = step.kind;
@@ -857,4 +1143,11 @@ function explicitLookup(map, key) {
   return null;
 }
 
-module.exports = { ScenarioEngine, normalizeRcon };
+module.exports = {
+  ScenarioEngine,
+  normalizeRcon,
+  summarizeFactionsJson,
+  summarizeFactionPlayersJson,
+  summarizeClaimsJson,
+  summarizeTimersYaml
+};
