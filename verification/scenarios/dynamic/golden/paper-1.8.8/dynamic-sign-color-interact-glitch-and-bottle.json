@@ -1,0 +1,444 @@
+{
+  "scenario": "dynamic-sign-color-interact-glitch-and-bottle",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "REMOVE_EMPTY_BOTTLE_ON_POTION_USE": true,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "sign-player-denied",
+      "action": "rcon",
+      "command": "rbh sign Player 110 5 110 raw &aHello|&bWorld||",
+      "output": "sign 110 5 110 cancelled=false lines=&aHello|&bWorld||",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "signlines-player-denied",
+      "action": "rcon",
+      "command": "rbh signlines 110 5 110",
+      "output": "signlines 110 5 110 type=SIGN_POST lines=&aHello|&bWorld||",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-player-sign-color",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.sign.color",
+      "output": "grant lazarus.sign.color for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "sign-player-allowed",
+      "action": "rcon",
+      "command": "rbh sign Player 110 5 110 raw &aHello|&bWorld||",
+      "output": "sign 110 5 110 cancelled=false lines=§aHello|§bWorld||",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "signlines-player-allowed",
+      "action": "rcon",
+      "command": "rbh signlines 110 5 110",
+      "output": "signlines 110 5 110 type=SIGN_POST lines=§aHello|§bWorld||",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "sign-admin-op",
+      "action": "rcon",
+      "command": "rbh sign Admin 110 5 110 raw &cAdmin|line2||",
+      "output": "sign 110 5 110 cancelled=false lines=§cAdmin|line2||",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "signlines-admin-op",
+      "action": "rcon",
+      "command": "rbh signlines 110 5 110",
+      "output": "signlines 110 5 110 type=SIGN_POST lines=§cAdmin|line2||",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "setblock-fence",
+      "action": "rcon",
+      "command": "rbh setblock 112 4 110 FENCE",
+      "output": "setblock 112 4 110 type=FENCE",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "give-player-bow",
+      "action": "rcon",
+      "command": "rbh give Player BOW 1 0",
+      "output": "gave Player BOW amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-player-bow",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=BOW name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "interact-bow-fence",
+      "action": "rcon",
+      "command": "rbh interact Player 112 4 110",
+      "output": "interact Player 112 4 110 block=FENCE cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "interact-bow-fence-left",
+      "action": "rcon",
+      "command": "rbh interact Player 112 4 110 left",
+      "output": "interact Player 112 4 110 block=FENCE cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "clear-before-sword",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "give-player-sword",
+      "action": "rcon",
+      "command": "rbh give Player DIAMOND_SWORD 1 0",
+      "output": "gave Player DIAMOND_SWORD amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-player-sword",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=DIAMOND_SWORD name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "interact-sword-fence",
+      "action": "rcon",
+      "command": "rbh interact Player 112 4 110",
+      "output": "interact Player 112 4 110 block=FENCE cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "clear-before-stick",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "give-player-stick",
+      "action": "rcon",
+      "command": "rbh give Player STICK 1 0",
+      "output": "gave Player STICK amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-player-stick",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=STICK name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "interact-stick-fence",
+      "action": "rcon",
+      "command": "rbh interact Player 112 4 110",
+      "output": "interact Player 112 4 110 block=FENCE cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "clear-player-inventory",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "give-player-potion-stack",
+      "action": "rcon",
+      "command": "rbh give Player POTION 2 8202",
+      "output": "gave Player POTION amount=2 data=8202 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-player-potion-stack",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=POTION name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "inventory-before-consume",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=POTION;data=8202;amount=2;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "consume-player-first",
+      "action": "rcon",
+      "command": "rbh consume Player POTION 8202",
+      "output": "consume player=Player material=POTION data=8202 cancelled=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "wait-consume-first",
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "id": "inventory-after-first-consume",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=POTION;data=8202;amount=1;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "consume-player-second",
+      "action": "rcon",
+      "command": "rbh consume Player POTION 8202",
+      "output": "consume player=Player material=POTION data=8202 cancelled=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "wait-consume-second",
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "id": "inventory-after-second-consume",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "give-player-water",
+      "action": "rcon",
+      "command": "rbh give Player POTION 1 0",
+      "output": "gave Player POTION amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-player-water",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=POTION name=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "consume-player-water",
+      "action": "rcon",
+      "command": "rbh consume Player POTION 0",
+      "output": "consume player=Player material=POTION data=0 cancelled=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "wait-consume-water",
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "id": "inventory-after-water-consume",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=POTION;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
