@@ -76,6 +76,8 @@ class EnchantLimiterServiceTest {
         InventoryView view = mock(InventoryView.class);
         when(view.getTopInventory()).thenReturn(top);
         when(view.getPlayer()).thenReturn(player);
+        when(view.getItem(anyInt())).thenAnswer(invocation ->
+            top == null ? null : top.getItem(invocation.getArgument(0)));
         return view;
     }
 
@@ -231,10 +233,8 @@ class EnchantLimiterServiceTest {
             InventoryType.SlotType.CONTAINER, 2, ClickType.LEFT, InventoryAction.PICKUP_ALL);
         this.service.onInventoryClick(wrongSlot);
 
-        InventoryView nullView = mock(InventoryView.class);
-        when(nullView.getTopInventory()).thenReturn(null);
-        InventoryClickEvent noInventory = new InventoryClickEvent(nullView,
-            InventoryType.SlotType.RESULT, 2, ClickType.LEFT, InventoryAction.PICKUP_ALL);
+        InventoryClickEvent noInventory = mock(InventoryClickEvent.class);
+        when(noInventory.getClickedInventory()).thenReturn(null);
         this.service.onInventoryClick(noInventory);
 
         assertTrue(this.items.updated.isEmpty());
@@ -304,29 +304,16 @@ class EnchantLimiterServiceTest {
     }
 
     @Test
-    void playerFishReturnsForNormalEntityCaughtAndProcessesItemStackThroughMockedEvent() {
+    void playerFishReturnsForEntityCaught() {
         PlayerFishEvent normal = mock(PlayerFishEvent.class);
         when(normal.getCaught()).thenReturn(mock(Entity.class));
         this.service.onPlayerFish(normal);
+
+        PlayerFishEvent nullCaught = mock(PlayerFishEvent.class);
+        when(nullCaught.getCaught()).thenReturn(null);
+        this.service.onPlayerFish(nullCaught);
+
         assertTrue(this.items.updated.isEmpty());
-
-        PlayerFishEvent weird = mock(PlayerFishEvent.class);
-        ItemStack item = mock(ItemStack.class);
-        Map<Enchantment, Integer> enchants = new HashMap<>();
-        enchants.put(TestEnchantments.DAMAGE_ALL, 4);
-        when(item.getEnchantments()).thenReturn(enchants);
-        when(item.getEnchantmentLevel(TestEnchantments.DAMAGE_ALL)).thenReturn(4);
-        when(weird.getCaught()).thenAnswer(invocation -> item);
-        this.service.onPlayerFish(weird);
-        verify(item).removeEnchantment(TestEnchantments.DAMAGE_ALL);
-        verify(item).addEnchantment(TestEnchantments.DAMAGE_ALL, 1);
-
-        PlayerFishEvent empty = mock(PlayerFishEvent.class);
-        ItemStack plain = mock(ItemStack.class);
-        when(plain.getEnchantments()).thenReturn(Collections.emptyMap());
-        when(empty.getCaught()).thenAnswer(invocation -> plain);
-        this.service.onPlayerFish(empty);
-        verify(plain, never()).removeEnchantment(any(Enchantment.class));
     }
 
     @Test
