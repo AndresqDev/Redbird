@@ -1,0 +1,152 @@
+{
+  "scenario": "enchantlimiter-anvil-limits-lore-and-books",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "UNREPAIRABLE_ITEM_LORE": "Unrepairable",
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "limit-sword-damage",
+      "action": "rcon",
+      "command": "rbh anvil Player DIAMOND_SWORD DAMAGE_ALL 5",
+      "output": "anvil material=DIAMOND_SWORD enchants=DAMAGE_ALL:1 stored=- lore=- cancelled=false",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "remove-sword-fire-aspect",
+      "action": "rcon",
+      "command": "rbh anvil Player DIAMOND_SWORD FIRE_ASPECT 2",
+      "output": "anvil material=DIAMOND_SWORD enchants=- stored=- lore=- cancelled=false",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "keep-unlisted-durability",
+      "action": "rcon",
+      "command": "rbh anvil Player DIAMOND_SWORD DURABILITY 5",
+      "output": "anvil material=DIAMOND_SWORD enchants=DURABILITY:5 stored=- lore=- cancelled=false",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "clamp-armor-protection",
+      "action": "rcon",
+      "command": "rbh anvil Player DIAMOND_CHESTPLATE PROTECTION_ENVIRONMENTAL 4",
+      "output": "anvil material=DIAMOND_CHESTPLATE enchants=PROTECTION_ENVIRONMENTAL:2 stored=- lore=- cancelled=false",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "unrepairable-lore-cancelled",
+      "action": "rcon",
+      "command": "rbh anvil Player DIAMOND_SWORD DAMAGE_ALL 5 Unrepairable",
+      "output": "anvil material=DIAMOND_SWORD enchants=DAMAGE_ALL:5 stored=- lore=Unrepairable cancelled=true",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§eThis item is not §r§crepairable§r§e!",
+            "plain": "This item is not repairable!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "other-lore-still-limited",
+      "action": "rcon",
+      "command": "rbh anvil Player DIAMOND_SWORD DAMAGE_ALL 5 OtherLore",
+      "output": "anvil material=DIAMOND_SWORD enchants=DAMAGE_ALL:1 stored=- lore=OtherLore cancelled=false",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "book-clamps-stored-enchant",
+      "action": "rcon",
+      "command": "rbh anvil Player ENCHANTED_BOOK DAMAGE_ALL 4",
+      "output": "anvil material=ENCHANTED_BOOK enchants=- stored=DAMAGE_ALL:1 lore=- cancelled=false",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "book-removes-stored-zero-limit",
+      "action": "rcon",
+      "command": "rbh anvil Player ENCHANTED_BOOK FIRE_ASPECT 3",
+      "output": "anvil material=ENCHANTED_BOOK enchants=- stored=- lore=- cancelled=false",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "book-with-unrepairable-lore-updates-before-lore-check",
+      "action": "rcon",
+      "command": "rbh anvil Player ENCHANTED_BOOK DAMAGE_ALL 4 Unrepairable",
+      "output": "anvil material=ENCHANTED_BOOK enchants=- stored=DAMAGE_ALL:1 lore=Unrepairable cancelled=false",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

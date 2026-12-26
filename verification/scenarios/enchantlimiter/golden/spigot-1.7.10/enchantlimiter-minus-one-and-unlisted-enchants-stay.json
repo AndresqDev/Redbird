@@ -1,0 +1,102 @@
+{
+  "scenario": "enchantlimiter-minus-one-and-unlisted-enchants-stay",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "UNREPAIRABLE_ITEM_LORE": "NoRepair",
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "damage-minus-one-stays-high",
+      "action": "rcon",
+      "command": "rbh anvil Player DIAMOND_SWORD DAMAGE_ALL 5",
+      "output": "anvil material=DIAMOND_SWORD enchants=DAMAGE_ALL:5 stored=- lore=- cancelled=false",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "fire-aspect-clamped-to-one",
+      "action": "rcon",
+      "command": "rbh anvil Player DIAMOND_SWORD FIRE_ASPECT 4",
+      "output": "anvil material=DIAMOND_SWORD enchants=FIRE_ASPECT:1 stored=- lore=- cancelled=false",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "unlisted-protection-stays",
+      "action": "rcon",
+      "command": "rbh anvil Player DIAMOND_CHESTPLATE PROTECTION_ENVIRONMENTAL 4",
+      "output": "anvil material=DIAMOND_CHESTPLATE enchants=PROTECTION_ENVIRONMENTAL:4 stored=- lore=- cancelled=false",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "unlisted-lore-other",
+      "action": "rcon",
+      "command": "rbh anvil Player DIAMOND_SWORD DAMAGE_ALL 5 KeepLore",
+      "output": "anvil material=DIAMOND_SWORD enchants=DAMAGE_ALL:5 stored=- lore=KeepLore cancelled=false",
+      "messages": {
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
