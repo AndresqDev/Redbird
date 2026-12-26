@@ -1,6 +1,6 @@
 # ADR 0082: corte de comandos y listeners de Facciones
 
-- Estado: aceptada, verificada en servidor real (rama y copia integrada)
+- Estado: aceptada, verificada en servidor real e integrada
 - Fecha: 2026-12-26
 
 ## Contexto
@@ -45,7 +45,7 @@ Los 3 listeners legados (`BlockEventListener` 323 líneas, `EntityEventListener`
 
 ## Integración requerida
 
-La integración no se aplicó a la rama (los comandos/listeners legados siguen activos para los controles de escenarios). Se validó en una copia temporal en la VPS aplicando exactamente estos cambios y borrando las clases legadas; la suite de escenarios pasó 6/6 contra el JAR integrado.
+Aplicada en `3309d3d3`; se conserva como referencia exacta. La integración se validó antes en una copia temporal de la VPS y la suite de escenarios pasó 6/6 contra el JAR integrado.
 
 1. **`src/main/java/me/qiooip/lazarus/Lazarus.java`**:
    - Eliminar imports `me.qiooip.lazarus.commands.manager.SubCommandExecutor` y `me.qiooip.lazarus.factions.commands.FactionsCommandExecutor`.
@@ -99,6 +99,10 @@ La integración no se aplicó a la rama (los comandos/listeners legados siguen a
   - Control con JAR de la rama (comandos/listeners legados activos): **6/6 PASS** en 171,2 s (Paper 3/3 en 83,8 s; Spigot 3/3 en 87,4 s), sin diferencias frente a los dorados.
 - **Integración simulada en copia temporal VPS** (`/tmp/rb-factionscommands-int`, con el parche de las secciones 1 y 2 y borrado de clases legadas para `test-compile`): `mvn -B -q package` OK, JAR integrado `sha256 7c40ec89c7e078088fc2865551cfab3f26c3f8218af6bc950fc4fa99ebc5bbfe`, y suite `factionscommands` contra ese JAR: **6/6 PASS** en 169,9 s (Paper 3/3 en 82,9 s; Spigot 3/3 en 87,0 s), sin diferencias frente a los dorados; `mvn -B -q test-compile` tras borrar `factions/commands/**`, `factions/listeners/**`, `LegacyFactionsListeners`, `SubCommand` y `SubCommandExecutor` y limpiar `LegacyFactionsAdaptersTest` también OK.
 - No se añadió ningún normalizador ni se editó `verification/scenarios/lib/normalize.js`; los valores dinámicos (duraciones, UUIDs aleatorios, reembolsos de claims, estados JSON) se evitaron o se fijaron con configuración/fixtures; los estados JSON usan los resúmenes existentes.
+- **Integración aplicada (`3309d3d3`)**: se aplicó el parche de `Lazarus.java` y `LegacyFactionsWiring.java`, se borraron `factions/commands/**`, `factions/listeners/**` y `LegacyFactionsListeners.java`, y se limpió `LegacyFactionsAdaptersTest` (quedan `SubCommand` y `SubCommandExecutor` para la limpieza 0088).
+- `mvn -B package` en la VPS (`/tmp/rb-factionscommands-integration`) con el cableado final: **2886/2886** pruebas verdes; `ArchitectureTest` 22/22.
+- JAR integrado: `sha256 9c7e18c21c6ef149038257e06deae0de2e9d011b614a9bd7dee5ad95c8d88a34`.
+- Suite `factionscommands` contra el JAR integrado: **6/6 PASS** en 185,1 s (Paper 3/3 en 90,8 s; Spigot 3/3 en 94,2 s), sin diferencias frente a los dorados.
 
 ## Límites conocidos
 
@@ -109,4 +113,4 @@ La integración no se aplicó a la rama (los comandos/listeners legados siguen a
 - `FactionsListenersModule` registra solo los 3 listeners de Bukkit; el `LegacyFactionsDeathbanListener` y el `LegacyFactionsAbilityBridge` los registra `LegacyFactionsListenersModule` en compat para respetar el orden y evitar dependencias del módulo con `deathban.event`/`abilities.event` (paquetes prohibidos por `ArchitectureTest`). Si se integra el módulo sin el adaptador, hay que registrar deathban antes, luego Block/Entity/Player, y el bridge después.
 - Los mensajes de `Language` se leen en vivo, pero el prefijo de los subcomandos legados se capturaba una vez en el constructor de `SubCommandExecutor`; en producción `Language` no cambia en caliente, por lo que leerlo en vivo es equivalente salvo mutación artificial de estáticos en tests.
 - `LegacyFactionsCommandsIntegrations` implementa nueve puertos en una sola clase para reducir adaptadores; si alguno de esos subsistemas cambia de API se puede dividir sin tocar los handlers.
-- `FactionsCommandsModule` y `FactionsListenersModule` no se registran en `Lazarus` en esta rama (el parche está en este ADR); los archivos legados `factions/commands/**` y `factions/listeners/**` permanecen en la rama hasta la integración para no romper los escenarios de control ni `LegacyFactionsAdaptersTest`. `LegacyFactionsListeners` y su método de test quedan obsoletos tras el parche y se eliminan en la integración.
+- `FactionsCommandsModule` y `FactionsListenersModule` quedaron integrados en `3309d3d3`; `factions/commands/**`, `factions/listeners/**` y `LegacyFactionsListeners` fueron eliminados. `SubCommand`/`SubCommandExecutor` permanecen sin uso hasta la limpieza 0088.

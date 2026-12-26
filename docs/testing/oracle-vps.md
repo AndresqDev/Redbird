@@ -827,6 +827,16 @@ node verification/scenarios/runner.js --suite lunar \
 
 Sin cambios de arnés ni normalizador nuevo. Dorados del legado: 4/4 GOLDEN en 60,1 s. Control legado: 4/4 PASS en 47,8 s. Redbird con el JAR integrado (`sha256 a5152ce0ad4f93a9fe9d71599a2f469e6c6f4442186d3a05b913e96c59674a5d`): 4/4 PASS en 49,9 s (Paper 24,4 s, Spigot 25,5 s). `mvn test` en la VPS: 2759/2759 (52 nuevas de Lunar). Límite: sin LunarClient-API instalado solo se verifica el camino deshabilitado; protocolo real en unitarias/adaptadores.
 
+## Suite `factionscommands` (ADR 0082)
+
+```bash
+node verification/scenarios/runner.js --suite factionscommands \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+Sin cambios de arnés ni normalizador nuevo. Dorados del legado: 6/6 GOLDEN en 195,4 s. Control legado: 6/6 PASS en 165,9 s. JAR de rama: 6/6 PASS en 171,2 s. Redbird con el JAR integrado (`sha256 9c7e18c21c6ef149038257e06deae0de2e9d011b614a9bd7dee5ad95c8d88a34`) en `3309d3d3`: 6/6 PASS en 185,1 s (Paper 90,8 s, Spigot 94,2 s). `mvn test` en la VPS: 2886/2886 (127 nuevas netas de FactionsCommands; `ArchitectureTest` 22/22).
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).
