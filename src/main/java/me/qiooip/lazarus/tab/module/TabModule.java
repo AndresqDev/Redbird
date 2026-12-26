@@ -1,12 +1,10 @@
 package me.qiooip.lazarus.tab.module;
 
-import lombok.Getter;
 import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.config.ConfigFile;
 import me.qiooip.lazarus.tab.PlayerTab;
 import org.bukkit.configuration.ConfigurationSection;
 
-@Getter
 public abstract class TabModule {
 
     protected final boolean enabled;
@@ -22,9 +20,21 @@ public abstract class TabModule {
         this.loadAdditionalData(section);
     }
 
+    protected TabModule(boolean enabled, int startSlot) {
+        this.enabled = enabled;
+        this.startSlot = startSlot;
+    }
+
     public abstract void apply(PlayerTab tab);
 
     public void loadAdditionalData(ConfigurationSection section) {
+    }
 
+    public boolean isEnabled() {
+        return this.enabled;
+    }
+
+    public int getStartSlot() {
+        return this.startSlot;
     }
 }

@@ -22,9 +22,8 @@ import me.qiooip.lazarus.handlers.logger.CombatLoggerType;
 import me.qiooip.lazarus.handlers.logger.nms.SkeletonCombatLogger_1_8;
 import me.qiooip.lazarus.handlers.logger.nms.VillagerCombatLogger_1_8;
 import me.qiooip.lazarus.scoreboard.PlayerScoreboard;
-import me.qiooip.lazarus.scoreboard.nms.PlayerScoreboard_1_8;
+import me.qiooip.lazarus.compat.lazarus.LegacyDisplayNmsInstances;
 import me.qiooip.lazarus.tab.PlayerTab;
-import me.qiooip.lazarus.tab.nms.PlayerTab_1_8;
 import me.qiooip.lazarus.utils.Tasks;
 import me.qiooip.lazarus.utils.item.ItemUtils;
 import net.md_5.bungee.api.chat.TextComponent;
@@ -56,7 +55,6 @@ import net.minecraft.server.v1_8_R3.PacketPlayOutSpawnEntityLiving;
 import net.minecraft.server.v1_8_R3.PacketPlayOutSpawnEntityWeather;
 import net.minecraft.server.v1_8_R3.PlayerConnection;
 import net.minecraft.server.v1_8_R3.PlayerList;
-import net.minecraft.server.v1_8_R3.ScoreboardServer;
 import net.minecraft.server.v1_8_R3.TileEntitySkull;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -74,7 +72,6 @@ import org.bukkit.craftbukkit.v1_8_R3.entity.CraftEntity;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.craftbukkit.v1_8_R3.inventory.CraftItemStack;
 import org.bukkit.craftbukkit.v1_8_R3.scheduler.CraftScheduler;
-import org.bukkit.craftbukkit.v1_8_R3.scoreboard.CraftScoreboard;
 import org.bukkit.craftbukkit.v1_8_R3.util.CraftMagicNumbers;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
@@ -94,9 +91,7 @@ import org.bukkit.scoreboard.Scoreboard;
 import protocolsupport.api.ProtocolSupportAPI;
 import us.myles.ViaVersion.api.Via;
 
-import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.HashSet;
@@ -288,12 +283,12 @@ public class NmsUtils_1_8 extends NmsUtils implements Listener {
 
     @Override
     public PlayerScoreboard getNewPlayerScoreboard(Player player) {
-        return new PlayerScoreboard_1_8(player);
+        return LegacyDisplayNmsInstances.scoreboard1_8(player);
     }
 
     @Override
     public PlayerTab getNewPlayerTab(Player player) {
-        return new PlayerTab_1_8(player);
+        return LegacyDisplayNmsInstances.tab1_8(player);
     }
 
     @Override
@@ -409,8 +404,7 @@ public class NmsUtils_1_8 extends NmsUtils implements Listener {
 
     @Override
     public Scoreboard getPlayerScoreboard(Player player) {
-        return player.getScoreboard() == Bukkit.getScoreboardManager()
-            .getMainScoreboard() ? newScoreboard() : player.getScoreboard();
+        return LegacyDisplayNmsInstances.playerScoreboard1_8(player);
     }
 
     @Override
@@ -769,21 +763,6 @@ public class NmsUtils_1_8 extends NmsUtils implements Listener {
         } catch(NoSuchFieldException | IllegalAccessException e) {
             e.printStackTrace();
         }
-    }
-
-    private Scoreboard newScoreboard() {
-        MinecraftServer server = ((CraftServer) Bukkit.getServer()).getServer();
-
-        try {
-            Constructor<?> constructor = CraftScoreboard.class.getDeclaredConstructor(net.minecraft.server.v1_8_R3.Scoreboard.class);
-            constructor.setAccessible(true);
-
-            return (Scoreboard) constructor.newInstance(new ScoreboardServer(server));
-        } catch(NoSuchMethodException | InstantiationException | IllegalAccessException | InvocationTargetException e) {
-            e.printStackTrace();
-        }
-
-        return Bukkit.getScoreboardManager().getMainScoreboard();
     }
 
     private void fetchBukkitExecutor() {

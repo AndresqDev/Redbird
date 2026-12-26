@@ -431,10 +431,13 @@ import me.qiooip.lazarus.config.ConfigFile;
 import me.qiooip.lazarus.config.Language;
 import me.qiooip.lazarus.core.Core;
 import me.qiooip.lazarus.database.MongoManager;
+import me.qiooip.lazarus.compat.lazarus.LegacyDisplayWiring;
 import me.qiooip.lazarus.compat.lazarus.LegacyFactionsWiring;
 import me.qiooip.lazarus.factions.FactionsManager;
 import me.qiooip.lazarus.factions.claim.ClaimManager;
 import me.qiooip.lazarus.compat.lazarus.LegacyTimersWiring;
+import me.qiooip.lazarus.modules.display.ScoreboardModule;
+import me.qiooip.lazarus.modules.display.TabModule;
 import me.qiooip.lazarus.modules.factions.FactionsModule;
 import me.qiooip.lazarus.modules.factions.claims.ClaimsModule;
 import me.qiooip.lazarus.modules.factions.commands.FactionsCommandsModule;
@@ -657,6 +660,8 @@ public class Lazarus extends JavaPlugin {
     private StaffModule staffModule;
     private AbilitiesManager abilitiesManager;
     private ScoreboardManager scoreboardManager;
+    private ScoreboardModule scoreboardModule;
+    private TabModule tabModule;
     @Setter private TabManager tabManager;
     private ChatControlApi chatControlHandler;
     private ChatControlModule chatControlModule;
@@ -834,8 +839,8 @@ public class Lazarus extends JavaPlugin {
         this.log("- &7Disabling Lazarus " + this.getDescription().getVersion());
         this.log("");
 
-        this.scoreboardManager.disable();
-        if(Config.TAB_ENABLED) this.tabManager.disable();
+        this.core.stop("scoreboard");
+        if(Config.TAB_ENABLED) this.core.stop("tab");
 
         ClaimManager.getInstance().disable();
         FactionsManager.getInstance().disable();
@@ -1031,6 +1036,15 @@ public class Lazarus extends JavaPlugin {
 
     private void setupManagers() throws Exception {
         for(Field field : this.getClass().getDeclaredFields()) {
+            if(field.getType() == ScoreboardManager.class) {
+                field.setAccessible(true);
+                this.scoreboardModule = LegacyDisplayWiring.createScoreboardModule(this);
+                this.scoreboardManager = ScoreboardManager.attach(this.scoreboardModule);
+                this.core.register(this.scoreboardModule);
+                this.core.start();
+                field.set(this, this.scoreboardManager);
+                continue;
+            }
             if(field.getType() == GlassManager.class) {
                 field.setAccessible(true);
                 this.glassModule = LegacyGlassWiring.createModule(this);
@@ -1358,7 +1372,10 @@ public class Lazarus extends JavaPlugin {
         }
 
         if(Config.TAB_ENABLED) {
-            this.tabManager = new TabManager();
+            this.tabModule = LegacyDisplayWiring.createTabModule(this);
+            this.tabManager = TabManager.attach(this.tabModule);
+            this.core.register(this.tabModule);
+            this.core.start();
         }
 
         this.startLunarClientModule();
