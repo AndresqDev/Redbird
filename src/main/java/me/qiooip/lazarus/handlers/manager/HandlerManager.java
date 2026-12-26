@@ -4,7 +4,6 @@ import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.handlers.DynamicEventHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
-import me.qiooip.lazarus.handlers.timer.PvpProtHandler;
 import me.qiooip.lazarus.utils.ManagerEnabler;
 import org.bukkit.Bukkit;
 import org.bukkit.event.Listener;
@@ -21,7 +20,6 @@ public class HandlerManager implements ManagerEnabler {
 
         this.handlers.add(new ChatHandler());
         this.handlers.add(new DynamicEventHandler());
-        this.handlers.add(new PvpProtHandler());
 
 
         this.handlers.stream().filter(handler -> handler instanceof Listener).forEach(handler ->

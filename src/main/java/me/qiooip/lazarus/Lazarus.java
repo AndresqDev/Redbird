@@ -74,6 +74,17 @@ import me.qiooip.lazarus.compat.lazarus.LegacyLeaderboardSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacySubclaimEotw;
 import me.qiooip.lazarus.compat.lazarus.LegacySubclaimFactions;
 import me.qiooip.lazarus.compat.lazarus.LegacySubclaimMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpProtAttackers;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpProtClaims;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpProtClock;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpProtEotw;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpProtEvents;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpProtItems;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpProtMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpProtScheduler;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpProtSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpProtTags;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpProtTimers;
 import me.qiooip.lazarus.compat.lazarus.LegacySubclaimSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacySotwAttackers;
 import me.qiooip.lazarus.compat.lazarus.LegacySotwBroadcasts;
@@ -430,6 +441,7 @@ import me.qiooip.lazarus.modules.combatlogger.api.CombatLoggerApi;
 import me.qiooip.lazarus.modules.deathmessage.DeathMessageModule;
 import me.qiooip.lazarus.modules.deathmessage.api.DeathMessageApi;
 import me.qiooip.lazarus.modules.dtc.DtcModule;
+import me.qiooip.lazarus.modules.pvpprot.PvpProtModule;
 import me.qiooip.lazarus.modules.subclaim.SubclaimModule;
 import me.qiooip.lazarus.modules.sotw.SotwModule;
 import me.qiooip.lazarus.modules.sotw.api.SotwApi;
@@ -599,6 +611,7 @@ public class Lazarus extends JavaPlugin {
     private EnchantLimiterModule enchantLimiterModule;
     private HandlerManager handlerManager;
     private DeathMessageModule deathMessageModule;
+    private PvpProtModule pvpProtModule;
     private SotwModule sotwModule;
     private SubclaimModule subclaimModule;
     private KitmapModule kitmapModule;
@@ -761,6 +774,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("enchantlimiter");
         this.handlerManager.disable();
         this.core.stop("deathmessage");
+        this.core.stop("pvpprot");
         this.core.stop("sotw");
         this.core.stop("subclaim");
         this.core.stop("leaderboard");
@@ -1059,6 +1073,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == DeathMessageModule.class) {
                 this.startDeathMessageModule();
+                continue;
+            }
+            if(field.getType() == PvpProtModule.class) {
+                this.startPvpProtModule();
                 continue;
             }
             if(field.getType() == SotwModule.class) {
@@ -1516,6 +1534,29 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.deathMessageModule = module;
         this.deathMessageHandler = module;
+    }
+
+    private void startPvpProtModule() {
+        BukkitListenerRegistrar listenerRegistrar = new BukkitListenerRegistrar(this);
+        PvpProtModule module = new PvpProtModule(
+            new LegacyPvpProtSettings(),
+            new LegacyPvpProtTimers(),
+            new LegacyPvpProtAttackers(),
+            new LegacyPvpProtItems(),
+            new LegacyPvpProtMessages(),
+            new LegacyPvpProtClaims(),
+            new LegacyPvpProtEvents(listenerRegistrar),
+            new LegacyPvpProtScheduler(),
+            new LegacyPvpProtClock(),
+            new LegacyPvpProtEotw(),
+            new LegacyPvpProtTags(),
+            listenerRegistrar,
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(),
+                () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.pvpProtModule = module;
     }
 
     private void startSotwModule() {
