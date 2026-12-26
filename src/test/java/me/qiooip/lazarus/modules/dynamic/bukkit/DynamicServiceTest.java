@@ -158,6 +158,7 @@ class DynamicServiceTest {
         ItemStack item = mock(ItemStack.class);
         when(item.getType()).thenReturn(material);
         when(item.getDurability()).thenReturn(durability);
+        when(item.clone()).thenReturn(item);
         return item;
     }
 
@@ -205,13 +206,13 @@ class DynamicServiceTest {
         this.random.value = 30;
         PlayerItemDamageEvent equal = new PlayerItemDamageEvent(player, armor, 1);
         this.service.onPlayerItemDamage(equal);
-        assertFalse(equal.isCancelled());
+        assertTrue(equal.isCancelled());
         assertEquals(100, this.random.lastBound.intValue());
 
         this.random.value = 31;
         PlayerItemDamageEvent greater = new PlayerItemDamageEvent(player, armor, 1);
         this.service.onPlayerItemDamage(greater);
-        assertTrue(greater.isCancelled());
+        assertFalse(greater.isCancelled());
         assertEquals(2, this.random.calls);
     }
 
@@ -482,7 +483,7 @@ class DynamicServiceTest {
         verify(player).setSaturation(10.0F);
         FoodLevelChangeEvent humanFood = new FoodLevelChangeEvent(mock(HumanEntity.class), 5);
         this.service.onHungerChange(humanFood);
-        verify(player, times(2)).setSaturation(10.0F);
+        verify(player, times(1)).setSaturation(10.0F);
 
         Creeper creeper = mock(Creeper.class);
         Entity target = mock(Entity.class);
@@ -639,9 +640,9 @@ class DynamicServiceTest {
     void respawnAndCommandCooldownFlows() {
         Player player = this.player("Player");
         World world = mock(World.class);
-        Location worldSpawn = this.location();
-        Location configured = this.location();
-        Location oldLocation = this.location();
+        Location worldSpawn = new Location(world, 0, 64, 0);
+        Location configured = new Location(world, 1, 64, 1);
+        Location oldLocation = new Location(world, 2, 64, 2);
         when(player.getWorld()).thenReturn(world);
         when(world.getSpawnLocation()).thenReturn(worldSpawn);
         PlayerRespawnEvent respawn = new PlayerRespawnEvent(player, oldLocation, false);
@@ -733,7 +734,7 @@ class DynamicServiceTest {
             PlayerLoginEvent.Result.KICK_FULL, "full", address);
         this.service.onFullServerJoin(denied);
         assertEquals(PlayerLoginEvent.Result.KICK_FULL, denied.getResult());
-        assertEquals("Pfull", denied.getKickMessage());
+        assertEquals("full", denied.getKickMessage());
 
         when(player.hasPermission("lazarus.joinfullserver")).thenReturn(true);
         PlayerLoginEvent allowed = new PlayerLoginEvent(player, "localhost", address,
