@@ -76,7 +76,7 @@ class EndPortalModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresEndPortalBetweenSpawnTeleportAndHandlerManagerAndRemovesLegacyClasses()
+    void bootstrapDeclaresEndPortalBetweenSpawnTeleportAndDynamicModuleAndRemovesLegacyClasses()
         throws Exception {
         List<String> names = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
@@ -84,10 +84,10 @@ class EndPortalModuleTest {
         }
         int spawn = names.indexOf("spawnTeleportModule");
         int endPortal = names.indexOf("endPortalModule");
-        int handlerManager = names.indexOf("handlerManager");
+        int dynamicModule = names.indexOf("dynamicModule");
         assertTrue(spawn >= 0);
         assertTrue(endPortal > spawn);
-        assertTrue(handlerManager > endPortal);
+        assertTrue(dynamicModule > endPortal);
         assertEquals(EndPortalModule.class,
             Lazarus.class.getDeclaredField("endPortalModule").getType());
         assertThrows(NoSuchFieldException.class,

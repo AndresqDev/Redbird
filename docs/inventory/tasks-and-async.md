@@ -6,6 +6,14 @@
 - Rutas de este documento relativas a `src/main/java/me/qiooip/lazarus/` salvo que se indique otra cosa.
 - Documento relacionado: [`events.md`](events.md) y [`events.csv`](events.csv).
 
+> Nota de estado (ADR 0088): este inventario describe el baseline legado congelado (`legacy-base`, 2026-12-24) y se conserva como referencia de caracterización. En el estado final los managers legados fueron sustituidos por módulos con dependencias explícitas: `MongoConfig` se integró en `MongoManager`; `MongoFactionsManager`/`MongoClaimManager` se sustituyeron por los almacenes de `modules/factions/storage` y el almacenamiento Mongo de perfiles por `modules/profiles/storage/MongoProfileStore`; `HandlerManager`/`Handler`, `CommandManager`/`BaseCommand`/`SubCommand`/`SubCommandExecutor` y `ManagerEnabler` se eliminaron; `Lazarus.setupManagers()` ya no usa reflexión ni constructores auto-adjuntos; `TabManager` se eliminó (`TabModule.service()`), igual que los wrappers legacy de scoreboard/tab y la fachada/modelos Lunar excepto `CooldownType` congelado.
+
+### Estado final de hilos y apagado (ADR 0088)
+
+- Los ejecutores dedicados viven en `modules/timers` (`Timer Thread - %d`, 1 hilo), `modules/display` (`Scoreboard Thread - %d`, 2 hilos; `Tab Thread - %d`, 1 hilo) y `modules/factions/glass` (`Glass Thread - %d`, 2 hilos), con los mismos nombres, periodos y política de cancelación.
+- `Lazarus.onDisable()` apaga por `Core` en orden: `scoreboard` → `tab` → `claims` → `factions` → `timers` → `profiles`, después `disableManagers()`/`disableGameManagers()`/`disableCommandManagers()`, `economy` y el `core.stop()` final; luego `MongoManager.disable()` y `NmsUtils.disable()`. Los 85 módulos arrancados tienen un `core.stop` explícito y ninguno se detiene dos veces.
+- `ScoreboardUpdaterImpl`/`TabUpdaterImpl` de `modules/display` son las implementaciones activas; los wrappers legacy `scoreboard/task/ScoreboardUpdaterImpl` y `tab/task/TabUpdaterImpl`, `LunarClientManager`, `CooldownManager`, `WaypointManager`, `TeamViewTask` y `TabManager` fueron eliminados; `LegacyLunarTimers`/`LegacyLunarWaypointListener`/`LegacyLunarClientListener` registran los listeners del módulo Lunar.
+
 ## Resumen de mecanismos
 
 | Mecanismo | Llamadas / instancias | Hilo de ejecución | Notas |
@@ -19,7 +27,7 @@
 | **Total llamadas a `Tasks.*`** | **114** | — | — |
 | `Bukkit.getScheduler().runTask*` directo fuera de `Tasks.java` | 0 | — | Las únicas 6 llamadas al scheduler están dentro de `utils/Tasks.java:22,26,30,34,38,42` |
 | Subclases/instancias de `BukkitRunnable` | 13 clases | Mixto main/async | 13 constructor-programación (`runTaskTimer*`) |
-| `ScheduledThreadPoolExecutor` propios | 4 ejecutores (6 hilos) | Executors dedicados | `TimerManager` (1), `ScoreboardUpdaterImpl` (2), `TabUpdaterImpl` (1), `GlassManager` (2) |
+| `ScheduledThreadPoolExecutor` propios | 4 ejecutores (6 hilos) | Executors dedicados | `modules/timers` (1), `modules/display` scoreboard (2) y tab (1), `modules/factions/glass` (2) |
 | Executor de `CraftScheduler` por reflexión | 2 copias NMS (`1_7`, `1_8`) | Executor interno de Bukkit | `NmsUtils_1_7.java:833` y `NmsUtils_1_8.java:794`; usado por 4 sitios |
 | `new Thread(...)` | 1 | Hilo shutdown hook (daemon) | `handlers/staff/RebootHandler.java:92-107` |
 | Handlers `@EventHandler` con frontera directa a `Tasks.*` o `Executor.execute` | 41 | Mixto | 38 con `Tasks.*` + 3 con executor; ver sección específica |
@@ -370,7 +378,7 @@ Fronteras indirectas y otras observaciones:
 
 ### Orden de apagado del plugin
 
-- `Lazarus.onDisable()` (`Lazarus.java:256-281`): `scoreboardManager.disable()` `:263` → `tabManager.disable()` `:264` (si tab habilitado) → `ClaimManager.disable()` `:266` → `FactionsManager.disable()` `:267` → `TimerManager.disable()` `:268` → `userdataManager.disable()` `:269` → `disableManagers()` `:271` (incluye `glassManager.disable()` `:288`, `hologramManager.disable()`, `signShopManager.disable()`, `lunarClientManager.disable()`, etc.) → `disableGameManagers()` `:272` → `disableCommandManagers()` `:273` → `mongoManager.disable()` `:276` → `NmsUtils.disable()` `:279`.
+- `Lazarus.onDisable()` en el estado final (ADR 0088): `core.stop("scoreboard")` → `core.stop("tab")` (si tab habilitado) → `core.stop("claims")` → `core.stop("factions")` → `core.stop("timers")` → `core.stop("profiles")` → `disableManagers()` → `disableGameManagers()` → `disableCommandManagers()` → `core.stop("economy")` → `core.stop()` → `mongoManager.disable()` → `NmsUtils.disable()`. No quedan llamadas directas a fachadas ni `handlerManager`/`commandManager`.
 
 | Sitio de apagado / cancelación | Acción | Alcance |
 |---|---|---|

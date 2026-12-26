@@ -1,5 +1,7 @@
 # Ficha de sistema: Kits
 
+
+> Nota de estado (ADR 0088): esta ficha describe el comportamiento heredado con los nombres de clases del baseline (`legacy-base`) como referencia de compatibilidad. Tras los cortes ADR 0004-0088, la implementación vive en `modules/*` con adaptadores en `compat/lazarus`; las fachadas congeladas (`FactionsManager`, `ClaimManager`, `GlassManager`, `SelectionManager`, `TimerManager`, `ScoreboardManager`) siguen disponibles con `attach(...)` sin constructores auto-adjuntos, `TabManager` fue eliminado y `Lazarus` compone los módulos explícitamente.
 ## Responsabilidad
 
 Entregar kits predefinidos a jugadores, aplicar sus permisos y demoras, y administrar su definición, edición y acceso mediante comandos, carteles e inventario.

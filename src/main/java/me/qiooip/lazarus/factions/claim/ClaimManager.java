@@ -1,9 +1,6 @@
 package me.qiooip.lazarus.factions.claim;
 
 import com.google.common.collect.Table;
-import me.qiooip.lazarus.Lazarus;
-import me.qiooip.lazarus.compat.lazarus.LegacyClaimsWiring;
-import me.qiooip.lazarus.core.Module;
 import me.qiooip.lazarus.factions.Faction;
 import me.qiooip.lazarus.factions.event.FactionClaimChangeEvent;
 import me.qiooip.lazarus.factions.event.FactionClaimChangeEvent.ClaimChangeReason;
@@ -30,11 +27,6 @@ public class ClaimManager implements Listener {
 
     private final ClaimsApi api;
     private final FactionMap factionMap;
-
-    public ClaimManager() {
-        this(LegacyClaimsWiring.createJsonModule(Lazarus.getInstance()));
-        ((Module) this.api).start();
-    }
 
     public ClaimManager(ClaimsApi api) {
         this.api = Objects.requireNonNull(api, "api");

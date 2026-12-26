@@ -103,7 +103,7 @@ class SalvageModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresSalvageBetweenAutoSmeltAndHandlerManagerAndRemovesLegacyClasses() throws Exception {
+    void bootstrapDeclaresSalvageBetweenAutoSmeltAndDynamicModuleAndRemovesLegacyClasses() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
@@ -111,11 +111,11 @@ class SalvageModuleTest {
 
         int autoSmelt = fieldNames.indexOf("autoSmeltModule");
         int salvage = fieldNames.indexOf("salvageModule");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(autoSmelt >= 0);
         assertTrue(salvage > autoSmelt);
-        assertTrue(handlerManager > salvage);
+        assertTrue(dynamicModule > salvage);
         assertEquals(SalvageModule.class, Lazarus.class.getDeclaredField("salvageModule").getType());
         assertEquals(SalvageApi.class, Lazarus.class.getDeclaredField("salvageHandler").getType());
         assertEquals(SalvageApi.class, Lazarus.class.getMethod("getSalvageHandler").getReturnType());

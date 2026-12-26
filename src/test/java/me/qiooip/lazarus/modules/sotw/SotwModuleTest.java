@@ -168,13 +168,13 @@ class SotwModuleTest {
         for(Field field : Lazarus.class.getDeclaredFields()) {
             names.add(field.getName());
         }
-        int handlerManager = names.indexOf("handlerManager");
+        int dynamicModule = names.indexOf("dynamicModule");
         int deathMessage = names.indexOf("deathMessageModule");
         int sotw = names.indexOf("sotwModule");
         int subclaim = names.indexOf("subclaimModule");
         int kitmap = names.indexOf("kitmapModule");
-        assertTrue(handlerManager >= 0);
-        assertTrue(deathMessage > handlerManager);
+        assertTrue(dynamicModule >= 0);
+        assertTrue(deathMessage > dynamicModule);
         assertTrue(sotw > deathMessage);
         assertTrue(subclaim > sotw);
         assertTrue(kitmap > subclaim);

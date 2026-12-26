@@ -218,12 +218,12 @@ class MessagingModuleTest {
             fieldNames.add(field.getName());
         }
 
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
         int messagingApi = fieldNames.indexOf("messagingHandler");
         int messagingModule = fieldNames.indexOf("messagingModule");
 
-        assertTrue(handlerManager >= 0);
-        assertTrue(messagingApi > handlerManager);
+        assertTrue(dynamicModule >= 0);
+        assertTrue(messagingApi > dynamicModule);
         assertTrue(messagingModule > messagingApi);
         assertEquals(MessagingApi.class, Lazarus.class.getDeclaredField("messagingHandler").getType());
         assertEquals(MessagingModule.class, Lazarus.class.getDeclaredField("messagingModule").getType());

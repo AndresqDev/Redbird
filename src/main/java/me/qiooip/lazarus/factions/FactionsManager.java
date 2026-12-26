@@ -1,7 +1,5 @@
 package me.qiooip.lazarus.factions;
 
-import me.qiooip.lazarus.Lazarus;
-import me.qiooip.lazarus.compat.lazarus.LegacyFactionsWiring;
 import me.qiooip.lazarus.core.Module;
 import me.qiooip.lazarus.factions.type.PlayerFaction;
 import me.qiooip.lazarus.factions.type.SystemFaction;
@@ -26,11 +24,6 @@ public class FactionsManager implements Listener {
     private static FactionsManager instance;
 
     private final FactionsApi api;
-
-    public FactionsManager() {
-        this(LegacyFactionsWiring.createJsonModule(Lazarus.getInstance()));
-        ((Module) this.api).start();
-    }
 
     public FactionsManager(FactionsApi api) {
         this.api = Objects.requireNonNull(api, "api");

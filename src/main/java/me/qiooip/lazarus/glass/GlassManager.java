@@ -1,12 +1,8 @@
 package me.qiooip.lazarus.glass;
 
-import me.qiooip.lazarus.Lazarus;
-import me.qiooip.lazarus.compat.lazarus.LegacyGlassWiring;
-import me.qiooip.lazarus.core.Module;
 import me.qiooip.lazarus.modules.factions.api.GlassApi;
 import me.qiooip.lazarus.modules.factions.api.GlassKind;
 import me.qiooip.lazarus.modules.factions.api.GlassVisual;
-import me.qiooip.lazarus.utils.ManagerEnabler;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -16,14 +12,9 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import java.util.Objects;
 import java.util.function.Predicate;
 
-public class GlassManager implements Listener, ManagerEnabler {
+public class GlassManager implements Listener {
 
     private final GlassApi api;
-
-    public GlassManager() {
-        this(LegacyGlassWiring.createModule(Lazarus.getInstance()));
-        ((Module) this.api).start();
-    }
 
     public GlassManager(GlassApi api) {
         this.api = Objects.requireNonNull(api, "api");

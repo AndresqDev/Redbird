@@ -194,12 +194,12 @@ class FreezeModuleTest {
             fieldNames.add(field.getName());
         }
 
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
         int freezeApi = fieldNames.indexOf("freezeHandler");
         int freezeModule = fieldNames.indexOf("freezeModule");
 
-        assertTrue(handlerManager >= 0);
-        assertTrue(freezeApi > handlerManager);
+        assertTrue(dynamicModule >= 0);
+        assertTrue(freezeApi > dynamicModule);
         assertTrue(freezeModule > freezeApi);
         assertEquals(FreezeApi.class, Lazarus.class.getDeclaredField("freezeHandler").getType());
         assertEquals(FreezeModule.class, Lazarus.class.getDeclaredField("freezeModule").getType());

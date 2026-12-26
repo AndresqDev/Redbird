@@ -96,7 +96,7 @@ class ExpAmplifierModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresExpAmplifierBetweenDisenchantAndHandlerManagerAndRemovesLegacyClass() throws Exception {
+    void bootstrapDeclaresExpAmplifierBetweenDisenchantAndDynamicModuleAndRemovesLegacyClass() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
@@ -104,11 +104,11 @@ class ExpAmplifierModuleTest {
 
         int disenchant = fieldNames.indexOf("disenchantModule");
         int expAmplifier = fieldNames.indexOf("expAmplifierModule");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(disenchant >= 0);
         assertTrue(expAmplifier > disenchant);
-        assertTrue(handlerManager > expAmplifier);
+        assertTrue(dynamicModule > expAmplifier);
         assertEquals(ExpAmplifierModule.class, Lazarus.class.getDeclaredField("expAmplifierModule").getType());
         assertThrows(ClassNotFoundException.class,
             () -> Class.forName("me.qiooip.lazarus.handlers.ExpAmplifierHandler"));

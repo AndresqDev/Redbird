@@ -165,12 +165,12 @@ class NotesModuleTest {
             fieldNames.add(field.getName());
         }
 
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
         int notesApi = fieldNames.indexOf("notesHandler");
         int notesModule = fieldNames.indexOf("notesModule");
 
-        assertTrue(handlerManager >= 0);
-        assertTrue(notesApi > handlerManager);
+        assertTrue(dynamicModule >= 0);
+        assertTrue(notesApi > dynamicModule);
         assertTrue(notesModule > notesApi);
         assertEquals(NotesApi.class, Lazarus.class.getDeclaredField("notesHandler").getType());
         assertEquals(NotesModule.class, Lazarus.class.getDeclaredField("notesModule").getType());

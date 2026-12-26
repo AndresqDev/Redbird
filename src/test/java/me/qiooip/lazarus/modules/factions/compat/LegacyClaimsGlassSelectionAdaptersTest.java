@@ -13,7 +13,6 @@ import me.qiooip.lazarus.compat.lazarus.LegacySelectionSettings;
 import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.config.ConfigFile;
 import me.qiooip.lazarus.config.Language;
-import me.qiooip.lazarus.database.impl.MongoClaimManager;
 import me.qiooip.lazarus.factions.Faction;
 import me.qiooip.lazarus.factions.claim.Claim;
 import me.qiooip.lazarus.factions.claim.ClaimManager;
@@ -59,6 +58,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -350,9 +350,12 @@ class LegacyClaimsGlassSelectionAdaptersTest {
     }
 
     @Test
-    void mongoClaimManagerNoLongerExtendsClaimManager() {
-        assertFalse(ClaimManager.class.isAssignableFrom(MongoClaimManager.class));
-        assertEquals(Object.class, MongoClaimManager.class.getSuperclass());
+    void facadesHaveNoAutoAttachedConstructorsAndLegacyMongoBootstrapIsRemoved() {
+        assertThrows(NoSuchMethodException.class, () -> ClaimManager.class.getDeclaredConstructor());
+        assertThrows(NoSuchMethodException.class, () -> GlassManager.class.getDeclaredConstructor());
+        assertThrows(NoSuchMethodException.class, () -> SelectionManager.class.getDeclaredConstructor());
+        assertThrows(ClassNotFoundException.class,
+            () -> Class.forName("me.qiooip.lazarus.database.impl.MongoClaimManager"));
     }
 
     private static Object getStatic(Class<?> type, String name) throws Exception {

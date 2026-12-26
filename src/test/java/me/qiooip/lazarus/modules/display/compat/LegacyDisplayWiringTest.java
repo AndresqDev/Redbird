@@ -7,8 +7,6 @@ import me.qiooip.lazarus.config.ConfigFile;
 import me.qiooip.lazarus.modules.display.ScoreboardModule;
 import me.qiooip.lazarus.modules.display.TabModule;
 import me.qiooip.lazarus.modules.display.support.TestDisplayBukkitServer;
-import me.qiooip.lazarus.scoreboard.ScoreboardManager;
-import me.qiooip.lazarus.tab.TabManager;
 import org.bukkit.configuration.ConfigurationSection;
 import org.junit.jupiter.api.Test;
 
@@ -37,7 +35,7 @@ class LegacyDisplayWiringTest {
     }
 
     @Test
-    void wiringBuildsScoreboardAndTabModulesAndLegacyUpdaterWrappers() throws Exception {
+    void wiringBuildsScoreboardAndTabModules() throws Exception {
         Object oldLazarus = getStatic(Lazarus.class, "instance");
         String oldConquest = Config.CONQUEST_FACTION_FORMAT;
         String oldKoth = Config.KOTH_PLACEHOLDER;
@@ -67,9 +65,7 @@ class LegacyDisplayWiringTest {
             assertEquals("tab", tab.name());
             assertNotNull(scoreboard.service());
             assertNotNull(tab.service());
-            assertNotNull(LegacyDisplayWiring.createScoreboardUpdater(mock(ScoreboardManager.class)));
-            assertNotNull(LegacyDisplayWiring.createTabUpdater(mock(TabManager.class)));
-            assertEquals(4, bukkit.delayedTasks.size());
+            assertEquals(2, bukkit.delayedTasks.size());
         } finally {
             Config.CONQUEST_FACTION_FORMAT = oldConquest;
             Config.KOTH_PLACEHOLDER = oldKoth;

@@ -136,3 +136,7 @@ Orden obligatorio: `scoreboard` arranca en la posición del campo `scoreboardMan
 - No se añadieron escenarios/dorados nuevos ni se tocó `normalize.js`; se reutilizan los 3 escenarios y 6 dorados de display, más la regresión staff. No se probó `/lazarus reload` en servidor real; las capturas de configuración se cubren en unitarias (`LegacyTabConfig` y módulos).
 - La rama `Lunar`/nametags del protocolo de tab (no aplica a `PlayerTab`, sí al scoreboard) y la integración Lunar real quedan para ADR 0087; aquí solo se valida la delegación de `LegacyDisplayLunar`.
 - `tab.task.TabUpdaterImpl` permanece como envoltorio legacy por la referencia de clase de `ArchitectureTest`; su retirada corresponde a la limpieza del ADR 0088.
+
+## Estado tras ADR 0088
+
+- Se retiraron `tab/TabManager.java` y el wrapper legacy `tab/task/TabUpdaterImpl`; `TabModule`/`TabService` son la única vía de ciclo de vida y `updateFactionPlayerList` se invoca con `Lazarus.getInstance().getTabModule().service().updateFactionPlayerList(...)`. Se conservan `PlayerTab`, `TabUpdater`, los contratos `tab/module/*` y `LegacyDisplayWiring.createTabModule`. `ArchitectureTest` dejó de referenciar `TabManager`/`TabUpdaterImpl` (21 reglas). Los datos de verificación de este ADR son históricos y no se modificaron.

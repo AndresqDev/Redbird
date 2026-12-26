@@ -1,5 +1,7 @@
 # Ficha de sistema: Juegos
 
+> Nota de estado (ADR 0088): esta ficha describe el comportamiento heredado con los nombres de clases del baseline (`legacy-base`) como referencia de compatibilidad. Tras los cortes ADR 0004-0088, la implementación vive en `modules/*` con adaptadores en `compat/lazarus`; las fachadas congeladas (`FactionsManager`, `ClaimManager`, `GlassManager`, `SelectionManager`, `TimerManager`, `ScoreboardManager`) siguen disponibles con `attach(...)` sin constructores auto-adjuntos, `TabManager` fue eliminado y `Lazarus` compone los módulos explícitamente.
+
 Rutas relativas a `src/main/java/me/qiooip/lazarus/` salvo indicación contraria. Los managers de juego se declaran en `Lazarus.java:149-156` en el orden `ConquestManager`, `EnderDragonManager`, `DtcManager`, `KillTheKingManager`, `KothManager`, `MountainManager`, `LootManager`, `ScheduleManager`; `setupManagers()` los instancia por reflexión recorriendo campos declarados (`Lazarus.java:379-387`) y `disableGameManagers()` los apaga en ese mismo orden (`Lazarus.java:304-313`), después de `FactionsManager`/`TimerManager`/`UserdataManager` (`:263-273`).
 
 ## Responsabilidad

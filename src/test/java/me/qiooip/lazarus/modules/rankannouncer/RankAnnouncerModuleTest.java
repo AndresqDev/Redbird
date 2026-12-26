@@ -89,11 +89,11 @@ class RankAnnouncerModuleTest {
         for(Field field : Lazarus.class.getDeclaredFields()) {
             names.add(field.getName());
         }
-        int handlerManager = names.indexOf("handlerManager");
+        int dynamicModule = names.indexOf("dynamicModule");
         int mobStack = names.indexOf("mobStackModule");
         int rank = names.indexOf("rankAnnouncerModule");
-        assertTrue(handlerManager >= 0);
-        assertTrue(mobStack > handlerManager);
+        assertTrue(dynamicModule >= 0);
+        assertTrue(mobStack > dynamicModule);
         assertTrue(rank > mobStack);
         assertEquals(RankAnnouncerModule.class,
             Lazarus.class.getDeclaredField("rankAnnouncerModule").getType());

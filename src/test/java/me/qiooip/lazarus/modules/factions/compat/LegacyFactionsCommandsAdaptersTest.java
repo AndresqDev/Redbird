@@ -43,7 +43,19 @@ import me.qiooip.lazarus.modules.staff.api.VanishApi;
 import me.qiooip.lazarus.selection.Selection;
 import me.qiooip.lazarus.selection.SelectionManager;
 import me.qiooip.lazarus.selection.SelectionType;
-import me.qiooip.lazarus.tab.TabManager;
+import me.qiooip.lazarus.modules.display.TabModule;
+import me.qiooip.lazarus.modules.display.support.FakeDisplayClaims;
+import me.qiooip.lazarus.modules.display.support.FakeDisplayFactions;
+import me.qiooip.lazarus.modules.display.support.FakeDisplayFormatting;
+import me.qiooip.lazarus.modules.display.support.FakeDisplayGames;
+import me.qiooip.lazarus.modules.display.support.FakeDisplayNms;
+import me.qiooip.lazarus.modules.display.support.FakeDisplayProfiles;
+import me.qiooip.lazarus.modules.display.support.FakeDisplayScheduler;
+import me.qiooip.lazarus.modules.display.support.FakeDisplayServer;
+import me.qiooip.lazarus.modules.display.support.FakeDisplayStaff;
+import me.qiooip.lazarus.modules.display.support.FakePlayerTab;
+import me.qiooip.lazarus.modules.display.support.FakeTabConfig;
+import me.qiooip.lazarus.modules.display.support.RecordingDisplayListeners;
 import me.qiooip.lazarus.timer.TimerManager;
 import me.qiooip.lazarus.timer.cooldown.DtrRegenTimer;
 import me.qiooip.lazarus.timer.cooldown.FactionFreezeTimer;
@@ -495,9 +507,40 @@ class LegacyFactionsCommandsAdaptersTest {
             FactionCacheHolder holder = new FactionCacheHolder();
             PlayerCacheHolder playerHolder = new PlayerCacheHolder();
             KothApi koth = mock(KothApi.class);
-            TabManager tab = mock(TabManager.class);
             VanishApi vanish = mock(VanishApi.class);
             EotwApi eotw = mock(EotwApi.class);
+            Player player = mock(Player.class);
+            when(player.getUniqueId()).thenReturn(UUID.randomUUID());
+            when(player.getName()).thenReturn("Player");
+            FakeTabConfig tabConfig = new FakeTabConfig();
+            tabConfig.sectionData("FACTION_INFO_MODULE")
+                .putBoolean("ENABLED", false)
+                .putInt("START_SLOT", 4)
+                .putList("NO_FACTION", Arrays.asList("no1", "no2"))
+                .putList("IN_FACTION", Arrays.asList("dtr", "home"));
+            tabConfig.sectionData("NEXT_KOTH_MODULE")
+                .putBoolean("ENABLED", false)
+                .putInt("START_SLOT", 52)
+                .putList("NONE_SCHEDULED", Collections.emptyList())
+                .putList("SCHEDULED", Collections.emptyList())
+                .putList("RUNNING_KOTH", Collections.emptyList());
+            tabConfig.sectionData("PLAYER_LIST_MODULE")
+                .putBoolean("ENABLED", true)
+                .putInt("START_SLOT", 25)
+                .putInt("NUMBER_OF_PLAYERS", 1)
+                .putString("FACTION_NAME_COLOR", "§5")
+                .putString("PLAYER_COLOR", "§a");
+            FakeDisplayNms displayNms = new FakeDisplayNms();
+            FakeDisplayServer displayServer = new FakeDisplayServer();
+            FakeDisplayScheduler displayScheduler = new FakeDisplayScheduler();
+            TabModule tabModule = new TabModule(tabConfig, displayServer, displayScheduler, displayNms,
+                new FakeDisplayFormatting(), new FakeDisplayFactions(), new FakeDisplayClaims(),
+                new FakeDisplayStaff(), new FakeDisplayProfiles(), new FakeDisplayGames(),
+                new RecordingDisplayListeners());
+            FakePlayerTab fakeTab = new FakePlayerTab(player);
+            displayNms.tab = fakeTab;
+            displayServer.online.add(player);
+            tabModule.start();
             when(plugin.getEconomyManager()).thenReturn(economy);
             when(plugin.getUserdataManager()).thenReturn(profiles);
             when(plugin.getDeathbanManager()).thenReturn(deathban);
@@ -505,13 +548,12 @@ class LegacyFactionsCommandsAdaptersTest {
             when(leaderboards.getFactionCacheHolder()).thenReturn(holder);
             when(leaderboards.getPlayerCacheHolder()).thenReturn(playerHolder);
             when(plugin.getKothManager()).thenReturn(koth);
-            when(plugin.getTabManager()).thenReturn(tab);
+            when(plugin.getTabModule()).thenReturn(tabModule);
             when(plugin.getVanishManager()).thenReturn(vanish);
             when(plugin.getEotwHandler()).thenReturn(eotw);
             setStatic(Lazarus.class, "instance", plugin);
 
             LegacyFactionsCommandsIntegrations integrations = new LegacyFactionsCommandsIntegrations();
-            Player player = mock(Player.class);
             when(economy.getBalance(player)).thenReturn(50);
             assertEquals(50, integrations.getBalance(player));
             integrations.addBalance(player, 10);
@@ -557,8 +599,12 @@ class LegacyFactionsCommandsAdaptersTest {
             verify(kothData).setupKothColor();
 
             PlayerFaction faction = mock(PlayerFaction.class);
+            when(faction.getOnlinePlayers()).thenReturn(Collections.singletonList(player));
+            when(faction.getMembers()).thenReturn(Collections.emptyMap());
+            when(faction.getName()).thenReturn("Team");
             integrations.updateFactionPlayerList(faction);
-            verify(tab).updateFactionPlayerList(faction);
+            assertEquals("§5Team", fakeTab.lines.get(25));
+            tabModule.stop();
 
             when(vanish.isVanished(player)).thenReturn(true);
             assertTrue(integrations.isVanished(player));

@@ -131,7 +131,7 @@ class GoldenAppleModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresGoldenAppleBetweenExpAmplifierAndHandlerManagerAndRemovesLegacyClasses() throws Exception {
+    void bootstrapDeclaresGoldenAppleBetweenExpAmplifierAndDynamicModuleAndRemovesLegacyClasses() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
@@ -139,11 +139,11 @@ class GoldenAppleModuleTest {
 
         int expAmplifier = fieldNames.indexOf("expAmplifierModule");
         int goldenApple = fieldNames.indexOf("goldenAppleModule");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(expAmplifier >= 0);
         assertTrue(goldenApple > expAmplifier);
-        assertTrue(handlerManager > goldenApple);
+        assertTrue(dynamicModule > goldenApple);
         assertEquals(GoldenAppleModule.class, Lazarus.class.getDeclaredField("goldenAppleModule").getType());
         assertThrows(ClassNotFoundException.class,
             () -> Class.forName("me.qiooip.lazarus.handlers.timer.GoldenAppleHandler"));

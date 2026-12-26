@@ -90,17 +90,17 @@ class KillstreakModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresKillstreakBetweenCrowbarAndHandlerManagerAndRemovesLegacyClass() throws Exception {
+    void bootstrapDeclaresKillstreakBetweenCrowbarAndDynamicModuleAndRemovesLegacyClass() throws Exception {
         List<String> names = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             names.add(field.getName());
         }
         int crowbar = names.indexOf("crowbarModule");
         int killstreak = names.indexOf("killstreakModule");
-        int handlerManager = names.indexOf("handlerManager");
+        int dynamicModule = names.indexOf("dynamicModule");
         assertTrue(crowbar >= 0);
         assertTrue(killstreak > crowbar);
-        assertTrue(handlerManager > killstreak);
+        assertTrue(dynamicModule > killstreak);
         assertEquals(KillstreakModule.class, Lazarus.class.getDeclaredField("killstreakModule").getType());
         assertEquals(KillstreakApi.class, Lazarus.class.getDeclaredField("killstreakHandler").getType());
         assertEquals(KillstreakApi.class, Lazarus.class.getMethod("getKillstreakHandler").getReturnType());

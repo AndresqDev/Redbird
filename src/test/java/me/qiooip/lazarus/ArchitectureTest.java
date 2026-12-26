@@ -4,14 +4,6 @@ import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.junit.AnalyzeClasses;
 import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
-import me.qiooip.lazarus.lunarclient.LunarClientManager;
-import me.qiooip.lazarus.lunarclient.cooldown.CooldownManager;
-import me.qiooip.lazarus.lunarclient.task.TeamViewTask;
-import me.qiooip.lazarus.lunarclient.waypoint.WaypointManager;
-import me.qiooip.lazarus.scoreboard.ScoreboardManager;
-import me.qiooip.lazarus.scoreboard.task.ScoreboardUpdaterImpl;
-import me.qiooip.lazarus.tab.TabManager;
-import me.qiooip.lazarus.tab.task.TabUpdaterImpl;
 
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.fields;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
@@ -101,18 +93,9 @@ class ArchitectureTest {
         );
 
     @ArchTest
-    static final ArchRule modulesDoNotDependOnScoreboardTabAndLunarClientLegacyConcreteImplementations = noClasses()
+    static final ArchRule modulesDoNotDependOnLegacyScoreboardManager = noClasses()
         .that().resideInAPackage("..modules..")
-        .should().dependOnClassesThat().belongToAnyOf(
-            ScoreboardManager.class,
-            ScoreboardUpdaterImpl.class,
-            TabManager.class,
-            TabUpdaterImpl.class,
-            LunarClientManager.class,
-            CooldownManager.class,
-            WaypointManager.class,
-            TeamViewTask.class
-        );
+        .should().dependOnClassesThat().haveFullyQualifiedName("me.qiooip.lazarus.scoreboard.ScoreboardManager");
 
     @ArchTest
     static final ArchRule modulesDoNotDependOnFactionsLegacyImplementation = noClasses()
@@ -120,8 +103,7 @@ class ArchitectureTest {
         .should().dependOnClassesThat().resideInAnyPackage(
             "me.qiooip.lazarus.factions.FactionsManager",
             "me.qiooip.lazarus.factions.commands..",
-            "me.qiooip.lazarus.factions.listeners..",
-            "me.qiooip.lazarus.database.impl.MongoFactionsManager"
+            "me.qiooip.lazarus.factions.listeners.."
         );
 
     @ArchTest

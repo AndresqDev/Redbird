@@ -67,7 +67,7 @@ class PortalModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresPortalBetweenPotionLimiterAndHandlerManagerAndRemovesLegacyHandler()
+    void bootstrapDeclaresPortalBetweenPotionLimiterAndDynamicModuleAndRemovesLegacyHandler()
         throws Exception {
         List<String> names = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
@@ -75,10 +75,10 @@ class PortalModuleTest {
         }
         int potion = names.indexOf("potionLimiterModule");
         int portal = names.indexOf("portalModule");
-        int handlerManager = names.indexOf("handlerManager");
+        int dynamicModule = names.indexOf("dynamicModule");
         assertTrue(potion >= 0);
         assertTrue(portal > potion);
-        assertTrue(handlerManager > portal);
+        assertTrue(dynamicModule > portal);
         assertEquals(PortalModule.class, Lazarus.class.getDeclaredField("portalModule").getType());
         assertThrows(ClassNotFoundException.class,
             () -> Class.forName("me.qiooip.lazarus.handlers.portal.PortalHandler"));

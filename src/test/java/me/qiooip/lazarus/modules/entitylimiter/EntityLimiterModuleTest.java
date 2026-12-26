@@ -72,10 +72,10 @@ class EntityLimiterModuleTest {
         }
         int portal = names.indexOf("portalModule");
         int limiter = names.indexOf("entityLimiterModule");
-        int handlerManager = names.indexOf("handlerManager");
+        int dynamicModule = names.indexOf("dynamicModule");
         assertTrue(portal >= 0);
         assertTrue(limiter > portal);
-        assertTrue(handlerManager > limiter);
+        assertTrue(dynamicModule > limiter);
         assertEquals(EntityLimiterModule.class,
             Lazarus.class.getDeclaredField("entityLimiterModule").getType());
         assertThrows(ClassNotFoundException.class,

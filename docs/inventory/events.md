@@ -6,6 +6,10 @@
 - Inventario tabular completo: [`events.csv`](events.csv) (413 filas, 9 columnas)
 - En las tablas de este documento, las rutas son relativas a `src/main/java/me/qiooip/lazarus/`.
 
+> Nota de estado (ADR 0088): este inventario describe el baseline legado congelado (`legacy-base`, 2026-12-24) y se conserva como referencia de caracterización. En el estado final los managers legados fueron sustituidos por módulos con dependencias explícitas: `MongoConfig` se integró en `MongoManager`; `MongoFactionsManager`/`MongoClaimManager` se sustituyeron por los almacenes de `modules/factions/storage` y el almacenamiento Mongo de perfiles por `modules/profiles/storage/MongoProfileStore`; `HandlerManager`/`Handler`, `CommandManager`/`BaseCommand`/`SubCommand`/`SubCommandExecutor` y `ManagerEnabler` se eliminaron; `Lazarus.setupManagers()` ya no usa reflexión ni constructores auto-adjuntos; `TabManager` se eliminó (`TabModule.service()`), igual que los wrappers legacy de scoreboard/tab y la fachada/modelos Lunar excepto `CooldownType` congelado.
+
+En `events.csv`, las filas de handlers eliminados en ADR 0088 apuntan ya a sus equivalentes activos: `ClaimsService`/`FactionsService`, `LegacyLunarClientListener`/`LegacyLunarTimers`/`LegacyLunarWaypointListener` y `TabService`.
+
 ## Resumen total
 
 | Métrica | Total |
@@ -164,7 +168,7 @@ Se listan las 25 clases con 5 o más handlers (el resto: 10 clases con 4, 17 con
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | `me.qiooip.lazarus.handlers.DynamicEventHandler` | `handlers/DynamicEventHandler.java` | 22 | 0 | 0 | 22 | 0 | 0 | 0 |
 | `me.qiooip.lazarus.factions.listeners.BlockEventListener` | `factions/listeners/BlockEventListener.java` | 19 | 0 | 0 | 18 | 1 | 0 | 0 |
-| `me.qiooip.lazarus.lunarclient.waypoint.WaypointManager` | `lunarclient/waypoint/WaypointManager.java` | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| `me.qiooip.lazarus.compat.lazarus.LegacyLunarWaypointListener` | `compat/lazarus/LegacyLunarWaypointListener.java` | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
 | `me.qiooip.lazarus.handlers.timer.PvpProtHandler` | `handlers/timer/PvpProtHandler.java` | 14 | 2 | 1 | 10 | 1 | 0 | 0 |
 | `me.qiooip.lazarus.staffmode.VanishManager` | `staffmode/VanishManager.java` | 14 | 3 | 1 | 10 | 0 | 0 | 0 |
 | `me.qiooip.lazarus.factions.listeners.PlayerEventListener` | `factions/listeners/PlayerEventListener.java` | 12 | 0 | 2 | 7 | 0 | 1 | 2 |
@@ -178,7 +182,7 @@ Se listan las 25 clases con 5 o más handlers (el resto: 10 clases con 4, 17 con
 | `me.qiooip.lazarus.handlers.timer.SotwHandler` | `handlers/timer/SotwHandler.java` | 8 | 0 | 2 | 5 | 1 | 0 | 0 |
 | `me.qiooip.lazarus.selection.SelectionManager` | `selection/SelectionManager.java` | 8 | 1 | 0 | 7 | 0 | 0 | 0 |
 | `me.qiooip.lazarus.games.conquest.ConquestManager` | `games/conquest/ConquestManager.java` | 7 | 0 | 0 | 5 | 0 | 0 | 2 |
-| `me.qiooip.lazarus.tab.TabManager` | `tab/TabManager.java` | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| `me.qiooip.lazarus.modules.display.tab.TabService` | `modules/display/tab/TabService.java` | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
 | `me.qiooip.lazarus.abilities.type.InvisibilityAbility` | `abilities/type/InvisibilityAbility.java` | 5 | 0 | 0 | 5 | 0 | 0 | 0 |
 | `me.qiooip.lazarus.classes.Archer` | `classes/Archer.java` | 5 | 0 | 0 | 4 | 0 | 1 | 0 |
 | `me.qiooip.lazarus.games.koth.KothManager` | `games/koth/KothManager.java` | 5 | 0 | 0 | 3 | 0 | 0 | 2 |

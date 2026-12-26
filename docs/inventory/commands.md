@@ -6,6 +6,9 @@
 - Archivo de datos: `docs/inventory/commands.csv` (275 filas de datos + cabecera).
 - Sin commits; solo se crean `docs/inventory/commands.md` y `docs/inventory/commands.csv`.
 
+> Nota de estado (ADR 0088): este inventario describe el baseline legado congelado (`legacy-base`, 2026-12-24) y se conserva como referencia de caracterización. En el estado final los managers legados fueron sustituidos por módulos con dependencias explícitas: `MongoConfig` se integró en `MongoManager`; `MongoFactionsManager`/`MongoClaimManager` se sustituyeron por los almacenes de `modules/factions/storage` y el almacenamiento Mongo de perfiles por `modules/profiles/storage/MongoProfileStore`; `HandlerManager`/`Handler`, `CommandManager`/`BaseCommand`/`SubCommand`/`SubCommandExecutor` y `ManagerEnabler` se eliminaron; `Lazarus.setupManagers()` ya no usa reflexión ni constructores auto-adjuntos; `TabManager` se eliminó (`TabModule.service()`), igual que los wrappers legacy de scoreboard/tab y la fachada/modelos Lunar excepto `CooldownType` congelado.
+
+En el estado final `commands/manager` ya no existe: cada módulo registra sus comandos con `CommandRegistrar`/`CommandHandler` (`modules/factions/commands`, `modules/basecommands`, `modules/staffcommands`, `modules/topcommands`, `modules/kits`, `modules/schedule`, `modules/loot`, `modules/hologram`, `modules/koth`, `modules/conquest`, `modules/dragon`, `modules/dtc`, `modules/king`, `modules/mountain`, etc.). Este documento y `commands.csv` conservan nombres, alias, permisos y comportamiento legado como referencia de compatibilidad.
 ## 1. Conteos totales y método
 
 Total inventariado: **275 comandos** = **134 de nivel superior (`kind=top`)** + **141 subcomandos (`kind=sub`)**.

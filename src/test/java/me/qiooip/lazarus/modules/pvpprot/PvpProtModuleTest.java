@@ -120,14 +120,14 @@ class PvpProtModuleTest {
         for(Field field : Lazarus.class.getDeclaredFields()) {
             names.add(field.getName());
         }
-        int handlerManager = names.indexOf("handlerManager");
+        int dynamicModule = names.indexOf("dynamicModule");
         int deathMessage = names.indexOf("deathMessageModule");
         int pvpProt = names.indexOf("pvpProtModule");
         int sotw = names.indexOf("sotwModule");
         int subclaim = names.indexOf("subclaimModule");
         int kitmap = names.indexOf("kitmapModule");
-        assertTrue(handlerManager >= 0);
-        assertTrue(deathMessage > handlerManager);
+        assertTrue(dynamicModule >= 0);
+        assertTrue(deathMessage > dynamicModule);
         assertTrue(pvpProt > deathMessage);
         assertTrue(sotw > pvpProt);
         assertTrue(subclaim > sotw);

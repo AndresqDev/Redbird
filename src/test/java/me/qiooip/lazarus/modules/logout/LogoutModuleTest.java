@@ -162,7 +162,7 @@ class LogoutModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresLogoutBetweenBorderAndHandlerManagerAndRemovesLegacyClasses() throws Exception {
+    void bootstrapDeclaresLogoutBetweenBorderAndDynamicModuleAndRemovesLegacyClasses() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
@@ -170,11 +170,11 @@ class LogoutModuleTest {
 
         int border = fieldNames.indexOf("borderModule");
         int logout = fieldNames.indexOf("logoutModule");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(border >= 0);
         assertTrue(logout > border);
-        assertTrue(handlerManager > logout);
+        assertTrue(dynamicModule > logout);
         assertEquals(LogoutModule.class, Lazarus.class.getDeclaredField("logoutModule").getType());
         assertEquals(LogoutModule.class, Lazarus.class.getMethod("getLogoutModule").getReturnType());
         assertThrows(ClassNotFoundException.class,

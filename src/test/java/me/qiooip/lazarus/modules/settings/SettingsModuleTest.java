@@ -207,12 +207,12 @@ class SettingsModuleTest {
             fieldNames.add(field.getName());
         }
 
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
         int settingsApi = fieldNames.indexOf("settingsHandler");
         int settingsModule = fieldNames.indexOf("settingsModule");
 
-        assertTrue(handlerManager >= 0);
-        assertTrue(settingsApi > handlerManager);
+        assertTrue(dynamicModule >= 0);
+        assertTrue(settingsApi > dynamicModule);
         assertTrue(settingsModule > settingsApi);
         assertEquals(SettingsApi.class, Lazarus.class.getDeclaredField("settingsHandler").getType());
         assertEquals(SettingsModule.class, Lazarus.class.getDeclaredField("settingsModule").getType());

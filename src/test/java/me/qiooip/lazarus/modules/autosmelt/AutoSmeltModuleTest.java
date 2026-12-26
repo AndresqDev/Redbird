@@ -113,7 +113,7 @@ class AutoSmeltModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresAutoSmeltBetweenReclaimAndHandlerManagerAndRemovesLegacyClass() throws Exception {
+    void bootstrapDeclaresAutoSmeltBetweenReclaimAndDynamicModuleAndRemovesLegacyClass() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
@@ -121,11 +121,11 @@ class AutoSmeltModuleTest {
 
         int reclaim = fieldNames.indexOf("reclaimModule");
         int autoSmelt = fieldNames.indexOf("autoSmeltModule");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(reclaim >= 0);
         assertTrue(autoSmelt > reclaim);
-        assertTrue(handlerManager > autoSmelt);
+        assertTrue(dynamicModule > autoSmelt);
         assertEquals(AutoSmeltModule.class, Lazarus.class.getDeclaredField("autoSmeltModule").getType());
         assertEquals(AutoSmeltApi.class, Lazarus.class.getDeclaredField("autoSmeltHandler").getType());
         assertEquals(AutoSmeltApi.class, Lazarus.class.getMethod("getAutoSmeltHandler").getReturnType());

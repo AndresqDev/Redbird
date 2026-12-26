@@ -123,7 +123,7 @@ class RankReviveModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresRankReviveBetweenSignElevatorAndHandlerManagerAndRemovesLegacyClasses() throws Exception {
+    void bootstrapDeclaresRankReviveBetweenSignElevatorAndDynamicModuleAndRemovesLegacyClasses() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
@@ -131,11 +131,11 @@ class RankReviveModuleTest {
 
         int signElevator = fieldNames.indexOf("signElevatorModule");
         int rankRevive = fieldNames.indexOf("rankReviveModule");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(signElevator >= 0);
         assertTrue(rankRevive > signElevator);
-        assertTrue(handlerManager > rankRevive);
+        assertTrue(dynamicModule > rankRevive);
         assertEquals(RankReviveModule.class, Lazarus.class.getDeclaredField("rankReviveModule").getType());
         assertEquals(RankReviveApi.class, Lazarus.class.getDeclaredField("rankReviveHandler").getType());
         assertEquals(RankReviveApi.class, Lazarus.class.getMethod("getRankReviveHandler").getReturnType());

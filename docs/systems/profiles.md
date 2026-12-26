@@ -1,5 +1,7 @@
 # Ficha de sistema: Perfiles (`Userdata`)
 
+
+> Nota de estado (ADR 0088): esta ficha describe el comportamiento heredado con los nombres de clases del baseline (`legacy-base`) como referencia de compatibilidad. Tras los cortes ADR 0004-0088, la implementación vive en `modules/*` con adaptadores en `compat/lazarus`; las fachadas congeladas (`FactionsManager`, `ClaimManager`, `GlassManager`, `SelectionManager`, `TimerManager`, `ScoreboardManager`) siguen disponibles con `attach(...)` sin constructores auto-adjuntos, `TabManager` fue eliminado y `Lazarus` compone los módulos explícitamente.
 Rutas relativas a `src/main/java/me/qiooip/lazarus/` salvo indicación contraria.
 
 Nota de nomenclatura: en el código no existe una clase `UserdataMapped`. El "mapeo" de perfiles se reparte entre `Userdata` (campos y eventos), `Settings` + `SettingsTypeAdapter`/`StringUtils.settingsToString`/`settingsFromString` y los conversores manuales `MongoUserdataManager.userdataToDocument/userdataFromDocument`. Esta ficha cubre esos componentes.

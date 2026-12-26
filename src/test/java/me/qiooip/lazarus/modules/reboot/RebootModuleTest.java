@@ -87,7 +87,7 @@ class RebootModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresRebootBetweenEndPortalAndHandlerManagerAndRemovesLegacyClasses()
+    void bootstrapDeclaresRebootBetweenEndPortalAndDynamicModuleAndRemovesLegacyClasses()
         throws Exception {
         List<String> names = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
@@ -95,10 +95,10 @@ class RebootModuleTest {
         }
         int endPortal = names.indexOf("endPortalModule");
         int reboot = names.indexOf("rebootModule");
-        int handlerManager = names.indexOf("handlerManager");
+        int dynamicModule = names.indexOf("dynamicModule");
         assertTrue(endPortal >= 0);
         assertTrue(reboot > endPortal);
-        assertTrue(handlerManager > reboot);
+        assertTrue(dynamicModule > reboot);
         assertEquals(RebootModule.class, Lazarus.class.getDeclaredField("rebootModule").getType());
         assertEquals(RebootApi.class, Lazarus.class.getDeclaredField("rebootHandler").getType());
         assertEquals(RebootApi.class, Lazarus.class.getMethod("getRebootHandler").getReturnType());

@@ -75,17 +75,17 @@ class EnchantLimiterModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresEnchantLimiterBeforeHandlerManagerAndRemovesLegacyHandler() throws Exception {
+    void bootstrapDeclaresEnchantLimiterBeforeDynamicModuleAndRemovesLegacyHandler() throws Exception {
         List<String> names = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             names.add(field.getName());
         }
         int enderPearl = names.indexOf("enderPearlModule");
         int enchantLimiter = names.indexOf("enchantLimiterModule");
-        int handlerManager = names.indexOf("handlerManager");
+        int dynamicModule = names.indexOf("dynamicModule");
         assertTrue(enderPearl >= 0);
         assertTrue(enchantLimiter > enderPearl);
-        assertTrue(handlerManager > enchantLimiter);
+        assertTrue(dynamicModule > enchantLimiter);
         assertEquals(EnchantLimiterModule.class,
             Lazarus.class.getDeclaredField("enchantLimiterModule").getType());
         assertThrows(ClassNotFoundException.class, () -> Class.forName(

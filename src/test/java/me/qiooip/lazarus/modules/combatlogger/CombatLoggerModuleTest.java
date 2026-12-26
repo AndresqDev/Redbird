@@ -137,17 +137,17 @@ class CombatLoggerModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresCombatLoggerBeforeHandlerManagerAndRemovesLegacyHandler() throws Exception {
+    void bootstrapDeclaresCombatLoggerBeforeDynamicModuleAndRemovesLegacyHandler() throws Exception {
         List<String> names = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             names.add(field.getName());
         }
         int minecart = names.indexOf("minecartElevatorModule");
         int combatLogger = names.indexOf("combatLoggerModule");
-        int handlerManager = names.indexOf("handlerManager");
+        int dynamicModule = names.indexOf("dynamicModule");
         assertTrue(minecart >= 0);
         assertTrue(combatLogger > minecart);
-        assertTrue(handlerManager > combatLogger);
+        assertTrue(dynamicModule > combatLogger);
         assertEquals(CombatLoggerModule.class,
             Lazarus.class.getDeclaredField("combatLoggerModule").getType());
         assertEquals(CombatLoggerApi.class,

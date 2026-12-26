@@ -168,12 +168,12 @@ class StaffChatModuleTest {
             fieldNames.add(field.getName());
         }
 
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
         int staffChatApi = fieldNames.indexOf("staffChatHandler");
         int staffChatModule = fieldNames.indexOf("staffChatModule");
 
-        assertTrue(handlerManager >= 0);
-        assertTrue(staffChatApi > handlerManager);
+        assertTrue(dynamicModule >= 0);
+        assertTrue(staffChatApi > dynamicModule);
         assertTrue(staffChatModule > staffChatApi);
         assertEquals(StaffChatApi.class, Lazarus.class.getDeclaredField("staffChatHandler").getType());
         assertEquals(StaffChatModule.class, Lazarus.class.getDeclaredField("staffChatModule").getType());

@@ -83,16 +83,16 @@ class DeathMessageModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresDeathMessageAfterHandlerManagerAndRemovesLegacyHandler() throws Exception {
+    void bootstrapDeclaresDeathMessageAfterDynamicModuleAndRemovesLegacyHandler() throws Exception {
         List<String> names = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             names.add(field.getName());
         }
-        int handlerManager = names.indexOf("handlerManager");
+        int dynamicModule = names.indexOf("dynamicModule");
         int deathMessage = names.indexOf("deathMessageModule");
         int kitmap = names.indexOf("kitmapModule");
-        assertTrue(handlerManager >= 0);
-        assertTrue(deathMessage > handlerManager);
+        assertTrue(dynamicModule >= 0);
+        assertTrue(deathMessage > dynamicModule);
         assertTrue(kitmap > deathMessage);
         assertEquals(DeathMessageModule.class,
             Lazarus.class.getDeclaredField("deathMessageModule").getType());

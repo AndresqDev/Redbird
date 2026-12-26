@@ -285,13 +285,13 @@ class HologramModuleTest {
             fieldNames.add(field.getName());
         }
 
-        int handler = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
         int hologramApi = fieldNames.indexOf("hologramManager");
         int hologramModule = fieldNames.indexOf("hologramModule");
         int conquest = fieldNames.indexOf("conquestManager");
 
-        assertTrue(handler >= 0);
-        assertTrue(hologramApi > handler);
+        assertTrue(dynamicModule >= 0);
+        assertTrue(hologramApi > dynamicModule);
         assertTrue(hologramModule > hologramApi);
         assertTrue(conquest > hologramModule);
         assertEquals(HologramApi.class, Lazarus.class.getDeclaredField("hologramManager").getType());

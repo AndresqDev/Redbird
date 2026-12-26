@@ -1,6 +1,8 @@
 # Inventario de configuración del legado Lazarus
 
-Alcance: `src/main/resources/*.yml`, `config/ConfigFile.java`, `config/Config.java`, `config/Language.java`, `utils/Datastore.java`, `database/MongoConfig.java` y puntos de arranque/reload en `Lazarus.java` y `commands/LazarusCommand.java`.
+> Nota de estado (ADR 0088): este inventario describe el baseline legado congelado (`legacy-base`, 2026-12-24) y se conserva como referencia de caracterización. En el estado final los managers legados fueron sustituidos por módulos con dependencias explícitas: `MongoConfig` se integró en `MongoManager`; `MongoFactionsManager`/`MongoClaimManager` se sustituyeron por los almacenes de `modules/factions/storage` y el almacenamiento Mongo de perfiles por `modules/profiles/storage/MongoProfileStore`; `HandlerManager`/`Handler`, `CommandManager`/`BaseCommand`/`SubCommand`/`SubCommandExecutor` y `ManagerEnabler` se eliminaron; `Lazarus.setupManagers()` ya no usa reflexión ni constructores auto-adjuntos; `TabManager` se eliminó (`TabModule.service()`), igual que los wrappers legacy de scoreboard/tab y la fachada/modelos Lunar excepto `CooldownType` congelado.
+
+Alcance: `src/main/resources/*.yml`, `config/ConfigFile.java`, `config/Config.java`, `config/Language.java`, `utils/Datastore.java`, `database/MongoManager.java` (la lectura de `MONGO.*` se integró en `MongoManager` en ADR 0088) y puntos de arranque/reload en `Lazarus.java` y `modules/topcommands`.
 
 ## 1. Recursos YAML y `config-keys.csv`
 
@@ -15,13 +17,13 @@ Alcance: `src/main/resources/*.yml`, `config/ConfigFile.java`, `config/Config.ja
 |---|---:|---:|---|
 | `abilities.yml` | 359 | 247 | 27 habilidades + `DENY_USAGE`, `DENY_USAGE_DISTANCE`, `GLOBAL_COOLDOWN`; `AbilitiesManager`/`AbilityItem` y `Config` |
 | `classes.yml` | 282 | 225 | 6 clases PvP (`ARCHER_CLASS`…`BOMBER_CLASS`); `Config` y `PvpClassUtils` |
-| `config.yml` | 666 | 452 | Ajustes generales, Mongo, facciones, juegos, kits, handlers; `Config`, `Datastore`, `MongoConfig` y lectores por sección |
+| `config.yml` | 666 | 452 | Ajustes generales, Mongo, facciones, juegos, kits, handlers; `Config`, `Datastore`, `MongoManager` y lectores por sección |
 | `items.yml` | 572 | 572 | Mapa `Nombre -> "id:data"`; `ItemUtils.setupItemStackMaps()` |
 | `kits.yml` | 45 | 36 | 9 kits con `type`, `delay`, `contents`, `armor` Base64; `KitsManager` |
 | `language.yml` | 1.601 | 1.124 | 180 secciones de prefijos/mensajes; `Language` |
 | `limiters.yml` | 130 | 104 | `ENCHANTMENT_LIMITER`, `POTION_LIMITER`, `ENTITY_LIMITER`; handlers de límites |
 | `scoreboard.yml` | 76 | 68 | Título, línea, footer, placeholders; `Config` |
-| `tab.yml` | 24 | 10 | Header/footer, módulos y columnas del tab; `Config`, `TabManager` y módulos |
+| `tab.yml` | 24 | 10 | Header/footer, módulos y columnas del tab; `Config`, `TabModule`/`TabService` y módulos |
 | `timers.yml` | 10 | 0 | Estado persistido de temporizadores; `TimerManager` |
 | `utilities.yml` | 8 | 7 | Spawns, salidas, spawn del dragón, mapkit, warps; `Config` y handlers/manager del dragón |
 | `plugin.yml` | 6 | 4 | Metadatos y dependencias del plugin |
@@ -33,7 +35,7 @@ Alcance: `src/main/resources/*.yml`, `config/ConfigFile.java`, `config/Config.ja
 - `loadbefore`: `ShopGUIPlus`.
 - `softdepend` (23): `AquaCore`, `AtomAPI`, `Chronium`, `CoreAPI`, `Core`, `GroupManager`, `HestiaCore`, `LuckPerms`, `mCore`, `MizuAPI`, `NCore`, `PermissionsEx`, `PowerfulPerms`, `Spark`, `UltraPermissions`, `Zoom`, `Zoot`, `zPermissions`, `Vault`, `ViaVersion`, `ProtocolSupport`, `MineIsland`, `LunarClientAPI`.
 - No declara `depend`. Vault se registra como proveedor de economía si está habilitado (`registerVaultSupport()`).
-- Desajuste conocido: `plugin.yml` declara `LunarClientAPI`, pero `Lazarus.checkLunarClient()` y `setupManagers()` comprueban `isPluginEnabled("LunarClient-API")`. Con `LUNAR_CLIENT_API_ENABLED: true` y el plugin con el otro nombre, Lazarus se deshabilita o no crea `LunarClientManager`.
+- Desajuste conocido: `plugin.yml` declara `LunarClientAPI`, pero `Lazarus.checkLunarClient()` y `LegacyLunarWiring.createModuleIfEnabled` comprueban `isPluginEnabled("LunarClient-API")`. Con `LUNAR_CLIENT_API_ENABLED: true` y el plugin con el otro nombre, Lazarus se deshabilita y no crea `LunarModule`.
 
 ## 3. Carga de configuración (`ConfigFile`, `Config`, `Language`)
 
@@ -61,8 +63,8 @@ Alcance: `src/main/resources/*.yml`, `config/ConfigFile.java`, `config/Config.ja
 3. `beforeInit()` ejecuta `ChatHandler.setup()`, `ItemUtils.setupItemStackMaps()` (lee `items.yml`), `PlayerUtils.setupMetadataValue()`, `registerGson()`, `registerVaultSupport()`, `new Config()` y `new Language()`.
 4. `Config` y `Language` son clases de utilidades estáticas: sus constructores rellenan campos `public static` releyendo los `ConfigFile`. Si se llama de nuevo a `new Config()` (reload), se reasignan los estáticos; los managers/handlers que copiaron valores en su constructor no se reconstruyen.
 5. `checkLunarClient()` comprueba `LUNAR_CLIENT_API_ENABLED` y `LunarClient-API`; si falta, deshabilita el plugin.
-6. `setupDatastore()` crea los managers JSON (`FactionsManager`, `ClaimManager`, `UserdataManager`) o Mongo (`MongoManager`, `MongoFactionsManager`, `MongoClaimManager`, `MongoUserdataManager`) y después `TimerManager` (que crea/lee `timers.yml`).
-7. `setupManagers()` instancia por reflexión los campos `ManagerEnabler` (y ejecutores de subcomandos); `setupHandlers()` hace lo mismo con `HandlerManager`. `TabManager` solo se crea si `TAB_ENABLED`; `LunarClientManager` si `LUNAR_CLIENT_API_ENABLED` y el plugin `LunarClient-API` está habilitado.
+6. `setupDatastore()` crea y arranca `FactionsModule` y `ClaimsModule` (JSON o Mongo con `MongoManager`), `ProfilesModule` y `TimersModule`, adjuntando las fachadas `FactionsManager`/`ClaimManager`/`TimerManager` antes de `core.start()`; `timers.yml` se carga en `TimersModule.start()`.
+7. `setupManagers()` arranca explícitamente los 79 módulos de managers en el orden heredado (sin reflexión ni `ManagerEnabler`); `TabModule` solo se crea si `TAB_ENABLED` y `LunarModule` si `LUNAR_CLIENT_API_ENABLED` y el plugin `LunarClient-API` está habilitado. `finishStartup()` emite el log final y fija `fullyEnabled=true`.
 
 ### Reload (`/lazarus reload`)
 
@@ -70,8 +72,8 @@ Alcance: `src/main/resources/*.yml`, `config/ConfigFile.java`, `config/Config.ja
 
 - **No** recarga `abilities.yml` ni `utilities.yml`.
 - **No** recarga `kits.yml` ni `timers.yml` (los gestionan `KitsManager`/`TimerManager`, que no se recrean).
-- **No** reinicializa `Datastore`, `MongoConfig`, handlers de límites, ítems de staff/settings/stats, rangos, recompensas de killstreak, habilidades, kits, timers ni managers de juego. Cambiar `DATASTORE`/`MONGO.*` requiere reinicio.
-- Los módulos de `tab.yml` leen secciones en su construcción; `TabUpdaterImpl` vuelve a leer listas `LEFT/CENTER/RIGHT/FAR_RIGHT` de `getTabFile()`. En general, tras reload solo se actualizan los estáticos de `Config`/`Language` y los consumidores que lean el `ConfigFile` en caliente.
+- **No** reinicializa `Datastore`, `MongoManager` (lectura de `MONGO.*`), handlers de límites, ítems de staff/settings/stats, rangos, recompensas de killstreak, habilidades, kits, timers ni managers de juego. Cambiar `DATASTORE`/`MONGO.*` requiere reinicio.
+- Los módulos de `tab.yml` leen secciones en su construcción; `TabModule` captura el `ConfigFile` y `modules/display/tab/TabUpdaterImpl` lee las listas `LEFT/CENTER/RIGHT/FAR_RIGHT` de ese `TabConfig`. En general, tras reload solo se actualizan los estáticos de `Config`/`Language` y los consumidores que lean el `ConfigFile` en caliente.
 
 ## 4. `config.yml`: secciones, defaults y semántica
 
@@ -95,10 +97,10 @@ Alcance: `src/main/resources/*.yml`, `config/ConfigFile.java`, `config/Config.ja
 | `CHAT_FORMAT.*` | `ENABLED: true`, `USE_PLAYER_DISPLAY_NAME: false`, formatos con `&` | Formato de chat y faction. |
 | `LUNAR_CLIENT_API_ENABLED` | `false` | Requiere plugin `LunarClient-API`; ver desajuste en `plugin.yml`. |
 | `FORCED_WAYPOINTS_ENABLED`, `STAFF_MODULES_ENABLED`, `TEAM_VIEW_ENABLED`, `COOLDOWNS_ENABLED` | `true` | Flags de módulos Lunar. |
-| `FORCED_WAYPOINTS` | 13 waypoints (`SPAWN`, `NETHER_SPAWN`, `END_SPAWN`, `CONQUEST_*`, `KOTH`, `DTC`, `END_EXIT`, `FACTION_RALLY`, `FACTION_HOME`, `FOCUSED_FACTION_HOME`) | `NAME`, `COLOR` hex, `FORCED`; lo lee `WaypointManager` directamente. |
-| `COOLDOWNS` | 6 entradas (`APPLE`, `COMBAT_TAG`, `ENDERPEARL`, `HOME`, `LOGOUT`, `STUCK`) | `NAME`, `MATERIAL_ID`; lo lee `CooldownManager` directamente. |
+| `FORCED_WAYPOINTS` | 13 waypoints (`SPAWN`, `NETHER_SPAWN`, `END_SPAWN`, `CONQUEST_*`, `KOTH`, `DTC`, `END_EXIT`, `FACTION_RALLY`, `FACTION_HOME`, `FOCUSED_FACTION_HOME`) | `NAME`, `COLOR` hex, `FORCED`; lo lee `LunarWaypointService` a través de `LegacyLunarSettings`. |
+| `COOLDOWNS` | 6 entradas (`APPLE`, `COMBAT_TAG`, `ENDERPEARL`, `HOME`, `LOGOUT`, `STUCK`) | `NAME`, `MATERIAL_ID`; lo lee `LunarCooldownService` a través de `LegacyLunarSettings`. |
 | `NAMETAGS.ENABLED` / `FACTION` | `true` / `"&6[<faction> &7\u2503 <dtr>&6]"` | Nametags Lunar. |
-| `SERVER_RULES` | `MINIMAP_STATUS: NEUTRAL`, `LEGACY_ENCHANTING: true`, `SERVER_HANDLES_WAYPOINTS: true` | Lo lee `LunarClientManager` directamente. |
+| `SERVER_RULES` | `MINIMAP_STATUS: NEUTRAL`, `LEGACY_ENCHANTING: true`, `SERVER_HANDLES_WAYPOINTS: true` | Lo lee `LunarClientService` a través de `LegacyLunarSettings`. |
 | `FORCE_DISABLED_MODS` | `["skyblockAddons"]` | Lista de mods. |
 | `DISABLED_LAZARUS_COMMANDS` / `DISABLED_FACTION_SUBCOMMANDS` | `["cmd1","cmd2"]` / `["subcmd1","subcmd2"]` | Se normalizan a minúsculas. |
 | `ONLINE_RANK_ANNOUNCER_ENABLED` / `INTERVAL` | `true` / `600` | `ONLINE_RANK_ANNOUNCER.<n>` (`PERMISSION`, `RANK_PREFIX`) lo lee `RankAnnouncerHandler` por sección. |
@@ -263,7 +265,7 @@ Alcance: `src/main/resources/*.yml`, `config/ConfigFile.java`, `config/Config.ja
 
 - `TAB_ENABLED: true`; `TAB_HEADER` y `TAB_FOOTER` son listas que `Config` une con `\n`.
 - Secciones de módulos: `FACTION_INFO_MODULE`, `PLAYER_LIST_MODULE`, `NEXT_KOTH_MODULE` (`ENABLED`, `START_SLOT`, textos/lore), y columnas `LEFT`, `CENTER`, `RIGHT`, `FAR_RIGHT` (20 líneas cada una).
-- `TabManager` solo se instancia si `TAB_ENABLED` al arrancar; `TabModule` lee `ENABLED`/`START_SLOT` en su constructor. No hay persistencia de tab.
+- `TabModule`/`TabService` solo se instancia si `TAB_ENABLED` al arrancar; los módulos de tab leen `ENABLED`/`START_SLOT` en su constructor. No hay persistencia de tab.
 
 ### `timers.yml`
 

@@ -105,7 +105,7 @@ public final class LegacyFactionsCommandsIntegrations implements FactionsCommand
 
     @Override
     public void updateFactionPlayerList(PlayerFaction faction) {
-        Lazarus.getInstance().getTabManager().updateFactionPlayerList(faction);
+        Lazarus.getInstance().getTabModule().service().updateFactionPlayerList(faction);
     }
 
     @Override

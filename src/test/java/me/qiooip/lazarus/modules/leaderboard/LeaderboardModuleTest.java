@@ -240,13 +240,13 @@ class LeaderboardModuleTest {
             fieldNames.add(field.getName());
         }
 
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
         int leaderboardApi = fieldNames.indexOf("leaderboardHandler");
         int leaderboardModule = fieldNames.indexOf("leaderboardModule");
         int hologramManager = fieldNames.indexOf("hologramManager");
 
-        assertTrue(handlerManager >= 0);
-        assertTrue(leaderboardApi > handlerManager);
+        assertTrue(dynamicModule >= 0);
+        assertTrue(leaderboardApi > dynamicModule);
         assertTrue(leaderboardModule > leaderboardApi);
         assertTrue(hologramManager > leaderboardModule);
         assertEquals(LeaderboardApi.class, Lazarus.class.getDeclaredField("leaderboardHandler").getType());

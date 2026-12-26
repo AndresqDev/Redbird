@@ -105,7 +105,7 @@ class RecipesModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresRecipesBetweenNetherPortalTrapAndHandlerManagerAndRemovesLegacyClasses() throws Exception {
+    void bootstrapDeclaresRecipesBetweenNetherPortalTrapAndDynamicModuleAndRemovesLegacyClasses() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
@@ -113,11 +113,11 @@ class RecipesModuleTest {
 
         int portalTrap = fieldNames.indexOf("netherPortalTrapModule");
         int recipes = fieldNames.indexOf("recipesModule");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(portalTrap >= 0);
         assertTrue(recipes > portalTrap);
-        assertTrue(handlerManager > recipes);
+        assertTrue(dynamicModule > recipes);
         assertEquals(RecipesModule.class, Lazarus.class.getDeclaredField("recipesModule").getType());
         assertThrows(ClassNotFoundException.class,
             () -> Class.forName("me.qiooip.lazarus.handlers.CustomRecipeHandler"));

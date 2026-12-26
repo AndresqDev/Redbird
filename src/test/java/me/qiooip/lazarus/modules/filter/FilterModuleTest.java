@@ -164,12 +164,12 @@ class FilterModuleTest {
             fieldNames.add(field.getName());
         }
 
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
         int filterApi = fieldNames.indexOf("filterHandler");
         int filterModule = fieldNames.indexOf("filterModule");
 
-        assertTrue(handlerManager >= 0);
-        assertTrue(filterApi > handlerManager);
+        assertTrue(dynamicModule >= 0);
+        assertTrue(filterApi > dynamicModule);
         assertTrue(filterModule > filterApi);
         assertEquals(FilterApi.class, Lazarus.class.getDeclaredField("filterHandler").getType());
         assertEquals(FilterModule.class, Lazarus.class.getDeclaredField("filterModule").getType());

@@ -79,17 +79,17 @@ class EnderPearlModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresEnderPearlBeforeHandlerManagerAndRemovesLegacyHandler() throws Exception {
+    void bootstrapDeclaresEnderPearlBeforeDynamicModuleAndRemovesLegacyHandler() throws Exception {
         List<String> names = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             names.add(field.getName());
         }
         int combatLogger = names.indexOf("combatLoggerModule");
         int enderPearl = names.indexOf("enderPearlModule");
-        int handlerManager = names.indexOf("handlerManager");
+        int dynamicModule = names.indexOf("dynamicModule");
         assertTrue(combatLogger >= 0);
         assertTrue(enderPearl > combatLogger);
-        assertTrue(handlerManager > enderPearl);
+        assertTrue(dynamicModule > enderPearl);
         assertEquals(EnderPearlModule.class,
             Lazarus.class.getDeclaredField("enderPearlModule").getType());
         assertThrows(ClassNotFoundException.class, () -> Class.forName(

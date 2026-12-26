@@ -104,7 +104,7 @@ class CrowbarModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresCrowbarBetweenStattrakAndHandlerManagerAndRemovesLegacyClasses() throws Exception {
+    void bootstrapDeclaresCrowbarBetweenStattrakAndDynamicModuleAndRemovesLegacyClasses() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
@@ -112,11 +112,11 @@ class CrowbarModuleTest {
 
         int stattrak = fieldNames.indexOf("stattrakModule");
         int crowbar = fieldNames.indexOf("crowbarModule");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(stattrak >= 0);
         assertTrue(crowbar > stattrak);
-        assertTrue(handlerManager > crowbar);
+        assertTrue(dynamicModule > crowbar);
         assertEquals(CrowbarModule.class, Lazarus.class.getDeclaredField("crowbarModule").getType());
         assertEquals(CrowbarApi.class, Lazarus.class.getDeclaredField("crowbarHandler").getType());
         assertEquals(CrowbarApi.class, Lazarus.class.getMethod("getCrowbarHandler").getReturnType());

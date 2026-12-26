@@ -119,18 +119,18 @@ class DynamicModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresDynamicAfterHandlerManagerBeforeDeathMessageAndRemovesLegacyClass() throws Exception {
+    void bootstrapDeclaresDynamicBetweenEnchantLimiterAndDeathMessageAndRemovesLegacyClass() throws Exception {
         List<String> names = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             names.add(field.getName());
         }
-        int handlerManager = names.indexOf("handlerManager");
+        int enchantLimiter = names.indexOf("enchantLimiterModule");
         int dynamic = names.indexOf("dynamicModule");
         int deathMessage = names.indexOf("deathMessageModule");
         int pvpProt = names.indexOf("pvpProtModule");
         int sotw = names.indexOf("sotwModule");
-        assertTrue(handlerManager >= 0);
-        assertTrue(dynamic > handlerManager);
+        assertTrue(enchantLimiter >= 0);
+        assertTrue(dynamic > enchantLimiter);
         assertTrue(deathMessage > dynamic);
         assertTrue(pvpProt > deathMessage);
         assertTrue(sotw > pvpProt);

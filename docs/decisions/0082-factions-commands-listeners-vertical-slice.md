@@ -114,3 +114,7 @@ Aplicada en `3309d3d3`; se conserva como referencia exacta. La integración se v
 - Los mensajes de `Language` se leen en vivo, pero el prefijo de los subcomandos legados se capturaba una vez en el constructor de `SubCommandExecutor`; en producción `Language` no cambia en caliente, por lo que leerlo en vivo es equivalente salvo mutación artificial de estáticos en tests.
 - `LegacyFactionsCommandsIntegrations` implementa nueve puertos en una sola clase para reducir adaptadores; si alguno de esos subsistemas cambia de API se puede dividir sin tocar los handlers.
 - `FactionsCommandsModule` y `FactionsListenersModule` quedaron integrados en `3309d3d3`; `factions/commands/**`, `factions/listeners/**` y `LegacyFactionsListeners` fueron eliminados. `SubCommand`/`SubCommandExecutor` permanecen sin uso hasta la limpieza 0088.
+
+## Estado tras ADR 0088
+
+- `commands/manager` (`CommandManager`, `BaseCommand`, `SubCommand`, `SubCommandExecutor`) fue eliminado y `commandManager.disable()` se retiró de `Lazarus`. `TabManager` también se eliminó: `LegacyFactionsCommandsIntegrations.updateFactionPlayerList` llama a `Lazarus.getInstance().getTabModule().service().updateFactionPlayerList(faction)`. Los datos de verificación de este ADR son históricos y no se modificaron.

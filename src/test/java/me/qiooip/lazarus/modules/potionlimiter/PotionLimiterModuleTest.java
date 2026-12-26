@@ -87,7 +87,7 @@ class PotionLimiterModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresPotionLimiterBetweenRebootAndHandlerManagerAndRemovesLegacyHandler()
+    void bootstrapDeclaresPotionLimiterBetweenRebootAndDynamicModuleAndRemovesLegacyHandler()
         throws Exception {
         List<String> names = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
@@ -95,10 +95,10 @@ class PotionLimiterModuleTest {
         }
         int reboot = names.indexOf("rebootModule");
         int potion = names.indexOf("potionLimiterModule");
-        int handlerManager = names.indexOf("handlerManager");
+        int dynamicModule = names.indexOf("dynamicModule");
         assertTrue(reboot >= 0);
         assertTrue(potion > reboot);
-        assertTrue(handlerManager > potion);
+        assertTrue(dynamicModule > potion);
         assertEquals(PotionLimiterModule.class,
             Lazarus.class.getDeclaredField("potionLimiterModule").getType());
         assertThrows(NoSuchFieldException.class,

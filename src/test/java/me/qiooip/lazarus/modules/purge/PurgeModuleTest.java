@@ -120,7 +120,7 @@ class PurgeModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresPurgeBetweenCobwebRemoverAndHandlerManagerAndRemovesLegacyClasses() throws Exception {
+    void bootstrapDeclaresPurgeBetweenCobwebRemoverAndDynamicModuleAndRemovesLegacyClasses() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
@@ -128,11 +128,11 @@ class PurgeModuleTest {
 
         int cobweb = fieldNames.indexOf("cobwebRemoverModule");
         int purge = fieldNames.indexOf("purgeModule");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(cobweb >= 0);
         assertTrue(purge > cobweb);
-        assertTrue(handlerManager > purge);
+        assertTrue(dynamicModule > purge);
         assertEquals(PurgeModule.class, Lazarus.class.getDeclaredField("purgeModule").getType());
         assertEquals(PurgeApi.class, Lazarus.class.getDeclaredField("purgeHandler").getType());
         assertEquals(PurgeApi.class, Lazarus.class.getMethod("getPurgeHandler").getReturnType());

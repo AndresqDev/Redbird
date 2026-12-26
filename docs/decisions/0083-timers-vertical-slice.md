@@ -94,3 +94,7 @@ Orden obligatorio: el módulo debe crearse y arrancarse en el mismo punto en que
 - `timers.yml` solo se guarda en `disable()` y `/hardreset`; los escenarios no hacen un `restart` sin `stop` previo (no existe guardado periódico en el legado) y no esperan el tick de DTR de 60 s en servidor real: la tarea fija, la copia del `HashSet`, el `Tasks.async` y la lectura viva de `FACTION_DTR_REGEN_PER_MINUTE` se cubren en unitarias. Las expiraciones de EOTW/SOTW/Purge ya tienen suites propias; la pérdida de callback de EOTW/Purge al cargar y el callback conservado de SOTW se cubren en unitarias y en el estado persistido del escenario 3.
 - Los eventos `TimerActivateEvent`/`TimerCancelEvent`/`TimerExpireEvent` en el hilo `Timer Thread` se verifican con `LegacyTimersEventsTest` usando dobles de Bukkit; los escenarios reales no tienen Lunar Client activo para observar `CooldownManager`.
 - La limpieza de la fachada `TimerManager` y de los adaptadores `Legacy*Timers` no corresponde a este corte: cuando 0084/0085/0087 migren habilidades, scoreboard y Lunar Client se podrá sustituir la fachada por `TimersApi` y retirar el auto-adjunto en 0088.
+
+## Estado tras ADR 0088
+
+- Se retiró el constructor sin argumentos auto-adjunto de `TimerManager`; `TimerManager.attach(TimersModule)` y las fachadas de timers permanecen congelados. `Lazarus.onDisable()` usa `core.stop("timers")` en la misma posición `claims` → `factions` → `timers` → `profiles`. El resto de datos de verificación de este ADR es histórico y no se modificó.

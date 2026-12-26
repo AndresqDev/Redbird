@@ -164,3 +164,7 @@ if(field.getType() == SelectionManager.class) {
 - No se ejercitan en servidor real los listeners de selección de muerte/drop/quit/cambio de mundo/salida de facción ni la limpieza de varitas de `SelectionManager.disable()`; están cubiertos por `SelectionServiceTest`.
 - La integración explícita en `Lazarus` quedó aplicada y verificada en servidor real. `MongoClaimManager` permanece como bootstrap sin heredar y puede retirarse en la limpieza 0088; los constructores auto-adjuntos de las fachadas se conservan hasta que los consumidores 0082/0088 dejen de usarlos.
 - Los modelos congelados `Claim` y `GlassInfo` conservan Lombok por ser archivos no modificados; `Selection` sí quedó sin Lombok al abrir su constructor. Las fachadas conservan las carreras/operaciones asíncronas legadas (autoguardado, `/f save`, `disable`, `Tasks.async`) sin añadir atomicidad ni bloqueos.
+
+## Estado tras ADR 0088
+
+- Se retiraron `database/impl/MongoClaimManager` y los constructores sin argumentos auto-adjuntos de `ClaimManager`, `GlassManager` y `SelectionManager`; se eliminó `ManagerEnabler`. Quedan los constructores explícitos con API y `attach(...)`, y `Lazarus` arranca/guarda los módulos con composición explícita y `core.stop("claims")`/`core.stop("glass")`/`core.stop("selection")`. La lista negra de `ArchitectureTest` se actualizó al eliminar `MongoFactionsManager`; el resto de datos de verificación de este ADR es histórico y no se modificó.

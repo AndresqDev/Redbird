@@ -4,7 +4,6 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import lombok.Getter;
 import lombok.Setter;
-import me.qiooip.lazarus.commands.manager.CommandManager;
 import me.qiooip.lazarus.compat.lazarus.LegacyFactionsCommandsWiring;
 import me.qiooip.lazarus.compat.lazarus.LegacyDeathbanJsonCodec;
 import me.qiooip.lazarus.compat.lazarus.LegacyDeathbanLives;
@@ -559,8 +558,6 @@ import me.qiooip.lazarus.modules.mountain.MountainModule;
 import me.qiooip.lazarus.modules.mountain.api.MountainApi;
 import me.qiooip.lazarus.modules.mountain.storage.JsonMountainRepository;
 import me.qiooip.lazarus.glass.GlassManager;
-import me.qiooip.lazarus.handlers.manager.Handler;
-import me.qiooip.lazarus.handlers.manager.HandlerManager;
 import me.qiooip.lazarus.integration.vault.Economy_Lazarus;
 import me.qiooip.lazarus.compat.lazarus.LegacyLunarWiring;
 import me.qiooip.lazarus.modules.deathban.DeathbanModule;
@@ -607,13 +604,11 @@ import me.qiooip.lazarus.platform.bukkit.commands.BukkitCommandRegistrar;
 import me.qiooip.lazarus.platform.bukkit.events.BukkitListenerRegistrar;
 import me.qiooip.lazarus.scoreboard.ScoreboardManager;
 import me.qiooip.lazarus.selection.SelectionManager;
-import me.qiooip.lazarus.tab.TabManager;
 import me.qiooip.lazarus.timer.TimerManager;
 import me.qiooip.lazarus.userdata.settings.Settings;
 import me.qiooip.lazarus.utils.Color;
 import me.qiooip.lazarus.utils.Datastore;
 import me.qiooip.lazarus.utils.GsonUtils;
-import me.qiooip.lazarus.utils.ManagerEnabler;
 import me.qiooip.lazarus.utils.PlayerUtils;
 import me.qiooip.lazarus.utils.gson.FactionTypeAdapter;
 import me.qiooip.lazarus.utils.gson.LocationTypeAdapter;
@@ -630,8 +625,6 @@ import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.time.Clock;
 
@@ -680,7 +673,6 @@ public class Lazarus extends JavaPlugin {
     private ScoreboardManager scoreboardManager;
     private ScoreboardModule scoreboardModule;
     private TabModule tabModule;
-    @Setter private TabManager tabManager;
     private ChatControlApi chatControlHandler;
     private ChatControlModule chatControlModule;
     private ChatApi chatHandler;
@@ -718,7 +710,6 @@ public class Lazarus extends JavaPlugin {
     private CombatLoggerModule combatLoggerModule;
     private EnderPearlModule enderPearlModule;
     private EnchantLimiterModule enchantLimiterModule;
-    private HandlerManager handlerManager;
     private DynamicModule dynamicModule;
     private DeathMessageModule deathMessageModule;
     private PvpProtModule pvpProtModule;
@@ -751,7 +742,6 @@ public class Lazarus extends JavaPlugin {
     private TopCommandsModule topCommandsModule;
     private StaffCommandsModule staffCommandsModule;
 
-    private CommandManager commandManager;
     private FactionsCommandsModule factionsCommandsModule;
     private BaseCommandsModule baseCommandsModule;
 
@@ -832,7 +822,7 @@ public class Lazarus extends JavaPlugin {
             this.setupDatastore();
             
             this.setupManagers();
-            this.setupHandlers();
+            this.finishStartup();
         } catch(Exception e) {
             this.log("&4===&c=============================================&4===");
             this.log("   &cError occurred while enabling Lazarus. Error:");
@@ -860,14 +850,15 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("scoreboard");
         if(Config.TAB_ENABLED) this.core.stop("tab");
 
-        ClaimManager.getInstance().disable();
-        FactionsManager.getInstance().disable();
-        TimerManager.getInstance().disable();
+        this.core.stop("claims");
+        this.core.stop("factions");
+        this.core.stop("timers");
         this.core.stop("profiles");
 
         this.disableManagers();
         this.disableGameManagers();
         this.disableCommandManagers();
+        this.core.stop("economy");
         this.core.stop();
 
         if(Datastore.DATASTORE == Datastore.MONGO) {
@@ -885,7 +876,6 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("combatlogger");
         this.core.stop("enderpearl");
         this.core.stop("enchantlimiter");
-        this.handlerManager.disable();
         this.core.stop("dynamic");
         this.core.stop("deathmessage");
         this.core.stop("pvpprot");
@@ -965,7 +955,6 @@ public class Lazarus extends JavaPlugin {
 
     private void disableCommandManagers() {
         this.core.stop("basecommands");
-        this.commandManager.disable();
         this.core.stop("factionscommands");
     }
 
@@ -1051,355 +1040,115 @@ public class Lazarus extends JavaPlugin {
         this.userdataManager = module;
     }
 
-    private void setupManagers() throws Exception {
-        for(Field field : this.getClass().getDeclaredFields()) {
-            if(field.getType() == ScoreboardManager.class) {
-                field.setAccessible(true);
-                this.scoreboardModule = LegacyDisplayWiring.createScoreboardModule(this);
-                this.scoreboardManager = ScoreboardManager.attach(this.scoreboardModule);
-                this.core.register(this.scoreboardModule);
-                this.core.start();
-                field.set(this, this.scoreboardManager);
-                continue;
-            }
-            if(field.getType() == GlassManager.class) {
-                field.setAccessible(true);
-                this.glassModule = LegacyGlassWiring.createModule(this);
-                this.glassManager = new GlassManager(this.glassModule);
-                this.core.register(this.glassModule);
-                this.core.start();
-                field.set(this, this.glassManager);
-                continue;
-            }
-            if(field.getType() == SelectionManager.class) {
-                field.setAccessible(true);
-                this.selectionModule = LegacySelectionWiring.createModule(this);
-                this.selectionManager = new SelectionManager(this.selectionModule);
-                this.core.register(this.selectionModule);
-                this.core.start();
-                field.set(this, this.selectionManager);
-                continue;
-            }
-            if(field.getType() == ChatControlModule.class) {
-                this.startChatControlModule();
-                continue;
-            }
-            if(field.getType() == ChatModule.class) {
-                this.startChatModule();
-                continue;
-            }
-            if(field.getType() == BlockedCommandsModule.class) {
-                this.startBlockedCommandsModule();
-                continue;
-            }
-            if(field.getType() == BorderModule.class) {
-                this.startBorderModule();
-                continue;
-            }
-            if(field.getType() == LogoutModule.class) {
-                this.startLogoutModule();
-                continue;
-            }
-            if(field.getType() == DisabledBlocksModule.class) {
-                this.startDisabledBlocksModule();
-                continue;
-            }
-            if(field.getType() == DisenchantModule.class) {
-                this.startDisenchantModule();
-                continue;
-            }
-            if(field.getType() == ExpAmplifierModule.class) {
-                this.startExpAmplifierModule();
-                continue;
-            }
-            if(field.getType() == GoldenAppleModule.class) {
-                this.startGoldenAppleModule();
-                continue;
-            }
-            if(field.getType() == NetherPortalTrapModule.class) {
-                this.startNetherPortalTrapModule();
-                continue;
-            }
-            if(field.getType() == RecipesModule.class) {
-                this.startRecipesModule();
-                continue;
-            }
-            if(field.getType() == CobwebRemoverModule.class) {
-                this.startCobwebRemoverModule();
-                continue;
-            }
-            if(field.getType() == PurgeModule.class) {
-                this.startPurgeModule();
-                continue;
-            }
-            if(field.getType() == ReclaimModule.class) {
-                this.startReclaimModule();
-                continue;
-            }
-            if(field.getType() == AutoSmeltModule.class) {
-                this.startAutoSmeltModule();
-                continue;
-            }
-            if(field.getType() == SalvageModule.class) {
-                this.startSalvageModule();
-                continue;
-            }
-            if(field.getType() == MapkitModule.class) {
-                this.startMapkitModule();
-                continue;
-            }
-            if(field.getType() == DeathSignModule.class) {
-                this.startDeathSignModule();
-                continue;
-            }
-            if(field.getType() == SignElevatorModule.class) {
-                this.startSignElevatorModule();
-                continue;
-            }
-            if(field.getType() == RankReviveModule.class) {
-                this.startRankReviveModule();
-                continue;
-            }
-            if(field.getType() == HeadDropModule.class) {
-                this.startHeadDropModule();
-                continue;
-            }
-            if(field.getType() == StattrakModule.class) {
-                this.startStattrakModule();
-                continue;
-            }
-            if(field.getType() == CrowbarModule.class) {
-                this.startCrowbarModule();
-                continue;
-            }
-            if(field.getType() == KillstreakModule.class) {
-                this.startKillstreakModule();
-                continue;
-            }
-            if(field.getType() == CombatTagModule.class) {
-                this.startCombatTagModule();
-                continue;
-            }
-            if(field.getType() == SpawnTeleportModule.class) {
-                this.startSpawnTeleportModule();
-                continue;
-            }
-            if(field.getType() == EndPortalModule.class) {
-                this.startEndPortalModule();
-                continue;
-            }
-            if(field.getType() == RebootModule.class) {
-                this.startRebootModule();
-                continue;
-            }
-            if(field.getType() == PotionLimiterModule.class) {
-                this.startPotionLimiterModule();
-                continue;
-            }
-            if(field.getType() == PortalModule.class) {
-                this.startPortalModule();
-                continue;
-            }
-            if(field.getType() == EntityLimiterModule.class) {
-                this.startEntityLimiterModule();
-                continue;
-            }
-            if(field.getType() == MinecartElevatorModule.class) {
-                this.startMinecartElevatorModule();
-                continue;
-            }
-            if(field.getType() == KitmapModule.class) {
-                this.startKitmapModule();
-                continue;
-            }
-            if(field.getType() == MobStackModule.class) {
-                this.startMobStackModule();
-                continue;
-            }
-            if(field.getType() == RankAnnouncerModule.class) {
-                this.startRankAnnouncerModule();
-                continue;
-            }
-            if(field.getType() == CombatLoggerModule.class) {
-                this.startCombatLoggerModule();
-                continue;
-            }
-            if(field.getType() == EnderPearlModule.class) {
-                this.startEnderPearlModule();
-                continue;
-            }
-            if(field.getType() == EnchantLimiterModule.class) {
-                this.startEnchantLimiterModule();
-                continue;
-            }
-            if(field.getType() == DynamicModule.class) {
-                this.startDynamicModule();
-                continue;
-            }
-            if(field.getType() == DeathMessageModule.class) {
-                this.startDeathMessageModule();
-                continue;
-            }
-            if(field.getType() == PvpProtModule.class) {
-                this.startPvpProtModule();
-                continue;
-            }
-            if(field.getType() == SotwModule.class) {
-                this.startSotwModule();
-                continue;
-            }
-            if(field.getType() == SubclaimModule.class) {
-                this.startSubclaimModule();
-                continue;
-            }
-            if(field.getType() == EotwModule.class) {
-                this.startEotwModule();
-                continue;
-            }
-            if(field.getType() == BottleModule.class) {
-                this.startBottleModule();
-                continue;
-            }
-            if(field.getType() == FilterModule.class) {
-                this.startFilterModule();
-                continue;
-            }
-            if(field.getType() == FoundOreModule.class) {
-                this.startFoundOreModule();
-                continue;
-            }
-            if(field.getType() == MessagingModule.class) {
-                this.startMessagingModule();
-                continue;
-            }
-            if(field.getType() == SettingsModule.class) {
-                this.startSettingsModule();
-                continue;
-            }
-            if(field.getType() == DeathbanModule.class) {
-                this.startDeathbanModule();
-                continue;
-            }
-            if(field.getType() == EconomyModule.class) {
-                this.startEconomyModule();
-                continue;
-            }
-            if(field.getType() == RestoreModule.class) {
-                this.startRestoreModule();
-                continue;
-            }
-            if(field.getType() == KitsModule.class) {
-                this.startKitsModule();
-                continue;
-            }
-            if(field.getType() == SignShopModule.class) {
-                this.startSignShopModule();
-                continue;
-            }
-            if(field.getType() == StaffModule.class) {
-                this.startStaffModule();
-                continue;
-            }
-            if(field.getType() == HologramModule.class) {
-                this.startHologramModule();
-                continue;
-            }
-            if(field.getType() == LootModule.class) {
-                this.startLootModule();
-                continue;
-            }
-            if(field.getType() == ScheduleModule.class) {
-                this.startScheduleModule();
-                continue;
-            }
-            if(field.getType() == ConquestModule.class) {
-                this.startConquestModule();
-                continue;
-            }
-            if(field.getType() == DragonModule.class) {
-                this.startDragonModule();
-                continue;
-            }
-            if(field.getType() == LeaderboardModule.class) {
-                this.startLeaderboardModule();
-                continue;
-            }
-            if(field.getType() == StatsModule.class) {
-                this.startStatsModule();
-                continue;
-            }
-            if(field.getType() == WarpModule.class) {
-                this.startWarpsModule();
-                continue;
-            }
-            if(field.getType() == NotesModule.class) {
-                this.startNotesModule();
-                continue;
-            }
-            if(field.getType() == FreezeModule.class) {
-                this.startFreezeModule();
-                continue;
-            }
-            if(field.getType() == InventoryModule.class) {
-                this.startInventoryModule();
-                continue;
-            }
-            if(field.getType() == StaffChatModule.class) {
-                this.startStaffChatModule();
-                continue;
-            }
-            if(field.getType() == DtcModule.class) {
-                this.startDtcModule();
-                continue;
-            }
-            if(field.getType() == KingModule.class) {
-                this.startKingModule();
-                continue;
-            }
-            if(field.getType() == KothModule.class) {
-                this.startKothModule();
-                continue;
-            }
-            if(field.getType() == MountainModule.class) {
-                this.startMountainModule();
-                continue;
-            }
-            if(field.getType() == StaffCommandsModule.class) {
-                this.startStaffCommandsModule();
-                continue;
-            }
-            if(field.getType() == TopCommandsModule.class) {
-                this.startTopCommandsModule();
-                continue;
-            }
-            if(field.getType() == BaseCommandsModule.class) {
-                this.startBaseCommandsModule();
-                continue;
-            }
-            if(field.getType() == FactionsCommandsModule.class) {
-                this.startFactionsCommandsModule();
-                continue;
-            }
-            if(field.getType() == PvpModule.class) {
-                this.startPvpModule();
-                continue;
-            }
-            if(!ManagerEnabler.class.isAssignableFrom(field.getType())) continue;
-
-            field.setAccessible(true);
-
-            Constructor<?> constructor = field.getType().getDeclaredConstructor();
-            field.set(this, constructor.newInstance());
-        }
+    private void setupManagers() {
+        this.startDeathbanModule();
+        this.startEconomyModule();
+        this.startGlassModule();
+        this.startRestoreModule();
+        this.startKitsModule();
+        this.startPvpModule();
+        this.startSelectionModule();
+        this.startSignShopModule();
+        this.startStaffModule();
+        this.startScoreboardModule();
+        this.startChatControlModule();
+        this.startChatModule();
+        this.startBlockedCommandsModule();
+        this.startBorderModule();
+        this.startLogoutModule();
+        this.startDisabledBlocksModule();
+        this.startDisenchantModule();
+        this.startExpAmplifierModule();
+        this.startGoldenAppleModule();
+        this.startNetherPortalTrapModule();
+        this.startRecipesModule();
+        this.startCobwebRemoverModule();
+        this.startPurgeModule();
+        this.startReclaimModule();
+        this.startAutoSmeltModule();
+        this.startSalvageModule();
+        this.startMapkitModule();
+        this.startDeathSignModule();
+        this.startSignElevatorModule();
+        this.startRankReviveModule();
+        this.startHeadDropModule();
+        this.startStattrakModule();
+        this.startCrowbarModule();
+        this.startKillstreakModule();
+        this.startCombatTagModule();
+        this.startSpawnTeleportModule();
+        this.startEndPortalModule();
+        this.startRebootModule();
+        this.startPotionLimiterModule();
+        this.startPortalModule();
+        this.startEntityLimiterModule();
+        this.startMinecartElevatorModule();
+        this.startCombatLoggerModule();
+        this.startEnderPearlModule();
+        this.startEnchantLimiterModule();
+        this.startDynamicModule();
+        this.startDeathMessageModule();
+        this.startPvpProtModule();
+        this.startSotwModule();
+        this.startSubclaimModule();
+        this.startKitmapModule();
+        this.startMobStackModule();
+        this.startRankAnnouncerModule();
+        this.startEotwModule();
+        this.startLeaderboardModule();
+        this.startHologramModule();
+        this.startConquestModule();
+        this.startDragonModule();
+        this.startDtcModule();
+        this.startKingModule();
+        this.startKothModule();
+        this.startMountainModule();
+        this.startLootModule();
+        this.startScheduleModule();
+        this.startTopCommandsModule();
+        this.startStaffCommandsModule();
+        this.startFactionsCommandsModule();
+        this.startBaseCommandsModule();
+        this.startBottleModule();
+        this.startFilterModule();
+        this.startFoundOreModule();
+        this.startFreezeModule();
+        this.startInventoryModule();
+        this.startMessagingModule();
+        this.startNotesModule();
+        this.startSettingsModule();
+        this.startStaffChatModule();
+        this.startStatsModule();
+        this.startWarpsModule();
 
         if(Config.TAB_ENABLED) {
             this.tabModule = LegacyDisplayWiring.createTabModule(this);
-            this.tabManager = TabManager.attach(this.tabModule);
             this.core.register(this.tabModule);
             this.core.start();
         }
 
         this.startLunarClientModule();
+    }
+
+    private void startScoreboardModule() {
+        this.scoreboardModule = LegacyDisplayWiring.createScoreboardModule(this);
+        this.scoreboardManager = ScoreboardManager.attach(this.scoreboardModule);
+        this.core.register(this.scoreboardModule);
+        this.core.start();
+    }
+
+    private void startGlassModule() {
+        this.glassModule = LegacyGlassWiring.createModule(this);
+        this.glassManager = new GlassManager(this.glassModule);
+        this.core.register(this.glassModule);
+        this.core.start();
+    }
+
+    private void startSelectionModule() {
+        this.selectionModule = LegacySelectionWiring.createModule(this);
+        this.selectionManager = new SelectionManager(this.selectionModule);
+        this.core.register(this.selectionModule);
+        this.core.start();
     }
 
     public PvpApi getPvpApi() {
@@ -2633,14 +2382,7 @@ public class Lazarus extends JavaPlugin {
         this.factionsCommandsModule = module;
     }
 
-    private void setupHandlers() throws Exception {
-        for(Field field : this.getClass().getDeclaredFields()) {
-            if(field.getType().getSuperclass() != Handler.class) continue;
-
-            field.setAccessible(true);
-            field.set(this, this.handlerManager.getHandler(field.getType()));
-        }
-
+    private void finishStartup() {
         this.log("");
         this.log("- &bIssue tracker&7: github.com/qIooIp/Lazarus-Issues");
         this.log("- &bEnabled. Took &a" + (System.currentTimeMillis() - Config.START_TIME) + " &bms.");

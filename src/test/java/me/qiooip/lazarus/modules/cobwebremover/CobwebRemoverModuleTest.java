@@ -113,7 +113,7 @@ class CobwebRemoverModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresCobwebRemoverBetweenRecipesAndHandlerManagerAndRemovesLegacyClass() throws Exception {
+    void bootstrapDeclaresCobwebRemoverBetweenRecipesAndDynamicModuleAndRemovesLegacyClass() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
@@ -121,11 +121,11 @@ class CobwebRemoverModuleTest {
 
         int recipes = fieldNames.indexOf("recipesModule");
         int cobweb = fieldNames.indexOf("cobwebRemoverModule");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(recipes >= 0);
         assertTrue(cobweb > recipes);
-        assertTrue(handlerManager > cobweb);
+        assertTrue(dynamicModule > cobweb);
         assertEquals(CobwebRemoverModule.class,
             Lazarus.class.getDeclaredField("cobwebRemoverModule").getType());
         assertThrows(ClassNotFoundException.class,

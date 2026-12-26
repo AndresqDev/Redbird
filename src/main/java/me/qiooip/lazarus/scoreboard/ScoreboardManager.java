@@ -1,7 +1,5 @@
 package me.qiooip.lazarus.scoreboard;
 
-import me.qiooip.lazarus.Lazarus;
-import me.qiooip.lazarus.compat.lazarus.LegacyDisplayWiring;
 import me.qiooip.lazarus.factions.event.FactionDisbandEvent;
 import me.qiooip.lazarus.factions.event.FactionDtrChangeEvent;
 import me.qiooip.lazarus.factions.event.FactionRelationChangeEvent;
@@ -11,7 +9,6 @@ import me.qiooip.lazarus.factions.event.PlayerLeaveFactionEvent;
 import me.qiooip.lazarus.modules.display.ScoreboardModule;
 import me.qiooip.lazarus.modules.display.scoreboard.ScoreboardService;
 import me.qiooip.lazarus.scoreboard.task.ScoreboardUpdater;
-import me.qiooip.lazarus.utils.ManagerEnabler;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -27,17 +24,12 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
-public class ScoreboardManager implements Listener, ManagerEnabler {
+public class ScoreboardManager implements Listener {
 
     private static ScoreboardManager instance;
 
     private final ScoreboardModule module;
     private final ScoreboardService service;
-
-    public ScoreboardManager() {
-        this(LegacyDisplayWiring.createScoreboardModule(Lazarus.getInstance()));
-        this.module.start();
-    }
 
     public ScoreboardManager(ScoreboardModule module) {
         this.module = Objects.requireNonNull(module, "module");

@@ -102,7 +102,7 @@ class DisabledBlocksModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresDisabledBlocksBetweenLogoutAndHandlerManagerAndRemovesLegacyClass() throws Exception {
+    void bootstrapDeclaresDisabledBlocksBetweenLogoutAndDynamicModuleAndRemovesLegacyClass() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
@@ -110,11 +110,11 @@ class DisabledBlocksModuleTest {
 
         int logout = fieldNames.indexOf("logoutModule");
         int disabledBlocks = fieldNames.indexOf("disabledBlocksModule");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(logout >= 0);
         assertTrue(disabledBlocks > logout);
-        assertTrue(handlerManager > disabledBlocks);
+        assertTrue(dynamicModule > disabledBlocks);
         assertEquals(DisabledBlocksModule.class,
             Lazarus.class.getDeclaredField("disabledBlocksModule").getType());
         assertThrows(ClassNotFoundException.class,

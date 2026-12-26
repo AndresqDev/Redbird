@@ -99,7 +99,7 @@ class DisenchantModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresDisenchantBetweenDisabledBlocksAndHandlerManagerAndRemovesLegacyClass() throws Exception {
+    void bootstrapDeclaresDisenchantBetweenDisabledBlocksAndDynamicModuleAndRemovesLegacyClass() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
@@ -107,11 +107,11 @@ class DisenchantModuleTest {
 
         int disabledBlocks = fieldNames.indexOf("disabledBlocksModule");
         int disenchant = fieldNames.indexOf("disenchantModule");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(disabledBlocks >= 0);
         assertTrue(disenchant > disabledBlocks);
-        assertTrue(handlerManager > disenchant);
+        assertTrue(dynamicModule > disenchant);
         assertEquals(DisenchantModule.class, Lazarus.class.getDeclaredField("disenchantModule").getType());
         assertThrows(ClassNotFoundException.class,
             () -> Class.forName("me.qiooip.lazarus.handlers.DisenchantHandler"));

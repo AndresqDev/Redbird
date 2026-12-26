@@ -100,17 +100,17 @@ class BlockedCommandsModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresBlockedCommandsBeforeHandlerManagerAndRemovesLegacyClass() throws Exception {
+    void bootstrapDeclaresBlockedCommandsBeforeDynamicModuleAndRemovesLegacyClass() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
         }
 
         int module = fieldNames.indexOf("blockedCommandsModule");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(module >= 0);
-        assertTrue(handlerManager > module);
+        assertTrue(dynamicModule > module);
         assertEquals(BlockedCommandsModule.class,
             Lazarus.class.getDeclaredField("blockedCommandsModule").getType());
         assertThrows(ClassNotFoundException.class,

@@ -32,6 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.atLeastOnce;
@@ -62,6 +63,11 @@ class TimerManagerFacadeTest {
         Field field = TimerManager.class.getDeclaredField("instance");
         field.setAccessible(true);
         field.set(null, this.oldInstance);
+    }
+
+    @Test
+    void managerHasNoAutoAttachedConstructor() {
+        assertThrows(NoSuchMethodException.class, () -> TimerManager.class.getDeclaredConstructor());
     }
 
     @Test

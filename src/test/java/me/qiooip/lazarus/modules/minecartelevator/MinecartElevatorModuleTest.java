@@ -83,10 +83,10 @@ class MinecartElevatorModuleTest {
         }
         int limiter = names.indexOf("entityLimiterModule");
         int minecart = names.indexOf("minecartElevatorModule");
-        int handlerManager = names.indexOf("handlerManager");
+        int dynamicModule = names.indexOf("dynamicModule");
         assertTrue(limiter >= 0);
         assertTrue(minecart > limiter);
-        assertTrue(handlerManager > minecart);
+        assertTrue(dynamicModule > minecart);
         assertEquals(MinecartElevatorModule.class,
             Lazarus.class.getDeclaredField("minecartElevatorModule").getType());
         assertThrows(ClassNotFoundException.class, () -> Class.forName(

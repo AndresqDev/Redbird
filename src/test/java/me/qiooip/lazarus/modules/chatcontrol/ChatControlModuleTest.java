@@ -180,7 +180,7 @@ class ChatControlModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresChatControlBeforeHandlerManagerAndRemovesLegacyClasses() throws Exception {
+    void bootstrapDeclaresChatControlBeforeDynamicModuleAndRemovesLegacyClasses() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
@@ -188,11 +188,11 @@ class ChatControlModuleTest {
 
         int chatControlModule = fieldNames.indexOf("chatControlModule");
         int chatControlApi = fieldNames.indexOf("chatControlHandler");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(chatControlApi >= 0);
         assertTrue(chatControlModule > chatControlApi);
-        assertTrue(handlerManager > chatControlModule);
+        assertTrue(dynamicModule > chatControlModule);
         assertEquals(ChatControlApi.class, Lazarus.class.getDeclaredField("chatControlHandler").getType());
         assertEquals(ChatControlModule.class, Lazarus.class.getDeclaredField("chatControlModule").getType());
         assertEquals(ChatControlApi.class, Lazarus.class.getMethod("getChatControlHandler").getReturnType());

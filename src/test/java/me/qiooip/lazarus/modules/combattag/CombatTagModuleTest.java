@@ -64,17 +64,17 @@ class CombatTagModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresCombatTagBetweenKillstreakAndHandlerManager() throws Exception {
+    void bootstrapDeclaresCombatTagBetweenKillstreakAndDynamicModule() throws Exception {
         List<String> names = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             names.add(field.getName());
         }
         int killstreak = names.indexOf("killstreakModule");
         int combatTag = names.indexOf("combatTagModule");
-        int handlerManager = names.indexOf("handlerManager");
+        int dynamicModule = names.indexOf("dynamicModule");
         assertTrue(killstreak >= 0);
         assertTrue(combatTag > killstreak);
-        assertTrue(handlerManager > combatTag);
+        assertTrue(dynamicModule > combatTag);
         assertThrows(ClassNotFoundException.class,
             () -> Class.forName("me.qiooip.lazarus.handlers.timer.CombatTagHandler"));
         assertNotNull(Class.forName("me.qiooip.lazarus.modules.combattag.CombatTagModule", false,

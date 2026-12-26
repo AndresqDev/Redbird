@@ -68,15 +68,15 @@ class MobStackModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresMobStackAfterHandlerManagerAndRemovesLegacyHandler() throws Exception {
+    void bootstrapDeclaresMobStackAfterDynamicModuleAndRemovesLegacyHandler() throws Exception {
         List<String> names = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             names.add(field.getName());
         }
-        int handlerManager = names.indexOf("handlerManager");
+        int dynamicModule = names.indexOf("dynamicModule");
         int mobStack = names.indexOf("mobStackModule");
-        assertTrue(handlerManager >= 0);
-        assertTrue(mobStack > handlerManager);
+        assertTrue(dynamicModule >= 0);
+        assertTrue(mobStack > dynamicModule);
         assertEquals(MobStackModule.class,
             Lazarus.class.getDeclaredField("mobStackModule").getType());
         assertThrows(ClassNotFoundException.class,

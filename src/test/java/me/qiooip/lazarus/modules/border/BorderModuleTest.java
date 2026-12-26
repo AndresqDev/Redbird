@@ -99,7 +99,7 @@ class BorderModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresBorderBeforeHandlerManagerAndRemovesLegacyClass() throws Exception {
+    void bootstrapDeclaresBorderBeforeDynamicModuleAndRemovesLegacyClass() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
@@ -107,11 +107,11 @@ class BorderModuleTest {
 
         int blocked = fieldNames.indexOf("blockedCommandsModule");
         int border = fieldNames.indexOf("borderModule");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(blocked >= 0);
         assertTrue(border > blocked);
-        assertTrue(handlerManager > border);
+        assertTrue(dynamicModule > border);
         assertEquals(BorderModule.class, Lazarus.class.getDeclaredField("borderModule").getType());
         assertThrows(ClassNotFoundException.class,
             () -> Class.forName("me.qiooip.lazarus.handlers.BorderHandler"));

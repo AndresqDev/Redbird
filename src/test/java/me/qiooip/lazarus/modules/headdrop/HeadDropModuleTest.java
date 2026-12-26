@@ -83,7 +83,7 @@ class HeadDropModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresHeadDropBetweenRankReviveAndHandlerManagerAndRemovesLegacyClass() throws Exception {
+    void bootstrapDeclaresHeadDropBetweenRankReviveAndDynamicModuleAndRemovesLegacyClass() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
@@ -91,11 +91,11 @@ class HeadDropModuleTest {
 
         int rankRevive = fieldNames.indexOf("rankReviveModule");
         int headDrop = fieldNames.indexOf("headDropModule");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(rankRevive >= 0);
         assertTrue(headDrop > rankRevive);
-        assertTrue(handlerManager > headDrop);
+        assertTrue(dynamicModule > headDrop);
         assertEquals(HeadDropModule.class, Lazarus.class.getDeclaredField("headDropModule").getType());
         assertThrows(ClassNotFoundException.class,
             () -> Class.forName("me.qiooip.lazarus.handlers.death.HeadDropHandler"));

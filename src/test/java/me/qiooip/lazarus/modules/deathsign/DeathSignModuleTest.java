@@ -86,7 +86,7 @@ class DeathSignModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresDeathSignBetweenMapkitAndHandlerManagerAndRemovesLegacyClass() throws Exception {
+    void bootstrapDeclaresDeathSignBetweenMapkitAndDynamicModuleAndRemovesLegacyClass() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
@@ -94,11 +94,11 @@ class DeathSignModuleTest {
 
         int mapkit = fieldNames.indexOf("mapkitModule");
         int deathSign = fieldNames.indexOf("deathSignModule");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(mapkit >= 0);
         assertTrue(deathSign > mapkit);
-        assertTrue(handlerManager > deathSign);
+        assertTrue(dynamicModule > deathSign);
         assertEquals(DeathSignModule.class, Lazarus.class.getDeclaredField("deathSignModule").getType());
         assertThrows(ClassNotFoundException.class,
             () -> Class.forName("me.qiooip.lazarus.handlers.death.DeathSignHandler"));

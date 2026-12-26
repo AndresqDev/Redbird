@@ -180,18 +180,18 @@ class StatsModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresStatsApiAndModuleAfterHandlerManagerAndRemovesLegacyClasses() throws Exception {
+    void bootstrapDeclaresStatsApiAndModuleAfterDynamicModuleAndRemovesLegacyClasses() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
         }
 
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
         int statsApi = fieldNames.indexOf("statsHandler");
         int statsModule = fieldNames.indexOf("statsModule");
 
-        assertTrue(handlerManager >= 0);
-        assertTrue(statsApi > handlerManager);
+        assertTrue(dynamicModule >= 0);
+        assertTrue(statsApi > dynamicModule);
         assertTrue(statsModule > statsApi);
         assertEquals(StatsApi.class, Lazarus.class.getDeclaredField("statsHandler").getType());
         assertEquals(StatsModule.class, Lazarus.class.getDeclaredField("statsModule").getType());

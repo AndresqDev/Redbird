@@ -82,18 +82,18 @@ class KitmapModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresKitmapAfterHandlerManagerAndRemovesLegacyHandler()
+    void bootstrapDeclaresKitmapAfterDynamicModuleAndRemovesLegacyHandler()
         throws Exception {
         List<String> names = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             names.add(field.getName());
         }
         int potion = names.indexOf("potionLimiterModule");
-        int handlerManager = names.indexOf("handlerManager");
+        int dynamicModule = names.indexOf("dynamicModule");
         int kitmap = names.indexOf("kitmapModule");
         assertTrue(potion >= 0);
-        assertTrue(handlerManager > potion);
-        assertTrue(kitmap > handlerManager);
+        assertTrue(dynamicModule > potion);
+        assertTrue(kitmap > dynamicModule);
         assertEquals(KitmapModule.class,
             Lazarus.class.getDeclaredField("kitmapModule").getType());
         assertThrows(ClassNotFoundException.class,

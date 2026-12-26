@@ -86,7 +86,7 @@ class SignElevatorModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresSignElevatorBetweenDeathSignAndHandlerManagerAndRemovesLegacyClass() throws Exception {
+    void bootstrapDeclaresSignElevatorBetweenDeathSignAndDynamicModuleAndRemovesLegacyClass() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
@@ -94,11 +94,11 @@ class SignElevatorModuleTest {
 
         int deathSign = fieldNames.indexOf("deathSignModule");
         int signElevator = fieldNames.indexOf("signElevatorModule");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(deathSign >= 0);
         assertTrue(signElevator > deathSign);
-        assertTrue(handlerManager > signElevator);
+        assertTrue(dynamicModule > signElevator);
         assertEquals(SignElevatorModule.class,
             Lazarus.class.getDeclaredField("signElevatorModule").getType());
         assertThrows(ClassNotFoundException.class,

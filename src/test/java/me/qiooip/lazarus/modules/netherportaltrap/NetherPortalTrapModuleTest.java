@@ -99,7 +99,7 @@ class NetherPortalTrapModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresNetherPortalTrapAfterGoldenAppleAndBeforeHandlerManagerAndRemovesLegacyClass() throws Exception {
+    void bootstrapDeclaresNetherPortalTrapAfterGoldenAppleAndBeforeDynamicModuleAndRemovesLegacyClass() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
@@ -107,11 +107,11 @@ class NetherPortalTrapModuleTest {
 
         int goldenApple = fieldNames.indexOf("goldenAppleModule");
         int portalTrap = fieldNames.indexOf("netherPortalTrapModule");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(goldenApple >= 0);
         assertTrue(portalTrap > goldenApple);
-        assertTrue(handlerManager > portalTrap);
+        assertTrue(dynamicModule > portalTrap);
         assertEquals(NetherPortalTrapModule.class,
             Lazarus.class.getDeclaredField("netherPortalTrapModule").getType());
         assertThrows(ClassNotFoundException.class,

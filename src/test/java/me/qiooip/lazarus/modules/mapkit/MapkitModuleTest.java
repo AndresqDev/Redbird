@@ -137,7 +137,7 @@ class MapkitModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresMapkitBetweenSalvageAndHandlerManagerAndRemovesLegacyClasses() throws Exception {
+    void bootstrapDeclaresMapkitBetweenSalvageAndDynamicModuleAndRemovesLegacyClasses() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
@@ -145,11 +145,11 @@ class MapkitModuleTest {
 
         int salvage = fieldNames.indexOf("salvageModule");
         int mapkit = fieldNames.indexOf("mapkitModule");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(salvage >= 0);
         assertTrue(mapkit > salvage);
-        assertTrue(handlerManager > mapkit);
+        assertTrue(dynamicModule > mapkit);
         assertEquals(MapkitModule.class, Lazarus.class.getDeclaredField("mapkitModule").getType());
         assertEquals(MapkitApi.class, Lazarus.class.getDeclaredField("mapkitHandler").getType());
         assertEquals(MapkitApi.class, Lazarus.class.getMethod("getMapkitHandler").getReturnType());

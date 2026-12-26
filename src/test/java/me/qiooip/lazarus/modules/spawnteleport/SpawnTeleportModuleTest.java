@@ -111,7 +111,7 @@ class SpawnTeleportModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresSpawnTeleportBetweenCombatTagAndHandlerManagerAndRemovesLegacyClasses()
+    void bootstrapDeclaresSpawnTeleportBetweenCombatTagAndDynamicModuleAndRemovesLegacyClasses()
         throws Exception {
         List<String> names = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
@@ -119,10 +119,10 @@ class SpawnTeleportModuleTest {
         }
         int combatTag = names.indexOf("combatTagModule");
         int spawnTeleport = names.indexOf("spawnTeleportModule");
-        int handlerManager = names.indexOf("handlerManager");
+        int dynamicModule = names.indexOf("dynamicModule");
         assertTrue(combatTag >= 0);
         assertTrue(spawnTeleport > combatTag);
-        assertTrue(handlerManager > spawnTeleport);
+        assertTrue(dynamicModule > spawnTeleport);
         assertEquals(SpawnTeleportModule.class,
             Lazarus.class.getDeclaredField("spawnTeleportModule").getType());
         assertThrows(ClassNotFoundException.class,

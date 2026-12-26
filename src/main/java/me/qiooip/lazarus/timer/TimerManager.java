@@ -3,7 +3,6 @@ package me.qiooip.lazarus.timer;
 import me.qiooip.lazarus.compat.lazarus.LegacyTimersExecutor;
 import me.qiooip.lazarus.compat.lazarus.LegacyTimersFile;
 import me.qiooip.lazarus.compat.lazarus.LegacyTimersPersistence;
-import me.qiooip.lazarus.compat.lazarus.LegacyTimersWiring;
 import me.qiooip.lazarus.config.ConfigFile;
 import me.qiooip.lazarus.modules.timers.TimersModule;
 import me.qiooip.lazarus.modules.timers.TimersService;
@@ -79,11 +78,6 @@ public class TimerManager {
     private CooldownTimer cooldownTimer;
     private RankReviveTimer rankReviveTimer;
     private CustomTimer customTimer;
-
-    public TimerManager() {
-        this(LegacyTimersWiring.createModule());
-        this.module.start();
-    }
 
     public TimerManager(TimersModule module) {
         this.module = Objects.requireNonNull(module, "module");

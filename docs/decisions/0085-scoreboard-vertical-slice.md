@@ -140,3 +140,7 @@ Orden obligatorio: `scoreboard` arranca en la posición del campo `scoreboardMan
 - El adaptador `LegacyDisplayLunar` es una delegación fina a `LunarClientAPI.overrideNametag`; la integración real con Lunar Client (presencia de API/plugin y nametags) corresponde al ADR 0087, y las pruebas unitarias del módulo usan el puerto `DisplayLunar` simulado. En los escenarios reales la API Lunar no está activa.
 - Las rarezas de hilos (nombres exactos, core pool, política de cancelación) se comprueban con `FakeDisplayScheduler` y fábricas de hilos no arrancadas en unitarias, y el calendario real de 10 ticks/100 ms se valida indirectamente en los escenarios reales; no se fuerza una carrera de ticks en servidor real.
 - `scoreboard.task.ScoreboardUpdaterImpl` permanece como envoltorio de compatibilidad para compilar el `ArchitectureTest` actual; su retirada definitiva corresponde a la limpieza del ADR 0088.
+
+## Estado tras ADR 0088
+
+- Se retiraron el wrapper legacy `scoreboard/task/ScoreboardUpdaterImpl`, las factorías `LegacyDisplayWiring.createScoreboardUpdater`/`createTabUpdater` y el constructor sin argumentos auto-adjunto de `ScoreboardManager`. Quedan `ScoreboardUpdater` congelado, `ScoreboardManager.attach(ScoreboardModule)` y la implementación interna `modules/display/scoreboard/ScoreboardUpdaterImpl`. `ArchitectureTest` dejó de referenciar clases borradas (21 reglas). Los datos de verificación de este ADR son históricos y no se modificaron.

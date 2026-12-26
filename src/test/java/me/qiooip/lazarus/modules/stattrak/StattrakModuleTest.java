@@ -79,7 +79,7 @@ class StattrakModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresStattrakBetweenHeadDropAndHandlerManagerAndRemovesLegacyClass() throws Exception {
+    void bootstrapDeclaresStattrakBetweenHeadDropAndDynamicModuleAndRemovesLegacyClass() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
@@ -87,11 +87,11 @@ class StattrakModuleTest {
 
         int headDrop = fieldNames.indexOf("headDropModule");
         int stattrak = fieldNames.indexOf("stattrakModule");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(headDrop >= 0);
         assertTrue(stattrak > headDrop);
-        assertTrue(handlerManager > stattrak);
+        assertTrue(dynamicModule > stattrak);
         assertEquals(StattrakModule.class, Lazarus.class.getDeclaredField("stattrakModule").getType());
         assertThrows(ClassNotFoundException.class,
             () -> Class.forName("me.qiooip.lazarus.handlers.death.StattrakHandler"));

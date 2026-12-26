@@ -134,12 +134,12 @@ class EotwModuleTest {
         for(Field field : Lazarus.class.getDeclaredFields()) {
             names.add(field.getName());
         }
-        int handlerManager = names.indexOf("handlerManager");
+        int dynamicModule = names.indexOf("dynamicModule");
         int rankAnnouncer = names.indexOf("rankAnnouncerModule");
         int eotw = names.indexOf("eotwModule");
         int leaderboard = names.indexOf("leaderboardModule");
-        assertTrue(handlerManager >= 0);
-        assertTrue(rankAnnouncer > handlerManager);
+        assertTrue(dynamicModule >= 0);
+        assertTrue(rankAnnouncer > dynamicModule);
         assertTrue(eotw > rankAnnouncer);
         assertTrue(leaderboard > eotw);
         assertEquals(EotwModule.class, Lazarus.class.getDeclaredField("eotwModule").getType());

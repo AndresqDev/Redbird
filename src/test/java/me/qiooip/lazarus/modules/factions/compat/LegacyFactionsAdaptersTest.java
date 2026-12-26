@@ -17,7 +17,6 @@ import me.qiooip.lazarus.compat.lazarus.LegacyFactionsWiring;
 import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.config.Language;
 import me.qiooip.lazarus.database.MongoManager;
-import me.qiooip.lazarus.database.impl.MongoFactionsManager;
 import me.qiooip.lazarus.deathban.event.PlayerDeathbanEvent;
 import me.qiooip.lazarus.factions.Faction;
 import me.qiooip.lazarus.factions.FactionsManager;
@@ -62,6 +61,7 @@ import java.util.function.Consumer;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
@@ -376,7 +376,7 @@ class LegacyFactionsAdaptersTest {
     }
 
     @Test
-    void wiringCreatesModulesForJsonAndMongoAndMongoManagerIsNotFacadeSubclass(@TempDir Path tempDir) {
+    void wiringCreatesModulesForJsonAndMongoWithoutLegacyBootstrap(@TempDir Path tempDir) {
         java.io.File oldDir = Config.FACTIONS_DIR;
         try {
             Config.FACTIONS_DIR = tempDir.toFile();
@@ -387,7 +387,9 @@ class LegacyFactionsAdaptersTest {
             assertEquals("factions", mongo.name());
             assertTrue(tempDir.resolve("factions.json").toFile().exists());
             assertTrue(tempDir.resolve("players.json").toFile().exists());
-            assertFalse(FactionsManager.class.isAssignableFrom(MongoFactionsManager.class));
+            assertThrows(NoSuchMethodException.class, () -> FactionsManager.class.getDeclaredConstructor());
+            assertThrows(ClassNotFoundException.class,
+                () -> Class.forName("me.qiooip.lazarus.database.impl.MongoFactionsManager"));
         } finally {
             Config.FACTIONS_DIR = oldDir;
         }

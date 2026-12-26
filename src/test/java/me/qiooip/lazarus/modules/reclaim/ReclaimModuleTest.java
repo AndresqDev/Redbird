@@ -136,7 +136,7 @@ class ReclaimModuleTest {
     }
 
     @Test
-    void bootstrapDeclaresReclaimBetweenPurgeAndHandlerManagerAndRemovesLegacyClasses() throws Exception {
+    void bootstrapDeclaresReclaimBetweenPurgeAndDynamicModuleAndRemovesLegacyClasses() throws Exception {
         List<String> fieldNames = new ArrayList<>();
         for(Field field : Lazarus.class.getDeclaredFields()) {
             fieldNames.add(field.getName());
@@ -144,11 +144,11 @@ class ReclaimModuleTest {
 
         int purge = fieldNames.indexOf("purgeModule");
         int reclaim = fieldNames.indexOf("reclaimModule");
-        int handlerManager = fieldNames.indexOf("handlerManager");
+        int dynamicModule = fieldNames.indexOf("dynamicModule");
 
         assertTrue(purge >= 0);
         assertTrue(reclaim > purge);
-        assertTrue(handlerManager > reclaim);
+        assertTrue(dynamicModule > reclaim);
         assertEquals(ReclaimModule.class, Lazarus.class.getDeclaredField("reclaimModule").getType());
         assertEquals(ReclaimApi.class, Lazarus.class.getDeclaredField("reclaimHandler").getType());
         assertEquals(ReclaimApi.class, Lazarus.class.getMethod("getReclaimHandler").getReturnType());

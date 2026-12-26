@@ -1,11 +1,7 @@
 package me.qiooip.lazarus.selection;
 
-import me.qiooip.lazarus.Lazarus;
-import me.qiooip.lazarus.compat.lazarus.LegacySelectionWiring;
-import me.qiooip.lazarus.core.Module;
 import me.qiooip.lazarus.factions.event.PlayerLeaveFactionEvent;
 import me.qiooip.lazarus.modules.factions.api.SelectionApi;
-import me.qiooip.lazarus.utils.ManagerEnabler;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -20,14 +16,9 @@ import org.bukkit.event.player.PlayerQuitEvent;
 
 import java.util.Objects;
 
-public class SelectionManager implements Listener, ManagerEnabler {
+public class SelectionManager implements Listener {
 
     private final SelectionApi api;
-
-    public SelectionManager() {
-        this(LegacySelectionWiring.createModule(Lazarus.getInstance()));
-        ((Module) this.api).start();
-    }
 
     public SelectionManager(SelectionApi api) {
         this.api = Objects.requireNonNull(api, "api");
