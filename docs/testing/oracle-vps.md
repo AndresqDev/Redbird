@@ -817,6 +817,16 @@ node verification/scenarios/runner.js --suite claims \
 
 Sin cambios de arnés ni normalizador nuevo. Dorados del legado: 6/6 GOLDEN en 153,0 s. Control legado: 6/6 PASS en 123,4 s. Redbird con el JAR integrado (`sha256 fbf492d67128673fa863f94d4a1e6b5541ebabbcbf4a2cdf5e3d6988775d35ee`): 6/6 PASS en 125,1 s (Paper 59,6 s, Spigot 65,5 s). `mvn test` en la VPS: 2707/2707 (56 nuevas de Claims + reglas ArchUnit de preparación).
 
+## Suite `lunar` (ADR 0087)
+
+```bash
+node verification/scenarios/runner.js --suite lunar \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+Sin cambios de arnés ni normalizador nuevo. Dorados del legado: 4/4 GOLDEN en 60,1 s. Control legado: 4/4 PASS en 47,8 s. Redbird con el JAR integrado (`sha256 a5152ce0ad4f93a9fe9d71599a2f469e6c6f4442186d3a05b913e96c59674a5d`): 4/4 PASS en 49,9 s (Paper 24,4 s, Spigot 25,5 s). `mvn test` en la VPS: 2759/2759 (52 nuevas de Lunar). Límite: sin LunarClient-API instalado solo se verifica el camino deshabilitado; protocolo real en unitarias/adaptadores.
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).
