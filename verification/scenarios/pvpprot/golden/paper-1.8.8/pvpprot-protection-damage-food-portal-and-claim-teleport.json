@@ -1,0 +1,414 @@
+{
+  "scenario": "pvpprot-protection-damage-food-portal-and-claim-teleport",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.CAN_ENTER_OWN_CLAIM": false,
+    "PVP_PROTECTION.DISABLE_END_ENTRY": true,
+    "PVP_PROTECTION.DURATION": 3600,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-pvp",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.pvp",
+      "output": "grant lazarus.pvp for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "food-player-protected",
+      "action": "rcon",
+      "command": "rbh food Player 5",
+      "output": "food player=Player level=5 cancelled=false result=20",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "health-player-initial",
+      "action": "rcon",
+      "command": "rbh health Player",
+      "output": "health player=Player health=20.0 max=20.0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "attack-both-protected",
+      "action": "rcon",
+      "command": "rbh attack Admin Player",
+      "output": "attack attacker=Admin target=Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou cannot attack other players while your §r§cpvp protection §r§eis active!",
+            "plain": "You cannot attack other players while your pvp protection is active!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "health-player-after-attack-both-protected",
+      "action": "rcon",
+      "command": "rbh health Player",
+      "output": "health player=Player health=20.0 max=20.0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "portal-protected-first",
+      "action": "rcon",
+      "command": "rbh portal Player END_PORTAL 193 4 -387 194 4 -387",
+      "output": "portal player=Player cause=END_PORTAL cancelled=true travelAgent=false to=world:194.000,4.000,-387.000",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou cannot use §r§cend portals §r§ewith active §r§cpvp protection§r§e!",
+            "plain": "You cannot use end portals with active pvp protection!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "portal-protected-throttled",
+      "action": "rcon",
+      "command": "rbh portal Player END_PORTAL 193 4 -387 194 4 -387",
+      "output": "portal player=Player cause=END_PORTAL cancelled=true travelAgent=false to=world:194.000,4.000,-387.000",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "wait-portal-delay",
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "id": "portal-protected-after-delay",
+      "action": "rcon",
+      "command": "rbh portal Player END_PORTAL 193 4 -387 194 4 -387",
+      "output": "portal player=Player cause=END_PORTAL cancelled=true travelAgent=false to=world:194.000,4.000,-387.000",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou cannot use §r§cend portals §r§ewith active §r§cpvp protection§r§e!",
+            "plain": "You cannot use end portals with active pvp protection!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "where-admin-before-claim-teleport",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:193.000,4.000,-387.000",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tp-admin-claim-protected",
+      "action": "rcon",
+      "command": "rbh tp Admin 1010 4 1010",
+      "output": "teleport Admin 1010 4 1010",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou cannot teleport inside claims while your §r§cpvp protection §r§eis active!",
+            "plain": "You cannot teleport inside claims while your pvp protection is active!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "where-admin-after-protected-claim-teleport",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:193.000,4.000,-387.000",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-disable-protection",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/pvp enable",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have disabled your §r§cpvp protection§r§e!",
+            "plain": "You have disabled your pvp protection!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "where-admin-before-allowed-teleport",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:193.000,4.000,-387.000",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tp-admin-claim-allowed",
+      "action": "rcon",
+      "command": "rbh tp Admin 1010 4 1010",
+      "output": "teleport Admin 1010 4 1010",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§cTeam §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering Team (Non-Deathban)"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "where-admin-after-allowed-teleport",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:1010.500,4.000,1010.500",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "attack-unprotected-against-protected",
+      "action": "rcon",
+      "command": "rbh attack Admin Player",
+      "output": "attack attacker=Admin target=Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou cannot attack §r§cPlayer §r§ewhile their §r§cpvp protection §r§eis active!",
+            "plain": "You cannot attack Player while their pvp protection is active!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "health-player-after-unprotected-attack",
+      "action": "rcon",
+      "command": "rbh health Player",
+      "output": "health player=Player health=20.0 max=20.0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "where-player-before-claim-teleport",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "where Player world:193.000,4.000,-387.000",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tp-player-claim-protected",
+      "action": "rcon",
+      "command": "rbh tp Player 1010 4 1010",
+      "output": "teleport Player 1010 4 1010",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou cannot teleport inside claims while your §r§cpvp protection §r§eis active!",
+            "plain": "You cannot teleport inside claims while your pvp protection is active!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "where-player-after-protected-claim-teleport",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "where Player world:193.000,4.000,-387.000",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-disable-protection",
+      "action": "chat",
+      "player": "Player",
+      "command": "/pvp enable",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have disabled your §r§cpvp protection§r§e!",
+            "plain": "You have disabled your pvp protection!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "damage-player-unprotected",
+      "action": "rcon",
+      "command": "rbh damage Player 1",
+      "output": "damage player=Player amount=1.0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "health-player-after-unprotected-damage",
+      "action": "rcon",
+      "command": "rbh health Player",
+      "output": "health player=Player health=19.0 max=20.0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "food-player-unprotected",
+      "action": "rcon",
+      "command": "rbh food Player 5",
+      "output": "food player=Player level=5 cancelled=false result=5",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "portal-unprotected",
+      "action": "rcon",
+      "command": "rbh portal Player END_PORTAL 193 4 -387 194 4 -387",
+      "output": "portal player=Player cause=END_PORTAL cancelled=false travelAgent=false to=world:193.000,4.000,-387.000",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

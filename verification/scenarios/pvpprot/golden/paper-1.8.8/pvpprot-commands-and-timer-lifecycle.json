@@ -1,0 +1,369 @@
+{
+  "scenario": "pvpprot-commands-and-timer-lifecycle",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 3600,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-usage-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/pvp",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-pvp",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.pvp",
+      "output": "grant lazarus.pvp for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/pvp",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          },
+          {
+            "formatted": " §c/pvp enable §r§f- §r§7Enable PvP for yourself",
+            "plain": " /pvp enable - Enable PvP for yourself"
+          },
+          {
+            "formatted": " §c/pvp time §r§f- §r§7Check time left on your timer",
+            "plain": " /pvp time - Check time left on your timer"
+          },
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/pvp",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          },
+          {
+            "formatted": " §c/pvp enable §r§f- §r§7Enable PvP for yourself",
+            "plain": " /pvp enable - Enable PvP for yourself"
+          },
+          {
+            "formatted": " §c/pvp time §r§f- §r§7Check time left on your timer",
+            "plain": " /pvp time - Check time left on your timer"
+          },
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-pvp-players-only",
+      "action": "rcon",
+      "command": "rbh console pvp",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-pvp-enable-players-only",
+      "action": "rcon",
+      "command": "rbh console pvp enable",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-time-active",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/pvp time",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYour §r§cpvp protection §r§etime is: §r§c<time>",
+            "plain": "Your pvp protection time is: <time>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-time-active",
+      "action": "chat",
+      "player": "Player",
+      "command": "/pvp time",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour §r§cpvp protection §r§etime is: §r§c<time>",
+            "plain": "Your pvp protection time is: <time>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-time-active-extra",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/pvp time extra",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYour §r§cpvp protection §r§etime is: §r§c<time>",
+            "plain": "Your pvp protection time is: <time>"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/pvp bogus",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          },
+          {
+            "formatted": " §c/pvp enable §r§f- §r§7Enable PvP for yourself",
+            "plain": " /pvp enable - Enable PvP for yourself"
+          },
+          {
+            "formatted": " §c/pvp time §r§f- §r§7Check time left on your timer",
+            "plain": " /pvp time - Check time left on your timer"
+          },
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-disable-protection",
+      "action": "chat",
+      "player": "Player",
+      "command": "/pvp enable",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have disabled your §r§cpvp protection§r§e!",
+            "plain": "You have disabled your pvp protection!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-time-after-disable",
+      "action": "chat",
+      "player": "Player",
+      "command": "/pvp time",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour §r§cpvp protection §r§eis not active!",
+            "plain": "Your pvp protection is not active!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-disable-again",
+      "action": "chat",
+      "player": "Player",
+      "command": "/pvp enable",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour §r§cpvp protection §r§eis not active!",
+            "plain": "Your pvp protection is not active!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-disable-protection",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/pvp enable",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have disabled your §r§cpvp protection§r§e!",
+            "plain": "You have disabled your pvp protection!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-time-after-disable",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/pvp time",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYour §r§cpvp protection §r§eis not active!",
+            "plain": "Your pvp protection is not active!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-disable-again",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/pvp enable",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYour §r§cpvp protection §r§eis not active!",
+            "plain": "Your pvp protection is not active!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
