@@ -1,0 +1,692 @@
+{
+  "scenario": "subclaim-sign-permissions-and-chest-access",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          },
+          {
+            "formatted": "§aMember §r§eAdmin §r§acame online.",
+            "plain": "Member Admin came online."
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §aTeam §r§7[1/3] §r§e- Home: §r§7None",
+            "plain": " Team [1/3] - Home: None"
+          },
+          {
+            "formatted": " §eAuto revive: §r§7Disabled",
+            "plain": " Auto revive: Disabled"
+          },
+          {
+            "formatted": " §eFaction lives: §r§70",
+            "plain": " Faction lives: 0"
+          },
+          {
+            "formatted": " §eTotal Kills: §r§70",
+            "plain": " Total Kills: 0"
+          },
+          {
+            "formatted": " §ePoints: §r§70",
+            "plain": " Points: 0"
+          },
+          {
+            "formatted": " §eKoTH captures: §r§70",
+            "plain": " KoTH captures: 0"
+          },
+          {
+            "formatted": " §eBalance: §r§7$0",
+            "plain": " Balance: $0"
+          },
+          {
+            "formatted": " §eLeader: §r§aAdmin§r§e[§r§a0§r§e]",
+            "plain": " Leader: Admin[0]"
+          },
+          {
+            "formatted": " §eDTR: §r§a1.1§r§e▲§r§7/§r§a2.7 §r§eRaidable: §r§aNo",
+            "plain": " DTR: 1.1▲/2.7 Raidable: No"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§aMember §r§ePlayer §r§acame online.",
+            "plain": "Member Player came online."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§aMember §r§ePlayer §r§acame online.",
+            "plain": "Member Player came online."
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §aTeam §r§7[2/3] §r§e- Home: §r§7None",
+            "plain": " Team [2/3] - Home: None"
+          },
+          {
+            "formatted": " §eAuto revive: §r§7Disabled",
+            "plain": " Auto revive: Disabled"
+          },
+          {
+            "formatted": " §eFaction lives: §r§70",
+            "plain": " Faction lives: 0"
+          },
+          {
+            "formatted": " §eTotal Kills: §r§70",
+            "plain": " Total Kills: 0"
+          },
+          {
+            "formatted": " §ePoints: §r§70",
+            "plain": " Points: 0"
+          },
+          {
+            "formatted": " §eKoTH captures: §r§70",
+            "plain": " KoTH captures: 0"
+          },
+          {
+            "formatted": " §eBalance: §r§7$0",
+            "plain": " Balance: $0"
+          },
+          {
+            "formatted": " §eLeader: §r§aAdmin§r§e[§r§a0§r§e]",
+            "plain": " Leader: Admin[0]"
+          },
+          {
+            "formatted": " §eCaptains: §r§aPlayer§r§e[§r§a0§r§e]",
+            "plain": " Captains: Player[0]"
+          },
+          {
+            "formatted": " §eDTR: §r§a1.1§r§e▲§r§7/§r§a2.7 §r§eRaidable: §r§aNo",
+            "plain": " DTR: 1.1▲/2.7 Raidable: No"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-member",
+      "action": "connect",
+      "player": "Member",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§aMember §r§eMember §r§acame online.",
+            "plain": "Member Member came online."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§aMember §r§eMember §r§acame online.",
+            "plain": "Member Member came online."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Member to §r§6HCF §r§emap 1",
+            "plain": " Welcome Member to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§aMember §r§eMember §r§acame online.",
+            "plain": "Member Member came online."
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §aTeam §r§7[3/3] §r§e- Home: §r§7None",
+            "plain": " Team [3/3] - Home: None"
+          },
+          {
+            "formatted": " §eAuto revive: §r§7Disabled",
+            "plain": " Auto revive: Disabled"
+          },
+          {
+            "formatted": " §eFaction lives: §r§70",
+            "plain": " Faction lives: 0"
+          },
+          {
+            "formatted": " §eTotal Kills: §r§70",
+            "plain": " Total Kills: 0"
+          },
+          {
+            "formatted": " §ePoints: §r§70",
+            "plain": " Points: 0"
+          },
+          {
+            "formatted": " §eKoTH captures: §r§70",
+            "plain": " KoTH captures: 0"
+          },
+          {
+            "formatted": " §eBalance: §r§7$0",
+            "plain": " Balance: $0"
+          },
+          {
+            "formatted": " §eLeader: §r§aAdmin§r§e[§r§a0§r§e]",
+            "plain": " Leader: Admin[0]"
+          },
+          {
+            "formatted": " §eCaptains: §r§aPlayer§r§e[§r§a0§r§e]",
+            "plain": " Captains: Player[0]"
+          },
+          {
+            "formatted": " §eMembers: §r§aMember§r§e[§r§a0§r§e]",
+            "plain": " Members: Member[0]"
+          },
+          {
+            "formatted": " §eDTR: §r§a1.1§r§e▲§r§7/§r§a2.7 §r§eRaidable: §r§aNo",
+            "plain": " DTR: 1.1▲/2.7 Raidable: No"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-viewer",
+      "action": "connect",
+      "player": "Viewer",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Viewer": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Viewer to §r§6HCF §r§emap 1",
+            "plain": " Welcome Viewer to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "member-no-permission-subclaim",
+      "action": "chat",
+      "player": "Member",
+      "command": "/subclaim",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "grant-player-subclaim",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.subclaim",
+      "output": "grant lazarus.subclaim for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "player-subclaim-tutorial",
+      "action": "chat",
+      "player": "Player",
+      "command": "/subclaim",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §c§lSubclaim tutorial",
+            "plain": " Subclaim tutorial"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §3Player §r§7subclaim:",
+            "plain": " Player subclaim:"
+          },
+          {
+            "formatted": "   §7Line 1: §r§c[Subclaim]",
+            "plain": "   Line 1: [Subclaim]"
+          },
+          {
+            "formatted": "   §7Line 2: §r§cPlayer name",
+            "plain": "   Line 2: Player name"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §2Captain §r§7subclaim:",
+            "plain": " Captain subclaim:"
+          },
+          {
+            "formatted": "   §7Line 1: §r§c[Subclaim]",
+            "plain": "   Line 1: [Subclaim]"
+          },
+          {
+            "formatted": "   §7Line 2: §r§cCaptain",
+            "plain": "   Line 2: Captain"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §5Leader §r§7subclaim:",
+            "plain": " Leader subclaim:"
+          },
+          {
+            "formatted": "   §7Line 1: §r§c[Subclaim]",
+            "plain": "   Line 1: [Subclaim]"
+          },
+          {
+            "formatted": "   §7Line 2: §r§cLeader",
+            "plain": "   Line 2: Leader"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Member": [],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "set-chest",
+      "action": "rcon",
+      "command": "rbh setblock 110 4 110 CHEST",
+      "output": "setblock 110 4 110 type=CHEST",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "viewer-no-faction-sign",
+      "action": "rcon",
+      "command": "rbh sign Viewer 110 5 110 [subclaim]|leader||",
+      "output": "sign 110 5 110 cancelled=false lines=[subclaim]|leader||",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Viewer": [
+          {
+            "formatted": "§eYou are not in a §r§cfaction§r§e.",
+            "plain": "You are not in a faction."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-create-leader-sign",
+      "action": "rcon",
+      "command": "rbh sign Admin 110 5 110 [subclaim]|leader||",
+      "output": "sign 110 5 110 cancelled=false lines=[§3Subclaim§0]|§cLeader||",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cAdmin §r§ecreated subclaimed §r§bchest §r§eat §r§b110§r§e, §r§b4§r§e, §r§b110§r§e.",
+            "plain": "Player Admin created subclaimed chest at 110, 4, 110."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cAdmin §r§ecreated subclaimed §r§bchest §r§eat §r§b110§r§e, §r§b4§r§e, §r§b110§r§e.",
+            "plain": "Player Admin created subclaimed chest at 110, 4, 110."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§ePlayer §r§cAdmin §r§ecreated subclaimed §r§bchest §r§eat §r§b110§r§e, §r§b4§r§e, §r§b110§r§e.",
+            "plain": "Player Admin created subclaimed chest at 110, 4, 110."
+          }
+        ],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "member-open-denied",
+      "action": "rcon",
+      "command": "rbh interact Member 110 4 110",
+      "output": "interact Member 110 4 110 block=CHEST cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [
+          {
+            "formatted": "§eYou cannot open this §r§csubclaimed chest§r§e!",
+            "plain": "You cannot open this subclaimed chest!"
+          }
+        ],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "player-open-denied",
+      "action": "rcon",
+      "command": "rbh interact Player 110 4 110",
+      "output": "interact Player 110 4 110 block=CHEST cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou cannot open this §r§csubclaimed chest§r§e!",
+            "plain": "You cannot open this subclaimed chest!"
+          }
+        ],
+        "Member": [],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "admin-open-allowed",
+      "action": "rcon",
+      "command": "rbh interact Admin 110 4 110",
+      "output": "interact Admin 110 4 110 block=CHEST cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "viewer-open-claim-protection-denied",
+      "action": "rcon",
+      "command": "rbh interact Viewer 110 4 110",
+      "output": "interact Viewer 110 4 110 block=CHEST cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Viewer": [
+          {
+            "formatted": "§eYou cannot do this in the territory of §r§cTeam§r§e.",
+            "plain": "You cannot do this in the territory of Team."
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-member-bypass",
+      "action": "rcon",
+      "command": "rbh perm Member grant lazarus.subclaim.bypass",
+      "output": "grant lazarus.subclaim.bypass for Member",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "member-open-bypass-allowed",
+      "action": "rcon",
+      "command": "rbh interact Member 110 4 110",
+      "output": "interact Member 110 4 110 block=CHEST cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "revoke-member-bypass",
+      "action": "rcon",
+      "command": "rbh perm Member revoke lazarus.subclaim.bypass",
+      "output": "revoke lazarus.subclaim.bypass for Member",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "member-break-chest-denied",
+      "action": "rcon",
+      "command": "rbh break Member 110 4 110",
+      "output": "break Member 110 4 110 block=CHEST cancelled=true after=CHEST",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [
+          {
+            "formatted": "§eYou cannot destroy this §r§csubclaimed chest§r§e!",
+            "plain": "You cannot destroy this subclaimed chest!"
+          }
+        ],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "member-break-sign-denied",
+      "action": "rcon",
+      "command": "rbh break Member 110 5 110",
+      "output": "break Member 110 5 110 block=SIGN_POST cancelled=true after=SIGN_POST",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [
+          {
+            "formatted": "§eYou cannot destroy this §r§csubclaim sign§r§e!",
+            "plain": "You cannot destroy this subclaim sign!"
+          }
+        ],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "player-break-leader-sign-denied",
+      "action": "rcon",
+      "command": "rbh break Player 110 5 110",
+      "output": "break Player 110 5 110 block=SIGN_POST cancelled=true after=SIGN_POST",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou cannot destroy this §r§csubclaim sign§r§e!",
+            "plain": "You cannot destroy this subclaim sign!"
+          }
+        ],
+        "Member": [],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "admin-break-sign-allowed",
+      "action": "rcon",
+      "command": "rbh break Admin 110 5 110",
+      "output": "break Admin 110 5 110 block=SIGN_POST cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "admin-break-chest-allowed",
+      "action": "rcon",
+      "command": "rbh break Admin 110 4 110",
+      "output": "break Admin 110 4 110 block=CHEST cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Member": [],
+        "Viewer": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player",
+        "Member",
+        "Viewer"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
