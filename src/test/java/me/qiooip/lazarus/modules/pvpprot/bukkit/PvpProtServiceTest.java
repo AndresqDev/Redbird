@@ -271,7 +271,7 @@ class PvpProtServiceTest {
         assertFalse(lightning.isCancelled());
 
         FoodLevelChangeEvent nonPlayerFood = mock(FoodLevelChangeEvent.class);
-        when(nonPlayerFood.getEntity()).thenReturn(mock(Entity.class));
+        when(nonPlayerFood.getEntity()).thenReturn(mock(org.bukkit.entity.HumanEntity.class));
         this.timers.calls.clear();
         this.timers.active.clear();
         this.service.onFoodLevelChange(nonPlayerFood);
@@ -405,7 +405,7 @@ class PvpProtServiceTest {
         Item entity = mock(Item.class);
         ItemStack matching = this.item(Material.ARROW, 3);
         ItemStack wrongData = this.item(Material.ARROW, 4);
-        ItemStack wrongType = this.item(Material.SPECTRAL_ARROW, 3);
+        ItemStack wrongType = this.item(Material.STICK, 3);
 
         PlayerPickupItemEvent cancelled = new PlayerPickupItemEvent(player, entity, 0);
         when(entity.getItemStack()).thenReturn(matching);

@@ -247,7 +247,8 @@ class LegacyPvpProtAdaptersTest {
             when(claim.getOwner()).thenReturn(ownerFaction);
             when(ownerFaction.isSafezone()).thenReturn(true);
             when(ownerFaction.shouldCancelPvpTimerEntrance(first)).thenReturn(true);
-            when(claim.getPlayers()).thenReturn(Stream.of(first, second));
+            Stream<? extends Player> claimPlayers = Stream.of(first, second);
+            when(claim.getPlayers()).thenReturn(claimPlayers);
             field.set(null, manager);
             LegacyPvpProtClaims claims = new LegacyPvpProtClaims();
 
