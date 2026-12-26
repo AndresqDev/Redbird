@@ -6,6 +6,7 @@ import me.qiooip.lazarus.modules.enchantlimiter.support.FakeEnchantLimiterMessag
 import me.qiooip.lazarus.modules.enchantlimiter.support.FakeEnchantLimiterRules;
 import me.qiooip.lazarus.modules.enchantlimiter.support.FakeEnchantLimiterSettings;
 import me.qiooip.lazarus.modules.enchantlimiter.support.FakeListenerRegistrar;
+import me.qiooip.lazarus.modules.enchantlimiter.support.TestEnchantments;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.enchantments.Enchantment;
@@ -65,8 +66,8 @@ class EnchantLimiterServiceTest {
         this.messages = new FakeEnchantLimiterMessages();
         this.items = new FakeEnchantLimiterItems();
         this.listeners = new FakeListenerRegistrar();
-        this.rules.rules.add(new EnchantLimiterRule(Enchantment.DAMAGE_ALL.getName(), 1));
-        this.rules.rules.add(new EnchantLimiterRule(Enchantment.FIRE_ASPECT.getName(), 0));
+        this.rules.rules.add(new EnchantLimiterRule(TestEnchantments.DAMAGE_ALL.getName(), 1));
+        this.rules.rules.add(new EnchantLimiterRule(TestEnchantments.FIRE_ASPECT.getName(), 0));
         this.service = new EnchantLimiterService(this.rules, this.settings, this.messages,
             this.items, this.listeners);
     }
@@ -94,32 +95,32 @@ class EnchantLimiterServiceTest {
         assertEquals(1, this.listeners.unregistered.size());
 
         Map<Enchantment, Integer> toAdd = new HashMap<>();
-        toAdd.put(Enchantment.DAMAGE_ALL, 5);
+        toAdd.put(TestEnchantments.DAMAGE_ALL, 5);
         EnchantItemEvent event = mock(EnchantItemEvent.class);
         when(event.getEnchantsToAdd()).thenReturn(toAdd);
         this.service.onEnchantItem(event);
-        assertEquals(5, toAdd.get(Enchantment.DAMAGE_ALL));
+        assertEquals(5, toAdd.get(TestEnchantments.DAMAGE_ALL));
     }
 
     @Test
     void enchantItemLimitsClampsRemovesAndLeavesWithinLimitAndUnlisted() {
         Map<Enchantment, Integer> toAdd = new HashMap<>();
-        toAdd.put(Enchantment.DAMAGE_ALL, 5);
-        toAdd.put(Enchantment.FIRE_ASPECT, 2);
-        toAdd.put(Enchantment.DURABILITY, 3);
+        toAdd.put(TestEnchantments.DAMAGE_ALL, 5);
+        toAdd.put(TestEnchantments.FIRE_ASPECT, 2);
+        toAdd.put(TestEnchantments.DURABILITY, 3);
         EnchantItemEvent event = mock(EnchantItemEvent.class);
         when(event.getEnchantsToAdd()).thenReturn(toAdd);
 
         this.service.onEnchantItem(event);
 
-        assertEquals(1, toAdd.get(Enchantment.DAMAGE_ALL).intValue());
-        assertFalse(toAdd.containsKey(Enchantment.FIRE_ASPECT));
-        assertEquals(3, toAdd.get(Enchantment.DURABILITY).intValue());
+        assertEquals(1, toAdd.get(TestEnchantments.DAMAGE_ALL).intValue());
+        assertFalse(toAdd.containsKey(TestEnchantments.FIRE_ASPECT));
+        assertEquals(3, toAdd.get(TestEnchantments.DURABILITY).intValue());
 
         toAdd.clear();
-        toAdd.put(Enchantment.DAMAGE_ALL, 1);
+        toAdd.put(TestEnchantments.DAMAGE_ALL, 1);
         this.service.onEnchantItem(event);
-        assertEquals(1, toAdd.get(Enchantment.DAMAGE_ALL).intValue());
+        assertEquals(1, toAdd.get(TestEnchantments.DAMAGE_ALL).intValue());
     }
 
     @Test
@@ -130,17 +131,17 @@ class EnchantLimiterServiceTest {
         when(top.getSize()).thenReturn(3);
         ItemStack item = mock(ItemStack.class);
         Map<Enchantment, Integer> enchants = new HashMap<>();
-        enchants.put(Enchantment.DAMAGE_ALL, 5);
+        enchants.put(TestEnchantments.DAMAGE_ALL, 5);
         when(item.getEnchantments()).thenReturn(enchants);
-        when(item.getEnchantmentLevel(Enchantment.DAMAGE_ALL)).thenReturn(5);
+        when(item.getEnchantmentLevel(TestEnchantments.DAMAGE_ALL)).thenReturn(5);
         when(item.hasItemMeta()).thenReturn(false);
         when(top.getItem(2)).thenReturn(item);
         InventoryClickEvent event = this.clickEvent(top, player, 2);
 
         this.service.onInventoryClick(event);
 
-        verify(item).removeEnchantment(Enchantment.DAMAGE_ALL);
-        verify(item).addEnchantment(Enchantment.DAMAGE_ALL, 1);
+        verify(item).removeEnchantment(TestEnchantments.DAMAGE_ALL);
+        verify(item).addEnchantment(TestEnchantments.DAMAGE_ALL, 1);
         assertEquals(Collections.singletonList(player), this.items.updated);
         assertFalse(event.isCancelled());
     }
@@ -181,34 +182,34 @@ class EnchantLimiterServiceTest {
         when(loreMeta.hasLore()).thenReturn(true);
         when(loreMeta.getLore()).thenReturn(Collections.singletonList("Other"));
         Map<Enchantment, Integer> loreEnchants = new HashMap<>();
-        loreEnchants.put(Enchantment.DAMAGE_ALL, 4);
+        loreEnchants.put(TestEnchantments.DAMAGE_ALL, 4);
         when(loreItem.getEnchantments()).thenReturn(loreEnchants);
-        when(loreItem.getEnchantmentLevel(Enchantment.DAMAGE_ALL)).thenReturn(4);
+        when(loreItem.getEnchantmentLevel(TestEnchantments.DAMAGE_ALL)).thenReturn(4);
         when(top.getItem(2)).thenReturn(loreItem);
         InventoryClickEvent loreEvent = this.clickEvent(top, player, 2);
 
         this.service.onInventoryClick(loreEvent);
 
-        verify(loreItem).removeEnchantment(Enchantment.DAMAGE_ALL);
-        verify(loreItem).addEnchantment(Enchantment.DAMAGE_ALL, 1);
+        verify(loreItem).removeEnchantment(TestEnchantments.DAMAGE_ALL);
+        verify(loreItem).addEnchantment(TestEnchantments.DAMAGE_ALL, 1);
         assertFalse(loreEvent.isCancelled());
 
         ItemStack book = mock(ItemStack.class);
         EnchantmentStorageMeta storage = mock(EnchantmentStorageMeta.class);
         Map<Enchantment, Integer> stored = new HashMap<>();
-        stored.put(Enchantment.DAMAGE_ALL, 4);
-        stored.put(Enchantment.DURABILITY, 2);
+        stored.put(TestEnchantments.DAMAGE_ALL, 4);
+        stored.put(TestEnchantments.DURABILITY, 2);
         when(book.hasItemMeta()).thenReturn(true);
         when(book.getItemMeta()).thenReturn(storage);
         when(storage.getStoredEnchants()).thenReturn(stored);
-        when(storage.getStoredEnchantLevel(Enchantment.DAMAGE_ALL)).thenReturn(4);
+        when(storage.getStoredEnchantLevel(TestEnchantments.DAMAGE_ALL)).thenReturn(4);
         when(top.getItem(2)).thenReturn(book);
         InventoryClickEvent bookEvent = this.clickEvent(top, player, 2);
 
         this.service.onInventoryClick(bookEvent);
 
-        verify(storage).removeStoredEnchant(Enchantment.DAMAGE_ALL);
-        verify(storage).addStoredEnchant(Enchantment.DAMAGE_ALL, 1, false);
+        verify(storage).removeStoredEnchant(TestEnchantments.DAMAGE_ALL);
+        verify(storage).addStoredEnchant(TestEnchantments.DAMAGE_ALL, 1, false);
         verify(book).setItemMeta(storage);
         assertFalse(bookEvent.isCancelled());
         assertEquals(2, this.items.updated.size());
@@ -244,9 +245,9 @@ class EnchantLimiterServiceTest {
     void updateEnchantmentsSkipsWithinLimitAndCatchesInvalidAddAndHandlesNullPlayer() {
         ItemStack item = mock(ItemStack.class);
         Map<Enchantment, Integer> enchants = new HashMap<>();
-        enchants.put(Enchantment.DAMAGE_ALL, 1);
+        enchants.put(TestEnchantments.DAMAGE_ALL, 1);
         when(item.getEnchantments()).thenReturn(enchants);
-        when(item.getEnchantmentLevel(Enchantment.DAMAGE_ALL)).thenReturn(1);
+        when(item.getEnchantmentLevel(TestEnchantments.DAMAGE_ALL)).thenReturn(1);
         when(item.hasItemMeta()).thenReturn(false);
         Player player = mock(Player.class);
         Inventory top = mock(Inventory.class);
@@ -259,16 +260,16 @@ class EnchantLimiterServiceTest {
 
         ItemStack failing = mock(ItemStack.class);
         Map<Enchantment, Integer> failingEnchants = new HashMap<>();
-        failingEnchants.put(Enchantment.DAMAGE_ALL, 5);
+        failingEnchants.put(TestEnchantments.DAMAGE_ALL, 5);
         when(failing.getEnchantments()).thenReturn(failingEnchants);
-        when(failing.getEnchantmentLevel(Enchantment.DAMAGE_ALL)).thenReturn(5);
+        when(failing.getEnchantmentLevel(TestEnchantments.DAMAGE_ALL)).thenReturn(5);
         doThrow(new IllegalArgumentException("conflict")).when(failing)
-            .addEnchantment(Enchantment.DAMAGE_ALL, 1);
+            .addEnchantment(TestEnchantments.DAMAGE_ALL, 1);
         List<ItemStack> drops = new ArrayList<>();
         drops.add(failing);
         this.service.onEntityDeath(new EntityDeathEvent(mock(LivingEntity.class), drops, 0));
-        verify(failing).removeEnchantment(Enchantment.DAMAGE_ALL);
-        verify(failing).addEnchantment(Enchantment.DAMAGE_ALL, 1);
+        verify(failing).removeEnchantment(TestEnchantments.DAMAGE_ALL);
+        verify(failing).addEnchantment(TestEnchantments.DAMAGE_ALL, 1);
         assertEquals(1, this.items.updated.size());
     }
 
@@ -286,20 +287,20 @@ class EnchantLimiterServiceTest {
         ItemStack limited = mock(ItemStack.class);
         when(limited.getType()).thenReturn(Material.DIAMOND_SWORD);
         Map<Enchantment, Integer> enchants = new HashMap<>();
-        enchants.put(Enchantment.FIRE_ASPECT, 2);
+        enchants.put(TestEnchantments.FIRE_ASPECT, 2);
         when(limited.getEnchantments()).thenReturn(enchants);
-        when(limited.getEnchantmentLevel(Enchantment.FIRE_ASPECT)).thenReturn(2);
+        when(limited.getEnchantmentLevel(TestEnchantments.FIRE_ASPECT)).thenReturn(2);
         drops.add(limited);
         this.service.onEntityDeath(new EntityDeathEvent(mock(LivingEntity.class), drops, 0));
 
-        verify(limited).removeEnchantment(Enchantment.FIRE_ASPECT);
+        verify(limited).removeEnchantment(TestEnchantments.FIRE_ASPECT);
         verify(limited, never()).addEnchantment(any(Enchantment.class), anyInt());
         verify(plain, never()).removeEnchantment(any(Enchantment.class));
 
         List<ItemStack> playerDrops = new ArrayList<>();
         playerDrops.add(limited);
         this.service.onEntityDeath(new EntityDeathEvent(mock(Player.class), playerDrops, 0));
-        verify(limited, org.mockito.Mockito.times(1)).removeEnchantment(Enchantment.FIRE_ASPECT);
+        verify(limited, org.mockito.Mockito.times(1)).removeEnchantment(TestEnchantments.FIRE_ASPECT);
     }
 
     @Test
@@ -312,13 +313,13 @@ class EnchantLimiterServiceTest {
         PlayerFishEvent weird = mock(PlayerFishEvent.class);
         ItemStack item = mock(ItemStack.class);
         Map<Enchantment, Integer> enchants = new HashMap<>();
-        enchants.put(Enchantment.DAMAGE_ALL, 4);
+        enchants.put(TestEnchantments.DAMAGE_ALL, 4);
         when(item.getEnchantments()).thenReturn(enchants);
-        when(item.getEnchantmentLevel(Enchantment.DAMAGE_ALL)).thenReturn(4);
+        when(item.getEnchantmentLevel(TestEnchantments.DAMAGE_ALL)).thenReturn(4);
         when(weird.getCaught()).thenAnswer(invocation -> item);
         this.service.onPlayerFish(weird);
-        verify(item).removeEnchantment(Enchantment.DAMAGE_ALL);
-        verify(item).addEnchantment(Enchantment.DAMAGE_ALL, 1);
+        verify(item).removeEnchantment(TestEnchantments.DAMAGE_ALL);
+        verify(item).addEnchantment(TestEnchantments.DAMAGE_ALL, 1);
 
         PlayerFishEvent empty = mock(PlayerFishEvent.class);
         ItemStack plain = mock(ItemStack.class);
