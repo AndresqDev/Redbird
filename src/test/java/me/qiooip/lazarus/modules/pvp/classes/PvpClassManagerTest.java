@@ -367,12 +367,11 @@ class PvpClassManagerTest {
     }
 
     @Test
-    void quitCancelsActiveWarmupAndReturnsWithoutDeactivatingClass() {
+    void quitPreservesActiveWarmupAndDeactivatesActiveClass() {
         PvpTestFixture fixture = new PvpTestFixture(f -> f.settings.bardWarmup = 0);
         fixture.start();
         Player player = fixture.player("Player");
         Bard bard = (Bard) fixture.classes.getPvpClassByName("Bard");
-        Archer archer = (Archer) fixture.classes.getPvpClassByName("Archer");
         equip(player, BARD_ARMOR);
         bard.activateClass(player.getUniqueId());
         assertTrue(bard.isActive(player));
@@ -381,9 +380,9 @@ class PvpClassManagerTest {
         fixture.events.unequips.clear();
         fixture.classes.onPlayerQuit(new PlayerQuitEvent(player, "quit"));
 
-        assertTrue(fixture.timers.cancelledWarmups.contains("Player:Archer"));
-        assertTrue(bard.isActive(player));
-        assertTrue(fixture.events.unequips.isEmpty());
+        assertFalse(fixture.timers.cancelledWarmups.contains("Player:Archer"));
+        assertFalse(bard.isActive(player));
+        assertEquals(1, fixture.events.unequips.size());
     }
 
     @Test

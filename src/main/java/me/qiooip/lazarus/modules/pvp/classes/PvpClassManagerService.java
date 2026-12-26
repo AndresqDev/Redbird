@@ -335,13 +335,6 @@ public final class PvpClassManagerService implements Listener, PvpPotions, PvpEv
         Player player = event.getPlayer();
         this.potionEffectRestorer.removeEffectCache(player);
 
-        for(PvpClass pvpClass : this.pvpClasses.values()) {
-            if(this.ports.timers().isWarmupActive(player, pvpClass.getName())) {
-                this.ports.timers().cancelWarmup(player, pvpClass.getName());
-                return;
-            }
-        }
-
         PvpClass pvpClass = this.getActivePvpClass(player);
         if(pvpClass != null) {
             pvpClass.deactivateClass(player, false);

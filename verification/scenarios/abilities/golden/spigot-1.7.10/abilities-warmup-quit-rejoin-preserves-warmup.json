@@ -1,0 +1,237 @@
+{
+  "scenario": "abilities-warmup-quit-rejoin-preserves-warmup",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "SHOW_FACTION_INFO_ON_JOIN": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "armor-leather-boots",
+      "action": "rcon",
+      "command": "rbh armor Admin 0 LEATHER_BOOTS",
+      "output": "armor Admin slot=0 type=LEATHER_BOOTS",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "armor-leather-leggings",
+      "action": "rcon",
+      "command": "rbh armor Admin 1 LEATHER_LEGGINGS",
+      "output": "armor Admin slot=1 type=LEATHER_LEGGINGS",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "armor-leather-chestplate",
+      "action": "rcon",
+      "command": "rbh armor Admin 2 LEATHER_CHESTPLATE",
+      "output": "armor Admin slot=2 type=LEATHER_CHESTPLATE",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "armor-leather-helmet",
+      "action": "rcon",
+      "command": "rbh armor Admin 3 LEATHER_HELMET",
+      "output": "armor Admin slot=3 type=LEATHER_HELMET",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§bArcher §r§7class warming up.",
+            "plain": "Archer class warming up."
+          }
+        ]
+      }
+    },
+    {
+      "id": "quit-initial",
+      "action": "disconnect",
+      "player": "Admin",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "reconnect-start-warmup",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-before-quit",
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "id": "quit-during-warmup",
+      "action": "disconnect",
+      "player": "Admin",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "rejoin-during-warmup",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-until-original-warmup-expiry",
+      "action": "wait",
+      "ms": 7500
+    },
+    {
+      "id": "damage-after-original-expiry",
+      "action": "rcon",
+      "command": "rbh damage Admin 5",
+      "output": "damage player=Admin amount=5.0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "health-after-damage",
+      "action": "rcon",
+      "command": "rbh health Admin",
+      "output": "health player=Admin health=16.399999618530273 max=20.0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

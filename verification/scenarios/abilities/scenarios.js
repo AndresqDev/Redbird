@@ -121,6 +121,25 @@ const list = [
       rcon('pearl-state-after', 'rbh pearl Admin state'),
       stop()
     ]
+  }),
+  scenario('abilities-warmup-quit-rejoin-preserves-warmup', 'Leaving during archer warmup preserves the legacy warmup so the class activates at the original expiry after rejoining', {
+    players: [ADMIN],
+    steps: [
+      connect('join-admin', 'Admin'),
+      rcon('armor-leather-boots', 'rbh armor Admin 0 LEATHER_BOOTS'),
+      rcon('armor-leather-leggings', 'rbh armor Admin 1 LEATHER_LEGGINGS'),
+      rcon('armor-leather-chestplate', 'rbh armor Admin 2 LEATHER_CHESTPLATE'),
+      rcon('armor-leather-helmet', 'rbh armor Admin 3 LEATHER_HELMET'),
+      disconnect('quit-initial', 'Admin'),
+      connect('reconnect-start-warmup', 'Admin'),
+      wait('wait-before-quit', 3000),
+      disconnect('quit-during-warmup', 'Admin'),
+      connect('rejoin-during-warmup', 'Admin'),
+      wait('wait-until-original-warmup-expiry', 7500),
+      rcon('damage-after-original-expiry', 'rbh damage Admin 5'),
+      rcon('health-after-damage', 'rbh health Admin'),
+      stop()
+    ]
   })
 ];
 
