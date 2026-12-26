@@ -1,0 +1,1009 @@
+{
+  "scenario": "factionscommands-protection-safezone-wilderness-entity-and-roles",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "FACTION_CREATE_COOLDOWN": 0,
+    "FACTION_MAX_ALLIES": 2,
+    "FACTION_OPEN_CHANGE_COOLDOWN": 0,
+    "FACTION_RENAME_COOLDOWN": 0,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "SHOW_FACTION_INFO_ON_JOIN": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-leader",
+      "action": "connect",
+      "player": "Leader",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Leader to §r§6HCF §r§emap 1",
+            "plain": " Welcome Leader to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§aMember §r§eLeader §r§acame online.",
+            "plain": "Member Leader came online."
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-member",
+      "action": "connect",
+      "player": "Member",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§aMember §r§eMember §r§acame online.",
+            "plain": "Member Member came online."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Member to §r§6HCF §r§emap 1",
+            "plain": " Welcome Member to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§aMember §r§eMember §r§acame online.",
+            "plain": "Member Member came online."
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-ally",
+      "action": "connect",
+      "player": "Ally",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Ally to §r§6HCF §r§emap 1",
+            "plain": " Welcome Ally to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§aMember §r§eAlly §r§acame online.",
+            "plain": "Member Ally came online."
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-other",
+      "action": "connect",
+      "player": "Other",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Other to §r§6HCF §r§emap 1",
+            "plain": " Welcome Other to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "wild-set-dirt",
+      "action": "rcon",
+      "command": "rbh setblock 1600 70 1600 DIRT",
+      "output": "setblock 1600 70 1600 type=DIRT",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "wild-break-member",
+      "action": "rcon",
+      "command": "rbh break Member 1600 70 1600",
+      "output": "break Member 1600 70 1600 block=DIRT cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "wild-block-after-break",
+      "action": "rcon",
+      "command": "rbh block 1600 70 1600",
+      "output": "block 1600 70 1600 type=AIR",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "wild-place-member",
+      "action": "rcon",
+      "command": "rbh place Member 1600 70 1600 STONE",
+      "output": "place player=Member 1600 70 1600 material=STONE cancelled=false after=STONE",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "wild-block-after-place",
+      "action": "rcon",
+      "command": "rbh block 1600 70 1600",
+      "output": "block 1600 70 1600 type=STONE",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "own-set-dirt",
+      "action": "rcon",
+      "command": "rbh setblock 1496 70 1496 DIRT",
+      "output": "setblock 1496 70 1496 type=DIRT",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "own-break-member",
+      "action": "rcon",
+      "command": "rbh break Member 1496 70 1496",
+      "output": "break Member 1496 70 1496 block=DIRT cancelled=false after=AIR",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "own-block-after-break",
+      "action": "rcon",
+      "command": "rbh block 1496 70 1496",
+      "output": "block 1496 70 1496 type=AIR",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "own-place-member",
+      "action": "rcon",
+      "command": "rbh place Member 1496 70 1496 STONE",
+      "output": "place player=Member 1496 70 1496 material=STONE cancelled=false after=STONE",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "own-block-after-place",
+      "action": "rcon",
+      "command": "rbh block 1496 70 1496",
+      "output": "block 1496 70 1496 type=STONE",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "enemy-set-dirt",
+      "action": "rcon",
+      "command": "rbh setblock 2508 70 2508 DIRT",
+      "output": "setblock 2508 70 2508 type=DIRT",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "enemy-break-leader",
+      "action": "rcon",
+      "command": "rbh break Leader 2508 70 2508",
+      "output": "break Leader 2508 70 2508 block=DIRT cancelled=true after=DIRT",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYou cannot build in the territory of §r§cAllyTeam§r§e.",
+            "plain": "You cannot build in the territory of AllyTeam."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "enemy-block-after-break",
+      "action": "rcon",
+      "command": "rbh block 2508 70 2508",
+      "output": "block 2508 70 2508 type=DIRT",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "enemy-place-leader",
+      "action": "rcon",
+      "command": "rbh place Leader 2508 70 2508 STONE",
+      "output": "place player=Leader 2508 70 2508 material=STONE cancelled=true after=DIRT",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYou cannot build in the territory of §r§cAllyTeam§r§e.",
+            "plain": "You cannot build in the territory of AllyTeam."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "enemy-block-after-place",
+      "action": "rcon",
+      "command": "rbh block 2508 70 2508",
+      "output": "block 2508 70 2508 type=DIRT",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "enemy-set-lever",
+      "action": "rcon",
+      "command": "rbh setblock 2508 70 2508 LEVER",
+      "output": "setblock 2508 70 2508 type=LEVER",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "enemy-interact-leader",
+      "action": "rcon",
+      "command": "rbh interact Leader 2508 70 2508",
+      "output": "interact Leader 2508 70 2508 block=LEVER cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYou cannot do this in the territory of §r§cAllyTeam§r§e.",
+            "plain": "You cannot do this in the territory of AllyTeam."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "safezone-set-dirt",
+      "action": "rcon",
+      "command": "rbh setblock 20 70 20 DIRT",
+      "output": "setblock 20 70 20 type=DIRT",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "safezone-break-member",
+      "action": "rcon",
+      "command": "rbh break Member 20 70 20",
+      "output": "break Member 20 70 20 block=DIRT cancelled=true after=DIRT",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [
+          {
+            "formatted": "§eYou cannot build in the territory of §r§aSpawn§r§e.",
+            "plain": "You cannot build in the territory of Spawn."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "safezone-block-after-break",
+      "action": "rcon",
+      "command": "rbh block 20 70 20",
+      "output": "block 20 70 20 type=DIRT",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "safezone-place-member",
+      "action": "rcon",
+      "command": "rbh place Member 20 70 20 STONE",
+      "output": "place player=Member 20 70 20 material=STONE cancelled=true after=DIRT",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [
+          {
+            "formatted": "§eYou cannot build in the territory of §r§aSpawn§r§e.",
+            "plain": "You cannot build in the territory of Spawn."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "safezone-block-after-place",
+      "action": "rcon",
+      "command": "rbh block 20 70 20",
+      "output": "block 20 70 20 type=DIRT",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "safezone-set-chest",
+      "action": "rcon",
+      "command": "rbh setblock 20 70 21 CHEST",
+      "output": "setblock 20 70 21 type=CHEST",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "safezone-interact-chest",
+      "action": "rcon",
+      "command": "rbh interact Member 20 70 21",
+      "output": "interact Member 20 70 21 block=CHEST cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "safezone-set-lever",
+      "action": "rcon",
+      "command": "rbh setblock 20 70 22 LEVER",
+      "output": "setblock 20 70 22 type=LEVER",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "safezone-interact-lever",
+      "action": "rcon",
+      "command": "rbh interact Member 20 70 22",
+      "output": "interact Member 20 70 22 block=LEVER cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [
+          {
+            "formatted": "§eYou cannot do this in the territory of §r§aSpawn§r§e.",
+            "plain": "You cannot do this in the territory of Spawn."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "tp-member-safezone",
+      "action": "rcon",
+      "command": "rbh tp Member 20 4 20",
+      "output": "teleport Member 20 4 20",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§aSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering Spawn (Non-Deathban)"
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "safezone-food",
+      "action": "rcon",
+      "command": "rbh food Member 19",
+      "output": "food player=Member level=19 cancelled=true result=19",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "tp-member-wilderness",
+      "action": "rcon",
+      "command": "rbh tp Member 1600 4 1600",
+      "output": "teleport Member 1600 4 1600",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [
+          {
+            "formatted": "§eLeaving §r§aSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Leaving Spawn (Non-Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "wilderness-food",
+      "action": "rcon",
+      "command": "rbh food Member 19",
+      "output": "food player=Member level=19 cancelled=false result=19",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "tp-leader-safezone",
+      "action": "rcon",
+      "command": "rbh tp Leader 20 4 21",
+      "output": "teleport Leader 20 4 21",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§aSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering Spawn (Non-Deathban)"
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "tp-member-safezone-attack",
+      "action": "rcon",
+      "command": "rbh tp Member 20 4 20",
+      "output": "teleport Member 20 4 20",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [
+          {
+            "formatted": "§eLeaving §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Wilderness (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§aSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering Spawn (Non-Deathban)"
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "safezone-attack",
+      "action": "rcon",
+      "command": "rbh attack Leader Member",
+      "output": "attack attacker=Leader target=Member",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYou cannot §r§cattack §r§eplayers while in §r§asafezone§r§e.",
+            "plain": "You cannot attack players while in safezone."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "safezone-health",
+      "action": "rcon",
+      "command": "rbh health Member",
+      "output": "health player=Member health=20.0 max=20.0",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-promote-member",
+      "action": "rcon",
+      "command": "rbh run Leader faction promote Member",
+      "output": "dispatch Leader /faction promote Member handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cMember §r§ehas been promoted to §r§cCaptain§r§e.",
+            "plain": "Member has been promoted to Captain."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§cMember §r§ehas been promoted to §r§cCaptain§r§e.",
+            "plain": "Member has been promoted to Captain."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "grant-admin-save",
+      "action": "rcon",
+      "command": "rbh perm Admin grant lazarus.factions.save",
+      "output": "grant lazarus.factions.save for Admin",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "admin-save",
+      "action": "rcon",
+      "command": "rbh run Admin faction save",
+      "output": "dispatch Admin /faction save handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eSuccessfully §r§csaved §r§eall factions data.",
+            "plain": "Successfully saved all factions data."
+          }
+        ],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "protection-state-factions",
+      "action": "state",
+      "path": "plugins/Lazarus/factions/factions.json",
+      "kind": "factions-json",
+      "exists": true,
+      "empty": false,
+      "factions": [
+        {
+          "id": "00000000-0000-0000-0000-0000000000b2",
+          "name": "AllyTeam",
+          "type": "PlayerFaction",
+          "deathban": false,
+          "color": null,
+          "safezone": null
+        },
+        {
+          "id": "faction-1",
+          "name": "Conquest",
+          "type": "ConquestFaction",
+          "deathban": true,
+          "color": "§5",
+          "safezone": false
+        },
+        {
+          "id": "faction-2",
+          "name": "DTC",
+          "type": "DtcFaction",
+          "deathban": true,
+          "color": "§c",
+          "safezone": false
+        },
+        {
+          "id": "faction-3",
+          "name": "EastRoad",
+          "type": "RoadFaction",
+          "deathban": true,
+          "color": "§c",
+          "safezone": false
+        },
+        {
+          "id": "faction-4",
+          "name": "Glowstone",
+          "type": "MountainFaction",
+          "deathban": true,
+          "color": "§6",
+          "safezone": false
+        },
+        {
+          "id": "faction-5",
+          "name": "NorthRoad",
+          "type": "RoadFaction",
+          "deathban": true,
+          "color": "§c",
+          "safezone": false
+        },
+        {
+          "id": "faction-6",
+          "name": "Ore",
+          "type": "MountainFaction",
+          "deathban": true,
+          "color": "§b",
+          "safezone": false
+        },
+        {
+          "id": "faction-7",
+          "name": "SouthRoad",
+          "type": "RoadFaction",
+          "deathban": true,
+          "color": "§c",
+          "safezone": false
+        },
+        {
+          "id": "00000000-0000-0000-0000-000000000001",
+          "name": "Spawn",
+          "type": "SpawnFaction",
+          "deathban": false,
+          "color": "§a",
+          "safezone": true
+        },
+        {
+          "id": "00000000-0000-0000-0000-0000000000b1",
+          "name": "Team",
+          "type": "PlayerFaction",
+          "deathban": false,
+          "color": null,
+          "safezone": null
+        },
+        {
+          "id": "faction-8",
+          "name": "WestRoad",
+          "type": "RoadFaction",
+          "deathban": true,
+          "color": "§c",
+          "safezone": false
+        }
+      ],
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "protection-state-players",
+      "action": "state",
+      "path": "plugins/Lazarus/factions/players.json",
+      "kind": "factions-players-json",
+      "exists": true,
+      "empty": false,
+      "players": [
+        {
+          "uuid": "2f8e8c4a-96de-347f-bdff-fc4b8c67b1ed",
+          "factionId": "00000000-0000-0000-0000-0000000000b1",
+          "role": "CAPTAIN",
+          "chatType": "PUBLIC"
+        },
+        {
+          "uuid": "3190fcf7-7864-3722-b71b-0496014c7c5b",
+          "factionId": "00000000-0000-0000-0000-0000000000b1",
+          "role": "LEADER",
+          "chatType": "PUBLIC"
+        },
+        {
+          "uuid": "84b28e9c-4d46-3dd6-8c5e-38eb8bd14818",
+          "factionId": "00000000-0000-0000-0000-0000000000b2",
+          "role": "LEADER",
+          "chatType": "PUBLIC"
+        }
+      ],
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "protection-state-claims",
+      "action": "state",
+      "path": "plugins/Lazarus/factions/claims.json",
+      "kind": "claims-json",
+      "exists": true,
+      "empty": false,
+      "claims": [
+        {
+          "ownerId": "00000000-0000-0000-0000-000000000001",
+          "worldName": "world",
+          "minX": 0,
+          "maxX": 63,
+          "minZ": 0,
+          "maxZ": 63
+        },
+        {
+          "ownerId": "00000000-0000-0000-0000-0000000000b1",
+          "worldName": "world",
+          "minX": 1488,
+          "maxX": 1503,
+          "minZ": 1488,
+          "maxZ": 1503
+        },
+        {
+          "ownerId": "00000000-0000-0000-0000-0000000000b2",
+          "worldName": "world",
+          "minX": 2500,
+          "maxX": 2515,
+          "minZ": 2500,
+          "maxZ": 2515
+        },
+        {
+          "ownerId": "00000000-0000-0000-0000-0000000000b2",
+          "worldName": "world",
+          "minX": 2520,
+          "maxX": 2535,
+          "minZ": 2500,
+          "maxZ": 2515
+        }
+      ],
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Leader",
+        "Member",
+        "Ally",
+        "Other"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

@@ -1,0 +1,1879 @@
+{
+  "scenario": "factionscommands-core-membership-relations-chat-and-tab",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "FACTION_CREATE_COOLDOWN": 0,
+    "FACTION_MAX_ALLIES": 2,
+    "FACTION_OPEN_CHANGE_COOLDOWN": 0,
+    "FACTION_RENAME_COOLDOWN": 0,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "SHOW_FACTION_INFO_ON_JOIN": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-leader",
+      "action": "connect",
+      "player": "Leader",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Leader to §r§6HCF §r§emap 1",
+            "plain": " Welcome Leader to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-member",
+      "action": "connect",
+      "player": "Member",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Member to §r§6HCF §r§emap 1",
+            "plain": " Welcome Member to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-ally",
+      "action": "connect",
+      "player": "Ally",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Ally to §r§6HCF §r§emap 1",
+            "plain": " Welcome Ally to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-other",
+      "action": "connect",
+      "player": "Other",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Other to §r§6HCF §r§emap 1",
+            "plain": " Welcome Other to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "leader-help",
+      "action": "rcon",
+      "command": "rbh run Leader faction help",
+      "output": "dispatch Leader /faction help handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §6§lFaction Help §r§e(Page 1/4)",
+            "plain": " Faction Help (Page 1/4)"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §e/f join §r§f- §r§7Accept a join request from an faction.",
+            "plain": " /f join - Accept a join request from an faction."
+          },
+          {
+            "formatted": " §e/f chat §r§f- §r§7Toggle faction chat only mode on or off.",
+            "plain": " /f chat - Toggle faction chat only mode on or off."
+          },
+          {
+            "formatted": " §e/f claim §r§f- §r§7Claim land in the Wilderness.",
+            "plain": " /f claim - Claim land in the Wilderness."
+          },
+          {
+            "formatted": " §e/f create §r§f- §r§7Create a faction.",
+            "plain": " /f create - Create a faction."
+          },
+          {
+            "formatted": " §e/f disband §r§f- §r§7Disband your faction.",
+            "plain": " /f disband - Disband your faction."
+          },
+          {
+            "formatted": " §e/f home §r§f- §r§7Teleport to the faction home.",
+            "plain": " /f home - Teleport to the faction home."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6You are currently on §r§ePage 1/4.",
+            "plain": " You are currently on Page 1/4."
+          },
+          {
+            "formatted": " §6To view other pages, use §r§e/f help <page>",
+            "plain": " To view other pages, use /f help <page>"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "member-help-page-two",
+      "action": "rcon",
+      "command": "rbh run Member faction help 2",
+      "output": "dispatch Member /faction help 2 handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §6§lFaction Help §r§e(Page 2/4)",
+            "plain": " Faction Help (Page 2/4)"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §e/f invite §r§f- §r§7Invite a player to the faction.",
+            "plain": " /f invite - Invite a player to the faction."
+          },
+          {
+            "formatted": " §e/f kick §r§f- §r§7Kick a player from the faction.",
+            "plain": " /f kick - Kick a player from the faction."
+          },
+          {
+            "formatted": " §e/f leader §r§f- §r§7Sets the new leader for your faction.",
+            "plain": " /f leader - Sets the new leader for your faction."
+          },
+          {
+            "formatted": " §e/f leave §r§f- §r§7Leave your current faction.",
+            "plain": " /f leave - Leave your current faction."
+          },
+          {
+            "formatted": " §e/f list §r§f- §r§7See a list of all factions.",
+            "plain": " /f list - See a list of all factions."
+          },
+          {
+            "formatted": " §e/f map §r§f- §r§7View all claims around your location.",
+            "plain": " /f map - View all claims around your location."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6You are currently on §r§ePage 2/4.",
+            "plain": " You are currently on Page 2/4."
+          },
+          {
+            "formatted": " §6To view other pages, use §r§e/f help <page>",
+            "plain": " To view other pages, use /f help <page>"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-help-invalid",
+      "action": "rcon",
+      "command": "rbh run Leader faction help abc",
+      "output": "dispatch Leader /faction help abc handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-help-missing",
+      "action": "rcon",
+      "command": "rbh run Leader faction help 99",
+      "output": "dispatch Leader /faction help 99 handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§ePage §r§c99 §r§enot found.",
+            "plain": "Page 99 not found."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-create-team",
+      "action": "rcon",
+      "command": "rbh run Leader faction create Team",
+      "output": "dispatch Leader /faction create Team handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§aTeam §r§ewas created by §r§aLeader",
+            "plain": "[*] Faction Team was created by Leader"
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§aTeam §r§ewas created by §r§aLeader",
+            "plain": "[*] Faction Team was created by Leader"
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§aTeam §r§ewas created by §r§aLeader",
+            "plain": "[*] Faction Team was created by Leader"
+          }
+        ],
+        "Ally": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§aTeam §r§ewas created by §r§aLeader",
+            "plain": "[*] Faction Team was created by Leader"
+          }
+        ],
+        "Other": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§aTeam §r§ewas created by §r§aLeader",
+            "plain": "[*] Faction Team was created by Leader"
+          }
+        ]
+      }
+    },
+    {
+      "id": "leader-create-duplicate",
+      "action": "rcon",
+      "command": "rbh run Leader faction create Team",
+      "output": "dispatch Leader /faction create Team handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eFaction with name §r§cTeam §r§ealready exists!",
+            "plain": "Faction with name Team already exists!"
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-create-while-member",
+      "action": "rcon",
+      "command": "rbh run Leader faction create Second",
+      "output": "dispatch Leader /faction create Second handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYou are already in §r§cfaction§r§e.",
+            "plain": "You are already in faction."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "ally-create-team",
+      "action": "rcon",
+      "command": "rbh run Ally faction create AllyTeam",
+      "output": "dispatch Ally /faction create AllyTeam handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§aAllyTeam §r§ewas created by §r§aAlly",
+            "plain": "[*] Faction AllyTeam was created by Ally"
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§aAllyTeam §r§ewas created by §r§aAlly",
+            "plain": "[*] Faction AllyTeam was created by Ally"
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§aAllyTeam §r§ewas created by §r§aAlly",
+            "plain": "[*] Faction AllyTeam was created by Ally"
+          }
+        ],
+        "Ally": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§aAllyTeam §r§ewas created by §r§aAlly",
+            "plain": "[*] Faction AllyTeam was created by Ally"
+          }
+        ],
+        "Other": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§aAllyTeam §r§ewas created by §r§aAlly",
+            "plain": "[*] Faction AllyTeam was created by Ally"
+          }
+        ]
+      }
+    },
+    {
+      "id": "leader-create-short",
+      "action": "rcon",
+      "command": "rbh run Other faction create ab",
+      "output": "dispatch Other /faction create ab handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": [
+          {
+            "formatted": "§eName did not reach §r§cminimum §r§efaction name length!",
+            "plain": "Name did not reach minimum faction name length!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "leader-create-invalid",
+      "action": "rcon",
+      "command": "rbh run Other faction create Bad!",
+      "output": "dispatch Other /faction create Bad! handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": [
+          {
+            "formatted": "§eFaction name must be §r§calphanumeric§r§e!",
+            "plain": "Faction name must be alphanumeric!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "leader-create-blocked",
+      "action": "rcon",
+      "command": "rbh run Other faction create Staff",
+      "output": "dispatch Other /faction create Staff handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": [
+          {
+            "formatted": "§eThis faction name is §r§cforbidden§r§e!",
+            "plain": "This faction name is forbidden!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "leader-show",
+      "action": "rcon",
+      "command": "rbh run Leader faction show",
+      "output": "dispatch Leader /faction show handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §aTeam §r§7[1/1] §r§e- Home: §r§7None",
+            "plain": " Team [1/1] - Home: None"
+          },
+          {
+            "formatted": " §eAuto revive: §r§7Disabled",
+            "plain": " Auto revive: Disabled"
+          },
+          {
+            "formatted": " §eFaction lives: §r§70",
+            "plain": " Faction lives: 0"
+          },
+          {
+            "formatted": " §eTotal Kills: §r§70",
+            "plain": " Total Kills: 0"
+          },
+          {
+            "formatted": " §ePoints: §r§70",
+            "plain": " Points: 0"
+          },
+          {
+            "formatted": " §eKoTH captures: §r§70",
+            "plain": " KoTH captures: 0"
+          },
+          {
+            "formatted": " §eBalance: §r§7$0",
+            "plain": " Balance: $0"
+          },
+          {
+            "formatted": " §eLeader: §r§aLeader§r§e[§r§a0§r§e]",
+            "plain": " Leader: Leader[0]"
+          },
+          {
+            "formatted": " §eDTR: §r§a1.1◀§r§7/§r§a1.1 §r§eRaidable: §r§aNo",
+            "plain": " DTR: 1.1◀/1.1 Raidable: No"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-announcement",
+      "action": "rcon",
+      "command": "rbh run Leader faction announcement Welcome to Team",
+      "output": "dispatch Leader /faction announcement Welcome to Team handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eNew announcement: §r§bWelcome to Team",
+            "plain": "New announcement: Welcome to Team"
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-announcement-remove",
+      "action": "rcon",
+      "command": "rbh run Leader faction announcement remove",
+      "output": "dispatch Leader /faction announcement remove handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYou have successfully removed faction §r§cannouncement§r§e.",
+            "plain": "You have successfully removed faction announcement."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-friendlyfire-on",
+      "action": "rcon",
+      "command": "rbh run Leader faction friendlyfire",
+      "output": "dispatch Leader /faction friendlyfire handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYour faction's friendly fire is now §r§cenabled§r§e!",
+            "plain": "Your faction's friendly fire is now enabled!"
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-friendlyfire-off",
+      "action": "rcon",
+      "command": "rbh run Leader faction friendlyfire",
+      "output": "dispatch Leader /faction friendlyfire handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYour faction's friendly fire is now §r§adisabled§r§e!",
+            "plain": "Your faction's friendly fire is now disabled!"
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-autorevive-on",
+      "action": "rcon",
+      "command": "rbh run Leader faction autorevive",
+      "output": "dispatch Leader /faction autorevive handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cLeader §r§ehas §r§aenabled §r§eauto revive for this faction.",
+            "plain": "Leader has enabled auto revive for this faction."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-open",
+      "action": "rcon",
+      "command": "rbh run Leader faction open",
+      "output": "dispatch Leader /faction open handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cTeam §r§eis now §r§aopened §r§eto the public.",
+            "plain": "[*] Faction Team is now opened to the public."
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cTeam §r§eis now §r§aopened §r§eto the public.",
+            "plain": "[*] Faction Team is now opened to the public."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cTeam §r§eis now §r§aopened §r§eto the public.",
+            "plain": "[*] Faction Team is now opened to the public."
+          }
+        ],
+        "Ally": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cTeam §r§eis now §r§aopened §r§eto the public.",
+            "plain": "[*] Faction Team is now opened to the public."
+          }
+        ],
+        "Other": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cTeam §r§eis now §r§aopened §r§eto the public.",
+            "plain": "[*] Faction Team is now opened to the public."
+          }
+        ]
+      }
+    },
+    {
+      "id": "leader-invite-member",
+      "action": "rcon",
+      "command": "rbh run Leader faction invite Member",
+      "output": "dispatch Leader /faction invite Member handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§ePlayer §r§cMember §r§ehas been invited to faction.",
+            "plain": "Player Member has been invited to faction."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§eYou have been invited to faction §cTeam§e.",
+            "plain": "You have been invited to faction Team."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-invite-member-again",
+      "action": "rcon",
+      "command": "rbh run Leader faction invite Member",
+      "output": "dispatch Leader /faction invite Member handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§ePlayer §r§cMember §r§eis already invited to faction.",
+            "plain": "Player Member is already invited to faction."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "member-join-team",
+      "action": "rcon",
+      "command": "rbh run Member faction join Team",
+      "output": "dispatch Member /faction join Team handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§ePlayer §r§cMember §r§ehas joined faction.",
+            "plain": "Player Member has joined faction."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§ePlayer §r§cMember §r§ehas joined faction.",
+            "plain": "Player Member has joined faction."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "member-show",
+      "action": "rcon",
+      "command": "rbh run Member faction show",
+      "output": "dispatch Member /faction show handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §aTeam §r§7[2/2] §r§e- Home: §r§7None",
+            "plain": " Team [2/2] - Home: None"
+          },
+          {
+            "formatted": " §eAuto revive: §r§7Enabled",
+            "plain": " Auto revive: Enabled"
+          },
+          {
+            "formatted": " §eFaction lives: §r§70",
+            "plain": " Faction lives: 0"
+          },
+          {
+            "formatted": " §eTotal Kills: §r§70",
+            "plain": " Total Kills: 0"
+          },
+          {
+            "formatted": " §ePoints: §r§70",
+            "plain": " Points: 0"
+          },
+          {
+            "formatted": " §eKoTH captures: §r§70",
+            "plain": " KoTH captures: 0"
+          },
+          {
+            "formatted": " §eBalance: §r§7$0",
+            "plain": " Balance: $0"
+          },
+          {
+            "formatted": " §eLeader: §r§aLeader§r§e[§r§a0§r§e]",
+            "plain": " Leader: Leader[0]"
+          },
+          {
+            "formatted": " §eMembers: §r§aMember§r§e[§r§a0§r§e]",
+            "plain": " Members: Member[0]"
+          },
+          {
+            "formatted": " §eDTR: §r§a1.1§r§e▲§r§7/§r§a1.8 §r§eRaidable: §r§aNo",
+            "plain": " DTR: 1.1▲/1.8 Raidable: No"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "member-promote-denied",
+      "action": "rcon",
+      "command": "rbh run Member faction promote Member",
+      "output": "dispatch Member /faction promote Member handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [
+          {
+            "formatted": "§eYou must be faction §r§cleader§r§e!",
+            "plain": "You must be faction leader!"
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-promote-member",
+      "action": "rcon",
+      "command": "rbh run Leader faction promote Member",
+      "output": "dispatch Leader /faction promote Member handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cMember §r§ehas been promoted to §r§cCaptain§r§e.",
+            "plain": "Member has been promoted to Captain."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§cMember §r§ehas been promoted to §r§cCaptain§r§e.",
+            "plain": "Member has been promoted to Captain."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-promote-member-again",
+      "action": "rcon",
+      "command": "rbh run Leader faction promote Member",
+      "output": "dispatch Leader /faction promote Member handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cMember §r§ehas been promoted to §r§cCoLeader§r§e.",
+            "plain": "Member has been promoted to CoLeader."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§cMember §r§ehas been promoted to §r§cCoLeader§r§e.",
+            "plain": "Member has been promoted to CoLeader."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-demote-member",
+      "action": "rcon",
+      "command": "rbh run Leader faction demote Member",
+      "output": "dispatch Leader /faction demote Member handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cMember §r§ehas been demoted to §r§cCaptain§r§e.",
+            "plain": "Member has been demoted to Captain."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§cMember §r§ehas been demoted to §r§cCaptain§r§e.",
+            "plain": "Member has been demoted to Captain."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-demote-member-again",
+      "action": "rcon",
+      "command": "rbh run Leader faction demote Member",
+      "output": "dispatch Leader /faction demote Member handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cMember §r§ehas been demoted to §r§cMember§r§e.",
+            "plain": "Member has been demoted to Member."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§cMember §r§ehas been demoted to §r§cMember§r§e.",
+            "plain": "Member has been demoted to Member."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-demote-member-min",
+      "action": "rcon",
+      "command": "rbh run Leader faction demote Member",
+      "output": "dispatch Leader /faction demote Member handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§ePlayer is already §r§clowest §r§erole.",
+            "plain": "Player is already lowest role."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-leader-to-member",
+      "action": "rcon",
+      "command": "rbh run Leader faction leader Member",
+      "output": "dispatch Leader /faction leader Member handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cLeader §r§etransferred faction leadership to §r§cMember§r§e.",
+            "plain": "Leader transferred faction leadership to Member."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§cLeader §r§etransferred faction leadership to §r§cMember§r§e.",
+            "plain": "Leader transferred faction leadership to Member."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "member-leader-back",
+      "action": "rcon",
+      "command": "rbh run Member faction leader Leader",
+      "output": "dispatch Member /faction leader Leader handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cMember §r§etransferred faction leadership to §r§cLeader§r§e.",
+            "plain": "Member transferred faction leadership to Leader."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§cMember §r§etransferred faction leadership to §r§cLeader§r§e.",
+            "plain": "Member transferred faction leadership to Leader."
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-invite-other",
+      "action": "rcon",
+      "command": "rbh run Leader faction invite Other",
+      "output": "dispatch Leader /faction invite Other handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas been invited to faction.",
+            "plain": "Player Other has been invited to faction."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas been invited to faction.",
+            "plain": "Player Other has been invited to faction."
+          }
+        ],
+        "Ally": [],
+        "Other": [
+          {
+            "formatted": "§eYou have been invited to faction §cTeam§e.",
+            "plain": "You have been invited to faction Team."
+          }
+        ]
+      }
+    },
+    {
+      "id": "other-join-team",
+      "action": "rcon",
+      "command": "rbh run Other faction join Team",
+      "output": "dispatch Other /faction join Team handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas joined faction.",
+            "plain": "Player Other has joined faction."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas joined faction.",
+            "plain": "Player Other has joined faction."
+          }
+        ],
+        "Ally": [],
+        "Other": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas joined faction.",
+            "plain": "Player Other has joined faction."
+          }
+        ]
+      }
+    },
+    {
+      "id": "leader-kick-other",
+      "action": "rcon",
+      "command": "rbh run Leader faction kick Other",
+      "output": "dispatch Leader /faction kick Other handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas been kicked from faction.",
+            "plain": "Player Other has been kicked from faction."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas been kicked from faction.",
+            "plain": "Player Other has been kicked from faction."
+          }
+        ],
+        "Ally": [],
+        "Other": [
+          {
+            "formatted": "§eYou have been kicked from faction §r§cTeam§r§e.",
+            "plain": "You have been kicked from faction Team."
+          }
+        ]
+      }
+    },
+    {
+      "id": "other-join-without-invite",
+      "action": "rcon",
+      "command": "rbh run Other faction join Team",
+      "output": "dispatch Other /faction join Team handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas joined faction.",
+            "plain": "Player Other has joined faction."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas joined faction.",
+            "plain": "Player Other has joined faction."
+          }
+        ],
+        "Ally": [],
+        "Other": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas joined faction.",
+            "plain": "Player Other has joined faction."
+          }
+        ]
+      }
+    },
+    {
+      "id": "leader-invite-other-again",
+      "action": "rcon",
+      "command": "rbh run Leader faction invite Other",
+      "output": "dispatch Leader /faction invite Other handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§eis already in your faction.",
+            "plain": "Player Other is already in your faction."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "other-join-again",
+      "action": "rcon",
+      "command": "rbh run Other faction join Team",
+      "output": "dispatch Other /faction join Team handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": [
+          {
+            "formatted": "§eYou are already in §r§cfaction§r§e.",
+            "plain": "You are already in faction."
+          }
+        ]
+      }
+    },
+    {
+      "id": "other-leave-team",
+      "action": "rcon",
+      "command": "rbh run Other faction leave",
+      "output": "dispatch Other /faction leave handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas left the faction.",
+            "plain": "Player Other has left the faction."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§ePlayer §r§cOther §r§ehas left the faction.",
+            "plain": "Player Other has left the faction."
+          }
+        ],
+        "Ally": [],
+        "Other": [
+          {
+            "formatted": "§eYou have left faction §r§cTeam§r§e.",
+            "plain": "You have left faction Team."
+          }
+        ]
+      }
+    },
+    {
+      "id": "leader-list",
+      "action": "rcon",
+      "command": "rbh run Leader faction list",
+      "output": "dispatch Leader /faction list handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §6§lFaction list §r§7(Page 1/1)",
+            "plain": " Faction list (Page 1/1)"
+          },
+          {
+            "formatted": " §f1. §aTeam §7(2 Online) (§a1.1§e▲ §7DTR)",
+            "plain": " 1. Team (2 Online) (1.1▲ DTR)"
+          },
+          {
+            "formatted": " §f2. §cAllyTeam §7(1 Online) (§a1.1§a◀ §7DTR)",
+            "plain": " 2. AllyTeam (1 Online) (1.1◀ DTR)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-ally-request",
+      "action": "rcon",
+      "command": "rbh run Leader faction ally AllyTeam",
+      "output": "dispatch Leader /faction ally AllyTeam handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eFaction §r§cAllyTeam §r§ewere informed that you wish to be §r§callies§r§e.",
+            "plain": "Faction AllyTeam were informed that you wish to be allies."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§eFaction §r§cAllyTeam §r§ewere informed that you wish to be §r§callies§r§e.",
+            "plain": "Faction AllyTeam were informed that you wish to be allies."
+          }
+        ],
+        "Ally": [
+          {
+            "formatted": "§eFaction §r§cTeam §r§ehas sent you alliance request.",
+            "plain": "Faction Team has sent you alliance request."
+          }
+        ],
+        "Other": []
+      }
+    },
+    {
+      "id": "ally-ally-accept",
+      "action": "rcon",
+      "command": "rbh run Ally faction ally Team",
+      "output": "dispatch Ally /faction ally Team handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYour faction is now in alliance with §r§cAllyTeam§r§e.",
+            "plain": "Your faction is now in alliance with AllyTeam."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§eYour faction is now in alliance with §r§cAllyTeam§r§e.",
+            "plain": "Your faction is now in alliance with AllyTeam."
+          }
+        ],
+        "Ally": [
+          {
+            "formatted": "§eYour faction is now in alliance with §r§cTeam§r§e.",
+            "plain": "Your faction is now in alliance with Team."
+          }
+        ],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-ally-already",
+      "action": "rcon",
+      "command": "rbh run Leader faction ally AllyTeam",
+      "output": "dispatch Leader /faction ally AllyTeam handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYou are already ally with §r§cAllyTeam§r§e.",
+            "plain": "You are already ally with AllyTeam."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-unally",
+      "action": "rcon",
+      "command": "rbh run Leader faction unally AllyTeam",
+      "output": "dispatch Leader /faction unally AllyTeam handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYour faction is no longer in alliance with §r§cAllyTeam§r§e.",
+            "plain": "Your faction is no longer in alliance with AllyTeam."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§eYour faction is no longer in alliance with §r§cAllyTeam§r§e.",
+            "plain": "Your faction is no longer in alliance with AllyTeam."
+          }
+        ],
+        "Ally": [
+          {
+            "formatted": "§eYour faction is no longer in alliance with §r§cTeam§r§e.",
+            "plain": "Your faction is no longer in alliance with Team."
+          }
+        ],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-unally-not-allies",
+      "action": "rcon",
+      "command": "rbh run Leader faction unally AllyTeam",
+      "output": "dispatch Leader /faction unally AllyTeam handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYou are not allies with §r§cAllyTeam§r§e.",
+            "plain": "You are not allies with AllyTeam."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-focus-ally",
+      "action": "rcon",
+      "command": "rbh run Leader faction focus AllyTeam",
+      "output": "dispatch Leader /faction focus AllyTeam handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7§l* §r§b§lYour faction is now focusing on §r§a§lAllyTeam§r§b§l.",
+            "plain": "* Your faction is now focusing on AllyTeam."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7§l* §r§b§lYour faction is now focusing on §r§a§lAllyTeam§r§b§l.",
+            "plain": "* Your faction is now focusing on AllyTeam."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-unfocus",
+      "action": "rcon",
+      "command": "rbh run Leader faction unfocus",
+      "output": "dispatch Leader /faction unfocus handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§bYou are no longer focusing §r§eAllyTeam§r§b.",
+            "plain": "You are no longer focusing AllyTeam."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-focus-self",
+      "action": "rcon",
+      "command": "rbh run Leader faction focus Team",
+      "output": "dispatch Leader /faction focus Team handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYou cannot focus this §r§cfaction§r§e.",
+            "plain": "You cannot focus this faction."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-unfocus-not-focusing",
+      "action": "rcon",
+      "command": "rbh run Leader faction unfocus",
+      "output": "dispatch Leader /faction unfocus handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cYou are currently §r§enot focusing §r§canyone.",
+            "plain": "You are currently not focusing anyone."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-chat-toggle-faction",
+      "action": "rcon",
+      "command": "rbh run Leader faction chat",
+      "output": "dispatch Leader /faction chat handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eChat type changed to §r§cFaction§r§e.",
+            "plain": "Chat type changed to Faction."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-faction-channel-message",
+      "action": "chat",
+      "player": "Leader",
+      "command": "hello team",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§a(Faction) Leader§r§7: §r§ehello team",
+            "plain": "(Faction) Leader: hello team"
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§a(Faction) Leader§r§7: §r§ehello team",
+            "plain": "(Faction) Leader: hello team"
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-chat-message",
+      "action": "rcon",
+      "command": "rbh run Leader faction chat hello again",
+      "output": "dispatch Leader /faction chat hello again handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§a(Faction) Leader§r§7: §r§ehello again",
+            "plain": "(Faction) Leader: hello again"
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§a(Faction) Leader§r§7: §r§ehello again",
+            "plain": "(Faction) Leader: hello again"
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-chat-toggle-ally",
+      "action": "rcon",
+      "command": "rbh run Leader faction chat ally",
+      "output": "dispatch Leader /faction chat ally handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eChat type changed to §r§cAlly§r§e.",
+            "plain": "Chat type changed to Ally."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-chat-public",
+      "action": "rcon",
+      "command": "rbh run Leader faction chat p",
+      "output": "dispatch Leader /faction chat p handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eChat type changed to §r§cPublic§r§e.",
+            "plain": "Chat type changed to Public."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-rename-member-denied",
+      "action": "rcon",
+      "command": "rbh run Member faction rename MemberName",
+      "output": "dispatch Member /faction rename MemberName handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [
+          {
+            "formatted": "§eYou must be faction §r§cleader§r§e!",
+            "plain": "You must be faction leader!"
+          }
+        ],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-rename",
+      "action": "rcon",
+      "command": "rbh run Leader faction rename Renamed",
+      "output": "dispatch Leader /faction rename Renamed handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cTeam §r§ewas renamed to §r§aRenamed",
+            "plain": "[*] Faction Team was renamed to Renamed"
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cTeam §r§ewas renamed to §r§aRenamed",
+            "plain": "[*] Faction Team was renamed to Renamed"
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cTeam §r§ewas renamed to §r§aRenamed",
+            "plain": "[*] Faction Team was renamed to Renamed"
+          }
+        ],
+        "Ally": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cTeam §r§ewas renamed to §r§aRenamed",
+            "plain": "[*] Faction Team was renamed to Renamed"
+          }
+        ],
+        "Other": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cTeam §r§ewas renamed to §r§aRenamed",
+            "plain": "[*] Faction Team was renamed to Renamed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "leader-rename-same",
+      "action": "rcon",
+      "command": "rbh run Leader faction rename Renamed",
+      "output": "dispatch Leader /faction rename Renamed handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eFaction already has name §r§cRenamed§r§e.",
+            "plain": "Faction already has name Renamed."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-rename-invalid",
+      "action": "rcon",
+      "command": "rbh run Leader faction rename Bad!",
+      "output": "dispatch Leader /faction rename Bad! handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eFaction name must be §r§calphanumeric§r§e!",
+            "plain": "Faction name must be alphanumeric!"
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-show-renamed",
+      "action": "rcon",
+      "command": "rbh run Leader faction show",
+      "output": "dispatch Leader /faction show handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §aRenamed §r§7[2/2] §r§e- Home: §r§7None",
+            "plain": " Renamed [2/2] - Home: None"
+          },
+          {
+            "formatted": " §eAuto revive: §r§7Enabled",
+            "plain": " Auto revive: Enabled"
+          },
+          {
+            "formatted": " §eFaction lives: §r§70",
+            "plain": " Faction lives: 0"
+          },
+          {
+            "formatted": " §eTotal Kills: §r§70",
+            "plain": " Total Kills: 0"
+          },
+          {
+            "formatted": " §ePoints: §r§70",
+            "plain": " Points: 0"
+          },
+          {
+            "formatted": " §eKoTH captures: §r§70",
+            "plain": " KoTH captures: 0"
+          },
+          {
+            "formatted": " §eBalance: §r§7$0",
+            "plain": " Balance: $0"
+          },
+          {
+            "formatted": " §eLeader: §r§aLeader§r§e[§r§a0§r§e]",
+            "plain": " Leader: Leader[0]"
+          },
+          {
+            "formatted": " §eCo-leaders: §r§aMember§r§e[§r§a0§r§e]",
+            "plain": " Co-leaders: Member[0]"
+          },
+          {
+            "formatted": " §eDTR: §r§a1.1§r§e▲§r§7/§r§a1.8 §r§eRaidable: §r§aNo",
+            "plain": " DTR: 1.1▲/1.8 Raidable: No"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "tab-root-c",
+      "action": "tab",
+      "player": "Leader",
+      "text": "/f c",
+      "matches": [
+        "chat",
+        "claimchunk",
+        "claim",
+        "create"
+      ]
+    },
+    {
+      "id": "tab-root-help",
+      "action": "tab",
+      "player": "Leader",
+      "text": "/f h",
+      "matches": [
+        "help",
+        "home"
+      ]
+    },
+    {
+      "id": "tab-root-cl",
+      "action": "tab",
+      "player": "Leader",
+      "text": "/f cl",
+      "matches": [
+        "claimchunk",
+        "claim"
+      ]
+    },
+    {
+      "id": "tab-root-admin-filtered",
+      "action": "tab",
+      "player": "Leader",
+      "text": "/f se",
+      "matches": [
+        "sethome"
+      ]
+    },
+    {
+      "id": "leader-save-denied",
+      "action": "rcon",
+      "command": "rbh run Leader faction save",
+      "output": "dispatch Leader /faction save handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "grant-admin-save",
+      "action": "rcon",
+      "command": "rbh perm Admin grant lazarus.factions.save",
+      "output": "grant lazarus.factions.save for Admin",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "admin-save",
+      "action": "rcon",
+      "command": "rbh run Admin faction save",
+      "output": "dispatch Admin /faction save handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eSuccessfully §r§csaved §r§eall factions data.",
+            "plain": "Successfully saved all factions data."
+          }
+        ],
+        "Leader": [],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "leader-disband",
+      "action": "rcon",
+      "command": "rbh run Leader faction disband",
+      "output": "dispatch Leader /faction disband handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cRenamed §r§ewas disbanded by §r§cLeader",
+            "plain": "[*] Faction Renamed was disbanded by Leader"
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cRenamed §r§ewas disbanded by §r§cLeader",
+            "plain": "[*] Faction Renamed was disbanded by Leader"
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cRenamed §r§ewas disbanded by §r§cLeader",
+            "plain": "[*] Faction Renamed was disbanded by Leader"
+          }
+        ],
+        "Ally": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cRenamed §r§ewas disbanded by §r§cLeader",
+            "plain": "[*] Faction Renamed was disbanded by Leader"
+          }
+        ],
+        "Other": [
+          {
+            "formatted": "§7[§r§b*§r§7] §r§eFaction §r§cRenamed §r§ewas disbanded by §r§cLeader",
+            "plain": "[*] Faction Renamed was disbanded by Leader"
+          }
+        ]
+      }
+    },
+    {
+      "id": "leader-show-after-disband",
+      "action": "rcon",
+      "command": "rbh run Leader faction show",
+      "output": "dispatch Leader /faction show handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYou are not in a §r§cfaction§r§e.",
+            "plain": "You are not in a faction."
+          }
+        ],
+        "Member": [],
+        "Ally": [],
+        "Other": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Leader",
+        "Member",
+        "Ally",
+        "Other"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

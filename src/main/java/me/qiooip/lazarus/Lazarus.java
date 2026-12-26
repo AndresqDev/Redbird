@@ -7,7 +7,7 @@ import lombok.Setter;
 import me.qiooip.lazarus.abilities.AbilitiesManager;
 import me.qiooip.lazarus.classes.manager.PvpClassManager;
 import me.qiooip.lazarus.commands.manager.CommandManager;
-import me.qiooip.lazarus.commands.manager.SubCommandExecutor;
+import me.qiooip.lazarus.compat.lazarus.LegacyFactionsCommandsWiring;
 import me.qiooip.lazarus.compat.lazarus.LegacyDeathbanJsonCodec;
 import me.qiooip.lazarus.compat.lazarus.LegacyDeathbanLives;
 import me.qiooip.lazarus.compat.lazarus.LegacyDeathbanMessages;
@@ -434,10 +434,10 @@ import me.qiooip.lazarus.database.MongoManager;
 import me.qiooip.lazarus.compat.lazarus.LegacyFactionsWiring;
 import me.qiooip.lazarus.factions.FactionsManager;
 import me.qiooip.lazarus.factions.claim.ClaimManager;
-import me.qiooip.lazarus.factions.commands.FactionsCommandExecutor;
 import me.qiooip.lazarus.compat.lazarus.LegacyTimersWiring;
 import me.qiooip.lazarus.modules.factions.FactionsModule;
 import me.qiooip.lazarus.modules.factions.claims.ClaimsModule;
+import me.qiooip.lazarus.modules.factions.commands.FactionsCommandsModule;
 import me.qiooip.lazarus.modules.factions.glass.GlassModule;
 import me.qiooip.lazarus.modules.factions.selection.SelectionModule;
 import me.qiooip.lazarus.modules.lunarclient.LunarModule;
@@ -729,7 +729,7 @@ public class Lazarus extends JavaPlugin {
     private StaffCommandsModule staffCommandsModule;
 
     private CommandManager commandManager;
-    private FactionsCommandExecutor factionsCommandExecutor;
+    private FactionsCommandsModule factionsCommandsModule;
     private BaseCommandsModule baseCommandsModule;
 
     private AutoSmeltApi autoSmeltHandler;
@@ -944,7 +944,7 @@ public class Lazarus extends JavaPlugin {
     private void disableCommandManagers() {
         this.core.stop("basecommands");
         this.commandManager.disable();
-        this.factionsCommandExecutor.disable();
+        this.core.stop("factionscommands");
     }
 
     private void beforeInit() {
@@ -1345,7 +1345,11 @@ public class Lazarus extends JavaPlugin {
                 this.startBaseCommandsModule();
                 continue;
             }
-            if(!ManagerEnabler.class.isAssignableFrom(field.getType()) && field.getType().getSuperclass() != SubCommandExecutor.class) continue;
+            if(field.getType() == FactionsCommandsModule.class) {
+                this.startFactionsCommandsModule();
+                continue;
+            }
+            if(!ManagerEnabler.class.isAssignableFrom(field.getType())) continue;
 
             field.setAccessible(true);
 
@@ -2552,6 +2556,16 @@ public class Lazarus extends JavaPlugin {
         this.core.register(module);
         this.core.start();
         this.baseCommandsModule = module;
+    }
+
+    private void startFactionsCommandsModule() {
+        FactionsCommandsModule module = LegacyFactionsCommandsWiring.create(
+            this.factionsModule,
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(),
+                () -> Config.DISABLED_LAZARUS_COMMANDS));
+        this.core.register(module);
+        this.core.start();
+        this.factionsCommandsModule = module;
     }
 
     private void setupHandlers() throws Exception {

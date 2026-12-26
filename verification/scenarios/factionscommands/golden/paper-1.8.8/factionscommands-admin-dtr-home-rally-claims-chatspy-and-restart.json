@@ -1,0 +1,1908 @@
+{
+  "scenario": "factionscommands-admin-dtr-home-rally-claims-chatspy-and-restart",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "FACTION_CREATE_COOLDOWN": 0,
+    "FACTION_MAX_ALLIES": 2,
+    "FACTION_OPEN_CHANGE_COOLDOWN": 0,
+    "FACTION_RALLY.INCLUDE_Y_COORDINATE": false,
+    "FACTION_RENAME_COOLDOWN": 0,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "SHOW_FACTION_INFO_ON_JOIN": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-leader",
+      "action": "connect",
+      "player": "Leader",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Leader to §r§6HCF §r§emap 1",
+            "plain": " Welcome Leader to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§aMember §r§eLeader §r§acame online.",
+            "plain": "Member Leader came online."
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-member",
+      "action": "connect",
+      "player": "Member",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§aMember §r§eMember §r§acame online.",
+            "plain": "Member Member came online."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Member to §r§6HCF §r§emap 1",
+            "plain": " Welcome Member to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§aMember §r§eMember §r§acame online.",
+            "plain": "Member Member came online."
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-ally",
+      "action": "connect",
+      "player": "Ally",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Ally to §r§6HCF §r§emap 1",
+            "plain": " Welcome Ally to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§aMember §r§eAlly §r§acame online.",
+            "plain": "Member Ally came online."
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-admin-dtr",
+      "action": "rcon",
+      "command": "rbh perm Admin grant lazarus.factions.dtr",
+      "output": "grant lazarus.factions.dtr for Admin",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "grant-admin-setfreeze",
+      "action": "rcon",
+      "command": "rbh perm Admin grant lazarus.factions.setfreeze",
+      "output": "grant lazarus.factions.setfreeze for Admin",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "grant-admin-thaw",
+      "action": "rcon",
+      "command": "rbh perm Admin grant lazarus.factions.thaw",
+      "output": "grant lazarus.factions.thaw for Admin",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "grant-admin-save",
+      "action": "rcon",
+      "command": "rbh perm Admin grant lazarus.factions.save",
+      "output": "grant lazarus.factions.save for Admin",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "grant-admin-color",
+      "action": "rcon",
+      "command": "rbh perm Admin grant lazarus.factions.color",
+      "output": "grant lazarus.factions.color for Admin",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "grant-admin-setpoints",
+      "action": "rcon",
+      "command": "rbh perm Admin grant lazarus.factions.setpoints",
+      "output": "grant lazarus.factions.setpoints for Admin",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "grant-admin-setbalance",
+      "action": "rcon",
+      "command": "rbh perm Admin grant lazarus.factions.setbalance",
+      "output": "grant lazarus.factions.setbalance for Admin",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "grant-admin-setlives",
+      "action": "rcon",
+      "command": "rbh perm Admin grant lazarus.factions.setlives",
+      "output": "grant lazarus.factions.setlives for Admin",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "grant-admin-setkills",
+      "action": "rcon",
+      "command": "rbh perm Admin grant lazarus.factions.setkills",
+      "output": "grant lazarus.factions.setkills for Admin",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "grant-admin-removeclaim",
+      "action": "rcon",
+      "command": "rbh perm Admin grant lazarus.factions.removeclaim",
+      "output": "grant lazarus.factions.removeclaim for Admin",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "grant-admin-clearclaims",
+      "action": "rcon",
+      "command": "rbh perm Admin grant lazarus.factions.clearclaims",
+      "output": "grant lazarus.factions.clearclaims for Admin",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "grant-admin-chatspy",
+      "action": "rcon",
+      "command": "rbh perm Admin grant lazarus.factions.chatspy",
+      "output": "grant lazarus.factions.chatspy for Admin",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-abilities-usage",
+      "action": "rcon",
+      "command": "rbh run Admin faction abilities",
+      "output": "dispatch Admin /faction abilities handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /f abilities <faction>",
+            "plain": "Usage: /f abilities <faction>"
+          }
+        ],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-abilities-disable",
+      "action": "rcon",
+      "command": "rbh run Admin faction abilities Spawn",
+      "output": "dispatch Admin /faction abilities Spawn handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou §r§cdisabled §r§eability usage in §r§aSpawn's §r§eterritory.",
+            "plain": "You disabled ability usage in Spawn's territory."
+          }
+        ],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-abilities-enable",
+      "action": "rcon",
+      "command": "rbh run Admin faction abilities Spawn",
+      "output": "dispatch Admin /faction abilities Spawn handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou §r§aenabled §r§eability usage in §r§aSpawn's §r§eterritory.",
+            "plain": "You enabled ability usage in Spawn's territory."
+          }
+        ],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-deathban-spawn",
+      "action": "rcon",
+      "command": "rbh run Admin faction deathban Spawn",
+      "output": "dispatch Admin /faction deathban Spawn handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou changed §r§aSpawn's §r§edeathban value to §r§cDeathban§r§e.",
+            "plain": "You changed Spawn's deathban value to Deathban."
+          }
+        ],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-deathban-spawn-back",
+      "action": "rcon",
+      "command": "rbh run Admin faction deathban Spawn",
+      "output": "dispatch Admin /faction deathban Spawn handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou changed §r§aSpawn's §r§edeathban value to §r§aNon-Deathban§r§e.",
+            "plain": "You changed Spawn's deathban value to Non-Deathban."
+          }
+        ],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-enderpearls-spawn",
+      "action": "rcon",
+      "command": "rbh run Admin faction enderpearls Spawn",
+      "output": "dispatch Admin /faction enderpearls Spawn handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou §r§cdisabled §r§eenderpearl usage in §r§aSpawn's §r§eterritory.",
+            "plain": "You disabled enderpearl usage in Spawn's territory."
+          }
+        ],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-enderpearls-spawn-back",
+      "action": "rcon",
+      "command": "rbh run Admin faction enderpearls Spawn",
+      "output": "dispatch Admin /faction enderpearls Spawn handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou §r§aenabled §r§eenderpearl usage in §r§aSpawn's §r§eterritory.",
+            "plain": "You enabled enderpearl usage in Spawn's territory."
+          }
+        ],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-safezone-spawn",
+      "action": "rcon",
+      "command": "rbh run Admin faction safezone Spawn",
+      "output": "dispatch Admin /faction safezone Spawn handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou changed §r§aSpawn's §r§esafezone value to §r§cfalse§r§e.",
+            "plain": "You changed Spawn's safezone value to false."
+          }
+        ],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-safezone-spawn-back",
+      "action": "rcon",
+      "command": "rbh run Admin faction safezone Spawn",
+      "output": "dispatch Admin /faction safezone Spawn handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou changed §r§aSpawn's §r§esafezone value to §r§atrue§r§e.",
+            "plain": "You changed Spawn's safezone value to true."
+          }
+        ],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-color-spawn",
+      "action": "rcon",
+      "command": "rbh run Admin faction color Spawn &c",
+      "output": "dispatch Admin /faction color Spawn &c handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou changed §r§aSpawn's §r§ecolor to §r§cSpawn§r§e.",
+            "plain": "You changed Spawn's color to Spawn."
+          }
+        ],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-color-spawn-invalid",
+      "action": "rcon",
+      "command": "rbh run Admin faction color Spawn &z",
+      "output": "dispatch Admin /faction color Spawn &z handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eColor §r§c&z §r§edoes not exist.",
+            "plain": "Color &z does not exist."
+          }
+        ],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-setdtr",
+      "action": "rcon",
+      "command": "rbh run Admin faction setdtr Team 1.5",
+      "output": "dispatch Admin /faction setdtr Team 1.5 handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou changed §r§cTeam's §r§edtr to §r§a1.5§r§e▲.",
+            "plain": "You changed Team's dtr to 1.5▲."
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§eYour faction's dtr has been set to §r§a1.5§r§e▲ by §r§cAdmin§r§e.",
+            "plain": "Your faction's dtr has been set to 1.5▲ by Admin."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§eYour faction's dtr has been set to §r§a1.5§r§e▲ by §r§cAdmin§r§e.",
+            "plain": "Your faction's dtr has been set to 1.5▲ by Admin."
+          }
+        ],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-adddtr",
+      "action": "rcon",
+      "command": "rbh run Admin faction adddtr Team 0.25",
+      "output": "dispatch Admin /faction adddtr Team 0.25 handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou changed §r§cTeam's §r§edtr to §r§a1.75§r§e▲.",
+            "plain": "You changed Team's dtr to 1.75▲."
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§eYour faction's dtr has been set to §r§a1.75§r§e▲ by §r§cAdmin§r§e.",
+            "plain": "Your faction's dtr has been set to 1.75▲ by Admin."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§eYour faction's dtr has been set to §r§a1.75§r§e▲ by §r§cAdmin§r§e.",
+            "plain": "Your faction's dtr has been set to 1.75▲ by Admin."
+          }
+        ],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-removedtr",
+      "action": "rcon",
+      "command": "rbh run Admin faction removedtr Team 0.5",
+      "output": "dispatch Admin /faction removedtr Team 0.5 handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou changed §r§cTeam's §r§edtr to §r§a1.25§r§e▲.",
+            "plain": "You changed Team's dtr to 1.25▲."
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§eYour faction's dtr has been set to §r§a1.25§r§e▲ by §r§cAdmin§r§e.",
+            "plain": "Your faction's dtr has been set to 1.25▲ by Admin."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§eYour faction's dtr has been set to §r§a1.25§r§e▲ by §r§cAdmin§r§e.",
+            "plain": "Your faction's dtr has been set to 1.25▲ by Admin."
+          }
+        ],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-setbalance",
+      "action": "rcon",
+      "command": "rbh run Admin faction setbalance Team 500",
+      "output": "dispatch Admin /faction setbalance Team 500 handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cTeam's §r§ebalance to §r§a$c500§r§e.",
+            "plain": "You set Team's balance to $c500."
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§eYour faction's balance has been set to §r§a$§r§c500 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your faction's balance has been set to $500 by Admin."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§eYour faction's balance has been set to §r§a$§r§c500 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your faction's balance has been set to $500 by Admin."
+          }
+        ],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-setpoints",
+      "action": "rcon",
+      "command": "rbh run Admin faction setpoints Team 25",
+      "output": "dispatch Admin /faction setpoints Team 25 handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cTeam's §r§epoints to §r§b25§r§e.",
+            "plain": "You set Team's points to 25."
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§eYour faction's points have been set to §r§b25 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your faction's points have been set to 25 by Admin."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§eYour faction's points have been set to §r§b25 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your faction's points have been set to 25 by Admin."
+          }
+        ],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-setlives",
+      "action": "rcon",
+      "command": "rbh run Admin faction setlives Team 4",
+      "output": "dispatch Admin /faction setlives Team 4 handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cTeam's §r§elives to §r§b4§r§e.",
+            "plain": "You set Team's lives to 4."
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§eYour faction's lives has been set to §r§b4 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your faction's lives has been set to 4 by Admin."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§eYour faction's lives has been set to §r§b4 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your faction's lives has been set to 4 by Admin."
+          }
+        ],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-setkills",
+      "action": "rcon",
+      "command": "rbh run Admin faction setkills Team 9",
+      "output": "dispatch Admin /faction setkills Team 9 handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cTeam's §r§ekills to §r§b9§r§e.",
+            "plain": "You set Team's kills to 9."
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§eYour faction's kills have been set to §r§b9 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your faction's kills have been set to 9 by Admin."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§eYour faction's kills have been set to §r§b9 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your faction's kills have been set to 9 by Admin."
+          }
+        ],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-setfreeze",
+      "action": "rcon",
+      "command": "rbh run Admin faction setfreeze Team 60s",
+      "output": "dispatch Admin /faction setfreeze Team 60s handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou changed §r§cTeam's §r§efreeze time to §r§b1 minute§r§e.",
+            "plain": "You changed Team's freeze time to 1 minute."
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§eYour faction's freeze time has been set to §r§b1 minute §r§eby §r§cAdmin§r§e.",
+            "plain": "Your faction's freeze time has been set to 1 minute by Admin."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§eYour faction's freeze time has been set to §r§b1 minute §r§eby §r§cAdmin§r§e.",
+            "plain": "Your faction's freeze time has been set to 1 minute by Admin."
+          }
+        ],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-thaw",
+      "action": "rcon",
+      "command": "rbh run Admin faction thaw Team",
+      "output": "dispatch Admin /faction thaw Team handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have unfrozen faction §r§cTeam§r§e.",
+            "plain": "You have unfrozen faction Team."
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§eYour faction has been unfrozen by §r§cAdmin§r§e.",
+            "plain": "Your faction has been unfrozen by Admin."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§eYour faction has been unfrozen by §r§cAdmin§r§e.",
+            "plain": "Your faction has been unfrozen by Admin."
+          }
+        ],
+        "Ally": []
+      }
+    },
+    {
+      "id": "tab-admin-se",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/f se",
+      "matches": [
+        "setbalance",
+        "setdtr",
+        "setfreeze",
+        "setkills",
+        "setlives",
+        "setpoints",
+        "sethome"
+      ]
+    },
+    {
+      "id": "tab-admin-set",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/f set",
+      "matches": [
+        "setbalance",
+        "setdtr",
+        "setfreeze",
+        "setkills",
+        "setlives",
+        "setpoints",
+        "sethome"
+      ]
+    },
+    {
+      "id": "admin-show-team",
+      "action": "rcon",
+      "command": "rbh run Admin faction show Team",
+      "output": "dispatch Admin /faction show Team handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §cTeam §r§7[2/2] §r§e- Home: §r§7None",
+            "plain": " Team [2/2] - Home: None"
+          },
+          {
+            "formatted": " §eTotal Kills: §r§79",
+            "plain": " Total Kills: 9"
+          },
+          {
+            "formatted": " §ePoints: §r§725",
+            "plain": " Points: 25"
+          },
+          {
+            "formatted": " §eKoTH captures: §r§70",
+            "plain": " KoTH captures: 0"
+          },
+          {
+            "formatted": " §eBalance: §r§7$500",
+            "plain": " Balance: $500"
+          },
+          {
+            "formatted": " §eLeader: §r§aLeader§r§e[§r§a0§r§e]",
+            "plain": " Leader: Leader[0]"
+          },
+          {
+            "formatted": " §eMembers: §r§aMember§r§e[§r§a0§r§e]",
+            "plain": " Members: Member[0]"
+          },
+          {
+            "formatted": " §eDTR: §r§a1.25§r§e▲§r§7/§r§a1.8 §r§eRaidable: §r§aNo",
+            "plain": " DTR: 1.25▲/1.8 Raidable: No"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-show-spawn",
+      "action": "rcon",
+      "command": "rbh run Admin faction show Spawn",
+      "output": "dispatch Admin /faction show Spawn handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §cSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": " Spawn (Non-Deathban)"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §bSafezone: §r§7True",
+            "plain": " Safezone: True"
+          },
+          {
+            "formatted": " §bEnderpearls: §r§7Enabled",
+            "plain": " Enderpearls: Enabled"
+          },
+          {
+            "formatted": " §bAbilities: §r§7Enabled",
+            "plain": " Abilities: Enabled"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §bClaims:",
+            "plain": " Claims:"
+          },
+          {
+            "formatted": "  §e* §r§732, 32 (World)",
+            "plain": "  * 32, 32 (World)"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "tp-leader-home",
+      "action": "rcon",
+      "command": "rbh tp Leader 1496 4 1496",
+      "output": "teleport Leader 1496 4 1496",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§aTeam §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering Team (Non-Deathban)"
+          }
+        ],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "leader-sethome",
+      "action": "rcon",
+      "command": "rbh run Leader faction sethome",
+      "output": "dispatch Leader /faction sethome handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYour §r§cfaction home §r§ehas been set to §r§b1496§r§e, §r§b1496 §r§eby §r§cLeader§r§e.",
+            "plain": "Your faction home has been set to 1496, 1496 by Leader."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§eYour §r§cfaction home §r§ehas been set to §r§b1496§r§e, §r§b1496 §r§eby §r§cLeader§r§e.",
+            "plain": "Your faction home has been set to 1496, 1496 by Leader."
+          }
+        ],
+        "Ally": []
+      }
+    },
+    {
+      "id": "leader-rally",
+      "action": "rcon",
+      "command": "rbh run Leader faction rally",
+      "output": "dispatch Leader /faction rally handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cLeader §r§ehas set rally location at §r§b1496, 1496 (World)§r§e.",
+            "plain": "Leader has set rally location at 1496, 1496 (World)."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§cLeader §r§ehas set rally location at §r§b1496, 1496 (World)§r§e.",
+            "plain": "Leader has set rally location at 1496, 1496 (World)."
+          }
+        ],
+        "Ally": []
+      }
+    },
+    {
+      "id": "leader-removerally",
+      "action": "rcon",
+      "command": "rbh run Leader faction removerally",
+      "output": "dispatch Leader /faction removerally handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cLeader §r§ehas removed rally location.",
+            "plain": "Leader has removed rally location."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§cLeader §r§ehas removed rally location.",
+            "plain": "Leader has removed rally location."
+          }
+        ],
+        "Ally": []
+      }
+    },
+    {
+      "id": "leader-removerally-not-set",
+      "action": "rcon",
+      "command": "rbh run Leader faction removerally",
+      "output": "dispatch Leader /faction removerally handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cRally §r§elocation is not set!",
+            "plain": "Rally location is not set!"
+          }
+        ],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "leader-focus-ally-team",
+      "action": "rcon",
+      "command": "rbh run Leader faction focus AllyTeam",
+      "output": "dispatch Leader /faction focus AllyTeam handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7§l* §r§b§lYour faction is now focusing on §r§a§lAllyTeam§r§b§l.",
+            "plain": "* Your faction is now focusing on AllyTeam."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§7§l* §r§b§lYour faction is now focusing on §r§a§lAllyTeam§r§b§l.",
+            "plain": "* Your faction is now focusing on AllyTeam."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Ally": []
+      }
+    },
+    {
+      "id": "leader-unfocus",
+      "action": "rcon",
+      "command": "rbh run Leader faction unfocus",
+      "output": "dispatch Leader /faction unfocus handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§bYou are no longer focusing §r§eAllyTeam§r§b.",
+            "plain": "You are no longer focusing AllyTeam."
+          }
+        ],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "tp-leader-spawn",
+      "action": "rcon",
+      "command": "rbh tp Leader 20 4 20",
+      "output": "teleport Leader 20 4 20",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eLeaving §r§aTeam §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Leaving Team (Non-Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§cSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering Spawn (Non-Deathban)"
+          }
+        ],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "leader-home",
+      "action": "rcon",
+      "command": "rbh run Leader faction home",
+      "output": "dispatch Leader /faction home handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eYou have been teleported to your §r§cfaction home§r§e.",
+            "plain": "You have been teleported to your faction home."
+          },
+          {
+            "formatted": "§eLeaving §r§cSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Leaving Spawn (Non-Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§aTeam §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering Team (Non-Deathban)"
+          }
+        ],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "where-leader-home",
+      "action": "rcon",
+      "command": "rbh where Leader",
+      "output": "where Leader world:1496.500,4.000,1496.500",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-chatspy-on",
+      "action": "rcon",
+      "command": "rbh run Admin faction chatspy",
+      "output": "dispatch Admin /faction chatspy handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou are now chat spying on §r§cfactions§r§e.",
+            "plain": "You are now chat spying on factions."
+          }
+        ],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "leader-chat-toggle-faction",
+      "action": "rcon",
+      "command": "rbh run Leader faction chat",
+      "output": "dispatch Leader /faction chat handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eChat type changed to §r§cFaction§r§e.",
+            "plain": "Chat type changed to Faction."
+          }
+        ],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "leader-faction-channel-message",
+      "action": "chat",
+      "player": "Leader",
+      "command": "hello team",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§cSpy§r§8] §r§a(Faction) Leader§r§7: §r§ehello team",
+            "plain": "[Spy] (Faction) Leader: hello team"
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§a(Faction) Leader§r§7: §r§ehello team",
+            "plain": "(Faction) Leader: hello team"
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§a(Faction) Leader§r§7: §r§ehello team",
+            "plain": "(Faction) Leader: hello team"
+          }
+        ],
+        "Ally": []
+      }
+    },
+    {
+      "id": "leader-chat-message",
+      "action": "rcon",
+      "command": "rbh run Leader faction chat hello again",
+      "output": "dispatch Leader /faction chat hello again handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§cSpy§r§8] §r§a(Faction) Leader§r§7: §r§ehello again",
+            "plain": "[Spy] (Faction) Leader: hello again"
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§a(Faction) Leader§r§7: §r§ehello again",
+            "plain": "(Faction) Leader: hello again"
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§a(Faction) Leader§r§7: §r§ehello again",
+            "plain": "(Faction) Leader: hello again"
+          }
+        ],
+        "Ally": []
+      }
+    },
+    {
+      "id": "leader-chat-public",
+      "action": "rcon",
+      "command": "rbh run Leader faction chat p",
+      "output": "dispatch Leader /faction chat p handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eChat type changed to §r§cPublic§r§e.",
+            "plain": "Chat type changed to Public."
+          }
+        ],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-chatspy-off",
+      "action": "rcon",
+      "command": "rbh run Admin faction chatspy",
+      "output": "dispatch Admin /faction chatspy handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou are no longer chat spying on §r§cfactions§r§e.",
+            "plain": "You are no longer chat spying on factions."
+          }
+        ],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "tp-leader-claim",
+      "action": "rcon",
+      "command": "rbh tp Leader 1496 4 1496",
+      "output": "teleport Leader 1496 4 1496",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "leader-claim-wand",
+      "action": "rcon",
+      "command": "rbh run Leader faction claim",
+      "output": "dispatch Leader /faction claim handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eClaiming wand added to inventory, read the item to understand how to claim. Alternatively you can use §r§b/f claimchunk§r§e.",
+            "plain": "Claiming wand added to inventory, read the item to understand how to claim. Alternatively you can use /f claimchunk."
+          }
+        ],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "tp-leader-chunk",
+      "action": "rcon",
+      "command": "rbh tp Leader 1508 4 1496",
+      "output": "teleport Leader 1508 4 1496",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eLeaving §r§aTeam §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Leaving Team (Non-Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§2Wilderness §r§e(§r§cDeathban§r§e)",
+            "plain": "Entering Wilderness (Deathban)"
+          }
+        ],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "leader-claimchunk",
+      "action": "rcon",
+      "command": "rbh run Leader faction claimchunk",
+      "output": "dispatch Leader /faction claimchunk handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cLeader §r§ehas claimed land between: §r§b1504, 1488 §r§eand §r§b1519, 1503§r§e.",
+            "plain": "Leader has claimed land between: 1504, 1488 and 1519, 1503."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§cLeader §r§ehas claimed land between: §r§b1504, 1488 §r§eand §r§b1519, 1503§r§e.",
+            "plain": "Leader has claimed land between: 1504, 1488 and 1519, 1503."
+          }
+        ],
+        "Ally": []
+      }
+    },
+    {
+      "id": "tp-leader-unclaim",
+      "action": "rcon",
+      "command": "rbh tp Leader 1496 4 1496",
+      "output": "teleport Leader 1496 4 1496",
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "leader-unclaim",
+      "action": "rcon",
+      "command": "rbh run Leader faction unclaim",
+      "output": "dispatch Leader /faction unclaim handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cLeader §r§ehas unclaimed faction §r§cclaim §r§eat §r§b1496, 1496§r§e.",
+            "plain": "Leader has unclaimed faction claim at 1496, 1496."
+          },
+          {
+            "formatted": "§eYou faction was refunded §r§a$§r§c56 §r§edue to claim removal.",
+            "plain": "You faction was refunded $56 due to claim removal."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§cLeader §r§ehas unclaimed faction §r§cclaim §r§eat §r§b1496, 1496§r§e.",
+            "plain": "Leader has unclaimed faction claim at 1496, 1496."
+          }
+        ],
+        "Ally": []
+      }
+    },
+    {
+      "id": "leader-unclaimall",
+      "action": "rcon",
+      "command": "rbh run Leader faction unclaimall",
+      "output": "dispatch Leader /faction unclaimall handled=true",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cLeader §r§ehas unclaimed all faction §r§cclaims§r§e.",
+            "plain": "Leader has unclaimed all faction claims."
+          },
+          {
+            "formatted": "§eYou faction was refunded §r§a$§r§c56 §r§edue to claim removal.",
+            "plain": "You faction was refunded $56 due to claim removal."
+          }
+        ],
+        "Member": [
+          {
+            "formatted": "§cLeader §r§ehas unclaimed all faction §r§cclaims§r§e.",
+            "plain": "Leader has unclaimed all faction claims."
+          }
+        ],
+        "Ally": []
+      }
+    },
+    {
+      "id": "tp-admin-removeclaim",
+      "action": "rcon",
+      "command": "rbh tp Admin 2508 4 2508",
+      "output": "teleport Admin 2508 4 2508",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§cAllyTeam §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering AllyTeam (Non-Deathban)"
+          }
+        ],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "admin-removeclaim",
+      "action": "rcon",
+      "command": "rbh run Admin faction removeclaim",
+      "output": "dispatch Admin /faction removeclaim handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have removed §r§cAllyTeam's §r§eclaim at §r§c2508, 2508§r§e.",
+            "plain": "You have removed AllyTeam's claim at 2508, 2508."
+          }
+        ],
+        "Leader": [],
+        "Member": [],
+        "Ally": [
+          {
+            "formatted": "§eYour claim at §r§c2508, 2508 §r§ehas been removed by §r§cAdmin§r§e.",
+            "plain": "Your claim at 2508, 2508 has been removed by Admin."
+          },
+          {
+            "formatted": "§eYou faction was refunded §r§a$§r§c56 §r§edue to claim removal.",
+            "plain": "You faction was refunded $56 due to claim removal."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-clearclaims",
+      "action": "rcon",
+      "command": "rbh run Admin faction clearclaims AllyTeam",
+      "output": "dispatch Admin /faction clearclaims AllyTeam handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have removed all §r§cAllyTeam's §r§eclaims.",
+            "plain": "You have removed all AllyTeam's claims."
+          }
+        ],
+        "Leader": [],
+        "Member": [],
+        "Ally": [
+          {
+            "formatted": "§eAll faction claims were cleared by §r§cAdmin§r§e.",
+            "plain": "All faction claims were cleared by Admin."
+          },
+          {
+            "formatted": "§eYou faction was refunded §r§a$§r§c56 §r§edue to claim removal.",
+            "plain": "You faction was refunded $56 due to claim removal."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-save",
+      "action": "rcon",
+      "command": "rbh run Admin faction save",
+      "output": "dispatch Admin /faction save handled=true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eSuccessfully §r§csaved §r§eall factions data.",
+            "plain": "Successfully saved all factions data."
+          }
+        ],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "state-factions-before-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/factions/factions.json",
+      "kind": "factions-json",
+      "exists": true,
+      "empty": false,
+      "factions": [
+        {
+          "id": "00000000-0000-0000-0000-0000000000b2",
+          "name": "AllyTeam",
+          "type": "PlayerFaction",
+          "deathban": false,
+          "color": null,
+          "safezone": null
+        },
+        {
+          "id": "faction-1",
+          "name": "Conquest",
+          "type": "ConquestFaction",
+          "deathban": true,
+          "color": "§5",
+          "safezone": false
+        },
+        {
+          "id": "faction-2",
+          "name": "DTC",
+          "type": "DtcFaction",
+          "deathban": true,
+          "color": "§c",
+          "safezone": false
+        },
+        {
+          "id": "faction-3",
+          "name": "EastRoad",
+          "type": "RoadFaction",
+          "deathban": true,
+          "color": "§c",
+          "safezone": false
+        },
+        {
+          "id": "faction-4",
+          "name": "Glowstone",
+          "type": "MountainFaction",
+          "deathban": true,
+          "color": "§6",
+          "safezone": false
+        },
+        {
+          "id": "faction-5",
+          "name": "NorthRoad",
+          "type": "RoadFaction",
+          "deathban": true,
+          "color": "§c",
+          "safezone": false
+        },
+        {
+          "id": "faction-6",
+          "name": "Ore",
+          "type": "MountainFaction",
+          "deathban": true,
+          "color": "§b",
+          "safezone": false
+        },
+        {
+          "id": "faction-7",
+          "name": "SouthRoad",
+          "type": "RoadFaction",
+          "deathban": true,
+          "color": "§c",
+          "safezone": false
+        },
+        {
+          "id": "00000000-0000-0000-0000-000000000001",
+          "name": "Spawn",
+          "type": "SpawnFaction",
+          "deathban": false,
+          "color": "§c",
+          "safezone": true
+        },
+        {
+          "id": "00000000-0000-0000-0000-0000000000b1",
+          "name": "Team",
+          "type": "PlayerFaction",
+          "deathban": false,
+          "color": null,
+          "safezone": null
+        },
+        {
+          "id": "faction-8",
+          "name": "WestRoad",
+          "type": "RoadFaction",
+          "deathban": true,
+          "color": "§c",
+          "safezone": false
+        }
+      ],
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "state-players-before-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/factions/players.json",
+      "kind": "factions-players-json",
+      "exists": true,
+      "empty": false,
+      "players": [
+        {
+          "uuid": "2f8e8c4a-96de-347f-bdff-fc4b8c67b1ed",
+          "factionId": "00000000-0000-0000-0000-0000000000b1",
+          "role": "MEMBER",
+          "chatType": "PUBLIC"
+        },
+        {
+          "uuid": "3190fcf7-7864-3722-b71b-0496014c7c5b",
+          "factionId": "00000000-0000-0000-0000-0000000000b1",
+          "role": "LEADER",
+          "chatType": "PUBLIC"
+        },
+        {
+          "uuid": "84b28e9c-4d46-3dd6-8c5e-38eb8bd14818",
+          "factionId": "00000000-0000-0000-0000-0000000000b2",
+          "role": "LEADER",
+          "chatType": "PUBLIC"
+        }
+      ],
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "state-claims-before-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/factions/claims.json",
+      "kind": "claims-json",
+      "exists": true,
+      "empty": false,
+      "claims": [
+        {
+          "ownerId": "00000000-0000-0000-0000-000000000001",
+          "worldName": "world",
+          "minX": 0,
+          "maxX": 63,
+          "minZ": 0,
+          "maxZ": 63
+        }
+      ],
+      "messages": {
+        "Admin": [],
+        "Leader": [],
+        "Member": [],
+        "Ally": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Leader",
+        "Member",
+        "Ally"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "state-factions-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/factions/factions.json",
+      "kind": "factions-json",
+      "exists": true,
+      "empty": false,
+      "factions": [
+        {
+          "id": "00000000-0000-0000-0000-0000000000b2",
+          "name": "AllyTeam",
+          "type": "PlayerFaction",
+          "deathban": false,
+          "color": null,
+          "safezone": null
+        },
+        {
+          "id": "faction-1",
+          "name": "Conquest",
+          "type": "ConquestFaction",
+          "deathban": true,
+          "color": "&5",
+          "safezone": false
+        },
+        {
+          "id": "faction-2",
+          "name": "DTC",
+          "type": "DtcFaction",
+          "deathban": true,
+          "color": "&c",
+          "safezone": false
+        },
+        {
+          "id": "faction-3",
+          "name": "EastRoad",
+          "type": "RoadFaction",
+          "deathban": true,
+          "color": "&c",
+          "safezone": false
+        },
+        {
+          "id": "faction-4",
+          "name": "Glowstone",
+          "type": "MountainFaction",
+          "deathban": true,
+          "color": "&6",
+          "safezone": false
+        },
+        {
+          "id": "faction-5",
+          "name": "NorthRoad",
+          "type": "RoadFaction",
+          "deathban": true,
+          "color": "&c",
+          "safezone": false
+        },
+        {
+          "id": "faction-6",
+          "name": "Ore",
+          "type": "MountainFaction",
+          "deathban": true,
+          "color": "&b",
+          "safezone": false
+        },
+        {
+          "id": "faction-7",
+          "name": "SouthRoad",
+          "type": "RoadFaction",
+          "deathban": true,
+          "color": "&c",
+          "safezone": false
+        },
+        {
+          "id": "00000000-0000-0000-0000-000000000001",
+          "name": "Spawn",
+          "type": "SpawnFaction",
+          "deathban": false,
+          "color": "&c",
+          "safezone": true
+        },
+        {
+          "id": "00000000-0000-0000-0000-0000000000b1",
+          "name": "Team",
+          "type": "PlayerFaction",
+          "deathban": false,
+          "color": null,
+          "safezone": null
+        },
+        {
+          "id": "faction-8",
+          "name": "WestRoad",
+          "type": "RoadFaction",
+          "deathban": true,
+          "color": "&c",
+          "safezone": false
+        }
+      ],
+      "messages": {}
+    },
+    {
+      "id": "state-players-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/factions/players.json",
+      "kind": "factions-players-json",
+      "exists": true,
+      "empty": false,
+      "players": [
+        {
+          "uuid": "2f8e8c4a-96de-347f-bdff-fc4b8c67b1ed",
+          "factionId": "00000000-0000-0000-0000-0000000000b1",
+          "role": "MEMBER",
+          "chatType": "PUBLIC"
+        },
+        {
+          "uuid": "3190fcf7-7864-3722-b71b-0496014c7c5b",
+          "factionId": "00000000-0000-0000-0000-0000000000b1",
+          "role": "LEADER",
+          "chatType": "PUBLIC"
+        },
+        {
+          "uuid": "84b28e9c-4d46-3dd6-8c5e-38eb8bd14818",
+          "factionId": "00000000-0000-0000-0000-0000000000b2",
+          "role": "LEADER",
+          "chatType": "PUBLIC"
+        }
+      ],
+      "messages": {}
+    },
+    {
+      "id": "state-claims-after-restart",
+      "action": "state",
+      "path": "plugins/Lazarus/factions/claims.json",
+      "kind": "claims-json",
+      "exists": true,
+      "empty": false,
+      "claims": [
+        {
+          "ownerId": "00000000-0000-0000-0000-000000000001",
+          "worldName": "world",
+          "minX": 0,
+          "maxX": 63,
+          "minZ": 0,
+          "maxZ": 63
+        }
+      ],
+      "messages": {}
+    },
+    {
+      "id": "rejoin-leader",
+      "action": "connect",
+      "player": "Leader",
+      "messages": {
+        "Leader": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Leader to §r§6HCF §r§emap 1",
+            "plain": " Welcome Leader to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§aMember §r§eLeader §r§acame online.",
+            "plain": "Member Leader came online."
+          }
+        ]
+      }
+    },
+    {
+      "id": "leader-show-after-restart",
+      "action": "rcon",
+      "command": "rbh run Leader faction show",
+      "output": "dispatch Leader /faction show handled=true",
+      "messages": {
+        "Leader": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §aTeam §r§7[1/2] §r§e- Home: §r§7None",
+            "plain": " Team [1/2] - Home: None"
+          },
+          {
+            "formatted": " §eAuto revive: §r§7Disabled",
+            "plain": " Auto revive: Disabled"
+          },
+          {
+            "formatted": " §eFaction lives: §r§74",
+            "plain": " Faction lives: 4"
+          },
+          {
+            "formatted": " §eTotal Kills: §r§79",
+            "plain": " Total Kills: 9"
+          },
+          {
+            "formatted": " §ePoints: §r§725",
+            "plain": " Points: 25"
+          },
+          {
+            "formatted": " §eKoTH captures: §r§70",
+            "plain": " KoTH captures: 0"
+          },
+          {
+            "formatted": " §eBalance: §r§7$500",
+            "plain": " Balance: $500"
+          },
+          {
+            "formatted": " §eLeader: §r§aLeader§r§e[§r§a0§r§e]",
+            "plain": " Leader: Leader[0]"
+          },
+          {
+            "formatted": " §eMembers: §r§7Member§r§e[§r§a0§r§e]",
+            "plain": " Members: Member[0]"
+          },
+          {
+            "formatted": " §eDTR: §r§a1.25§r§e▲§r§7/§r§a1.8 §r§eRaidable: §r§aNo",
+            "plain": " DTR: 1.25▲/1.8 Raidable: No"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Leader"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

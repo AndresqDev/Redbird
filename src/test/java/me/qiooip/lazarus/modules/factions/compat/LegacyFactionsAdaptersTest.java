@@ -4,7 +4,6 @@ import com.mongodb.client.MongoCollection;
 import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.compat.lazarus.LegacyFactionsClaims;
 import me.qiooip.lazarus.compat.lazarus.LegacyFactionsDeathbanListener;
-import me.qiooip.lazarus.compat.lazarus.LegacyFactionsListeners;
 import me.qiooip.lazarus.compat.lazarus.LegacyFactionsLocations;
 import me.qiooip.lazarus.compat.lazarus.LegacyFactionsLog;
 import me.qiooip.lazarus.compat.lazarus.LegacyFactionsMessages;
@@ -25,9 +24,6 @@ import me.qiooip.lazarus.factions.FactionsManager;
 import me.qiooip.lazarus.factions.claim.ClaimManager;
 import me.qiooip.lazarus.factions.claim.FactionMap;
 import me.qiooip.lazarus.factions.event.FactionClaimChangeEvent.ClaimChangeReason;
-import me.qiooip.lazarus.factions.listeners.BlockEventListener;
-import me.qiooip.lazarus.factions.listeners.EntityEventListener;
-import me.qiooip.lazarus.factions.listeners.PlayerEventListener;
 import me.qiooip.lazarus.factions.type.PlayerFaction;
 import me.qiooip.lazarus.modules.factions.FactionsModule;
 import me.qiooip.lazarus.modules.factions.api.FactionsDeathbanHandler;
@@ -362,33 +358,6 @@ class LegacyFactionsAdaptersTest {
         }
     }
 
-    @Test
-    void legacyListenersRegisterThreeFactionListenersAndDeathbanWrapper() {
-        try(TestBukkitServer bukkit = TestBukkitServer.install()) {
-            Plugin plugin = mock(Plugin.class);
-            LegacyFactionsListeners listeners = new LegacyFactionsListeners(plugin);
-            AtomicBoolean called = new AtomicBoolean();
-            FactionsDeathbanHandler handler = player -> {
-                called.set(true);
-                return true;
-            };
-
-            listeners.register(handler);
-            listeners.register(handler);
-
-            assertEquals(4, bukkit.listeners().size());
-            assertTrue(bukkit.listeners().stream().anyMatch(listener -> listener instanceof BlockEventListener));
-            assertTrue(bukkit.listeners().stream().anyMatch(listener -> listener instanceof EntityEventListener));
-            assertTrue(bukkit.listeners().stream().anyMatch(listener -> listener instanceof PlayerEventListener));
-            TestPlayer player = new TestPlayer("Player");
-            PlayerDeathbanEvent event = new PlayerDeathbanEvent(player.asPlayer());
-            assertTrue(called.get());
-            assertTrue(event.isCancelled());
-            listeners.unregister();
-            listeners.register(handler);
-            assertEquals(8, bukkit.listeners().size());
-        }
-    }
 
     @Test
     void deathbanListenerOnlyCancelsWhenHandlerReturnsTrue() {

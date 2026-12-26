@@ -37,6 +37,6 @@ public final class LegacyFactionsWiring {
             new LegacyFactionsScoreboards(),
             new LegacyFactionsLog(),
             new BukkitListenerRegistrar(plugin),
-            new LegacyFactionsListeners(plugin));
+            new LegacyFactionsListenersModule(plugin));
     }
 }
