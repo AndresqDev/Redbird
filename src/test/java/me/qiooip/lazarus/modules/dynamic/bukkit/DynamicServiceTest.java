@@ -678,7 +678,7 @@ class DynamicServiceTest {
         PlayerCommandPreprocessEvent denied = new PlayerCommandPreprocessEvent(player, "/x", new HashSet<>());
         this.service.onPlayerCommandPreprocess(denied);
         assertTrue(denied.isCancelled());
-        verify(player).sendMessage("Pcooldown");
+        verify(player).sendMessage("cooldown");
         assertNull(this.timers.activatedSeconds);
 
         this.timers.active = false;
