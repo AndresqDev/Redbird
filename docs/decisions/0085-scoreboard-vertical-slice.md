@@ -1,6 +1,6 @@
 # ADR 0085: corte vertical de Scoreboard
 
-- Estado: aceptada, verificada en servidor real
+- Estado: aceptada, verificada en servidor real e integrada
 - Fecha: 2026-12-26
 - Base: `86f3776` (ADR 0083 y claims/glass/selection integrados)
 
@@ -63,7 +63,9 @@ El `ArchitectureTest` de partida ya estaba preparado para este corte: permite lo
 
 ## Integración requerida
 
-La rama funciona sin tocar `Lazarus` porque `new ScoreboardManager()` y `new TabManager()` autoadjuntos crean, adjuntan y arrancan sus módulos (verificado con el JAR de rama y la suite display). Para pasar a gestión explícita por `Core`, aplicar este parche exacto en `src/main/java/me/qiooip/lazarus/Lazarus.java` (la rama no lo modifica por propiedad compartida):
+Aplicada en `c3923c04`; se conserva como referencia exacta.
+
+La rama funcionaba sin tocar `Lazarus` porque `new ScoreboardManager()` y `new TabManager()` autoadjuntos crean, adjuntan y arrancan sus módulos (verificado con el JAR de rama y la suite display). Para pasar a gestión explícita por `Core`, aplicar este parche exacto en `src/main/java/me/qiooip/lazarus/Lazarus.java` (la rama no lo modifica por propiedad compartida):
 
 ```java
 import me.qiooip.lazarus.compat.lazarus.LegacyDisplayWiring;
@@ -127,6 +129,10 @@ if(Config.TAB_ENABLED) this.core.stop("tab");
 
 Orden obligatorio: `scoreboard` arranca en la posición del campo `scoreboardManager` (después de facciones/claims/glass/selection/timers/staff y antes de tab, igual que el legado), `tab` arranca al final del bucle si `Config.TAB_ENABLED`, y el apagado conserva `scoreboard` → `tab` → `ClaimManager.disable()` → `FactionsManager.disable()` → `TimerManager.disable()` → `core.stop("profiles")`. `ScoreboardManager.attach`/`TabManager.attach` fijan las fachadas estáticas; los constructores sin argumentos siguen existiendo como auto-adjunto de compatibilidad y no se invocan en este parche. No se modifican `Lazarus`, `README.md`, `pom.xml`, `docs/refactor-backlog.md`, `verification/**` ni `ArchitectureTest.java` en este corte.
 
+- **Integración aplicada (`c3923c04`)**: se aplicó el parche de `Lazarus.java` (imports, campos `scoreboardModule`/`tabModule`, arranque de `ScoreboardModule` y `TabModule` con `attach`, apagado con `core.stop("scoreboard")`/`core.stop("tab")`); `NmsUtils_1_7/1_8` ya venían actualizados en la rama.
+- `mvn -B package` en la VPS (`/tmp/rb-display-integration`) con el cableado final: **2959/2959** pruebas verdes; `ArchitectureTest` 22/22.
+- JAR integrado: `sha256 906bcefbd2ab86cedacac047917f94f1db3fd9edc6e58803817735616682ff34`.
+- Suites reales contra el JAR integrado: `display` **6/6 PASS** en 107,9 s (Paper 3/3 en 53,6 s; Spigot 3/3 en 54,2 s); `staff` **10/10 PASS** en 201,4 s (Paper 5/5 en 100,3 s; Spigot 5/5 en 101,2 s); `factionscommands` **6/6 PASS** en 167,7 s (Paper 3/3 en 83,2 s; Spigot 3/3 en 84,5 s), sin diferencias frente a los dorados.
 ## Límites conocidos
 
 - Los mocks de Mockito no pueden crear subclases de `CraftPlayer`/`EntityPlayer` por el sellado de paquetes NMS; las pruebas de protocolo usan `CraftScoreboard` real por reflexión, `Player` simulado, `Player`/`PacketSink` explícito y packets NMS reales. La ruta real `CraftPlayer.getHandle().playerConnection.sendPacket` y los paquetes de scoreboard/tab se verifican en los servidores reales con la suite display y staff.
