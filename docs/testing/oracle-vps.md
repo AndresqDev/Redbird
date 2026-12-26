@@ -807,6 +807,16 @@ node verification/scenarios/runner.js --suite timers \
 
 Sin cambios de arnés ni normalizador nuevo para el corte. Dorados del legado: 6/6 GOLDEN en 154,3 s. Control legado: 6/6 PASS en 178,6 s. Redbird con el JAR integrado (`sha256 d68836993f3177392fa90abacaf9f186f1c19fd8ba3557f936458e2879bb2810`): 6/6 PASS en 129,0 s (Paper 62,0 s, Spigot 67,0 s). `mvn test` en la VPS: 2644/2644 (123 nuevas de Timers).
 
+## Suite `claims` (ADR 0081)
+
+```bash
+node verification/scenarios/runner.js --suite claims \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+Sin cambios de arnés ni normalizador nuevo. Dorados del legado: 6/6 GOLDEN en 153,0 s. Control legado: 6/6 PASS en 123,4 s. Redbird con el JAR integrado (`sha256 fbf492d67128673fa863f94d4a1e6b5541ebabbcbf4a2cdf5e3d6988775d35ee`): 6/6 PASS en 125,1 s (Paper 59,6 s, Spigot 65,5 s). `mvn test` en la VPS: 2707/2707 (56 nuevas de Claims + reglas ArchUnit de preparación).
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).

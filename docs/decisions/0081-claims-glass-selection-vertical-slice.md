@@ -72,6 +72,8 @@ Se actualizó solo la lista negra de implementaciones legacy y se añadieron tre
 
 ## Integración requerida
 
+Aplicada en `86f3776`; se conserva como referencia exacta.
+
 La rama funciona sin editar `Lazarus` mediante auto-adjunto. Para cablear explícitamente los tres módulos en `Core` y evitar dobles instancias, aplicar este parche mínimo en `Lazarus` (archivo compartido, propiedad del lead):
 
 ```java
@@ -148,6 +150,11 @@ if(field.getType() == SelectionManager.class) {
 - Control de dorados con JAR legado (sin `--write-golden`): **6/6 PASS** en 123,4 s (Paper 62,0 s; Spigot 61,4 s).
 - Control de dorados con JAR final de la rama: **6/6 PASS** en 118,4 s (Paper 58,4 s; Spigot 60,0 s), sin diferencias frente a los dorados.
 - Se comprobó que no hay comentarios en el Java/JS nuevo o migrado, que `modules/factions` no usa Lombok ni campos estáticos mutables y que `ArchitectureTest` bloquea las implementaciones legacy mientras permite los modelos congelados.
+- Integración aplicada en `86f3776`: `ClaimsModule` se crea/adjunta/arranca en `setupDatastore()` tras `FactionsModule` (JSON y Mongo); `GlassModule` y `SelectionModule` se crean y arrancan en el bucle de campos de `setupManagers()` sustituyendo sus managers legacy; `disableManagers()` usa `core.stop("glass")` y `core.stop("selection")`; `onDisable()` conserva `ClaimManager.getInstance().disable()` antes de Factions/Timers.
+- `mvn -B package` en la VPS con el cableado final (incluye además Timers): **2707/2707** pruebas verdes; `ArchitectureTest` 22/22.
+- JAR integrado: `sha256 fbf492d67128673fa863f94d4a1e6b5541ebabbcbf4a2cdf5e3d6988775d35ee`.
+- Suite `claims` contra el JAR integrado: **6/6 PASS** en 125,1 s (Paper 3/3 en 59,6 s; Spigot 3/3 en 65,5 s), sin diferencias frente a los dorados.
+- Las cuatro reglas adicionales de `ArchitectureTest` preparadas en este corte (abilities/classes, scoreboard/tab y lunarclient) permitieron lanzar en paralelo los cortes 0084–0087 con fronteras explícitas.
 
 ## Límites conocidos
 
@@ -155,5 +162,5 @@ if(field.getType() == SelectionManager.class) {
 - Los escenarios verifican mensajes/estado observable; no inspeccionan los paquetes de bloques de glass/pilares (`rbh map` no consulta bloques virtuales enviados por `sendBlockChange`), colores/data de pilares ni el estado visual de la varita más allá de inventario/sostener/interactuar. Esas ramas se cubren con `GlassServiceTest`, `ClaimsServiceTest`, `FactionMapServiceTest` y los adaptadores.
 - Los escenarios no disparan `FactionClaimChangeEvent` cancelado, disolución (`DISBAND` con reembolso al líder offline/NPE sin líder), borrado `deleteAllPlayerFactionClaims`, huérfanos JSON, `onClaimRemove` Mongo, quiebras de `GlassUpdater`/hilos ni condiciones de carrera; se cubren con las pruebas unitarias y adaptadores.
 - No se ejercitan en servidor real los listeners de selección de muerte/drop/quit/cambio de mundo/salida de facción ni la limpieza de varitas de `SelectionManager.disable()`; están cubiertos por `SelectionServiceTest`.
-- La integración explícita en `Lazarus` no se aplica en esta rama por el reparto de propiedad de archivos; queda el auto-adjunto funcional y el parche exacto arriba. `MongoClaimManager` permanece como bootstrap sin heredar y puede retirarse al aplicar el parche.
+- La integración explícita en `Lazarus` quedó aplicada y verificada en servidor real. `MongoClaimManager` permanece como bootstrap sin heredar y puede retirarse en la limpieza 0088; los constructores auto-adjuntos de las fachadas se conservan hasta que los consumidores 0082/0088 dejen de usarlos.
 - Los modelos congelados `Claim` y `GlassInfo` conservan Lombok por ser archivos no modificados; `Selection` sí quedó sin Lombok al abrir su constructor. Las fachadas conservan las carreras/operaciones asíncronas legadas (autoguardado, `/f save`, `disable`, `Tasks.async`) sin añadir atomicidad ni bloqueos.
