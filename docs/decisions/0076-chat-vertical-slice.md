@@ -1,6 +1,6 @@
 # ADR 0076: corte de chat global y prefijos de rango
 
-- Estado: aceptada, pendiente de aplicar el cableado en `Lazarus`, `HandlerManager`, `CommandManager` y el borrado de clases legadas
+- Estado: aceptada, verificada en servidor real
 - Fecha: 2026-12-26
 - Base: `2c5c75b`
 
@@ -40,6 +40,8 @@ El listener `onAsyncPlayerChat` (`@EventHandler(ignoreCancelled = true, priority
 - **Ciclo de vida**: el servicio solo registra el listener en `start()` (idempotente) y lo desregistra en `stop()` (idempotente); un fallo de `register` no deja estado registrado. El módulo registra `lff` tras iniciar el servicio; si el registro falla, `Core` detiene el módulo y desregistra el listener. `stop()` no borra estado (el servicio es sin estado).
 
 ## Integración requerida
+
+La integración se aplicó en `65f65b4` y se conserva aquí como referencia exacta.
 
 Los parches siguientes son los únicos cambios en archivos compartidos necesarios para activar el módulo y borrar las clases legadas.
 
@@ -117,6 +119,10 @@ Los parches siguientes son los únicos cambios en archivos compartidos necesario
 - Suite `chat` (2 escenarios): dorados del legado 4/4 GOLDEN en 55,5 s (Paper 24,6 s: 14,2 s + 10,4 s; Spigot 30,9 s: 13,4 s + 17,5 s).
 - Control legado sin `--write-golden`: 4/4 PASS en 56,6 s (Paper 31,1 s, Spigot 25,4 s).
 - Control de esta rama con `/tmp/rb-chat/target/Lazarus.jar`: 4/4 PASS en 57,6 s (Paper 28,2 s, Spigot 29,4 s), sin diferencias frente a los dorados. Aunque el cableado de `Lazarus` aún no está aplicado, el puente `ChatHandler`/`LffCommand` ejecuta el nuevo `ChatService` en los escenarios reales.
+- Integración aplicada en `65f65b4`: `Lazarus` arranca `ChatModule` tras `ChatControlModule`, para `chat` tras `chatcontrol`, inyecta `ChatApi` en Messaging/Reclaim/Dynamic, `HandlerManager` queda vacío y se borran `ChatHandler`/`LffCommand`; los tests legados de prefijos se actualizan a `ChatApi`.
+- `mvn -B package` en la VPS con el cableado final: **2151/2151** pruebas verdes.
+- JAR integrado: `sha256 8e43aba9f6a36e9dd430dcd0049602e7b046f89f73918d4474fa08791f829f6a` (Paper 1.8.8 y Spigot 1.7.10).
+- Suite `chat` contra el JAR integrado: 4/4 PASS en 78,1 s (Paper 32,3 s: 15,4 s + 17,0 s; Spigot 45,8 s: 23,4 s + 22,4 s), sin diferencias frente a los dorados.
 - Escenario `chat-global-format-colors-visibility-and-staff`: mensaje público usa el formato por defecto `§6[§c*§6] Player§7: ...`; `&auntranslated` sin permiso queda literal `&auntranslated` y tras `lazarus.chat.color` `&aColored &lchat` llega como `§aColored §lchat`; el mensaje de `Player` no llega a `Private` (`settings 11111011`) ni a `Ignorer` (ignora a `Player`) y sí a `Admin`/`Player`/`Staff`; tras `lazarus.staff` a `Player`, `Private` lo recibe e `Ignorer` sigue sin recibirlo; `Staff` sin permiso no llega a `Private` pero sí a `Ignorer`, y tras `lazarus.staff` a `Staff` llega también a `Private`.
 - Escenario `chat-faction-format-and-lff-command`: `Player` (líder) y `Member` (captain) muestran `§aTeam` para miembros y `§cTeam` para `Admin`/`Staff`; `Member` sin `lazarus.lff` recibe `§eYou have no §r§cpermission §r§efor this command!`; `Player` con permiso y en facción recibe `§eYou are already in §r§cfaction§r§e!`; `rbh console lff` devuelve `§eThis command is for §cplayer §euse only!`; `Staff` con `lazarus.lff` difunde las tres líneas de `LFF_COMMAND` a todos los jugadores online y consola.
 
@@ -125,4 +131,4 @@ Los parches siguientes son los únicos cambios en archivos compartidos necesario
 - Los escenarios reales no provocan el mensaje de cooldown activo de `/lff` porque `<seconds>` depende del reloj y no está normalizado en `normalize.js` (se sigue el criterio de `chatcontrol`); el mensaje con `<seconds>`, la activación con clave `"LFF"` y el mensaje de expiración se cubren en `ChatServiceTest`.
 - Tampoco se espera la expiración real de 300 s del cooldown LFF ni se prueba en servidor real el cast a `Player` de un emisor no consola/no jugador con permiso; ambos quedan cubiertos por pruebas unitarias y dobles.
 - Los proveedores con APIs estáticas/finales no inyectables (`Chat_Atom`, `Chat_Chronium`, `Chat_Core`, `Chat_mCore`, `Chat_Mizu`, `Chat_PermissionsEx`, `Chat_Spark`, `Chat_UltraPermissions`, `Chat_Zoom`, `Chat_Zoot`) conservan su lógica copiada literalmente y se validan por estructura y por el mapeo ordenado de `LegacyChatRanks`; no se ejecutan sus métodos contra plugins externos reales porque no están instalados en los servidores de prueba. `AquaCore`, `Basic`, `HestiaCore`, `NCore`, `GroupManager`, `PowerfulPerms`, `zPermissions` y `LuckPerms` tienen además pruebas de comportamiento/fallbacks con dobles.
-- El estado de la rama mantiene los puentes legados y el cableado antiguo hasta que el lead aplique la sección "Integración requerida"; tras aplicarla debe recompilarse y repetirse la suite `chat` contra el JAR integrado para confirmar los mismos dorados sin los puentes.
+- El cableado ya está aplicado y verificado en servidor real; `HandlerManager` queda temporalmente como manager vacío hasta el corte de limpieza del bootstrap, y `integration/Chat_*.java` permanece como implementación de los proveedores de rangos.
