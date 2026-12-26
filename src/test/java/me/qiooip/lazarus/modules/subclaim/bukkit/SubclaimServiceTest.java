@@ -75,7 +75,14 @@ class SubclaimServiceTest {
         return player;
     }
 
-    private Sign signState(String[] lines, Attachable data) {
+    private MaterialData attachableData() {
+        MaterialData data = mock(MaterialData.class, org.mockito.Mockito.withSettings()
+            .extraInterfaces(Attachable.class));
+        when(((Attachable) data).getAttachedFace()).thenReturn(BlockFace.DOWN);
+        return data;
+    }
+
+    private Sign signState(String[] lines, MaterialData data) {
         Sign sign = mock(Sign.class);
         String[] safeLines = lines == null ? new String[] { "", "", "", "" } : lines;
         when(sign.getLines()).thenReturn(safeLines);
@@ -94,8 +101,7 @@ class SubclaimServiceTest {
         when(chest.getLocation()).thenReturn(new Location(mock(World.class), 110, 4, 110));
         Block signBlock = mock(Block.class);
         when(signBlock.getType()).thenReturn(Material.SIGN_POST);
-        Attachable data = mock(Attachable.class);
-        when(data.getAttachedFace()).thenReturn(BlockFace.DOWN);
+        MaterialData data = this.attachableData();
         Sign sign = this.signState(signLines, data);
         when(signBlock.getState()).thenReturn(sign);
         when(signBlock.getRelative(BlockFace.DOWN)).thenReturn(chest);
@@ -104,7 +110,7 @@ class SubclaimServiceTest {
             Chest chestState = mock(Chest.class);
             Inventory inventory = mock(Inventory.class);
             when(chestState.getInventory()).thenReturn(inventory);
-            when(inventory.getHolder()).thenReturn(chest);
+            when(inventory.getHolder()).thenReturn(mock(org.bukkit.inventory.InventoryHolder.class));
             when(chestState.getBlock()).thenReturn(chest);
             when(chest.getState()).thenReturn(chestState);
         }
@@ -113,9 +119,7 @@ class SubclaimServiceTest {
 
     private Block signBlockAttachedTo(Block chest, String[] stateLines) {
         Block signBlock = chest.getRelative(BlockFace.UP);
-        Attachable data = mock(Attachable.class);
-        when(data.getAttachedFace()).thenReturn(BlockFace.DOWN);
-        when(signBlock.getState()).thenReturn(this.signState(stateLines, data));
+        when(signBlock.getState()).thenReturn(this.signState(stateLines, this.attachableData()));
         return signBlock;
     }
 
@@ -129,7 +133,7 @@ class SubclaimServiceTest {
         Chest chestState = mock(Chest.class);
         Inventory inventory = mock(Inventory.class);
         when(chestState.getInventory()).thenReturn(inventory);
-        when(inventory.getHolder()).thenReturn(chest);
+        when(inventory.getHolder()).thenReturn(mock(org.bukkit.inventory.InventoryHolder.class));
         when(chestState.getBlock()).thenReturn(chest);
         when(chest.getState()).thenReturn(chestState);
         return chest;
@@ -405,8 +409,7 @@ class SubclaimServiceTest {
         when(chest.getRelative(any(BlockFace.class))).thenReturn(air);
         Block signBlock = mock(Block.class);
         when(signBlock.getType()).thenReturn(Material.SIGN_POST);
-        Attachable data = mock(Attachable.class);
-        when(data.getAttachedFace()).thenReturn(BlockFace.DOWN);
+        MaterialData data = this.attachableData();
         Sign sign = this.signState(new String[] { "[Subclaim]", "Leader", "", "" }, data);
         when(signBlock.getState()).thenReturn(sign);
         when(signBlock.getRelative(BlockFace.DOWN)).thenReturn(chest);
