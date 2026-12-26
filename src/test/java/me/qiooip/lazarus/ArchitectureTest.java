@@ -4,14 +4,6 @@ import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.junit.AnalyzeClasses;
 import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
-import me.qiooip.lazarus.abilities.AbilitiesManager;
-import me.qiooip.lazarus.classes.Archer;
-import me.qiooip.lazarus.classes.Bard;
-import me.qiooip.lazarus.classes.Bomber;
-import me.qiooip.lazarus.classes.Mage;
-import me.qiooip.lazarus.classes.Miner;
-import me.qiooip.lazarus.classes.Rogue;
-import me.qiooip.lazarus.classes.manager.PvpClassManager;
 import me.qiooip.lazarus.lunarclient.LunarClientManager;
 import me.qiooip.lazarus.lunarclient.cooldown.CooldownManager;
 import me.qiooip.lazarus.lunarclient.task.TeamViewTask;
@@ -94,20 +86,6 @@ class ArchitectureTest {
             "me.qiooip.lazarus.abilities.utils..",
             "me.qiooip.lazarus.classes.items..",
             "me.qiooip.lazarus.classes.utils.."
-        );
-
-    @ArchTest
-    static final ArchRule modulesDoNotDependOnAbilitiesAndClassesLegacyConcreteImplementations = noClasses()
-        .that().resideInAPackage("..modules..")
-        .should().dependOnClassesThat().belongToAnyOf(
-            AbilitiesManager.class,
-            PvpClassManager.class,
-            Archer.class,
-            Bard.class,
-            Bomber.class,
-            Mage.class,
-            Miner.class,
-            Rogue.class
         );
 
     @ArchTest

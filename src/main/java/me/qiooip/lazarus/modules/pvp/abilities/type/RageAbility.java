@@ -1,0 +1,109 @@
+package me.qiooip.lazarus.modules.pvp.abilities.type;
+
+import me.qiooip.lazarus.modules.pvp.abilities.AbilityItem;
+import me.qiooip.lazarus.modules.pvp.abilities.AbilityText;
+import me.qiooip.lazarus.modules.pvp.abilities.AbilityUtils;
+import me.qiooip.lazarus.modules.pvp.api.AbilityType;
+import me.qiooip.lazarus.modules.pvp.api.PvpPorts;
+import me.qiooip.lazarus.modules.pvp.api.PvpPotions;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.potion.PotionEffect;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+public class RageAbility extends AbilityItem implements Listener {
+
+    private int applyAfter;
+    private int maximum;
+    private int duration;
+    private final String cooldownName;
+    private final Map<UUID, Integer> playerHits;
+    private List<PotionEffect> effects;
+
+    public RageAbility(PvpPorts ports, PvpPotions potions) {
+        super(AbilityType.RAGE, "RAGE", ports, potions);
+        this.cooldownName = "Rage";
+        this.playerHits = new HashMap<>();
+        this.overrideActivationMessage();
+    }
+
+    @Override
+    protected void disable() {
+        this.playerHits.clear();
+        this.effects.clear();
+    }
+
+    @Override
+    protected void loadAdditionalData(ConfigurationSection abilitySection) {
+        this.applyAfter = abilitySection.getInt("APPLY_AFTER");
+        this.maximum = abilitySection.getInt("MAXIMUM_DURATION");
+        this.duration = abilitySection.getInt("PER_HIT");
+        this.effects = AbilityUtils.loadEffects(abilitySection);
+    }
+
+    public void sendActivationMessage(Player player, int duration) {
+        for(String line : this.activationMessage) {
+            player.sendMessage(line
+                .replace("<abilityName>", this.displayName)
+                .replace("<duration>", AbilityText.formatDurationWords(duration * 1000L))
+                .replace("<cooldown>", AbilityText.formatDurationWords(this.cooldown * 1000L)));
+        }
+    }
+
+    @Override
+    protected boolean onItemClick(Player player, PlayerInteractEvent event) {
+        this.playerHits.put(player.getUniqueId(), 0);
+        UUID uuid = player.getUniqueId();
+
+        this.ports.timers().activateCooldown(player, this.cooldownName, this.applyAfter, null,
+            () -> this.applyEffect(uuid));
+
+        this.sendActivationMessage(player, this.applyAfter);
+        event.setCancelled(true);
+        return true;
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
+        if(!(event.getEntity() instanceof Player) || !(event.getDamager() instanceof Player)) return;
+
+        Player target = (Player) event.getEntity();
+        if(!this.playerHits.containsKey(target.getUniqueId())) return;
+
+        this.playerHits.put(target.getUniqueId(), this.playerHits.get(target.getUniqueId()) + 1);
+    }
+
+    private void applyEffect(UUID uuid) {
+        Player player = this.ports.players().getPlayer(uuid);
+        if(player == null) return;
+
+        int hits = this.playerHits.get(player.getUniqueId());
+        List<PotionEffect> finalEffects;
+
+        if(hits > 0) {
+            finalEffects = new ArrayList<>();
+            for(PotionEffect effect : this.effects) {
+                int effectDuration = Math.min(this.maximum * 20, effect.getDuration() + (this.duration * hits * 20));
+                finalEffects.add(new PotionEffect(effect.getType(), effectDuration, effect.getAmplifier()));
+            }
+        } else {
+            finalEffects = this.effects;
+        }
+
+        this.addEffects(player, finalEffects);
+
+        String format = this.ports.messages().text("ABILITIES.RAGE_ABILITY.EFFECT_FORMAT");
+        for(String line : this.ports.messages().lines("ABILITIES.RAGE_ABILITY.APPLY_EFFECTS")) {
+            player.sendMessage(line.replace("<effects>", AbilityText.effectList(finalEffects, format)));
+        }
+    }
+}

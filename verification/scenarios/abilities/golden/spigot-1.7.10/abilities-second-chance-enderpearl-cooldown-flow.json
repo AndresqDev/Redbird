@@ -1,0 +1,168 @@
+{
+  "scenario": "abilities-second-chance-enderpearl-cooldown-flow",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "SHOW_FACTION_INFO_ON_JOIN": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-give-second-chance",
+      "action": "rcon",
+      "command": "rbh console ability Admin SecondChance 1",
+      "output": "§eYou gave §b1x §d§lSecond chance §eto §cAdmin§e.",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "hold-second-chance",
+      "action": "rcon",
+      "command": "rbh hold Admin 0",
+      "output": "hold player=Admin slot=0 type=GHAST_TEAR name=\\u00A7d\\u00A7lSecond chance",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "interact-without-pearl-cooldown",
+      "action": "rcon",
+      "command": "rbh interact Admin 100 4 100",
+      "output": "interact Admin 100 4 100 block=AIR cancelled=false useInteractedBlock=ALLOW",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§b§lAbility§r§8] §r§7You are not on enderpearl cooldown!",
+            "plain": "[Ability] You are not on enderpearl cooldown!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-still-one",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=1\nslot=0;type=GHAST_TEAR;data=0;amount=1;name=§d§lSecond chance;enchants=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "pearl-launch",
+      "action": "rcon",
+      "command": "rbh pearl Admin launch",
+      "output": "pearl launch cancelled=false",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "interact-with-pearl-cooldown",
+      "action": "rcon",
+      "command": "rbh interact Admin 100 4 100",
+      "output": "interact Admin 100 4 100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§7You activated §r§d§lSecond chance§r§7. Your enderpearl cooldown has been removed.",
+            "plain": "You activated Second chance. Your enderpearl cooldown has been removed."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§cCooldown§r§7: §r§e2 minutes",
+            "plain": "Cooldown: 2 minutes"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-consumed",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "pearl-state-after",
+      "action": "rcon",
+      "command": "rbh pearl Admin state",
+      "output": "pearl state timer=false refundTag=false pearls=0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

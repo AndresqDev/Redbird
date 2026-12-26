@@ -10,6 +10,7 @@ import me.qiooip.lazarus.factions.type.SystemFaction;
 import me.qiooip.lazarus.modules.factions.listeners.support.ListenersTestSupport;
 import me.qiooip.lazarus.modules.factions.listeners.support.ListenersTestSupport.FakeClaimView;
 import me.qiooip.lazarus.modules.factions.listeners.support.ListenersTestSupport.TestActor;
+import me.qiooip.lazarus.testsupport.TestProjectile;
 import org.bukkit.Location;
 import org.bukkit.World.Environment;
 import org.bukkit.entity.EnderPearl;
@@ -346,8 +347,8 @@ class FactionsPlayerListenerTest {
             assertEquals(Arrays.asList("PFhome-damaged", "PFstuck-damaged"), actor.messages);
             assertEquals(Arrays.asList("cancelHome", "cancelStuck"), support.timers.calls);
 
-            ThrownPotion potion = mock(ThrownPotion.class);
-            when(potion.getLocation()).thenReturn(new Location(actor.world, 5D, 64D, 5D));
+            Location potionLocation = new Location(actor.world, 5D, 64D, 5D);
+            ThrownPotion potion = TestProjectile.thrownPotion(null, null).location(potionLocation).thrownPotion();
             support.claims.factionAt = support.playerFaction("Safe");
             when(support.claims.factionAt.isSafezone()).thenReturn(true);
             PotionSplashEvent safePotion = new PotionSplashEvent(potion, new HashMap<>());
@@ -357,14 +358,14 @@ class FactionsPlayerListenerTest {
             PlayerFaction wilderness = support.playerFaction("Wild");
             when(wilderness.isSafezone()).thenReturn(false);
             support.claims.factionAt = wilderness;
-            when(potion.getShooter()).thenReturn(null);
             PotionSplashEvent noShooter = new PotionSplashEvent(potion, new HashMap<>());
             listener.onPotionSplash(noShooter);
             assertFalse(noShooter.isCancelled());
 
             TestActor victim = support.actor("Victim");
             TestActor safeVictim = support.actor("SafeVictim");
-            when(potion.getShooter()).thenReturn(actor.player);
+            ThrownPotion shooterPotion = TestProjectile.thrownPotion(null, actor.player)
+                .location(potionLocation).thrownPotion();
             PlayerFaction victimAt = support.playerFaction("VictimAt");
             PlayerFaction safeAt = support.playerFaction("SafeAt");
             when(safeAt.isSafezone()).thenReturn(true);
@@ -373,7 +374,7 @@ class FactionsPlayerListenerTest {
             Map<org.bukkit.entity.LivingEntity, Double> affected = new HashMap<>();
             affected.put(victim.player, 1.0D);
             affected.put(safeVictim.player, 1.0D);
-            PotionSplashEvent splash = new PotionSplashEvent(potion, affected);
+            PotionSplashEvent splash = new PotionSplashEvent(shooterPotion, affected);
             listener.onPotionSplash(splash);
             assertEquals(1.0D, splash.getIntensity(victim.player));
             assertEquals(0.0D, splash.getIntensity(safeVictim.player));

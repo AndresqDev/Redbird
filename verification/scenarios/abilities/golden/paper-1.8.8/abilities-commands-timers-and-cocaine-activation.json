@@ -1,0 +1,499 @@
+{
+  "scenario": "abilities-commands-timers-and-cocaine-activation",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "SHOW_FACTION_INFO_ON_JOIN": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-no-permission",
+      "action": "chat",
+      "player": "Player",
+      "command": "/ability Admin Cocaine",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-ability",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.ability",
+      "output": "grant lazarus.ability for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "grant-ability-timer",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.abilitytimer",
+      "output": "grant lazarus.abilitytimer for Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-usage-missing-args",
+      "action": "chat",
+      "player": "Player",
+      "command": "/ability",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /ability <player> <ability> [amount]",
+            "plain": "Usage: /ability <player> <ability> [amount]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-usage-one-arg",
+      "action": "chat",
+      "player": "Player",
+      "command": "/ability Admin",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /ability <player> <ability> [amount]",
+            "plain": "Usage: /ability <player> <ability> [amount]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-usage",
+      "action": "rcon",
+      "command": "rbh console ability",
+      "output": "§cUsage: /ability <player> <ability> [amount]",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-missing-player",
+      "action": "rcon",
+      "command": "rbh console ability Missing Cocaine",
+      "output": "§ePlayer §cMissing §eis not online!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-unknown-ability",
+      "action": "rcon",
+      "command": "rbh console ability Admin NotAThing",
+      "output": "§eAbility §cNotAThing §enot found!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-not-enabled",
+      "action": "rcon",
+      "command": "rbh console ability Admin TimeWarp",
+      "output": "§eAbility §cTimeWarp §eis not enabled!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-invalid-amount",
+      "action": "rcon",
+      "command": "rbh console ability Admin Cocaine abc",
+      "output": "§ePlease use a valid §cinteger §evalue.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-give-two",
+      "action": "rcon",
+      "command": "rbh console ability Admin Cocaine 2",
+      "output": "§eYou gave §b2x §b§lCocaine §eto §cAdmin§e.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "inventory-after-give",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=1\nslot=0;type=SUGAR;data=0;amount=2;name=§b§lCocaine;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "hold-cocaine",
+      "action": "rcon",
+      "command": "rbh hold Admin 0",
+      "output": "hold player=Admin slot=0 type=SUGAR name=\\u00A7b\\u00A7lCocaine",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "interact-cocaine",
+      "action": "rcon",
+      "command": "rbh interact Admin 100 4 100",
+      "output": "interact Admin 100 4 100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§7You activated §r§b§lCocaine§r§7. You received effects:",
+            "plain": "You activated Cocaine. You received effects:"
+          },
+          {
+            "formatted": "§7* §r§eSpeed IV §r§7(§r§b10 §r§7seconds)",
+            "plain": "* Speed IV (10 seconds)"
+          },
+          {
+            "formatted": "§7* §r§eConfusion III §r§7(§r§b5 §r§7seconds)",
+            "plain": "* Confusion III (5 seconds)"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§cCooldown§r§7: §r§e2 minutes",
+            "plain": "Cooldown: 2 minutes"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "inventory-after-activation",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=1\nslot=0;type=SUGAR;data=0;amount=1;name=§b§lCocaine;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "tab-ability-prefix",
+      "action": "tab",
+      "player": "Player",
+      "text": "/ability Admin c",
+      "matches": [
+        "COCAINE",
+        "COMBO"
+      ]
+    },
+    {
+      "id": "tab-ability-extra-arg",
+      "action": "tab",
+      "player": "Player",
+      "text": "/ability Admin c extra",
+      "matches": []
+    },
+    {
+      "id": "tab-abilitytimer-prefix",
+      "action": "tab",
+      "player": "Player",
+      "text": "/abilitytimer Admin r",
+      "matches": [
+        "RAGE",
+        "RAGEBRICK",
+        "ROCKET"
+      ]
+    },
+    {
+      "id": "tab-abilitytimer-missing-arg",
+      "action": "tab",
+      "player": "Player",
+      "text": "/abilitytimer Admin",
+      "matches": [
+        "Admin"
+      ]
+    },
+    {
+      "id": "timer-console-usage",
+      "action": "rcon",
+      "command": "rbh console abilitytimer",
+      "output": "§cUsage: /abilitytimer <player> <timer> <time>",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "timer-missing-player",
+      "action": "rcon",
+      "command": "rbh console abilitytimer Missing Cocaine 10",
+      "output": "§ePlayer §cMissing §eis not online!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "timer-unknown-ability",
+      "action": "rcon",
+      "command": "rbh console abilitytimer Admin NotAThing 10",
+      "output": "§eAbility §cNotAThing §enot found!",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "timer-invalid-duration",
+      "action": "rcon",
+      "command": "rbh console abilitytimer Admin Cocaine bad",
+      "output": "§ePlease use a valid §ctime duration§e.",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "timer-set-thirty",
+      "action": "rcon",
+      "command": "rbh console abilitytimer Admin Cocaine 30",
+      "output": "§7You set §cAdmin's §b§lCocaine §7timer to §c30§7.",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7Your §r§b§lCocaine §r§7timer has been set to §r§c30 §r§7by §r§cConsole§r§7.",
+            "plain": "Your Cocaine timer has been set to 30 by Console."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "timer-clear-zero",
+      "action": "rcon",
+      "command": "rbh console abilitytimer Admin Cocaine 0s",
+      "output": "§7You set §cAdmin's §b§lCocaine §7timer to §c0s§7.",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7Your §r§b§lCocaine §r§7timer has been set to §r§c0s §r§7by §r§cConsole§r§7.",
+            "plain": "Your Cocaine timer has been set to 0s by Console."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "wait-global-expiry",
+      "action": "wait",
+      "ms": 11000
+    },
+    {
+      "id": "hold-cocaine-again",
+      "action": "rcon",
+      "command": "rbh hold Admin 0",
+      "output": "hold player=Admin slot=0 type=SUGAR name=\\u00A7b\\u00A7lCocaine",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "interact-cocaine-after-expiry",
+      "action": "rcon",
+      "command": "rbh interact Admin 100 4 100",
+      "output": "interact Admin 100 4 100 block=AIR cancelled=true useInteractedBlock=DENY",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§7You activated §r§b§lCocaine§r§7. You received effects:",
+            "plain": "You activated Cocaine. You received effects:"
+          },
+          {
+            "formatted": "§7* §r§eSpeed IV §r§7(§r§b10 §r§7seconds)",
+            "plain": "* Speed IV (10 seconds)"
+          },
+          {
+            "formatted": "§7* §r§eConfusion III §r§7(§r§b5 §r§7seconds)",
+            "plain": "* Confusion III (5 seconds)"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§cCooldown§r§7: §r§e2 minutes",
+            "plain": "Cooldown: 2 minutes"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "inventory-after-second-activation",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=0",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "player-give-cocaine",
+      "action": "chat",
+      "player": "Player",
+      "command": "/ability Admin Cocaine 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou gave §r§b1x §r§b§lCocaine §r§eto §r§cAdmin§r§e.",
+            "plain": "You gave 1x Cocaine to Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-after-player-give",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=1\nslot=0;type=SUGAR;data=0;amount=1;name=§b§lCocaine;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

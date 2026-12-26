@@ -1,8 +1,6 @@
 package me.qiooip.lazarus.commands.manager;
 
 import me.qiooip.lazarus.Lazarus;
-import me.qiooip.lazarus.abilities.commands.AbilityCommand;
-import me.qiooip.lazarus.abilities.commands.AbilityTimerCommand;
 import me.qiooip.lazarus.commands.*;
 import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.utils.ManagerEnabler;
@@ -21,10 +19,6 @@ public class CommandManager implements ManagerEnabler {
     public CommandManager() {
         this.commandMap = NmsUtils.getInstance().getCommandMap();
         this.commands = new ArrayList<>();
-
-        this.commands.add(new AbilityCommand());
-        this.commands.add(new AbilityTimerCommand());
-
 
         this.commands.forEach(this::registerCommand);
 

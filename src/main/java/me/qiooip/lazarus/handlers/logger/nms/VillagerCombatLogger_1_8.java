@@ -137,8 +137,7 @@ public class VillagerCombatLogger_1_8 extends EntityVillager implements CombatLo
             MobEffect nmsEffect = this.getEffect(MobEffectList.byId[effect.getType().getId()]);
 
             if(nmsEffect == null) {
-                Lazarus.getInstance().getPvpClassManager().getPotionEffectRestorer()
-                    .removePlayerEffect(player, effect.getType());
+                Lazarus.getInstance().getPvpApi().removePlayerPotionEffect(player, effect.getType());
                 return;
             }
 

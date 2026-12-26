@@ -40,9 +40,13 @@ public enum AbilityType {
     WEB_GUN("WebGun", "&a&lWeb Gun");
 
     private final String name;
-    private final String displayName;
+    private String displayName;
 
     private static final Map<String, AbilityType> BY_NAME;
+
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName;
+    }
 
     public static AbilityType getByName(String name) {
         return BY_NAME.get(name);

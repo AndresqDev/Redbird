@@ -4,8 +4,6 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import lombok.Getter;
 import lombok.Setter;
-import me.qiooip.lazarus.abilities.AbilitiesManager;
-import me.qiooip.lazarus.classes.manager.PvpClassManager;
 import me.qiooip.lazarus.commands.manager.CommandManager;
 import me.qiooip.lazarus.compat.lazarus.LegacyFactionsCommandsWiring;
 import me.qiooip.lazarus.compat.lazarus.LegacyDeathbanJsonCodec;
@@ -432,12 +430,33 @@ import me.qiooip.lazarus.config.Language;
 import me.qiooip.lazarus.core.Core;
 import me.qiooip.lazarus.database.MongoManager;
 import me.qiooip.lazarus.compat.lazarus.LegacyDisplayWiring;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpClaims;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpClock;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpConfigFiles;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpEvents;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpFactions;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpItems;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpLoggerBait;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpMetadata;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpNms;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpPlayers;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpRandom;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpScheduler;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpScoreboards;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpServer;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpSotw;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpStaff;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpTimers;
 import me.qiooip.lazarus.compat.lazarus.LegacyFactionsWiring;
 import me.qiooip.lazarus.factions.FactionsManager;
 import me.qiooip.lazarus.factions.claim.ClaimManager;
 import me.qiooip.lazarus.compat.lazarus.LegacyTimersWiring;
 import me.qiooip.lazarus.modules.display.ScoreboardModule;
 import me.qiooip.lazarus.modules.display.TabModule;
+import me.qiooip.lazarus.modules.pvp.PvpModule;
+import me.qiooip.lazarus.modules.pvp.api.PvpApi;
 import me.qiooip.lazarus.modules.factions.FactionsModule;
 import me.qiooip.lazarus.modules.factions.claims.ClaimsModule;
 import me.qiooip.lazarus.modules.factions.commands.FactionsCommandsModule;
@@ -652,13 +671,12 @@ public class Lazarus extends JavaPlugin {
     private Core core;
     private KitsApi kitsApi;
     private LunarModule lunarClientModule;
-    private PvpClassManager pvpClassManager;
+    private PvpModule pvpModule;
     private SelectionManager selectionManager;
     private SignShopModule signShopModule;
     private StaffModeApi staffModeManager;
     private VanishApi vanishManager;
     private StaffModule staffModule;
-    private AbilitiesManager abilitiesManager;
     private ScoreboardManager scoreboardManager;
     private ScoreboardModule scoreboardModule;
     private TabModule tabModule;
@@ -925,13 +943,12 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("glass");
         this.core.stop("restore");
         this.core.stop("kits");
-        this.pvpClassManager.disable();
+        this.core.stop("pvp");
         this.core.stop("selection");
         this.core.stop("sign-shop");
         this.core.stop("staff");
         this.core.stop("hologram");
         this.core.stop("topcommands");
-        this.abilitiesManager.disable();
         this.core.stop("lunarclient");
     }
 
@@ -1363,6 +1380,10 @@ public class Lazarus extends JavaPlugin {
                 this.startFactionsCommandsModule();
                 continue;
             }
+            if(field.getType() == PvpModule.class) {
+                this.startPvpModule();
+                continue;
+            }
             if(!ManagerEnabler.class.isAssignableFrom(field.getType())) continue;
 
             field.setAccessible(true);
@@ -1379,6 +1400,33 @@ public class Lazarus extends JavaPlugin {
         }
 
         this.startLunarClientModule();
+    }
+
+    public PvpApi getPvpApi() {
+        return this.pvpModule;
+    }
+
+    private void startPvpModule() {
+        BukkitListenerRegistrar listenerRegistrar = new BukkitListenerRegistrar(this);
+        BukkitCommandRegistrar commandRegistrar = new BukkitCommandRegistrar(
+            NmsUtils.getInstance().getCommandMap(), () -> Config.DISABLED_LAZARUS_COMMANDS);
+
+        PvpModule module = new PvpModule(
+            new LegacyPvpSettings(), new LegacyPvpConfigFiles(), new LegacyPvpMessages(),
+            new LegacyPvpTimers(), new LegacyPvpClaims(), new LegacyPvpFactions(), new LegacyPvpNms(),
+            new LegacyPvpScheduler(), new LegacyPvpMetadata(), new LegacyPvpItems(), new LegacyPvpPlayers(),
+            new LegacyPvpServer(), new LegacyPvpSotw(), new LegacyPvpStaff(), new LegacyPvpScoreboards(),
+            new LegacyPvpLoggerBait(), new LegacyPvpEvents(listenerRegistrar), new LegacyPvpClock(),
+            new LegacyPvpRandom(), listenerRegistrar, commandRegistrar);
+
+        for(me.qiooip.lazarus.modules.pvp.api.AbilityType type
+            : me.qiooip.lazarus.modules.pvp.api.AbilityType.values()) {
+            me.qiooip.lazarus.abilities.AbilityType.valueOf(type.name()).setDisplayName(type.getDisplayName());
+        }
+
+        this.pvpModule = module;
+        this.core.register(module);
+        this.core.start();
     }
 
     private void startLunarClientModule() {

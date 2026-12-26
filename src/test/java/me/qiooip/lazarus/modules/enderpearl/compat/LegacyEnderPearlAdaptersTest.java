@@ -1,11 +1,6 @@
 package me.qiooip.lazarus.modules.enderpearl.compat;
 
 import me.qiooip.lazarus.Lazarus;
-import me.qiooip.lazarus.abilities.AbilitiesManager;
-import me.qiooip.lazarus.abilities.AbilityItem;
-import me.qiooip.lazarus.abilities.AbilityType;
-import me.qiooip.lazarus.abilities.type.FakePearlAbility;
-import me.qiooip.lazarus.abilities.type.FastPearlAbility;
 import me.qiooip.lazarus.compat.lazarus.LegacyEnderPearlAbilities;
 import me.qiooip.lazarus.compat.lazarus.LegacyEnderPearlMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyEnderPearlSettings;
@@ -16,10 +11,9 @@ import me.qiooip.lazarus.config.Language;
 import me.qiooip.lazarus.modules.enderpearl.api.EnderPearlLaunch;
 import me.qiooip.lazarus.modules.enderpearl.api.EnderPearlProjectileTag;
 import me.qiooip.lazarus.modules.enderpearl.api.EnderPearlRefund;
+import me.qiooip.lazarus.modules.pvp.api.PvpApi;
 import me.qiooip.lazarus.testsupport.TestProjectile;
 import me.qiooip.lazarus.timer.TimerManager;
-import me.qiooip.lazarus.timer.abilities.AbilitiesTimer;
-import me.qiooip.lazarus.timer.abilities.GlobalAbilitiesTimer;
 import me.qiooip.lazarus.timer.scoreboard.EnderPearlTimer;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -92,76 +86,59 @@ class LegacyEnderPearlAdaptersTest {
     }
 
     @Test
-    void abilitiesPrepareLaunchHandlesDefaultFastPearlAndFakePearl() throws Exception {
-        Field abilitiesField = AbilitiesManager.class.getDeclaredField("instance");
-        abilitiesField.setAccessible(true);
-        Object oldAbilities = abilitiesField.get(null);
+    void abilitiesPrepareLaunchDelegatesToPvpApi() throws Exception {
+        Field field = Lazarus.class.getDeclaredField("instance");
+        field.setAccessible(true);
+        Object old = field.get(null);
         try {
-            AbilitiesManager manager = mock(AbilitiesManager.class);
+            Lazarus plugin = mock(Lazarus.class);
+            PvpApi pvpApi = mock(PvpApi.class);
             Player player = mock(Player.class);
             ItemStack item = new ItemStack(Material.ENDER_PEARL);
-            FastPearlAbility fast = mock(FastPearlAbility.class);
-            FakePearlAbility fake = mock(FakePearlAbility.class);
-            abilitiesField.set(null, manager);
+            when(plugin.getPvpApi()).thenReturn(pvpApi);
+            when(pvpApi.enderPearlCooldown(player, item, 15)).thenReturn(15, 4, 15, 15);
+            when(pvpApi.enderPearlActivatesTimer(item)).thenReturn(true, true, true, false);
+            field.set(null, plugin);
             LegacyEnderPearlAbilities adapter = new LegacyEnderPearlAbilities();
 
-            when(manager.getAbilityItem(item)).thenReturn(null);
             EnderPearlLaunch normal = adapter.prepareLaunch(player, item, 15);
             assertEquals(15, normal.cooldown());
             assertTrue(normal.activateTimer());
 
-            when(manager.getAbilityItem(item)).thenReturn(fast);
-            when(fast.hasFastPearlMetadata(player)).thenReturn(true);
-            when(fast.getReducedDuration()).thenReturn(4);
             EnderPearlLaunch reduced = adapter.prepareLaunch(player, item, 15);
             assertEquals(4, reduced.cooldown());
             assertTrue(reduced.activateTimer());
-            verify(fast).removeFastPearlMetadata(player);
 
-            when(manager.getAbilityItem(item)).thenReturn(fast);
-            when(fast.hasFastPearlMetadata(player)).thenReturn(false);
             EnderPearlLaunch defaultFast = adapter.prepareLaunch(player, item, 15);
             assertEquals(15, defaultFast.cooldown());
             assertTrue(defaultFast.activateTimer());
 
-            when(manager.getAbilityItem(item)).thenReturn(fake);
-            when(fake.isActivateEnderpearlTimer()).thenReturn(false, true);
             EnderPearlLaunch suppressed = adapter.prepareLaunch(player, item, 15);
+            assertEquals(15, suppressed.cooldown());
             assertFalse(suppressed.activateTimer());
-            EnderPearlLaunch activated = adapter.prepareLaunch(player, item, 15);
-            assertTrue(activated.activateTimer());
+            verify(pvpApi, org.mockito.Mockito.times(4)).enderPearlCooldown(player, item, 15);
+            verify(pvpApi, org.mockito.Mockito.times(4)).enderPearlActivatesTimer(item);
         } finally {
-            abilitiesField.set(null, oldAbilities);
+            field.set(null, old);
         }
     }
 
     @Test
-    void abilitiesRefundItemsCancelAbilityTimersAndReturnItems() throws Exception {
-        Field abilitiesField = AbilitiesManager.class.getDeclaredField("instance");
-        abilitiesField.setAccessible(true);
-        Object oldAbilities = abilitiesField.get(null);
-        Field timerField = TimerManager.class.getDeclaredField("instance");
-        timerField.setAccessible(true);
-        Object oldTimer = timerField.get(null);
+    void abilitiesRefundDelegatesToPvpApiAndReturnsFallbackPearl() throws Exception {
+        Field field = Lazarus.class.getDeclaredField("instance");
+        field.setAccessible(true);
+        Object old = field.get(null);
         try(me.qiooip.lazarus.modules.enderpearl.support.TestBukkitServer server =
             me.qiooip.lazarus.modules.enderpearl.support.TestBukkitServer.install()) {
-            AbilitiesManager manager = mock(AbilitiesManager.class);
-            TimerManager timers = mock(TimerManager.class);
-            GlobalAbilitiesTimer global = mock(GlobalAbilitiesTimer.class);
-            AbilitiesTimer abilityTimer = mock(AbilitiesTimer.class);
-            AbilityItem fake = mock(AbilityItem.class);
-            AbilityItem fast = mock(AbilityItem.class);
+            Lazarus plugin = mock(Lazarus.class);
+            PvpApi pvpApi = mock(PvpApi.class);
             ItemStack fakeItem = new ItemStack(Material.ENDER_PEARL, 2);
             ItemStack fastItem = new ItemStack(Material.ENDER_PEARL, 3);
             Player player = mock(Player.class);
-            when(timers.getGlobalAbilitiesTimer()).thenReturn(global);
-            when(timers.getAbilitiesTimer()).thenReturn(abilityTimer);
-            when(manager.getAbilityItemByType(AbilityType.FAKE_PEARL)).thenReturn(fake);
-            when(manager.getAbilityItemByType(AbilityType.FAST_PEARL)).thenReturn(fast);
-            when(fake.getItem()).thenReturn(fakeItem);
-            when(fast.getItem()).thenReturn(fastItem);
-            abilitiesField.set(null, manager);
-            timerField.set(null, timers);
+            when(plugin.getPvpApi()).thenReturn(pvpApi);
+            when(pvpApi.refundEnderPearlAbility(player, "FAKE_PEARL")).thenReturn(fakeItem);
+            when(pvpApi.refundEnderPearlAbility(player, "FAST_PEARL")).thenReturn(fastItem);
+            field.set(null, plugin);
             LegacyEnderPearlAbilities adapter = new LegacyEnderPearlAbilities();
 
             ItemStack normal = adapter.refundItem(player, EnderPearlRefund.NORMAL);
@@ -169,15 +146,11 @@ class LegacyEnderPearlAdaptersTest {
             assertEquals(1, normal.getAmount());
 
             assertSame(fakeItem, adapter.refundItem(player, EnderPearlRefund.FAKE_PEARL));
-            verify(global, org.mockito.Mockito.times(1)).cancel(player);
-            verify(abilityTimer).cancel(player, AbilityType.FAKE_PEARL);
-
             assertSame(fastItem, adapter.refundItem(player, EnderPearlRefund.FAST_PEARL));
-            verify(global, org.mockito.Mockito.times(2)).cancel(player);
-            verify(abilityTimer).cancel(player, AbilityType.FAST_PEARL);
+            verify(pvpApi).refundEnderPearlAbility(player, "FAKE_PEARL");
+            verify(pvpApi).refundEnderPearlAbility(player, "FAST_PEARL");
         } finally {
-            abilitiesField.set(null, oldAbilities);
-            timerField.set(null, oldTimer);
+            field.set(null, old);
         }
     }
 

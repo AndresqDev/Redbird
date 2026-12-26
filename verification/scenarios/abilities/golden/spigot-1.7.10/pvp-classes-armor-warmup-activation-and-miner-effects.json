@@ -1,0 +1,481 @@
+{
+  "scenario": "pvp-classes-armor-warmup-activation-and-miner-effects",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "SHOW_FACTION_INFO_ON_JOIN": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "armor-leather-boots",
+      "action": "rcon",
+      "command": "rbh armor Admin 0 LEATHER_BOOTS",
+      "output": "armor Admin slot=0 type=LEATHER_BOOTS",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "armor-leather-leggings",
+      "action": "rcon",
+      "command": "rbh armor Admin 1 LEATHER_LEGGINGS",
+      "output": "armor Admin slot=1 type=LEATHER_LEGGINGS",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "armor-leather-chestplate",
+      "action": "rcon",
+      "command": "rbh armor Admin 2 LEATHER_CHESTPLATE",
+      "output": "armor Admin slot=2 type=LEATHER_CHESTPLATE",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "armor-leather-helmet",
+      "action": "rcon",
+      "command": "rbh armor Admin 3 LEATHER_HELMET",
+      "output": "armor Admin slot=3 type=LEATHER_HELMET",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§bArcher §r§7class warming up.",
+            "plain": "Archer class warming up."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-leather-armor",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=4\nslot=36;type=LEATHER_BOOTS;data=0;amount=1;name=-;enchants=-\nslot=37;type=LEATHER_LEGGINGS;data=0;amount=1;name=-;enchants=-\nslot=38;type=LEATHER_CHESTPLATE;data=0;amount=1;name=-;enchants=-\nslot=39;type=LEATHER_HELMET;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "quit-leather-armored",
+      "action": "disconnect",
+      "player": "Admin",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "reconnect-leather-armored",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-archer-warmup",
+      "action": "wait",
+      "ms": 11500
+    },
+    {
+      "id": "health-before-archer-damage",
+      "action": "rcon",
+      "command": "rbh health Admin",
+      "output": "health player=Admin health=20.0 max=20.0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "damage-archer",
+      "action": "rcon",
+      "command": "rbh damage Admin 5",
+      "output": "damage player=Admin amount=5.0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "health-after-archer-damage",
+      "action": "rcon",
+      "command": "rbh health Admin",
+      "output": "health player=Admin health=18.559999465942383 max=20.0",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "remove-leather-helmet",
+      "action": "rcon",
+      "command": "rbh armor Admin 3 AIR",
+      "output": "armor Admin slot=3 type=AIR",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§bArcher §r§cclass disabled!",
+            "plain": "Archer class disabled!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reset-boots-durability",
+      "action": "rcon",
+      "command": "rbh armor Admin 0 LEATHER_BOOTS",
+      "output": "armor Admin slot=0 type=LEATHER_BOOTS",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "reset-leggings-durability",
+      "action": "rcon",
+      "command": "rbh armor Admin 1 LEATHER_LEGGINGS",
+      "output": "armor Admin slot=1 type=LEATHER_LEGGINGS",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "reset-chestplate-durability",
+      "action": "rcon",
+      "command": "rbh armor Admin 2 LEATHER_CHESTPLATE",
+      "output": "armor Admin slot=2 type=LEATHER_CHESTPLATE",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "inventory-partial-armor",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=3\nslot=36;type=LEATHER_BOOTS;data=0;amount=1;name=-;enchants=-\nslot=37;type=LEATHER_LEGGINGS;data=0;amount=1;name=-;enchants=-\nslot=38;type=LEATHER_CHESTPLATE;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "quit-archer-active",
+      "action": "disconnect",
+      "player": "Admin",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "reconnect-partial-armor",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "armor-gold-boots",
+      "action": "rcon",
+      "command": "rbh armor Admin 0 GOLD_BOOTS",
+      "output": "armor Admin slot=0 type=GOLD_BOOTS",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "armor-gold-leggings",
+      "action": "rcon",
+      "command": "rbh armor Admin 1 GOLD_LEGGINGS",
+      "output": "armor Admin slot=1 type=GOLD_LEGGINGS",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "armor-gold-chestplate",
+      "action": "rcon",
+      "command": "rbh armor Admin 2 GOLD_CHESTPLATE",
+      "output": "armor Admin slot=2 type=GOLD_CHESTPLATE",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "armor-gold-helmet",
+      "action": "rcon",
+      "command": "rbh armor Admin 3 GOLD_HELMET",
+      "output": "armor Admin slot=3 type=GOLD_HELMET",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§bBard §r§7class warming up.",
+            "plain": "Bard class warming up."
+          }
+        ]
+      }
+    },
+    {
+      "id": "quit-gold-armored",
+      "action": "disconnect",
+      "player": "Admin",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "reconnect-gold-armored",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "console-miner-effects",
+      "action": "rcon",
+      "command": "rbh console minereffects",
+      "output": "§7§m                                                                                \n §6§lMiner Effects\n  §eBasic Miner\n  §f- §7Diamonds: §c250\n  §f- §7Effects: §cSpeed\n  §eRegular Miner\n  §f- §7Diamonds: §c500\n  §f- §7Effects: §cSpeed, Haste III, Saturation\n  §eAdvanced Miner\n  §f- §7Diamonds: §c1000\n  §f- §7Effects: §cSpeed II, Resistance, Haste III, Saturation\n  §eExpert Miner\n  §f- §7Diamonds: §c1500\n  §f- §7Effects: §cSpeed II, Resistance, Haste IV, Saturation II\n  §eElite Miner\n  §f- §7Diamonds: §c2000\n  §f- §7Effects: §cSpeed II, Resistance II, Haste IV, Saturation III\n§7§m                                                                                ",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "admin-miner-effects",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/minereffects",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §6§lMiner Effects",
+            "plain": " Miner Effects"
+          },
+          {
+            "formatted": "  §eBasic Miner",
+            "plain": "  Basic Miner"
+          },
+          {
+            "formatted": "  §f- §r§7Diamonds: §r§c250",
+            "plain": "  - Diamonds: 250"
+          },
+          {
+            "formatted": "  §f- §r§7Effects: §r§cSpeed",
+            "plain": "  - Effects: Speed"
+          },
+          {
+            "formatted": "  §eRegular Miner",
+            "plain": "  Regular Miner"
+          },
+          {
+            "formatted": "  §f- §r§7Diamonds: §r§c500",
+            "plain": "  - Diamonds: 500"
+          },
+          {
+            "formatted": "  §f- §r§7Effects: §r§cSpeed, Haste III, Saturation",
+            "plain": "  - Effects: Speed, Haste III, Saturation"
+          },
+          {
+            "formatted": "  §eAdvanced Miner",
+            "plain": "  Advanced Miner"
+          },
+          {
+            "formatted": "  §f- §r§7Diamonds: §r§c1000",
+            "plain": "  - Diamonds: 1000"
+          },
+          {
+            "formatted": "  §f- §r§7Effects: §r§cSpeed II, Resistance, Haste III, Saturation",
+            "plain": "  - Effects: Speed II, Resistance, Haste III, Saturation"
+          },
+          {
+            "formatted": "  §eExpert Miner",
+            "plain": "  Expert Miner"
+          },
+          {
+            "formatted": "  §f- §r§7Diamonds: §r§c1500",
+            "plain": "  - Diamonds: 1500"
+          },
+          {
+            "formatted": "  §f- §r§7Effects: §r§cSpeed II, Resistance, Haste IV, Saturation II",
+            "plain": "  - Effects: Speed II, Resistance, Haste IV, Saturation II"
+          },
+          {
+            "formatted": "  §eElite Miner",
+            "plain": "  Elite Miner"
+          },
+          {
+            "formatted": "  §f- §r§7Diamonds: §r§c2000",
+            "plain": "  - Diamonds: 2000"
+          },
+          {
+            "formatted": "  §f- §r§7Effects: §r§cSpeed II, Resistance II, Haste IV, Saturation III",
+            "plain": "  - Effects: Speed II, Resistance II, Haste IV, Saturation III"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

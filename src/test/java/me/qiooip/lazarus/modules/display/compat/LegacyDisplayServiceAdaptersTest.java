@@ -1,7 +1,6 @@
 package me.qiooip.lazarus.modules.display.compat;
 
 import me.qiooip.lazarus.Lazarus;
-import me.qiooip.lazarus.classes.manager.PvpClassManager;
 import me.qiooip.lazarus.compat.lazarus.LegacyDisplayClaims;
 import me.qiooip.lazarus.compat.lazarus.LegacyDisplayFactions;
 import me.qiooip.lazarus.compat.lazarus.LegacyDisplayFormatting;
@@ -22,6 +21,7 @@ import me.qiooip.lazarus.factions.type.PlayerFaction;
 import me.qiooip.lazarus.modules.display.support.FakePlayerScoreboard;
 import me.qiooip.lazarus.modules.display.support.TestDisplayBukkitServer;
 import me.qiooip.lazarus.modules.profiles.api.ProfilesApi;
+import me.qiooip.lazarus.modules.pvp.api.PvpApi;
 import me.qiooip.lazarus.modules.sotw.api.SotwApi;
 import me.qiooip.lazarus.modules.staff.api.StaffModeApi;
 import me.qiooip.lazarus.modules.staff.api.VanishApi;
@@ -311,17 +311,17 @@ class LegacyDisplayServiceAdaptersTest {
         Object oldLazarus = getStatic(Lazarus.class, "instance");
         try {
             Lazarus plugin = mock(Lazarus.class);
-            PvpClassManager manager = mock(PvpClassManager.class);
+            PvpApi pvpApi = mock(PvpApi.class);
             Player player = mock(Player.class);
             FakePlayerScoreboard scoreboard = new FakePlayerScoreboard();
-            when(plugin.getPvpClassManager()).thenReturn(manager);
-            when(manager.getWarmupOrActivePvpClass(player)).thenReturn(null);
+            when(plugin.getPvpApi()).thenReturn(pvpApi);
+            when(pvpApi.getWarmupOrActivePvpClass(player)).thenReturn(null);
             setStatic(Lazarus.class, "instance", plugin);
 
             LegacyDisplayScoreboardPvpClass adapter = new LegacyDisplayScoreboardPvpClass();
             adapter.applyActivePvpClass(player, scoreboard);
             assertTrue(scoreboard.calls.isEmpty());
-            verify(manager).getWarmupOrActivePvpClass(player);
+            verify(pvpApi).getWarmupOrActivePvpClass(player);
         } finally {
             setStatic(Lazarus.class, "instance", oldLazarus);
         }

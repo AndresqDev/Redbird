@@ -1,11 +1,7 @@
 package me.qiooip.lazarus.utils.nms;
 
 import me.qiooip.lazarus.Lazarus;
-import me.qiooip.lazarus.abilities.AbilitiesManager;
-import me.qiooip.lazarus.abilities.AbilityType;
-import me.qiooip.lazarus.abilities.reflection.AbilitiesReflection_1_7;
-import me.qiooip.lazarus.abilities.type.DecoyAbility;
-import me.qiooip.lazarus.abilities.type.InvisibilityAbility;
+import me.qiooip.lazarus.compat.lazarus.LegacyPvpReflection_1_7;
 import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.games.dragon.EnderDragon;
 import me.qiooip.lazarus.games.dragon.nms.EnderDragon_1_7;
@@ -370,8 +366,7 @@ public class NmsUtils_1_7 extends NmsUtils implements Listener {
         if(nmsEffect == null) return;
         if(toRemove.getAmplifier() != nmsEffect.getAmplifier() || nmsEffect.getDuration() < 12000) return;
 
-        Lazarus.getInstance().getPvpClassManager().getPotionEffectRestorer()
-            .removePlayerEffect(player, toRemove.getType());
+        Lazarus.getInstance().getPvpApi().removePlayerPotionEffect(player, toRemove.getType());
     }
 
     @Override
@@ -537,17 +532,7 @@ public class NmsUtils_1_7 extends NmsUtils implements Listener {
             } catch(NoSuchElementException ignored) { }
         }
 
-        AbilitiesManager manager = AbilitiesManager.getInstance();
-
-        InvisibilityAbility invisibilityAbility = (InvisibilityAbility) manager.getAbilityItemByType(AbilityType.INVISIBILITY);
-        if(invisibilityAbility != null) {
-            invisibilityAbility.hidePlayers(player);
-        }
-
-        DecoyAbility decoyAbility = (DecoyAbility) manager.getAbilityItemByType(AbilityType.DECOY);
-        if(decoyAbility != null) {
-            decoyAbility.hidePlayers(player);
-        }
+        Lazarus.getInstance().getPvpApi().reapplyHiddenArmor(player);
     }
 
     @Override
@@ -590,7 +575,7 @@ public class NmsUtils_1_7 extends NmsUtils implements Listener {
         Set<PacketPlayOutEntityEquipment> packets = new HashSet<>();
 
         for (int slot = 1; slot < 5; slot++) {
-            PacketPlayOutEntityEquipment equipment = AbilitiesReflection_1_7.createEquipmentPacket(player, slot, remove);
+            PacketPlayOutEntityEquipment equipment = LegacyPvpReflection_1_7.createEquipmentPacket(player, slot, remove);
             packets.add(equipment);
         }
 
@@ -695,24 +680,20 @@ public class NmsUtils_1_7 extends NmsUtils implements Listener {
 
     private PacketPlayOutEntityEquipment handlePlayOutEntityEquipmentPacket(Player player, PacketPlayOutEntityEquipment equipmentPacket) {
         try {
-            int entityId = AbilitiesReflection_1_7.getEntityId(equipmentPacket);
+            int entityId = LegacyPvpReflection_1_7.getEntityId(equipmentPacket);
             net.minecraft.server.v1_7_R4.Entity sender = ((CraftPlayer) player).getHandle().world.getEntity(entityId);
 
             if(!(sender instanceof EntityPlayer)) {
                 return equipmentPacket;
             }
 
-            AbilitiesManager manager = AbilitiesManager.getInstance();
-
-            InvisibilityAbility invisibilityAbility = (InvisibilityAbility) manager.getAbilityItemByType(AbilityType.INVISIBILITY);
-            DecoyAbility decoyAbility = (DecoyAbility) manager.getAbilityItemByType(AbilityType.DECOY);
-
-            boolean shouldCancel = (invisibilityAbility != null && invisibilityAbility.getPlayers().contains(sender.getUniqueID()))
-                || (decoyAbility != null && decoyAbility.getPlayers().contains(sender.getUniqueID()));
+            me.qiooip.lazarus.modules.pvp.api.PvpApi pvpApi = Lazarus.getInstance().getPvpApi();
+            boolean shouldCancel = pvpApi != null && (sender instanceof EntityPlayer)
+                && pvpApi.isArmorHidden((Player) sender.getBukkitEntity());
 
             if(shouldCancel) {
-                int slot = AbilitiesReflection_1_7.getSlot(equipmentPacket);
-                net.minecraft.server.v1_7_R4.ItemStack itemStack = AbilitiesReflection_1_7.getItemStack(equipmentPacket);
+                int slot = LegacyPvpReflection_1_7.getSlot(equipmentPacket);
+                net.minecraft.server.v1_7_R4.ItemStack itemStack = LegacyPvpReflection_1_7.getItemStack(equipmentPacket);
 
                 // Make sure we only cancel the armor packets
                 if(itemStack != null && slot != 0) {

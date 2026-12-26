@@ -279,13 +279,11 @@ class StaffModuleTest {
         int staffMode = fieldNames.indexOf("staffModeManager");
         int vanish = fieldNames.indexOf("vanishManager");
         int staffModule = fieldNames.indexOf("staffModule");
-        int abilities = fieldNames.indexOf("abilitiesManager");
         int hologram = fieldNames.indexOf("hologramManager");
 
         assertTrue(staffMode >= 0);
         assertTrue(vanish > staffMode);
         assertTrue(staffModule > vanish);
-        assertTrue(abilities > staffModule);
         assertTrue(hologram > staffModule);
         assertEquals(StaffModeApi.class, Lazarus.class.getDeclaredField("staffModeManager").getType());
         assertEquals(VanishApi.class, Lazarus.class.getDeclaredField("vanishManager").getType());

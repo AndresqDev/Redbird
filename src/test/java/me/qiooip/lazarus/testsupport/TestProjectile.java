@@ -1,5 +1,6 @@
 package me.qiooip.lazarus.testsupport;
 
+import org.bukkit.Location;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Projectile;
 import org.bukkit.entity.ThrownPotion;
@@ -17,6 +18,7 @@ public final class TestProjectile {
     private final Object proxy;
     private final AtomicInteger removeCalls;
     private final Set<String> metadata;
+    private Location location;
 
     private TestProjectile(Class<?> type, EntityType entityType, Object shooter, ItemStack item, Set<String> metadata) {
         this.removeCalls = new AtomicInteger();
@@ -28,6 +30,7 @@ public final class TestProjectile {
                 String name = method.getName();
                 if(name.equals("getType")) return entityType;
                 if(name.equals("getShooter")) return shooter;
+                if(name.equals("getLocation")) return this.location;
                 if(name.equals("getItem")) return item;
                 if(name.equals("hasMetadata")) return this.metadata.contains(args[0]);
                 if(name.equals("getUniqueId")) return uuid;
@@ -62,6 +65,11 @@ public final class TestProjectile {
 
     public TestProjectile metadata(String... keys) {
         this.metadata.addAll(Arrays.asList(keys));
+        return this;
+    }
+
+    public TestProjectile location(Location location) {
+        this.location = location;
         return this;
     }
 
