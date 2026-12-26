@@ -440,6 +440,7 @@ import me.qiooip.lazarus.modules.factions.FactionsModule;
 import me.qiooip.lazarus.modules.factions.claims.ClaimsModule;
 import me.qiooip.lazarus.modules.factions.glass.GlassModule;
 import me.qiooip.lazarus.modules.factions.selection.SelectionModule;
+import me.qiooip.lazarus.modules.lunarclient.LunarModule;
 import me.qiooip.lazarus.modules.timers.TimersModule;
 import me.qiooip.lazarus.modules.conquest.ConquestModule;
 import me.qiooip.lazarus.modules.conquest.api.ConquestApi;
@@ -539,7 +540,7 @@ import me.qiooip.lazarus.glass.GlassManager;
 import me.qiooip.lazarus.handlers.manager.Handler;
 import me.qiooip.lazarus.handlers.manager.HandlerManager;
 import me.qiooip.lazarus.integration.vault.Economy_Lazarus;
-import me.qiooip.lazarus.lunarclient.LunarClientManager;
+import me.qiooip.lazarus.compat.lazarus.LegacyLunarWiring;
 import me.qiooip.lazarus.modules.deathban.DeathbanModule;
 import me.qiooip.lazarus.modules.deathban.api.DeathbanApi;
 import me.qiooip.lazarus.modules.deathban.storage.JsonDeathbanRepository;
@@ -647,7 +648,7 @@ public class Lazarus extends JavaPlugin {
     private TimersModule timersModule;
     private Core core;
     private KitsApi kitsApi;
-    private LunarClientManager lunarClientManager;
+    private LunarModule lunarClientModule;
     private PvpClassManager pvpClassManager;
     private SelectionManager selectionManager;
     private SignShopModule signShopModule;
@@ -926,10 +927,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("hologram");
         this.core.stop("topcommands");
         this.abilitiesManager.disable();
-
-        if(this.lunarClientManager != null) {
-            this.lunarClientManager.disable();
-        }
+        this.core.stop("lunarclient");
     }
 
     private void disableGameManagers() {
@@ -1359,9 +1357,16 @@ public class Lazarus extends JavaPlugin {
             this.tabManager = new TabManager();
         }
 
-        if(Config.LUNAR_CLIENT_API_ENABLED && Bukkit.getPluginManager().isPluginEnabled("LunarClient-API")) {
-            this.lunarClientManager = new LunarClientManager();
-        }
+        this.startLunarClientModule();
+    }
+
+    private void startLunarClientModule() {
+        LunarModule module = LegacyLunarWiring.createModuleIfEnabled(this);
+        if(module == null) return;
+
+        this.core.register(module);
+        this.core.start();
+        this.lunarClientModule = module;
     }
 
     private void startConquestModule() {

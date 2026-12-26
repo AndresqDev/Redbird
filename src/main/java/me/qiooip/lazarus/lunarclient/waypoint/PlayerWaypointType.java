@@ -1,13 +1,7 @@
 package me.qiooip.lazarus.lunarclient.waypoint;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
 import me.qiooip.lazarus.games.conquest.ZoneType;
 
-@Getter
-@NoArgsConstructor
-@AllArgsConstructor
 public enum PlayerWaypointType {
 
     CONQUEST_RED(ZoneType.RED),
@@ -24,5 +18,17 @@ public enum PlayerWaypointType {
     FACTION_HOME,
     FOCUSED_FACTION_HOME;
 
-    private ZoneType conquestZone;
+    private final ZoneType conquestZone;
+
+    PlayerWaypointType() {
+        this(null);
+    }
+
+    PlayerWaypointType(ZoneType conquestZone) {
+        this.conquestZone = conquestZone;
+    }
+
+    public ZoneType getConquestZone() {
+        return this.conquestZone;
+    }
 }

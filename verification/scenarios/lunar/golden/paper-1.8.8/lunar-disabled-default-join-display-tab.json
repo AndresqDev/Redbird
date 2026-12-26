@@ -1,0 +1,2202 @@
+{
+  "scenario": "lunar-disabled-default-join-display-tab",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "LUNAR_CLIENT_API_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "SHOW_FACTION_INFO_ON_JOIN": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "display-admin-solo",
+      "action": "display",
+      "player": "Admin",
+      "display": {
+        "scoreboard": {
+          "objectives": [
+            {
+              "name": "lazarus",
+              "displayName": "§d§lHCF §8(§cMap I§8)",
+              "criterion": "integer",
+              "slot": "sidebar",
+              "scores": [
+                {
+                  "entry": "§1§7§m------",
+                  "score": 5
+                },
+                {
+                  "entry": "§c§lClaim§7: ",
+                  "score": 4
+                },
+                {
+                  "entry": "§b§r",
+                  "score": 3
+                },
+                {
+                  "entry": "§7lazarus.com",
+                  "score": 2
+                },
+                {
+                  "entry": "§2§7§m------",
+                  "score": 1
+                }
+              ]
+            }
+          ],
+          "teams": [
+            {
+              "name": "§1§7§m------",
+              "displayName": "§1§7§m------",
+              "prefix": "§7§m------",
+              "suffix": "---------",
+              "nametagVisibility": "always",
+              "members": [
+                "§1§7§m------"
+              ]
+            },
+            {
+              "name": "§2§7§m------",
+              "displayName": "§2§7§m------",
+              "prefix": "§7§m------",
+              "suffix": "---------",
+              "nametagVisibility": "always",
+              "members": [
+                "§2§7§m------"
+              ]
+            },
+            {
+              "name": "§7lazarus.com",
+              "displayName": "§7lazarus.com",
+              "prefix": "",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": [
+                "§7lazarus.com"
+              ]
+            },
+            {
+              "name": "§8§1focused",
+              "displayName": "§8§1focused",
+              "prefix": "§b§l",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": []
+            },
+            {
+              "name": "§8§2archers",
+              "displayName": "§8§2archers",
+              "prefix": "§4",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": []
+            },
+            {
+              "name": "§8§3members",
+              "displayName": "§8§3members",
+              "prefix": "§a",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": [
+                "Admin"
+              ]
+            },
+            {
+              "name": "§8§4allies",
+              "displayName": "§8§4allies",
+              "prefix": "§d",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": []
+            },
+            {
+              "name": "§8§5enemies",
+              "displayName": "§8§5enemies",
+              "prefix": "§c",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": []
+            },
+            {
+              "name": "§8§6sotw",
+              "displayName": "§8§6sotw",
+              "prefix": "§6",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": []
+            },
+            {
+              "name": "§8§7staff",
+              "displayName": "§8§7staff",
+              "prefix": "§8[§bS§8] §b",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": []
+            },
+            {
+              "name": "§8§8invis",
+              "displayName": "§8§8invis",
+              "prefix": "",
+              "suffix": "",
+              "nametagVisibility": "never",
+              "members": []
+            },
+            {
+              "name": "§b§r",
+              "displayName": "§b§r",
+              "prefix": "",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": [
+                "§b§r"
+              ]
+            },
+            {
+              "name": "§c§lClaim§7: ",
+              "displayName": "§c§lClaim§7: ",
+              "prefix": "",
+              "suffix": "§c§4Warzone",
+              "nametagVisibility": "always",
+              "members": [
+                "§c§lClaim§7: "
+              ]
+            }
+          ]
+        },
+        "title": null,
+        "subtitle": null,
+        "playerList": {
+          "header": "\n§5§lLazarus HCF core\n",
+          "footer": "\n§bMC-Market: §r§fhttps://www.mc-market.org/resources/11362\n",
+          "entries": [
+            {
+              "name": "Admin",
+              "displayName": null
+            },
+            {
+              "name": "§0§1§r",
+              "displayName": "§0§1§r"
+            },
+            {
+              "name": "§0§2§r",
+              "displayName": "§0§2§r"
+            },
+            {
+              "name": "§0§3§r",
+              "displayName": "§5§lFaction Info"
+            },
+            {
+              "name": "§0§4§r",
+              "displayName": "§7Not in faction."
+            },
+            {
+              "name": "§0§5§r",
+              "displayName": "§7/f create <name>"
+            },
+            {
+              "name": "§0§6§r",
+              "displayName": "§0§6§r"
+            },
+            {
+              "name": "§0§7§r",
+              "displayName": "§5§lStatistics"
+            },
+            {
+              "name": "§0§8§r",
+              "displayName": "§7Kills: 0"
+            },
+            {
+              "name": "§0§9§r",
+              "displayName": "§7Deaths: 0"
+            },
+            {
+              "name": "§1§0§r",
+              "displayName": "§7Lives: 0"
+            },
+            {
+              "name": "§1§1§r",
+              "displayName": "§1§1§r"
+            },
+            {
+              "name": "§1§2§r",
+              "displayName": "§5§lLocation"
+            },
+            {
+              "name": "§1§3§r",
+              "displayName": "§c§4Warzone"
+            },
+            {
+              "name": "§1§4§r",
+              "displayName": "§7(193, -387) [S]"
+            },
+            {
+              "name": "§1§5§r",
+              "displayName": "§1§5§r"
+            },
+            {
+              "name": "§1§6§r",
+              "displayName": "§1§6§r"
+            },
+            {
+              "name": "§1§7§r",
+              "displayName": "§1§7§r"
+            },
+            {
+              "name": "§1§8§r",
+              "displayName": "§1§8§r"
+            },
+            {
+              "name": "§1§9§r",
+              "displayName": "§1§9§r"
+            },
+            {
+              "name": "§2§0§r",
+              "displayName": "§2§0§r"
+            },
+            {
+              "name": "§2§1§r",
+              "displayName": "§2§1§r"
+            },
+            {
+              "name": "§2§2§r",
+              "displayName": "§d§lHCF §8(§cMap I§8)      "
+            },
+            {
+              "name": "§2§3§r",
+              "displayName": "§7Online: 1/20"
+            },
+            {
+              "name": "§2§4§r",
+              "displayName": "§2§4§r"
+            },
+            {
+              "name": "§2§5§r",
+              "displayName": "§2§5§r"
+            },
+            {
+              "name": "§2§6§r",
+              "displayName": "§2§6§r"
+            },
+            {
+              "name": "§2§7§r",
+              "displayName": "§2§7§r"
+            },
+            {
+              "name": "§2§8§r",
+              "displayName": "§2§8§r"
+            },
+            {
+              "name": "§2§9§r",
+              "displayName": "§2§9§r"
+            },
+            {
+              "name": "§3§0§r",
+              "displayName": "§3§0§r"
+            },
+            {
+              "name": "§3§1§r",
+              "displayName": "§3§1§r"
+            },
+            {
+              "name": "§3§2§r",
+              "displayName": "§3§2§r"
+            },
+            {
+              "name": "§3§3§r",
+              "displayName": "§3§3§r"
+            },
+            {
+              "name": "§3§4§r",
+              "displayName": "§3§4§r"
+            },
+            {
+              "name": "§3§5§r",
+              "displayName": "§3§5§r"
+            },
+            {
+              "name": "§3§6§r",
+              "displayName": "§3§6§r"
+            },
+            {
+              "name": "§3§7§r",
+              "displayName": "§3§7§r"
+            },
+            {
+              "name": "§3§8§r",
+              "displayName": "§3§8§r"
+            },
+            {
+              "name": "§3§9§r",
+              "displayName": "§3§9§r"
+            },
+            {
+              "name": "§4§0§r",
+              "displayName": "§4§0§r"
+            },
+            {
+              "name": "§4§1§r",
+              "displayName": "§4§1§r"
+            },
+            {
+              "name": "§4§2§r",
+              "displayName": "§4§2§r"
+            },
+            {
+              "name": "§4§3§r",
+              "displayName": "§5§lMapKit"
+            },
+            {
+              "name": "§4§4§r",
+              "displayName": "§7Sharp I, Prot I"
+            },
+            {
+              "name": "§4§5§r",
+              "displayName": "§4§5§r"
+            },
+            {
+              "name": "§4§6§r",
+              "displayName": "§5§lBorder"
+            },
+            {
+              "name": "§4§7§r",
+              "displayName": "§7Size: 3000"
+            },
+            {
+              "name": "§4§8§r",
+              "displayName": "§4§8§r"
+            },
+            {
+              "name": "§4§9§r",
+              "displayName": "§5§lEnd exit"
+            },
+            {
+              "name": "§5§0§r",
+              "displayName": "§7South (0, 50)"
+            },
+            {
+              "name": "§5§1§r",
+              "displayName": "§5§1§r"
+            },
+            {
+              "name": "§5§2§r",
+              "displayName": "§5§lEvent"
+            },
+            {
+              "name": "§5§3§r",
+              "displayName": "§7None scheduled"
+            },
+            {
+              "name": "§5§4§r",
+              "displayName": "§5§4§r"
+            },
+            {
+              "name": "§5§5§r",
+              "displayName": "§5§5§r"
+            },
+            {
+              "name": "§5§6§r",
+              "displayName": "§5§6§r"
+            },
+            {
+              "name": "§5§7§r",
+              "displayName": "§5§7§r"
+            },
+            {
+              "name": "§5§8§r",
+              "displayName": "§5§8§r"
+            },
+            {
+              "name": "§5§9§r",
+              "displayName": "§5§9§r"
+            },
+            {
+              "name": "§6§0§r",
+              "displayName": "§6§0§r"
+            },
+            {
+              "name": "§6§1§r",
+              "displayName": "§6§1§r"
+            },
+            {
+              "name": "§6§2§r",
+              "displayName": "§6§2§r"
+            },
+            {
+              "name": "§6§3§r",
+              "displayName": "§6§3§r"
+            },
+            {
+              "name": "§6§4§r",
+              "displayName": "§6§4§r"
+            },
+            {
+              "name": "§6§5§r",
+              "displayName": "§6§5§r"
+            },
+            {
+              "name": "§6§6§r",
+              "displayName": "§6§6§r"
+            },
+            {
+              "name": "§6§7§r",
+              "displayName": "§c§lWarning!"
+            },
+            {
+              "name": "§6§8§r",
+              "displayName": "§6§8§r"
+            },
+            {
+              "name": "§6§9§r",
+              "displayName": "§7Please use 1.7 for"
+            },
+            {
+              "name": "§7§0§r",
+              "displayName": "§7the optimal gaming"
+            },
+            {
+              "name": "§7§1§r",
+              "displayName": "§7experience!"
+            },
+            {
+              "name": "§7§2§r",
+              "displayName": "§7§2§r"
+            },
+            {
+              "name": "§7§3§r",
+              "displayName": "§7§3§r"
+            },
+            {
+              "name": "§7§4§r",
+              "displayName": "§7§4§r"
+            },
+            {
+              "name": "§7§5§r",
+              "displayName": "§7§5§r"
+            },
+            {
+              "name": "§7§6§r",
+              "displayName": "§7§6§r"
+            },
+            {
+              "name": "§7§7§r",
+              "displayName": "§7§7§r"
+            },
+            {
+              "name": "§7§8§r",
+              "displayName": "§7§8§r"
+            },
+            {
+              "name": "§7§9§r",
+              "displayName": "§7§9§r"
+            },
+            {
+              "name": "§8§0§r",
+              "displayName": "§8§0§r"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "display-admin-with-player",
+      "action": "display",
+      "player": "Admin",
+      "display": {
+        "scoreboard": {
+          "objectives": [
+            {
+              "name": "lazarus",
+              "displayName": "§d§lHCF §8(§cMap I§8)",
+              "criterion": "integer",
+              "slot": "sidebar",
+              "scores": [
+                {
+                  "entry": "§1§7§m------",
+                  "score": 5
+                },
+                {
+                  "entry": "§c§lClaim§7: ",
+                  "score": 4
+                },
+                {
+                  "entry": "§b§r",
+                  "score": 3
+                },
+                {
+                  "entry": "§7lazarus.com",
+                  "score": 2
+                },
+                {
+                  "entry": "§2§7§m------",
+                  "score": 1
+                }
+              ]
+            }
+          ],
+          "teams": [
+            {
+              "name": "§1§7§m------",
+              "displayName": "§1§7§m------",
+              "prefix": "§7§m------",
+              "suffix": "---------",
+              "nametagVisibility": "always",
+              "members": [
+                "§1§7§m------"
+              ]
+            },
+            {
+              "name": "§2§7§m------",
+              "displayName": "§2§7§m------",
+              "prefix": "§7§m------",
+              "suffix": "---------",
+              "nametagVisibility": "always",
+              "members": [
+                "§2§7§m------"
+              ]
+            },
+            {
+              "name": "§7lazarus.com",
+              "displayName": "§7lazarus.com",
+              "prefix": "",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": [
+                "§7lazarus.com"
+              ]
+            },
+            {
+              "name": "§8§1focused",
+              "displayName": "§8§1focused",
+              "prefix": "§b§l",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": []
+            },
+            {
+              "name": "§8§2archers",
+              "displayName": "§8§2archers",
+              "prefix": "§4",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": []
+            },
+            {
+              "name": "§8§3members",
+              "displayName": "§8§3members",
+              "prefix": "§a",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": [
+                "Admin"
+              ]
+            },
+            {
+              "name": "§8§4allies",
+              "displayName": "§8§4allies",
+              "prefix": "§d",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": []
+            },
+            {
+              "name": "§8§5enemies",
+              "displayName": "§8§5enemies",
+              "prefix": "§c",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": [
+                "Player"
+              ]
+            },
+            {
+              "name": "§8§6sotw",
+              "displayName": "§8§6sotw",
+              "prefix": "§6",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": []
+            },
+            {
+              "name": "§8§7staff",
+              "displayName": "§8§7staff",
+              "prefix": "§8[§bS§8] §b",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": []
+            },
+            {
+              "name": "§8§8invis",
+              "displayName": "§8§8invis",
+              "prefix": "",
+              "suffix": "",
+              "nametagVisibility": "never",
+              "members": []
+            },
+            {
+              "name": "§b§r",
+              "displayName": "§b§r",
+              "prefix": "",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": [
+                "§b§r"
+              ]
+            },
+            {
+              "name": "§c§lClaim§7: ",
+              "displayName": "§c§lClaim§7: ",
+              "prefix": "",
+              "suffix": "§c§4Warzone",
+              "nametagVisibility": "always",
+              "members": [
+                "§c§lClaim§7: "
+              ]
+            }
+          ]
+        },
+        "title": null,
+        "subtitle": null,
+        "playerList": {
+          "header": "\n§5§lLazarus HCF core\n",
+          "footer": "\n§bMC-Market: §r§fhttps://www.mc-market.org/resources/11362\n",
+          "entries": [
+            {
+              "name": "Admin",
+              "displayName": null
+            },
+            {
+              "name": "§0§1§r",
+              "displayName": "§0§1§r"
+            },
+            {
+              "name": "§0§2§r",
+              "displayName": "§0§2§r"
+            },
+            {
+              "name": "§0§3§r",
+              "displayName": "§5§lFaction Info"
+            },
+            {
+              "name": "§0§4§r",
+              "displayName": "§7Not in faction."
+            },
+            {
+              "name": "§0§5§r",
+              "displayName": "§7/f create <name>"
+            },
+            {
+              "name": "§0§6§r",
+              "displayName": "§0§6§r"
+            },
+            {
+              "name": "§0§7§r",
+              "displayName": "§5§lStatistics"
+            },
+            {
+              "name": "§0§8§r",
+              "displayName": "§7Kills: 0"
+            },
+            {
+              "name": "§0§9§r",
+              "displayName": "§7Deaths: 0"
+            },
+            {
+              "name": "§1§0§r",
+              "displayName": "§7Lives: 0"
+            },
+            {
+              "name": "§1§1§r",
+              "displayName": "§1§1§r"
+            },
+            {
+              "name": "§1§2§r",
+              "displayName": "§5§lLocation"
+            },
+            {
+              "name": "§1§3§r",
+              "displayName": "§c§4Warzone"
+            },
+            {
+              "name": "§1§4§r",
+              "displayName": "§7(193, -387) [S]"
+            },
+            {
+              "name": "§1§5§r",
+              "displayName": "§1§5§r"
+            },
+            {
+              "name": "§1§6§r",
+              "displayName": "§1§6§r"
+            },
+            {
+              "name": "§1§7§r",
+              "displayName": "§1§7§r"
+            },
+            {
+              "name": "§1§8§r",
+              "displayName": "§1§8§r"
+            },
+            {
+              "name": "§1§9§r",
+              "displayName": "§1§9§r"
+            },
+            {
+              "name": "§2§0§r",
+              "displayName": "§2§0§r"
+            },
+            {
+              "name": "§2§1§r",
+              "displayName": "§2§1§r"
+            },
+            {
+              "name": "§2§2§r",
+              "displayName": "§d§lHCF §8(§cMap I§8)      "
+            },
+            {
+              "name": "§2§3§r",
+              "displayName": "§7Online: 2/20"
+            },
+            {
+              "name": "§2§4§r",
+              "displayName": "§2§4§r"
+            },
+            {
+              "name": "§2§5§r",
+              "displayName": "§2§5§r"
+            },
+            {
+              "name": "§2§6§r",
+              "displayName": "§2§6§r"
+            },
+            {
+              "name": "§2§7§r",
+              "displayName": "§2§7§r"
+            },
+            {
+              "name": "§2§8§r",
+              "displayName": "§2§8§r"
+            },
+            {
+              "name": "§2§9§r",
+              "displayName": "§2§9§r"
+            },
+            {
+              "name": "§3§0§r",
+              "displayName": "§3§0§r"
+            },
+            {
+              "name": "§3§1§r",
+              "displayName": "§3§1§r"
+            },
+            {
+              "name": "§3§2§r",
+              "displayName": "§3§2§r"
+            },
+            {
+              "name": "§3§3§r",
+              "displayName": "§3§3§r"
+            },
+            {
+              "name": "§3§4§r",
+              "displayName": "§3§4§r"
+            },
+            {
+              "name": "§3§5§r",
+              "displayName": "§3§5§r"
+            },
+            {
+              "name": "§3§6§r",
+              "displayName": "§3§6§r"
+            },
+            {
+              "name": "§3§7§r",
+              "displayName": "§3§7§r"
+            },
+            {
+              "name": "§3§8§r",
+              "displayName": "§3§8§r"
+            },
+            {
+              "name": "§3§9§r",
+              "displayName": "§3§9§r"
+            },
+            {
+              "name": "§4§0§r",
+              "displayName": "§4§0§r"
+            },
+            {
+              "name": "§4§1§r",
+              "displayName": "§4§1§r"
+            },
+            {
+              "name": "§4§2§r",
+              "displayName": "§4§2§r"
+            },
+            {
+              "name": "§4§3§r",
+              "displayName": "§5§lMapKit"
+            },
+            {
+              "name": "§4§4§r",
+              "displayName": "§7Sharp I, Prot I"
+            },
+            {
+              "name": "§4§5§r",
+              "displayName": "§4§5§r"
+            },
+            {
+              "name": "§4§6§r",
+              "displayName": "§5§lBorder"
+            },
+            {
+              "name": "§4§7§r",
+              "displayName": "§7Size: 3000"
+            },
+            {
+              "name": "§4§8§r",
+              "displayName": "§4§8§r"
+            },
+            {
+              "name": "§4§9§r",
+              "displayName": "§5§lEnd exit"
+            },
+            {
+              "name": "§5§0§r",
+              "displayName": "§7South (0, 50)"
+            },
+            {
+              "name": "§5§1§r",
+              "displayName": "§5§1§r"
+            },
+            {
+              "name": "§5§2§r",
+              "displayName": "§5§lEvent"
+            },
+            {
+              "name": "§5§3§r",
+              "displayName": "§7None scheduled"
+            },
+            {
+              "name": "§5§4§r",
+              "displayName": "§5§4§r"
+            },
+            {
+              "name": "§5§5§r",
+              "displayName": "§5§5§r"
+            },
+            {
+              "name": "§5§6§r",
+              "displayName": "§5§6§r"
+            },
+            {
+              "name": "§5§7§r",
+              "displayName": "§5§7§r"
+            },
+            {
+              "name": "§5§8§r",
+              "displayName": "§5§8§r"
+            },
+            {
+              "name": "§5§9§r",
+              "displayName": "§5§9§r"
+            },
+            {
+              "name": "§6§0§r",
+              "displayName": "§6§0§r"
+            },
+            {
+              "name": "§6§1§r",
+              "displayName": "§6§1§r"
+            },
+            {
+              "name": "§6§2§r",
+              "displayName": "§6§2§r"
+            },
+            {
+              "name": "§6§3§r",
+              "displayName": "§6§3§r"
+            },
+            {
+              "name": "§6§4§r",
+              "displayName": "§6§4§r"
+            },
+            {
+              "name": "§6§5§r",
+              "displayName": "§6§5§r"
+            },
+            {
+              "name": "§6§6§r",
+              "displayName": "§6§6§r"
+            },
+            {
+              "name": "§6§7§r",
+              "displayName": "§c§lWarning!"
+            },
+            {
+              "name": "§6§8§r",
+              "displayName": "§6§8§r"
+            },
+            {
+              "name": "§6§9§r",
+              "displayName": "§7Please use 1.7 for"
+            },
+            {
+              "name": "§7§0§r",
+              "displayName": "§7the optimal gaming"
+            },
+            {
+              "name": "§7§1§r",
+              "displayName": "§7experience!"
+            },
+            {
+              "name": "§7§2§r",
+              "displayName": "§7§2§r"
+            },
+            {
+              "name": "§7§3§r",
+              "displayName": "§7§3§r"
+            },
+            {
+              "name": "§7§4§r",
+              "displayName": "§7§4§r"
+            },
+            {
+              "name": "§7§5§r",
+              "displayName": "§7§5§r"
+            },
+            {
+              "name": "§7§6§r",
+              "displayName": "§7§6§r"
+            },
+            {
+              "name": "§7§7§r",
+              "displayName": "§7§7§r"
+            },
+            {
+              "name": "§7§8§r",
+              "displayName": "§7§8§r"
+            },
+            {
+              "name": "§7§9§r",
+              "displayName": "§7§9§r"
+            },
+            {
+              "name": "§8§0§r",
+              "displayName": "§8§0§r"
+            },
+            {
+              "name": "Player",
+              "displayName": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "display-player-with-admin",
+      "action": "display",
+      "player": "Player",
+      "display": {
+        "scoreboard": {
+          "objectives": [
+            {
+              "name": "lazarus",
+              "displayName": "§d§lHCF §8(§cMap I§8)",
+              "criterion": "integer",
+              "slot": "sidebar",
+              "scores": [
+                {
+                  "entry": "§1§7§m------",
+                  "score": 5
+                },
+                {
+                  "entry": "§c§lClaim§7: ",
+                  "score": 4
+                },
+                {
+                  "entry": "§b§r",
+                  "score": 3
+                },
+                {
+                  "entry": "§7lazarus.com",
+                  "score": 2
+                },
+                {
+                  "entry": "§2§7§m------",
+                  "score": 1
+                }
+              ]
+            }
+          ],
+          "teams": [
+            {
+              "name": "§1§7§m------",
+              "displayName": "§1§7§m------",
+              "prefix": "§7§m------",
+              "suffix": "---------",
+              "nametagVisibility": "always",
+              "members": [
+                "§1§7§m------"
+              ]
+            },
+            {
+              "name": "§2§7§m------",
+              "displayName": "§2§7§m------",
+              "prefix": "§7§m------",
+              "suffix": "---------",
+              "nametagVisibility": "always",
+              "members": [
+                "§2§7§m------"
+              ]
+            },
+            {
+              "name": "§7lazarus.com",
+              "displayName": "§7lazarus.com",
+              "prefix": "",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": [
+                "§7lazarus.com"
+              ]
+            },
+            {
+              "name": "§8§1focused",
+              "displayName": "§8§1focused",
+              "prefix": "§b§l",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": []
+            },
+            {
+              "name": "§8§2archers",
+              "displayName": "§8§2archers",
+              "prefix": "§4",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": []
+            },
+            {
+              "name": "§8§3members",
+              "displayName": "§8§3members",
+              "prefix": "§a",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": [
+                "Player"
+              ]
+            },
+            {
+              "name": "§8§4allies",
+              "displayName": "§8§4allies",
+              "prefix": "§d",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": []
+            },
+            {
+              "name": "§8§5enemies",
+              "displayName": "§8§5enemies",
+              "prefix": "§c",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": [
+                "Admin"
+              ]
+            },
+            {
+              "name": "§8§6sotw",
+              "displayName": "§8§6sotw",
+              "prefix": "§6",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": []
+            },
+            {
+              "name": "§8§7staff",
+              "displayName": "§8§7staff",
+              "prefix": "§8[§bS§8] §b",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": []
+            },
+            {
+              "name": "§8§8invis",
+              "displayName": "§8§8invis",
+              "prefix": "",
+              "suffix": "",
+              "nametagVisibility": "never",
+              "members": []
+            },
+            {
+              "name": "§b§r",
+              "displayName": "§b§r",
+              "prefix": "",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": [
+                "§b§r"
+              ]
+            },
+            {
+              "name": "§c§lClaim§7: ",
+              "displayName": "§c§lClaim§7: ",
+              "prefix": "",
+              "suffix": "§c§4Warzone",
+              "nametagVisibility": "always",
+              "members": [
+                "§c§lClaim§7: "
+              ]
+            }
+          ]
+        },
+        "title": null,
+        "subtitle": null,
+        "playerList": {
+          "header": "\n§5§lLazarus HCF core\n",
+          "footer": "\n§bMC-Market: §r§fhttps://www.mc-market.org/resources/11362\n",
+          "entries": [
+            {
+              "name": "Admin",
+              "displayName": null
+            },
+            {
+              "name": "Player",
+              "displayName": null
+            },
+            {
+              "name": "§0§1§r",
+              "displayName": "§0§1§r"
+            },
+            {
+              "name": "§0§2§r",
+              "displayName": "§0§2§r"
+            },
+            {
+              "name": "§0§3§r",
+              "displayName": "§5§lFaction Info"
+            },
+            {
+              "name": "§0§4§r",
+              "displayName": "§7Not in faction."
+            },
+            {
+              "name": "§0§5§r",
+              "displayName": "§7/f create <name>"
+            },
+            {
+              "name": "§0§6§r",
+              "displayName": "§0§6§r"
+            },
+            {
+              "name": "§0§7§r",
+              "displayName": "§5§lStatistics"
+            },
+            {
+              "name": "§0§8§r",
+              "displayName": "§7Kills: 0"
+            },
+            {
+              "name": "§0§9§r",
+              "displayName": "§7Deaths: 0"
+            },
+            {
+              "name": "§1§0§r",
+              "displayName": "§7Lives: 0"
+            },
+            {
+              "name": "§1§1§r",
+              "displayName": "§1§1§r"
+            },
+            {
+              "name": "§1§2§r",
+              "displayName": "§5§lLocation"
+            },
+            {
+              "name": "§1§3§r",
+              "displayName": "§c§4Warzone"
+            },
+            {
+              "name": "§1§4§r",
+              "displayName": "§7(193, -387) [S]"
+            },
+            {
+              "name": "§1§5§r",
+              "displayName": "§1§5§r"
+            },
+            {
+              "name": "§1§6§r",
+              "displayName": "§1§6§r"
+            },
+            {
+              "name": "§1§7§r",
+              "displayName": "§1§7§r"
+            },
+            {
+              "name": "§1§8§r",
+              "displayName": "§1§8§r"
+            },
+            {
+              "name": "§1§9§r",
+              "displayName": "§1§9§r"
+            },
+            {
+              "name": "§2§0§r",
+              "displayName": "§2§0§r"
+            },
+            {
+              "name": "§2§1§r",
+              "displayName": "§2§1§r"
+            },
+            {
+              "name": "§2§2§r",
+              "displayName": "§d§lHCF §8(§cMap I§8)      "
+            },
+            {
+              "name": "§2§3§r",
+              "displayName": "§7Online: 2/20"
+            },
+            {
+              "name": "§2§4§r",
+              "displayName": "§2§4§r"
+            },
+            {
+              "name": "§2§5§r",
+              "displayName": "§2§5§r"
+            },
+            {
+              "name": "§2§6§r",
+              "displayName": "§2§6§r"
+            },
+            {
+              "name": "§2§7§r",
+              "displayName": "§2§7§r"
+            },
+            {
+              "name": "§2§8§r",
+              "displayName": "§2§8§r"
+            },
+            {
+              "name": "§2§9§r",
+              "displayName": "§2§9§r"
+            },
+            {
+              "name": "§3§0§r",
+              "displayName": "§3§0§r"
+            },
+            {
+              "name": "§3§1§r",
+              "displayName": "§3§1§r"
+            },
+            {
+              "name": "§3§2§r",
+              "displayName": "§3§2§r"
+            },
+            {
+              "name": "§3§3§r",
+              "displayName": "§3§3§r"
+            },
+            {
+              "name": "§3§4§r",
+              "displayName": "§3§4§r"
+            },
+            {
+              "name": "§3§5§r",
+              "displayName": "§3§5§r"
+            },
+            {
+              "name": "§3§6§r",
+              "displayName": "§3§6§r"
+            },
+            {
+              "name": "§3§7§r",
+              "displayName": "§3§7§r"
+            },
+            {
+              "name": "§3§8§r",
+              "displayName": "§3§8§r"
+            },
+            {
+              "name": "§3§9§r",
+              "displayName": "§3§9§r"
+            },
+            {
+              "name": "§4§0§r",
+              "displayName": "§4§0§r"
+            },
+            {
+              "name": "§4§1§r",
+              "displayName": "§4§1§r"
+            },
+            {
+              "name": "§4§2§r",
+              "displayName": "§4§2§r"
+            },
+            {
+              "name": "§4§3§r",
+              "displayName": "§5§lMapKit"
+            },
+            {
+              "name": "§4§4§r",
+              "displayName": "§7Sharp I, Prot I"
+            },
+            {
+              "name": "§4§5§r",
+              "displayName": "§4§5§r"
+            },
+            {
+              "name": "§4§6§r",
+              "displayName": "§5§lBorder"
+            },
+            {
+              "name": "§4§7§r",
+              "displayName": "§7Size: 3000"
+            },
+            {
+              "name": "§4§8§r",
+              "displayName": "§4§8§r"
+            },
+            {
+              "name": "§4§9§r",
+              "displayName": "§5§lEnd exit"
+            },
+            {
+              "name": "§5§0§r",
+              "displayName": "§7South (0, 50)"
+            },
+            {
+              "name": "§5§1§r",
+              "displayName": "§5§1§r"
+            },
+            {
+              "name": "§5§2§r",
+              "displayName": "§5§lEvent"
+            },
+            {
+              "name": "§5§3§r",
+              "displayName": "§7None scheduled"
+            },
+            {
+              "name": "§5§4§r",
+              "displayName": "§5§4§r"
+            },
+            {
+              "name": "§5§5§r",
+              "displayName": "§5§5§r"
+            },
+            {
+              "name": "§5§6§r",
+              "displayName": "§5§6§r"
+            },
+            {
+              "name": "§5§7§r",
+              "displayName": "§5§7§r"
+            },
+            {
+              "name": "§5§8§r",
+              "displayName": "§5§8§r"
+            },
+            {
+              "name": "§5§9§r",
+              "displayName": "§5§9§r"
+            },
+            {
+              "name": "§6§0§r",
+              "displayName": "§6§0§r"
+            },
+            {
+              "name": "§6§1§r",
+              "displayName": "§6§1§r"
+            },
+            {
+              "name": "§6§2§r",
+              "displayName": "§6§2§r"
+            },
+            {
+              "name": "§6§3§r",
+              "displayName": "§6§3§r"
+            },
+            {
+              "name": "§6§4§r",
+              "displayName": "§6§4§r"
+            },
+            {
+              "name": "§6§5§r",
+              "displayName": "§6§5§r"
+            },
+            {
+              "name": "§6§6§r",
+              "displayName": "§6§6§r"
+            },
+            {
+              "name": "§6§7§r",
+              "displayName": "§c§lWarning!"
+            },
+            {
+              "name": "§6§8§r",
+              "displayName": "§6§8§r"
+            },
+            {
+              "name": "§6§9§r",
+              "displayName": "§7Please use 1.7 for"
+            },
+            {
+              "name": "§7§0§r",
+              "displayName": "§7the optimal gaming"
+            },
+            {
+              "name": "§7§1§r",
+              "displayName": "§7experience!"
+            },
+            {
+              "name": "§7§2§r",
+              "displayName": "§7§2§r"
+            },
+            {
+              "name": "§7§3§r",
+              "displayName": "§7§3§r"
+            },
+            {
+              "name": "§7§4§r",
+              "displayName": "§7§4§r"
+            },
+            {
+              "name": "§7§5§r",
+              "displayName": "§7§5§r"
+            },
+            {
+              "name": "§7§6§r",
+              "displayName": "§7§6§r"
+            },
+            {
+              "name": "§7§7§r",
+              "displayName": "§7§7§r"
+            },
+            {
+              "name": "§7§8§r",
+              "displayName": "§7§8§r"
+            },
+            {
+              "name": "§7§9§r",
+              "displayName": "§7§9§r"
+            },
+            {
+              "name": "§8§0§r",
+              "displayName": "§8§0§r"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "admin-list",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eThere is currently §r§c§l2§r§e/§r§c§l20 §r§eplayers online.",
+            "plain": " There is currently 2/20 players online."
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §eStaff Online:",
+            "plain": " Staff Online:"
+          },
+          {
+            "formatted": " §f- §r§7Admin",
+            "plain": " - Admin"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "tab-admin-factions",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/f ",
+      "matches": [
+        "abilities",
+        "adddtr",
+        "chatspy",
+        "claimfor",
+        "clearclaims",
+        "color",
+        "deathban",
+        "enderpearls",
+        "forcedemote",
+        "forcejoin",
+        "forcekick",
+        "forceleader",
+        "forcepromote",
+        "forcerename",
+        "removeclaim",
+        "remove",
+        "removedtr",
+        "safezone",
+        "save",
+        "setbalance",
+        "setdtr",
+        "setfreeze",
+        "setkills",
+        "setlives",
+        "setpoints",
+        "systemcreate",
+        "systemlist",
+        "systemrename",
+        "thaw",
+        "tphere",
+        "ally",
+        "announcement",
+        "autorevive",
+        "balance",
+        "chat",
+        "claimchunk",
+        "claim",
+        "create",
+        "demote",
+        "deposit",
+        "disband",
+        "focus",
+        "friendlyfire",
+        "help",
+        "home",
+        "invite",
+        "join",
+        "kick",
+        "leader",
+        "leave",
+        "list",
+        "lives",
+        "livesdeposit",
+        "livesrevive",
+        "liveswithdraw",
+        "map",
+        "open",
+        "promote",
+        "rally",
+        "removerally",
+        "rename",
+        "sethome",
+        "show",
+        "stuck",
+        "top",
+        "unally",
+        "unclaimall",
+        "unclaim",
+        "unfocus",
+        "uninvite",
+        "withdraw"
+      ]
+    },
+    {
+      "id": "quit-player",
+      "action": "disconnect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "display-admin-after-quit",
+      "action": "display",
+      "player": "Admin",
+      "display": {
+        "scoreboard": {
+          "objectives": [
+            {
+              "name": "lazarus",
+              "displayName": "§d§lHCF §8(§cMap I§8)",
+              "criterion": "integer",
+              "slot": "sidebar",
+              "scores": [
+                {
+                  "entry": "§1§7§m------",
+                  "score": 5
+                },
+                {
+                  "entry": "§c§lClaim§7: ",
+                  "score": 4
+                },
+                {
+                  "entry": "§b§r",
+                  "score": 3
+                },
+                {
+                  "entry": "§7lazarus.com",
+                  "score": 2
+                },
+                {
+                  "entry": "§2§7§m------",
+                  "score": 1
+                }
+              ]
+            }
+          ],
+          "teams": [
+            {
+              "name": "§1§7§m------",
+              "displayName": "§1§7§m------",
+              "prefix": "§7§m------",
+              "suffix": "---------",
+              "nametagVisibility": "always",
+              "members": [
+                "§1§7§m------"
+              ]
+            },
+            {
+              "name": "§2§7§m------",
+              "displayName": "§2§7§m------",
+              "prefix": "§7§m------",
+              "suffix": "---------",
+              "nametagVisibility": "always",
+              "members": [
+                "§2§7§m------"
+              ]
+            },
+            {
+              "name": "§7lazarus.com",
+              "displayName": "§7lazarus.com",
+              "prefix": "",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": [
+                "§7lazarus.com"
+              ]
+            },
+            {
+              "name": "§8§1focused",
+              "displayName": "§8§1focused",
+              "prefix": "§b§l",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": []
+            },
+            {
+              "name": "§8§2archers",
+              "displayName": "§8§2archers",
+              "prefix": "§4",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": []
+            },
+            {
+              "name": "§8§3members",
+              "displayName": "§8§3members",
+              "prefix": "§a",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": [
+                "Admin"
+              ]
+            },
+            {
+              "name": "§8§4allies",
+              "displayName": "§8§4allies",
+              "prefix": "§d",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": []
+            },
+            {
+              "name": "§8§5enemies",
+              "displayName": "§8§5enemies",
+              "prefix": "§c",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": [
+                "Player"
+              ]
+            },
+            {
+              "name": "§8§6sotw",
+              "displayName": "§8§6sotw",
+              "prefix": "§6",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": []
+            },
+            {
+              "name": "§8§7staff",
+              "displayName": "§8§7staff",
+              "prefix": "§8[§bS§8] §b",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": []
+            },
+            {
+              "name": "§8§8invis",
+              "displayName": "§8§8invis",
+              "prefix": "",
+              "suffix": "",
+              "nametagVisibility": "never",
+              "members": []
+            },
+            {
+              "name": "§b§r",
+              "displayName": "§b§r",
+              "prefix": "",
+              "suffix": "",
+              "nametagVisibility": "always",
+              "members": [
+                "§b§r"
+              ]
+            },
+            {
+              "name": "§c§lClaim§7: ",
+              "displayName": "§c§lClaim§7: ",
+              "prefix": "",
+              "suffix": "§c§4Warzone",
+              "nametagVisibility": "always",
+              "members": [
+                "§c§lClaim§7: "
+              ]
+            }
+          ]
+        },
+        "title": null,
+        "subtitle": null,
+        "playerList": {
+          "header": "\n§5§lLazarus HCF core\n",
+          "footer": "\n§bMC-Market: §r§fhttps://www.mc-market.org/resources/11362\n",
+          "entries": [
+            {
+              "name": "Admin",
+              "displayName": null
+            },
+            {
+              "name": "§0§1§r",
+              "displayName": "§0§1§r"
+            },
+            {
+              "name": "§0§2§r",
+              "displayName": "§0§2§r"
+            },
+            {
+              "name": "§0§3§r",
+              "displayName": "§5§lFaction Info"
+            },
+            {
+              "name": "§0§4§r",
+              "displayName": "§7Not in faction."
+            },
+            {
+              "name": "§0§5§r",
+              "displayName": "§7/f create <name>"
+            },
+            {
+              "name": "§0§6§r",
+              "displayName": "§0§6§r"
+            },
+            {
+              "name": "§0§7§r",
+              "displayName": "§5§lStatistics"
+            },
+            {
+              "name": "§0§8§r",
+              "displayName": "§7Kills: 0"
+            },
+            {
+              "name": "§0§9§r",
+              "displayName": "§7Deaths: 0"
+            },
+            {
+              "name": "§1§0§r",
+              "displayName": "§7Lives: 0"
+            },
+            {
+              "name": "§1§1§r",
+              "displayName": "§1§1§r"
+            },
+            {
+              "name": "§1§2§r",
+              "displayName": "§5§lLocation"
+            },
+            {
+              "name": "§1§3§r",
+              "displayName": "§c§4Warzone"
+            },
+            {
+              "name": "§1§4§r",
+              "displayName": "§7(193, -387) [S]"
+            },
+            {
+              "name": "§1§5§r",
+              "displayName": "§1§5§r"
+            },
+            {
+              "name": "§1§6§r",
+              "displayName": "§1§6§r"
+            },
+            {
+              "name": "§1§7§r",
+              "displayName": "§1§7§r"
+            },
+            {
+              "name": "§1§8§r",
+              "displayName": "§1§8§r"
+            },
+            {
+              "name": "§1§9§r",
+              "displayName": "§1§9§r"
+            },
+            {
+              "name": "§2§0§r",
+              "displayName": "§2§0§r"
+            },
+            {
+              "name": "§2§1§r",
+              "displayName": "§2§1§r"
+            },
+            {
+              "name": "§2§2§r",
+              "displayName": "§d§lHCF §8(§cMap I§8)      "
+            },
+            {
+              "name": "§2§3§r",
+              "displayName": "§7Online: 1/20"
+            },
+            {
+              "name": "§2§4§r",
+              "displayName": "§2§4§r"
+            },
+            {
+              "name": "§2§5§r",
+              "displayName": "§2§5§r"
+            },
+            {
+              "name": "§2§6§r",
+              "displayName": "§2§6§r"
+            },
+            {
+              "name": "§2§7§r",
+              "displayName": "§2§7§r"
+            },
+            {
+              "name": "§2§8§r",
+              "displayName": "§2§8§r"
+            },
+            {
+              "name": "§2§9§r",
+              "displayName": "§2§9§r"
+            },
+            {
+              "name": "§3§0§r",
+              "displayName": "§3§0§r"
+            },
+            {
+              "name": "§3§1§r",
+              "displayName": "§3§1§r"
+            },
+            {
+              "name": "§3§2§r",
+              "displayName": "§3§2§r"
+            },
+            {
+              "name": "§3§3§r",
+              "displayName": "§3§3§r"
+            },
+            {
+              "name": "§3§4§r",
+              "displayName": "§3§4§r"
+            },
+            {
+              "name": "§3§5§r",
+              "displayName": "§3§5§r"
+            },
+            {
+              "name": "§3§6§r",
+              "displayName": "§3§6§r"
+            },
+            {
+              "name": "§3§7§r",
+              "displayName": "§3§7§r"
+            },
+            {
+              "name": "§3§8§r",
+              "displayName": "§3§8§r"
+            },
+            {
+              "name": "§3§9§r",
+              "displayName": "§3§9§r"
+            },
+            {
+              "name": "§4§0§r",
+              "displayName": "§4§0§r"
+            },
+            {
+              "name": "§4§1§r",
+              "displayName": "§4§1§r"
+            },
+            {
+              "name": "§4§2§r",
+              "displayName": "§4§2§r"
+            },
+            {
+              "name": "§4§3§r",
+              "displayName": "§5§lMapKit"
+            },
+            {
+              "name": "§4§4§r",
+              "displayName": "§7Sharp I, Prot I"
+            },
+            {
+              "name": "§4§5§r",
+              "displayName": "§4§5§r"
+            },
+            {
+              "name": "§4§6§r",
+              "displayName": "§5§lBorder"
+            },
+            {
+              "name": "§4§7§r",
+              "displayName": "§7Size: 3000"
+            },
+            {
+              "name": "§4§8§r",
+              "displayName": "§4§8§r"
+            },
+            {
+              "name": "§4§9§r",
+              "displayName": "§5§lEnd exit"
+            },
+            {
+              "name": "§5§0§r",
+              "displayName": "§7South (0, 50)"
+            },
+            {
+              "name": "§5§1§r",
+              "displayName": "§5§1§r"
+            },
+            {
+              "name": "§5§2§r",
+              "displayName": "§5§lEvent"
+            },
+            {
+              "name": "§5§3§r",
+              "displayName": "§7None scheduled"
+            },
+            {
+              "name": "§5§4§r",
+              "displayName": "§5§4§r"
+            },
+            {
+              "name": "§5§5§r",
+              "displayName": "§5§5§r"
+            },
+            {
+              "name": "§5§6§r",
+              "displayName": "§5§6§r"
+            },
+            {
+              "name": "§5§7§r",
+              "displayName": "§5§7§r"
+            },
+            {
+              "name": "§5§8§r",
+              "displayName": "§5§8§r"
+            },
+            {
+              "name": "§5§9§r",
+              "displayName": "§5§9§r"
+            },
+            {
+              "name": "§6§0§r",
+              "displayName": "§6§0§r"
+            },
+            {
+              "name": "§6§1§r",
+              "displayName": "§6§1§r"
+            },
+            {
+              "name": "§6§2§r",
+              "displayName": "§6§2§r"
+            },
+            {
+              "name": "§6§3§r",
+              "displayName": "§6§3§r"
+            },
+            {
+              "name": "§6§4§r",
+              "displayName": "§6§4§r"
+            },
+            {
+              "name": "§6§5§r",
+              "displayName": "§6§5§r"
+            },
+            {
+              "name": "§6§6§r",
+              "displayName": "§6§6§r"
+            },
+            {
+              "name": "§6§7§r",
+              "displayName": "§c§lWarning!"
+            },
+            {
+              "name": "§6§8§r",
+              "displayName": "§6§8§r"
+            },
+            {
+              "name": "§6§9§r",
+              "displayName": "§7Please use 1.7 for"
+            },
+            {
+              "name": "§7§0§r",
+              "displayName": "§7the optimal gaming"
+            },
+            {
+              "name": "§7§1§r",
+              "displayName": "§7experience!"
+            },
+            {
+              "name": "§7§2§r",
+              "displayName": "§7§2§r"
+            },
+            {
+              "name": "§7§3§r",
+              "displayName": "§7§3§r"
+            },
+            {
+              "name": "§7§4§r",
+              "displayName": "§7§4§r"
+            },
+            {
+              "name": "§7§5§r",
+              "displayName": "§7§5§r"
+            },
+            {
+              "name": "§7§6§r",
+              "displayName": "§7§6§r"
+            },
+            {
+              "name": "§7§7§r",
+              "displayName": "§7§7§r"
+            },
+            {
+              "name": "§7§8§r",
+              "displayName": "§7§8§r"
+            },
+            {
+              "name": "§7§9§r",
+              "displayName": "§7§9§r"
+            },
+            {
+              "name": "§8§0§r",
+              "displayName": "§8§0§r"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
