@@ -1,0 +1,1196 @@
+{
+  "scenario": "basecommands-permissions-usage-console-and-tab",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-target",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-adventure-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/adventure",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-back-denied",
+      "action": "rcon",
+      "command": "rbh run Player back",
+      "output": "dispatch Player /back handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-broadcast-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/broadcast hello",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-broadcastraw-denied",
+      "action": "rcon",
+      "command": "rbh run Player broadcastraw hello",
+      "output": "dispatch Player /broadcastraw hello handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-clearinventory-denied",
+      "action": "rcon",
+      "command": "rbh run Player clearinventory",
+      "output": "dispatch Player /clearinventory handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-craft-denied",
+      "action": "rcon",
+      "command": "rbh run Player craft",
+      "output": "dispatch Player /craft handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-creative-denied",
+      "action": "rcon",
+      "command": "rbh run Player creative",
+      "output": "dispatch Player /creative handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-day-denied",
+      "action": "rcon",
+      "command": "rbh run Player day",
+      "output": "dispatch Player /day handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-enchant-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/enchant sharpness 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-enderchest-denied",
+      "action": "rcon",
+      "command": "rbh run Player enderchest",
+      "output": "dispatch Player /enderchest handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-experience-denied",
+      "action": "rcon",
+      "command": "rbh run Player experience add Target 1",
+      "output": "dispatch Player /experience add Target 1 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-feed-denied",
+      "action": "rcon",
+      "command": "rbh run Player feed",
+      "output": "dispatch Player /feed handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-fly-denied",
+      "action": "rcon",
+      "command": "rbh run Player fly",
+      "output": "dispatch Player /fly handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-gamemode-denied",
+      "action": "rcon",
+      "command": "rbh run Player gamemode 1",
+      "output": "dispatch Player /gamemode 1 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-give-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/give Target Stone 1",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-god-denied",
+      "action": "rcon",
+      "command": "rbh run Player god",
+      "output": "dispatch Player /god handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-heal-denied",
+      "action": "rcon",
+      "command": "rbh run Player heal",
+      "output": "dispatch Player /heal handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-item-denied",
+      "action": "rcon",
+      "command": "rbh run Player item Stone 1",
+      "output": "dispatch Player /item Stone 1 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-kickall-denied",
+      "action": "rcon",
+      "command": "rbh run Player kickall no",
+      "output": "dispatch Player /kickall no handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-killall-denied",
+      "action": "rcon",
+      "command": "rbh run Player killall all",
+      "output": "dispatch Player /killall all handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-kill-denied",
+      "action": "rcon",
+      "command": "rbh run Player kill Target",
+      "output": "dispatch Player /kill Target handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-more-denied",
+      "action": "rcon",
+      "command": "rbh run Player more",
+      "output": "dispatch Player /more handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-night-denied",
+      "action": "rcon",
+      "command": "rbh run Player night",
+      "output": "dispatch Player /night handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-ping-denied",
+      "action": "rcon",
+      "command": "rbh run Player ping",
+      "output": "dispatch Player /ping handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-rename-denied",
+      "action": "rcon",
+      "command": "rbh run Player rename test",
+      "output": "dispatch Player /rename test handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-repair-denied",
+      "action": "rcon",
+      "command": "rbh run Player repair hand",
+      "output": "dispatch Player /repair hand handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-seen-denied",
+      "action": "rcon",
+      "command": "rbh run Player seen Target",
+      "output": "dispatch Player /seen Target handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-spawner-denied",
+      "action": "rcon",
+      "command": "rbh run Player spawner zombie",
+      "output": "dispatch Player /spawner zombie handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-speed-denied",
+      "action": "rcon",
+      "command": "rbh run Player speed 5",
+      "output": "dispatch Player /speed 5 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-survival-denied",
+      "action": "rcon",
+      "command": "rbh run Player survival",
+      "output": "dispatch Player /survival handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-teleportall-denied",
+      "action": "rcon",
+      "command": "rbh run Player teleportall",
+      "output": "dispatch Player /teleportall handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-teleport-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/teleport Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-teleporthere-denied",
+      "action": "rcon",
+      "command": "rbh run Player teleporthere Target",
+      "output": "dispatch Player /teleporthere Target handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-teleportposition-denied",
+      "action": "rcon",
+      "command": "rbh run Player teleportposition 1 2 3",
+      "output": "dispatch Player /teleportposition 1 2 3 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-top-denied",
+      "action": "rcon",
+      "command": "rbh run Player top",
+      "output": "dispatch Player /top handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-world-denied",
+      "action": "rcon",
+      "command": "rbh run Player world 0",
+      "output": "dispatch Player /world 0 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-ignore-usage",
+      "action": "chat",
+      "player": "Player",
+      "command": "/ignore",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /ignore <player>",
+            "plain": "Usage: /ignore <player>"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-ignore-self",
+      "action": "chat",
+      "player": "Player",
+      "command": "/ignore Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou cannot ignore §r§cyourself§r§e!",
+            "plain": "You cannot ignore yourself!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-ignore-missing",
+      "action": "chat",
+      "player": "Player",
+      "command": "/ignore Ghost",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-ignore-enable",
+      "action": "chat",
+      "player": "Player",
+      "command": "/ignore Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou are now ignoring §r§cTarget§r§e.",
+            "plain": "You are now ignoring Target."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-ignore-disable",
+      "action": "chat",
+      "player": "Player",
+      "command": "/ignore Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou are no longer ignoring §r§cTarget§r§e.",
+            "plain": "You are no longer ignoring Target."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-teleport-player-only",
+      "action": "rcon",
+      "command": "rbh console tp Target",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-craft-player-only",
+      "action": "rcon",
+      "command": "rbh console craft",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-enderchest-player-only",
+      "action": "rcon",
+      "command": "rbh console ec",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-enchant-player-only",
+      "action": "rcon",
+      "command": "rbh console enchant sharpness 1",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-fly-player-only",
+      "action": "rcon",
+      "command": "rbh console fly",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-adventure-player-only",
+      "action": "rcon",
+      "command": "rbh console adventure",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-world-player-only",
+      "action": "rcon",
+      "command": "rbh console world",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-ignore-player-only",
+      "action": "rcon",
+      "command": "rbh console ignore",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-feed-player-only",
+      "action": "rcon",
+      "command": "rbh console feed",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-heal-player-only",
+      "action": "rcon",
+      "command": "rbh console heal",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-god-player-only",
+      "action": "rcon",
+      "command": "rbh console god",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-ping-player-only",
+      "action": "rcon",
+      "command": "rbh console ping",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-item-player-only",
+      "action": "rcon",
+      "command": "rbh console item Stone 1",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-clearinventory-player-only",
+      "action": "rcon",
+      "command": "rbh console clearinventory",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-gamemode-usage",
+      "action": "rcon",
+      "command": "gamemode",
+      "output": "§cUsage: /gamemode <gamemode> [player]",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-day",
+      "action": "rcon",
+      "command": "day",
+      "output": "§eTime has been set to §cday§e.",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-night",
+      "action": "rcon",
+      "command": "night",
+      "output": "§eTime has been set to §cnight§e.",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-broadcast-usage",
+      "action": "rcon",
+      "command": "broadcast",
+      "output": "§cUsage: /broadcast <message>",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-broadcastraw-usage",
+      "action": "rcon",
+      "command": "broadcastraw",
+      "output": "§cUsage: /broadcastraw <message>",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-experience-usage",
+      "action": "rcon",
+      "command": "experience",
+      "output": "§7§m                                                      \n §6§lExperience management\n  §e/experience add <player> <levels>\n  §e/experience remove <player> <levels>\n  §e/experience set <player> <levels>\n§7§m                                                      ",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-killall-usage",
+      "action": "rcon",
+      "command": "killall",
+      "output": "§cUsage: /killall <all|mobs|animals|items>",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-kickall-usage",
+      "action": "rcon",
+      "command": "kickall",
+      "output": "§cUsage: /kickall <reason>",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-give-usage",
+      "action": "rcon",
+      "command": "give",
+      "output": "§cUsage: /give <player> <item> [amount]",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "tab-enchant-denied",
+      "action": "tab",
+      "player": "Player",
+      "text": "/enchant s",
+      "matches": []
+    },
+    {
+      "id": "tab-killall-denied",
+      "action": "tab",
+      "player": "Player",
+      "text": "/killall a",
+      "matches": []
+    },
+    {
+      "id": "tab-spawner-denied",
+      "action": "tab",
+      "player": "Player",
+      "text": "/spawner z",
+      "matches": []
+    },
+    {
+      "id": "grant-enchant",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.enchant",
+      "output": "grant lazarus.enchant for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-killall",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.killall",
+      "output": "grant lazarus.killall for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-spawner",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.spawner",
+      "output": "grant lazarus.spawner for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "tab-enchant-prefix",
+      "action": "tab",
+      "player": "Player",
+      "text": "/enchant s",
+      "matches": [
+        "SHARPNESS",
+        "SILK_TOUCH",
+        "SMITE"
+      ]
+    },
+    {
+      "id": "tab-enchant-empty",
+      "action": "tab",
+      "player": "Player",
+      "text": "/enchant ",
+      "matches": [
+        "AQUA_AFFINITY",
+        "BANE_OF_ARTHROPODS",
+        "BLAST_PROTECTION",
+        "DURABILITY",
+        "EFFICIENCY",
+        "FEATHER_FALLING",
+        "FIRE_ASPECT",
+        "FIRE_PROTECTION",
+        "FLAME",
+        "FORTUNE",
+        "INFINITY",
+        "KNOCKBACK",
+        "LOOTING",
+        "LUCK",
+        "LURE",
+        "POWER",
+        "PROJECTILE_PROTECTION",
+        "PROTECTION",
+        "PUNCH",
+        "RESPIRATION",
+        "SHARPNESS",
+        "SILK_TOUCH",
+        "SMITE",
+        "THORNS",
+        "UNBREAKING"
+      ]
+    },
+    {
+      "id": "tab-enchant-extra-arg",
+      "action": "tab",
+      "player": "Player",
+      "text": "/enchant sharpness 1",
+      "matches": []
+    },
+    {
+      "id": "tab-killall-prefix",
+      "action": "tab",
+      "player": "Player",
+      "text": "/killall a",
+      "matches": [
+        "ALL",
+        "ANIMALS",
+        "ARROW"
+      ]
+    },
+    {
+      "id": "tab-killall-extra-arg",
+      "action": "tab",
+      "player": "Player",
+      "text": "/killall all ",
+      "matches": []
+    },
+    {
+      "id": "tab-spawner-prefix",
+      "action": "tab",
+      "player": "Player",
+      "text": "/spawner z",
+      "matches": [
+        "ZOMBIE"
+      ]
+    },
+    {
+      "id": "tab-spawner-extra-arg",
+      "action": "tab",
+      "player": "Player",
+      "text": "/spawner zombie ",
+      "matches": []
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player",
+        "Target"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

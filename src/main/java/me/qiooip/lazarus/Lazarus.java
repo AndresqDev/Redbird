@@ -285,6 +285,20 @@ import me.qiooip.lazarus.compat.lazarus.LegacyChatRanks;
 import me.qiooip.lazarus.compat.lazarus.LegacyChatServer;
 import me.qiooip.lazarus.compat.lazarus.LegacyChatSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyChatTimers;
+import me.qiooip.lazarus.compat.lazarus.LegacyBaseCommandsAsync;
+import me.qiooip.lazarus.compat.lazarus.LegacyBaseCommandsBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyBaseCommandsClock;
+import me.qiooip.lazarus.compat.lazarus.LegacyBaseCommandsCombatLoggers;
+import me.qiooip.lazarus.compat.lazarus.LegacyBaseCommandsEvents;
+import me.qiooip.lazarus.compat.lazarus.LegacyBaseCommandsItems;
+import me.qiooip.lazarus.compat.lazarus.LegacyBaseCommandsMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyBaseCommandsNms;
+import me.qiooip.lazarus.compat.lazarus.LegacyBaseCommandsProfiles;
+import me.qiooip.lazarus.compat.lazarus.LegacyBaseCommandsServer;
+import me.qiooip.lazarus.compat.lazarus.LegacyBaseCommandsSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacyBaseCommandsText;
+import me.qiooip.lazarus.compat.lazarus.LegacyBaseCommandsTimers;
+import me.qiooip.lazarus.compat.lazarus.LegacyBaseCommandsVitals;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsBroadcasts;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsClock;
 import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsCustomTimers;
@@ -553,6 +567,7 @@ import me.qiooip.lazarus.modules.restore.storage.JsonRestoreRepository;
 import me.qiooip.lazarus.modules.schedule.ScheduleModule;
 import me.qiooip.lazarus.modules.schedule.api.ScheduleApi;
 import me.qiooip.lazarus.modules.staffcommands.StaffCommandsModule;
+import me.qiooip.lazarus.modules.basecommands.BaseCommandsModule;
 import me.qiooip.lazarus.modules.topcommands.TopCommandsModule;
 import me.qiooip.lazarus.modules.schedule.storage.JsonScheduleRepository;
 import me.qiooip.lazarus.modules.staff.StaffModule;
@@ -703,6 +718,7 @@ public class Lazarus extends JavaPlugin {
 
     private CommandManager commandManager;
     private FactionsCommandExecutor factionsCommandExecutor;
+    private BaseCommandsModule baseCommandsModule;
 
     private AutoSmeltApi autoSmeltHandler;
     private BottleApi bottleHandler;
@@ -917,6 +933,7 @@ public class Lazarus extends JavaPlugin {
     }
 
     private void disableCommandManagers() {
+        this.core.stop("basecommands");
         this.commandManager.disable();
         this.factionsCommandExecutor.disable();
     }
@@ -1285,6 +1302,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == TopCommandsModule.class) {
                 this.startTopCommandsModule();
+                continue;
+            }
+            if(field.getType() == BaseCommandsModule.class) {
+                this.startBaseCommandsModule();
                 continue;
             }
             if(!ManagerEnabler.class.isAssignableFrom(field.getType()) && field.getType().getSuperclass() != SubCommandExecutor.class) continue;
@@ -2463,6 +2484,30 @@ public class Lazarus extends JavaPlugin {
         this.core.register(module);
         this.core.start();
         this.topCommandsModule = module;
+    }
+
+    private void startBaseCommandsModule() {
+        BaseCommandsModule module = new BaseCommandsModule(
+            new LegacyBaseCommandsSettings(),
+            new LegacyBaseCommandsMessages(),
+            new LegacyBaseCommandsServer(),
+            new LegacyBaseCommandsItems(),
+            new LegacyBaseCommandsNms(),
+            new LegacyBaseCommandsProfiles(),
+            new LegacyBaseCommandsTimers(),
+            new LegacyBaseCommandsCombatLoggers(),
+            new LegacyBaseCommandsEvents(),
+            new LegacyBaseCommandsBroadcasts(),
+            new LegacyBaseCommandsAsync(),
+            new LegacyBaseCommandsText(),
+            new LegacyBaseCommandsClock(),
+            new LegacyBaseCommandsVitals(),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(),
+                () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.baseCommandsModule = module;
     }
 
     private void setupHandlers() throws Exception {

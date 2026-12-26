@@ -1,0 +1,1942 @@
+{
+  "scenario": "basecommands-movement-time-gamemode-and-state",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-target",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-gamemode",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.gamemode",
+      "output": "grant lazarus.gamemode for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-gamemode-others",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.gamemode.others",
+      "output": "grant lazarus.gamemode.others for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-day",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.day",
+      "output": "grant lazarus.day for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-night",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.night",
+      "output": "grant lazarus.night for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-back",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.back",
+      "output": "grant lazarus.back for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-fly",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.fly",
+      "output": "grant lazarus.fly for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-fly-others",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.fly.others",
+      "output": "grant lazarus.fly.others for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-god",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.god",
+      "output": "grant lazarus.god for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-god-others",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.god.others",
+      "output": "grant lazarus.god.others for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-feed",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.feed",
+      "output": "grant lazarus.feed for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-feed-others",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.feed.others",
+      "output": "grant lazarus.feed.others for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-heal",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.heal",
+      "output": "grant lazarus.heal for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-heal-others",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.heal.others",
+      "output": "grant lazarus.heal.others for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-speed",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.speed",
+      "output": "grant lazarus.speed for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-world",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.world",
+      "output": "grant lazarus.world for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-top",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.top",
+      "output": "grant lazarus.top for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-teleport",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.teleport",
+      "output": "grant lazarus.teleport for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-teleporthere",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.teleporthere",
+      "output": "grant lazarus.teleporthere for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-teleportall",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.teleportall",
+      "output": "grant lazarus.teleportall for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-teleportposition",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.teleporposition",
+      "output": "grant lazarus.teleporposition for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-kill",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.kill",
+      "output": "grant lazarus.kill for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-seen",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.seen",
+      "output": "grant lazarus.seen for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "back-no-location",
+      "action": "rcon",
+      "command": "rbh run Player back",
+      "output": "dispatch Player /back handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have been §r§cteleported §r§eto your last known location.",
+            "plain": "You have been teleported to your last known location."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "gamemode-adventure-alias",
+      "action": "chat",
+      "player": "Player",
+      "command": "/gma",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour gamemode has been updated to §r§cadventure§r§e.",
+            "plain": "Your gamemode has been updated to adventure."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "state-player-adventure",
+      "action": "rcon",
+      "command": "rbh staffstate Player",
+      "output": "staffstate player=Player staff=false vanished=false vanishedCount=0 gamemode=ADVENTURE",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "gamemode-creative-alias",
+      "action": "rcon",
+      "command": "rbh run Player gmc",
+      "output": "dispatch Player /gmc handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour gamemode has been updated to §r§ccreative§r§e.",
+            "plain": "Your gamemode has been updated to creative."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "state-player-creative",
+      "action": "rcon",
+      "command": "rbh staffstate Player",
+      "output": "staffstate player=Player staff=false vanished=false vanishedCount=0 gamemode=CREATIVE",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "gamemode-survival-alias",
+      "action": "rcon",
+      "command": "rbh run Player gms",
+      "output": "dispatch Player /gms handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour gamemode has been updated to §r§csurvival§r§e.",
+            "plain": "Your gamemode has been updated to survival."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "state-player-survival",
+      "action": "rcon",
+      "command": "rbh staffstate Player",
+      "output": "staffstate player=Player staff=false vanished=false vanishedCount=0 gamemode=SURVIVAL",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "gamemode-number-two",
+      "action": "rcon",
+      "command": "rbh run Player gm 2",
+      "output": "dispatch Player /gm 2 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour gamemode has been updated to §r§cadventure§r§e.",
+            "plain": "Your gamemode has been updated to adventure."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "state-player-number-adventure",
+      "action": "rcon",
+      "command": "rbh staffstate Player",
+      "output": "staffstate player=Player staff=false vanished=false vanishedCount=0 gamemode=ADVENTURE",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "gamemode-invalid",
+      "action": "rcon",
+      "command": "rbh run Player gm 9",
+      "output": "dispatch Player /gm 9 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§dGamemode §r§evalue does not exist.",
+            "plain": "Gamemode value does not exist."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "gamemode-usage-zero-args",
+      "action": "rcon",
+      "command": "rbh run Player gm",
+      "output": "dispatch Player /gm handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /gamemode <gamemode> [player]",
+            "plain": "Usage: /gamemode <gamemode> [player]"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "gamemode-usage-extra-args",
+      "action": "rcon",
+      "command": "rbh run Player gm 1 Target extra",
+      "output": "dispatch Player /gm 1 Target extra handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /gamemode <gamemode> [player]",
+            "plain": "Usage: /gamemode <gamemode> [player]"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "creative-target-other",
+      "action": "chat",
+      "player": "Player",
+      "command": "/creative Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have set §r§cTarget's §r§egamemode to §r§acreative§r§e.",
+            "plain": "You have set Target's gamemode to creative."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§eYour gamemode has been updated to §r§ccreative§r§e.",
+            "plain": "Your gamemode has been updated to creative."
+          }
+        ]
+      }
+    },
+    {
+      "id": "state-target-creative",
+      "action": "rcon",
+      "command": "rbh staffstate Target",
+      "output": "staffstate player=Target staff=false vanished=false vanishedCount=0 gamemode=CREATIVE",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "adventure-target-extra-arg",
+      "action": "rcon",
+      "command": "rbh run Player adventure Target ignored",
+      "output": "dispatch Player /adventure Target ignored handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have set §r§cTarget's §r§egamemode to §r§aadventure§r§e.",
+            "plain": "You have set Target's gamemode to adventure."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§eYour gamemode has been updated to §r§cadventure§r§e.",
+            "plain": "Your gamemode has been updated to adventure."
+          }
+        ]
+      }
+    },
+    {
+      "id": "state-target-adventure",
+      "action": "rcon",
+      "command": "rbh staffstate Target",
+      "output": "staffstate player=Target staff=false vanished=false vanishedCount=0 gamemode=ADVENTURE",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "gamemode-survival-target",
+      "action": "rcon",
+      "command": "rbh run Player gamemode 0 Target",
+      "output": "dispatch Player /gamemode 0 Target handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have set §r§cTarget's §r§egamemode to §r§asurvival§r§e.",
+            "plain": "You have set Target's gamemode to survival."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§eYour gamemode has been updated to §r§csurvival§r§e.",
+            "plain": "Your gamemode has been updated to survival."
+          }
+        ]
+      }
+    },
+    {
+      "id": "state-target-survival",
+      "action": "rcon",
+      "command": "rbh staffstate Target",
+      "output": "staffstate player=Target staff=false vanished=false vanishedCount=0 gamemode=SURVIVAL",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "gamemode-invalid-target",
+      "action": "rcon",
+      "command": "rbh run Player gamemode bogus Target",
+      "output": "dispatch Player /gamemode bogus Target handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§dGamemode §r§evalue does not exist.",
+            "plain": "Gamemode value does not exist."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "gamemode-missing-target-before-mode",
+      "action": "rcon",
+      "command": "rbh run Player gamemode bogus Ghost",
+      "output": "dispatch Player /gamemode bogus Ghost handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "revoke-gamemode",
+      "action": "rcon",
+      "command": "rbh perm Player revoke lazarus.gamemode",
+      "output": "revoke lazarus.gamemode for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "gamemode-denied-after-revoke",
+      "action": "rcon",
+      "command": "rbh run Player gms",
+      "output": "dispatch Player /gms handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-gamemode-again",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.gamemode",
+      "output": "grant lazarus.gamemode for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "day-message",
+      "action": "rcon",
+      "command": "rbh run Player day",
+      "output": "dispatch Player /day handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eTime has been set to §r§cday§r§e.",
+            "plain": "Time has been set to day."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "night-message",
+      "action": "rcon",
+      "command": "rbh run Player night",
+      "output": "dispatch Player /night handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eTime has been set to §r§cnight§r§e.",
+            "plain": "Time has been set to night."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "fly-self-on",
+      "action": "chat",
+      "player": "Player",
+      "command": "/fly",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour §r§cfly mode §r§ehas been §r§aenabled§r§e.",
+            "plain": "Your fly mode has been enabled."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "fly-self-off",
+      "action": "rcon",
+      "command": "rbh run Player fly",
+      "output": "dispatch Player /fly handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour §r§cfly mode §r§ehas been §r§cdisabled§r§e.",
+            "plain": "Your fly mode has been disabled."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "fly-target-on",
+      "action": "rcon",
+      "command": "rbh run Player fly Target",
+      "output": "dispatch Player /fly Target handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§aenabled §r§eTarget's fly mode.",
+            "plain": "You have enabled Target's fly mode."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§eYour §r§cfly mode §r§ehas been §r§aenabled§r§e.",
+            "plain": "Your fly mode has been enabled."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fly-target-off",
+      "action": "rcon",
+      "command": "rbh run Player fly Target",
+      "output": "dispatch Player /fly Target handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§cdisabled §r§eTarget's fly mode.",
+            "plain": "You have disabled Target's fly mode."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§eYour §r§cfly mode §r§ehas been §r§cdisabled§r§e.",
+            "plain": "Your fly mode has been disabled."
+          }
+        ]
+      }
+    },
+    {
+      "id": "god-self-on",
+      "action": "rcon",
+      "command": "rbh run Player god",
+      "output": "dispatch Player /god handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour §r§cgod mode §r§ehas been §r§aenabled§r§e.",
+            "plain": "Your god mode has been enabled."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "god-self-off",
+      "action": "rcon",
+      "command": "rbh run Player god",
+      "output": "dispatch Player /god handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour §r§cgod mode §r§ehas been §r§cdisabled§r§e.",
+            "plain": "Your god mode has been disabled."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "god-target-on",
+      "action": "rcon",
+      "command": "rbh run Player god Target",
+      "output": "dispatch Player /god Target handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§aenabled §r§cTarget's §r§egod mode.",
+            "plain": "You have enabled Target's god mode."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§eYour §r§cgod mode §r§ehas been §r§aenabled§r§e.",
+            "plain": "Your god mode has been enabled."
+          }
+        ]
+      }
+    },
+    {
+      "id": "god-target-off",
+      "action": "rcon",
+      "command": "rbh run Player god Target",
+      "output": "dispatch Player /god Target handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have §r§cdisabled Target's §r§egod mode.",
+            "plain": "You have disabled Target's god mode."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§eYour §r§cgod mode §r§ehas been §r§cdisabled§r§e.",
+            "plain": "Your god mode has been disabled."
+          }
+        ]
+      }
+    },
+    {
+      "id": "feed-self",
+      "action": "chat",
+      "player": "Player",
+      "command": "/feed",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour §r§chunger §r§ehas been satisfied.",
+            "plain": "Your hunger has been satisfied."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "feed-target",
+      "action": "rcon",
+      "command": "rbh run Player feed Target",
+      "output": "dispatch Player /feed Target handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have feed §r§cTarget§r§e.",
+            "plain": "You have feed Target."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§eYour §r§chunger §r§ehas been satisfied.",
+            "plain": "Your hunger has been satisfied."
+          }
+        ]
+      }
+    },
+    {
+      "id": "damage-target-before-heal",
+      "action": "rcon",
+      "command": "rbh damage Target 5",
+      "output": "damage player=Target amount=5.0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "health-target-damaged",
+      "action": "rcon",
+      "command": "rbh health Target",
+      "output": "health player=Target health=15.0 max=20.0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "heal-target",
+      "action": "chat",
+      "player": "Player",
+      "command": "/heal Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have healed §r§cTarget§r§e.",
+            "plain": "You have healed Target."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§eYou have been §r§chealed§r§e.",
+            "plain": "You have been healed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "health-target-healed",
+      "action": "rcon",
+      "command": "rbh health Target",
+      "output": "health player=Target health=20.0 max=20.0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "heal-self",
+      "action": "rcon",
+      "command": "rbh run Player heal",
+      "output": "dispatch Player /heal handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have been §r§chealed§r§e.",
+            "plain": "You have been healed."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "speed-usage",
+      "action": "rcon",
+      "command": "rbh run Player speed",
+      "output": "dispatch Player /speed handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /speed <speed>",
+            "plain": "Usage: /speed <speed>"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "speed-invalid",
+      "action": "rcon",
+      "command": "rbh run Player speed abc",
+      "output": "dispatch Player /speed abc handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "speed-walk-five",
+      "action": "rcon",
+      "command": "rbh run Player speed 5",
+      "output": "dispatch Player /speed 5 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have changed §r§cwalk §r§espeed to §r§c5§r§e.",
+            "plain": "You have changed walk speed to 5."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "speed-limit",
+      "action": "rcon",
+      "command": "rbh run Player speed 11",
+      "output": "dispatch Player /speed 11 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eSpeed limit is §r§c10§r§e.",
+            "plain": "Speed limit is 10."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "speed-walk-zero",
+      "action": "rcon",
+      "command": "rbh run Player speed 0",
+      "output": "dispatch Player /speed 0 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have changed §r§cwalk §r§espeed to §r§c0§r§e.",
+            "plain": "You have changed walk speed to 0."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "kill-usage",
+      "action": "rcon",
+      "command": "rbh run Player kill",
+      "output": "dispatch Player /kill handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /kill <player>",
+            "plain": "Usage: /kill <player>"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "kill-missing-target",
+      "action": "rcon",
+      "command": "rbh run Player kill Ghost",
+      "output": "dispatch Player /kill Ghost handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "seen-usage",
+      "action": "rcon",
+      "command": "rbh run Player seen",
+      "output": "dispatch Player /seen handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /seen <player>",
+            "plain": "Usage: /seen <player>"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "seen-not-found",
+      "action": "rcon",
+      "command": "rbh run Player seen Ghost",
+      "output": "dispatch Player /seen Ghost handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§ehas never played before!",
+            "plain": "Player Ghost has never played before!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "tp-target-arena",
+      "action": "rcon",
+      "command": "rbh tp Target 30 4 30",
+      "output": "teleport Target 30 4 30",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "tp-player-first",
+      "action": "rcon",
+      "command": "rbh tp Player 10 4 10",
+      "output": "teleport Player 10 4 10",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "where-player-first",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "where Player world:10.500,4.000,10.500",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "tp-player-second",
+      "action": "rcon",
+      "command": "rbh tp Player 20 4 20",
+      "output": "teleport Player 20 4 20",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "back-returns-to-first",
+      "action": "rcon",
+      "command": "rbh run Player back",
+      "output": "dispatch Player /back handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have been §r§cteleported §r§eto your last known location.",
+            "plain": "You have been teleported to your last known location."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "where-player-after-back",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "where Player world:10.500,4.000,10.500",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "teleport-position-basic",
+      "action": "chat",
+      "player": "Player",
+      "command": "/tppos 12 4 -8",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have teleported yourself to §r§c12§r§e, §r§c4§r§e, §r§c-8§r§e.",
+            "plain": "You have teleported yourself to 12, 4, -8."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "where-player-tppos",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "where Player world:12.500,4.000,-7.500",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "teleport-position-extra-arg",
+      "action": "rcon",
+      "command": "rbh run Player tppos -10 4 15 extra",
+      "output": "dispatch Player /tppos -10 4 15 extra handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have teleported yourself to §r§c-10§r§e, §r§c4§r§e, §r§c15§r§e.",
+            "plain": "You have teleported yourself to -10, 4, 15."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "where-player-tppos-extra",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "where Player world:-9.500,4.000,15.500",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "teleport-position-usage",
+      "action": "rcon",
+      "command": "rbh run Player tppos 1 4",
+      "output": "dispatch Player /tppos 1 4 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /teleporposition <x> <y> <z>",
+            "plain": "Usage: /teleporposition <x> <y> <z>"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "teleport-position-invalid-x",
+      "action": "rcon",
+      "command": "rbh run Player tppos a 4 0",
+      "output": "dispatch Player /tppos a 4 0 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "teleport-position-invalid-y",
+      "action": "rcon",
+      "command": "rbh run Player tppos 1 b 0",
+      "output": "dispatch Player /tppos 1 b 0 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "teleport-position-invalid-z",
+      "action": "rcon",
+      "command": "rbh run Player tppos 1 4 c",
+      "output": "dispatch Player /tppos 1 4 c handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "teleport-position-x-boundary",
+      "action": "rcon",
+      "command": "rbh run Player tppos 30000000 4 0",
+      "output": "dispatch Player /tppos 30000000 4 0 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "teleport-position-z-boundary",
+      "action": "rcon",
+      "command": "rbh run Player tppos 0 4 -30000000",
+      "output": "dispatch Player /tppos 0 4 -30000000 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "teleport-position-y-not-bounded",
+      "action": "rcon",
+      "command": "rbh run Player tppos 1 4 3",
+      "output": "dispatch Player /tppos 1 4 3 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have teleported yourself to §r§c1§r§e, §r§c4§r§e, §r§c3§r§e.",
+            "plain": "You have teleported yourself to 1, 4, 3."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "teleport-usage",
+      "action": "rcon",
+      "command": "rbh run Player teleport",
+      "output": "dispatch Player /teleport handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /teleport <player>",
+            "plain": "Usage: /teleport <player>"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "teleport-missing-target",
+      "action": "rcon",
+      "command": "rbh run Player tp Ghost",
+      "output": "dispatch Player /tp Ghost handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "teleport-to-target",
+      "action": "chat",
+      "player": "Player",
+      "command": "/tp Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have been teleported to §r§cTarget§r§e.",
+            "plain": "You have been teleported to Target."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "where-player-after-tp",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "where Player world:30.500,4.000,30.500",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "tp-player-here-anchor",
+      "action": "rcon",
+      "command": "rbh tp Player 10 4 10",
+      "output": "teleport Player 10 4 10",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "teleport-here-usage",
+      "action": "rcon",
+      "command": "rbh run Player tphere",
+      "output": "dispatch Player /tphere handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /teleporthere <player>",
+            "plain": "Usage: /teleporthere <player>"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "teleport-here-missing-target",
+      "action": "rcon",
+      "command": "rbh run Player tphere Ghost",
+      "output": "dispatch Player /tphere Ghost handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "teleport-here-target",
+      "action": "rcon",
+      "command": "rbh run Player tphere Target",
+      "output": "dispatch Player /tphere Target handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have teleported §r§cTarget §r§eto yourself.",
+            "plain": "You have teleported Target to yourself."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§eYou have been teleported to §r§cPlayer§r§e.",
+            "plain": "You have been teleported to Player."
+          }
+        ]
+      }
+    },
+    {
+      "id": "where-target-after-tphere",
+      "action": "rcon",
+      "command": "rbh where Target",
+      "output": "where Target world:10.500,4.000,10.500",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "tp-target-away-for-alias",
+      "action": "rcon",
+      "command": "rbh tp Target 40 4 40",
+      "output": "teleport Target 40 4 40",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "teleport-here-alias-s",
+      "action": "rcon",
+      "command": "rbh run Player s Target",
+      "output": "dispatch Player /s Target handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have teleported §r§cTarget §r§eto yourself.",
+            "plain": "You have teleported Target to yourself."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§eYou have been teleported to §r§cPlayer§r§e.",
+            "plain": "You have been teleported to Player."
+          }
+        ]
+      }
+    },
+    {
+      "id": "where-target-after-tphere-alias",
+      "action": "rcon",
+      "command": "rbh where Target",
+      "output": "where Target world:10.500,4.000,10.500",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "tp-admin-away-for-tpall",
+      "action": "rcon",
+      "command": "rbh tp Admin 50 4 50",
+      "output": "teleport Admin 50 4 50",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "tp-target-away-for-tpall",
+      "action": "rcon",
+      "command": "rbh tp Target 60 4 60",
+      "output": "teleport Target 60 4 60",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "teleport-all",
+      "action": "chat",
+      "player": "Player",
+      "command": "/tpall",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have been teleported to §r§cPlayer§r§e.",
+            "plain": "You have been teleported to Player."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eEverybody has been teleported to §r§cyour location§r§e.",
+            "plain": "Everybody has been teleported to your location."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§eYou have been teleported to §r§cPlayer§r§e.",
+            "plain": "You have been teleported to Player."
+          }
+        ]
+      }
+    },
+    {
+      "id": "where-admin-after-tpall",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:10.500,4.000,10.500",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "where-target-after-tpall",
+      "action": "rcon",
+      "command": "rbh where Target",
+      "output": "where Target world:10.500,4.000,10.500",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "world-usage",
+      "action": "rcon",
+      "command": "rbh run Player world",
+      "output": "dispatch Player /world handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /world <world>",
+            "plain": "Usage: /world <world>"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "tp-player-world-before",
+      "action": "rcon",
+      "command": "rbh tp Player 10 4 10",
+      "output": "teleport Player 10 4 10",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "world-by-name",
+      "action": "rcon",
+      "command": "rbh run Player world world",
+      "output": "dispatch Player /world world handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "where-player-world-name",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "where Player world:10.500,4.000,10.500",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "world-by-number-zero",
+      "action": "rcon",
+      "command": "rbh run Player world 0",
+      "output": "dispatch Player /world 0 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "where-player-world-zero",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "where Player world:10.500,4.000,10.500",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "world-missing-name",
+      "action": "rcon",
+      "command": "rbh run Player world missing",
+      "output": "dispatch Player /world missing handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eWorld §r§cmissing §r§edoes not exist.",
+            "plain": "World missing does not exist."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "world-out-of-range",
+      "action": "rcon",
+      "command": "rbh run Player world 99",
+      "output": "dispatch Player /world 99 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eWorld §r§c99 §r§edoes not exist.",
+            "plain": "World 99 does not exist."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "world-out-of-range-extra",
+      "action": "rcon",
+      "command": "rbh run Player world 999 extra",
+      "output": "dispatch Player /world 999 extra handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eWorld §r§c999 §r§edoes not exist.",
+            "plain": "World 999 does not exist."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "tp-player-for-top",
+      "action": "rcon",
+      "command": "rbh tp Player 2 4 2",
+      "output": "teleport Player 2 4 2",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "top-command",
+      "action": "rcon",
+      "command": "rbh run Player top",
+      "output": "dispatch Player /top handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eTeleported to §r§chighest §r§eblock.",
+            "plain": "Teleported to highest block."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "where-player-after-top",
+      "action": "rcon",
+      "command": "rbh where Player",
+      "output": "where Player world:2.500,4.000,2.500",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "tp-player-for-flight-speed",
+      "action": "rcon",
+      "command": "rbh tp Player 10 4 10",
+      "output": "teleport Player 10 4 10",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "world-player-flight-speed",
+      "action": "rcon",
+      "command": "rbh world Player world 10 4 10",
+      "output": "world Player world 10.5 4.0 10.5",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "speed-flying",
+      "action": "rcon",
+      "command": "rbh run Player speed 4",
+      "output": "dispatch Player /speed 4 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have changed §r§cfly §r§espeed to §r§c4§r§e.",
+            "plain": "You have changed fly speed to 4."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "ignore-usage",
+      "action": "rcon",
+      "command": "rbh run Player ignore",
+      "output": "dispatch Player /ignore handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /ignore <player>",
+            "plain": "Usage: /ignore <player>"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "ignore-self",
+      "action": "rcon",
+      "command": "rbh run Player ignore Player",
+      "output": "dispatch Player /ignore Player handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou cannot ignore §r§cyourself§r§e!",
+            "plain": "You cannot ignore yourself!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "ignore-missing",
+      "action": "rcon",
+      "command": "rbh run Player ignore Ghost",
+      "output": "dispatch Player /ignore Ghost handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "ignore-enable-admin",
+      "action": "chat",
+      "player": "Player",
+      "command": "/ignore Admin",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou are now ignoring §r§cAdmin§r§e.",
+            "plain": "You are now ignoring Admin."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "quit-player-ignore",
+      "action": "disconnect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "profile-player-ignore",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/a01e3843-e521-3998-958a-f459800e4d11.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "a01e3843-e521-3998-958a-f459800e4d11",
+        "name": "Player",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [
+          "40c73079-eb42-3445-9f3c-c31a5964a44a"
+        ],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {
+        "Admin": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Target"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

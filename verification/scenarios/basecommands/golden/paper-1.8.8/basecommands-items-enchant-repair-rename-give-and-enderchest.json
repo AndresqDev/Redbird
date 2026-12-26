@@ -1,0 +1,1702 @@
+{
+  "scenario": "basecommands-items-enchant-repair-rename-give-and-enderchest",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "RENAME_COMMAND.BLACKLISTED_WORDS": [
+      "bad",
+      "word"
+    ],
+    "RENAME_COMMAND.MAX_LENGTH": 12,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-target",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-item",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.item",
+      "output": "grant lazarus.item for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-give",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.give",
+      "output": "grant lazarus.give for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-clearinventory",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.clearinventory",
+      "output": "grant lazarus.clearinventory for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-clearinventory-others",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.clearinventory.others",
+      "output": "grant lazarus.clearinventory.others for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-enchant",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.enchant",
+      "output": "grant lazarus.enchant for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-more",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.more",
+      "output": "grant lazarus.more for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-rename",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.rename",
+      "output": "grant lazarus.rename for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-repair",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.repair",
+      "output": "grant lazarus.repair for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-experience",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.experience",
+      "output": "grant lazarus.experience for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-enderchest",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.enderchest",
+      "output": "grant lazarus.enderchest for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-enderchest-others",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.enderchest.others",
+      "output": "grant lazarus.enderchest.others for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-craft",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.craft",
+      "output": "grant lazarus.craft for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-spawner",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.spawner",
+      "output": "grant lazarus.spawner for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "item-usage",
+      "action": "rcon",
+      "command": "rbh run Player item",
+      "output": "dispatch Player /item handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /item <item> [amount]",
+            "plain": "Usage: /item <item> [amount]"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "item-invalid",
+      "action": "rcon",
+      "command": "rbh run Player item Missing",
+      "output": "dispatch Player /item Missing handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eItem §r§cMissing §r§edoes not exist.",
+            "plain": "Item Missing does not exist."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "item-give-five",
+      "action": "chat",
+      "player": "Player",
+      "command": "/item Stone 5",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou gave yourself §r§b5x §r§cStone§r§e.",
+            "plain": "You gave yourself 5x Stone."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "inventory-player-stone-five",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=STONE;data=0;amount=5;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "clear-player-after-item",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "item-default-amount",
+      "action": "rcon",
+      "command": "rbh run Player item DiamondSword",
+      "output": "dispatch Player /item DiamondSword handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou gave yourself §r§b64x §r§cDiamondSword§r§e.",
+            "plain": "You gave yourself 64x DiamondSword."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "inventory-player-sword-64",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=DIAMOND_SWORD;data=0;amount=64;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "clear-player-after-sword",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "item-explicit-amount-extra-arg",
+      "action": "rcon",
+      "command": "rbh run Player item DiamondSword 3 ignored",
+      "output": "dispatch Player /item DiamondSword 3 ignored handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou gave yourself §r§b3x §r§cDiamondSword§r§e.",
+            "plain": "You gave yourself 3x DiamondSword."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "inventory-player-sword-three",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=DIAMOND_SWORD;data=0;amount=3;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "clear-player-after-sword-three",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "item-invalid-number",
+      "action": "rcon",
+      "command": "rbh run Player item DiamondSword abc",
+      "output": "dispatch Player /item DiamondSword abc handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "give-usage",
+      "action": "rcon",
+      "command": "rbh run Player give Target",
+      "output": "dispatch Player /give Target handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /give <player> <item> [amount]",
+            "plain": "Usage: /give <player> <item> [amount]"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "give-missing-target",
+      "action": "rcon",
+      "command": "rbh run Player give Ghost Stone 1",
+      "output": "dispatch Player /give Ghost Stone 1 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "give-invalid-item",
+      "action": "rcon",
+      "command": "rbh run Player give Target Missing 1",
+      "output": "dispatch Player /give Target Missing 1 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eItem §r§cMissing §r§edoes not exist.",
+            "plain": "Item Missing does not exist."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "give-invalid-number",
+      "action": "rcon",
+      "command": "rbh run Player give Target Stone abc",
+      "output": "dispatch Player /give Target Stone abc handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "give-sword-two",
+      "action": "chat",
+      "player": "Player",
+      "command": "/give Target DiamondSword 2",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou gave §r§b2x §r§cDiamondSword §r§eto §r§cTarget§r§e.",
+            "plain": "You gave 2x DiamondSword to Target."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§eYou have been given §r§b2x §r§cDiamondSword §r§eby §r§cPlayer§r§e.",
+            "plain": "You have been given 2x DiamondSword by Player."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-target-sword-two",
+      "action": "rcon",
+      "command": "rbh inventory Target",
+      "output": "inventory Target count=1\nslot=0;type=DIAMOND_SWORD;data=0;amount=2;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "give-stone-seven",
+      "action": "rcon",
+      "command": "rbh run Player give Target Stone 7",
+      "output": "dispatch Player /give Target Stone 7 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou gave §r§b7x §r§cStone §r§eto §r§cTarget§r§e.",
+            "plain": "You gave 7x Stone to Target."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§eYou have been given §r§b7x §r§cStone §r§eby §r§cPlayer§r§e.",
+            "plain": "You have been given 7x Stone by Player."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-target-stone-seven",
+      "action": "rcon",
+      "command": "rbh inventory Target",
+      "output": "inventory Target count=2\nslot=0;type=DIAMOND_SWORD;data=0;amount=2;name=-;enchants=-\nslot=1;type=STONE;data=0;amount=7;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "revoke-give",
+      "action": "rcon",
+      "command": "rbh perm Player revoke lazarus.give",
+      "output": "revoke lazarus.give for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "give-denied-after-revoke",
+      "action": "rcon",
+      "command": "rbh run Player give Target Stone 1",
+      "output": "dispatch Player /give Target Stone 1 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-give-again",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.give",
+      "output": "grant lazarus.give for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "clearinventory-target-other",
+      "action": "rcon",
+      "command": "rbh run Player clearinventory Target",
+      "output": "dispatch Player /clearinventory Target handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour cleared §r§cTarget's §r§einventory.",
+            "plain": "Your cleared Target's inventory."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§eYour inventory has been §r§ccleared§r§e.",
+            "plain": "Your inventory has been cleared."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inventory-target-cleared",
+      "action": "rcon",
+      "command": "rbh inventory Target",
+      "output": "inventory Target count=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "give-player-stone-for-self-clear",
+      "action": "rcon",
+      "command": "rbh give Player STONE 4 0",
+      "output": "gave Player STONE amount=4 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "clearinventory-self",
+      "action": "rcon",
+      "command": "rbh run Player ci",
+      "output": "dispatch Player /ci handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYour inventory has been §r§ccleared§r§e.",
+            "plain": "Your inventory has been cleared."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "inventory-player-self-cleared",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "give-player-sword-enchant",
+      "action": "rcon",
+      "command": "rbh give Player DIAMOND_SWORD 1 0",
+      "output": "gave Player DIAMOND_SWORD amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "hold-player-sword-enchant",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=DIAMOND_SWORD name=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "enchant-usage",
+      "action": "rcon",
+      "command": "rbh run Player enchant sharpness",
+      "output": "dispatch Player /enchant sharpness handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /enchant <enchant> <level>",
+            "plain": "Usage: /enchant <enchant> <level>"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "enchant-invalid-number",
+      "action": "rcon",
+      "command": "rbh run Player enchant sharpness abc",
+      "output": "dispatch Player /enchant sharpness abc handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "enchant-missing",
+      "action": "rcon",
+      "command": "rbh run Player enchant unknown 1",
+      "output": "dispatch Player /enchant unknown 1 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eEnchant §r§cunknown §r§edoes not exist.",
+            "plain": "Enchant unknown does not exist."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "enchant-limiter-non-op",
+      "action": "rcon",
+      "command": "rbh run Player enchant sharpness 8",
+      "output": "dispatch Player /enchant sharpness 8 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eEnchant level cannot be higher than §r§c7§r§e.",
+            "plain": "Enchant level cannot be higher than 7."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "enchant-sharpness-two",
+      "action": "chat",
+      "player": "Player",
+      "command": "/enchant sharpness 2",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have enchanted §r§cDiamondSword§r§e.",
+            "plain": "You have enchanted DiamondSword."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "inventory-player-enchanted",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=DIAMOND_SWORD;data=0;amount=1;name=-;enchants=DAMAGE_ALL:2",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "enchant-sharpness-zero",
+      "action": "rcon",
+      "command": "rbh run Player enchant sharpness 0",
+      "output": "dispatch Player /enchant sharpness 0 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have removed §r§cSharpness §r§efrom §r§cDiamondSword§r§e.",
+            "plain": "You have removed Sharpness from DiamondSword."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "inventory-player-unenchanted",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=DIAMOND_SWORD;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "enchant-sharpness-three",
+      "action": "rcon",
+      "command": "rbh run Player enchant sharpness 3",
+      "output": "dispatch Player /enchant sharpness 3 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have enchanted §r§cDiamondSword§r§e.",
+            "plain": "You have enchanted DiamondSword."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "more-stack-sword",
+      "action": "chat",
+      "player": "Player",
+      "command": "/more",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have stacked item in your hand to §r§c64§r§e.",
+            "plain": "You have stacked item in your hand to 64."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "inventory-player-more",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=DIAMOND_SWORD;data=0;amount=64;name=-;enchants=DAMAGE_ALL:3",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "clear-player-before-empty",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "enchant-no-hand",
+      "action": "rcon",
+      "command": "rbh run Player enchant sharpness 1",
+      "output": "dispatch Player /enchant sharpness 1 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou must §r§chold item §r§ein your hand!",
+            "plain": "You must hold item in your hand!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "more-no-hand",
+      "action": "rcon",
+      "command": "rbh run Player more",
+      "output": "dispatch Player /more handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou must §r§chold item §r§ein your hand!",
+            "plain": "You must hold item in your hand!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "rename-no-hand",
+      "action": "rcon",
+      "command": "rbh run Player rename test",
+      "output": "dispatch Player /rename test handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou must §r§chold item §r§ein your hand!",
+            "plain": "You must hold item in your hand!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "repair-no-hand",
+      "action": "rcon",
+      "command": "rbh run Player repair hand",
+      "output": "dispatch Player /repair hand handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou must §r§chold item §r§ein your hand!",
+            "plain": "You must hold item in your hand!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "give-player-sword-rename",
+      "action": "rcon",
+      "command": "rbh give Player DIAMOND_SWORD 1 0",
+      "output": "gave Player DIAMOND_SWORD amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "hold-player-sword-rename",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=DIAMOND_SWORD name=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "rename-usage",
+      "action": "rcon",
+      "command": "rbh run Player rename",
+      "output": "dispatch Player /rename handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /rename <name>",
+            "plain": "Usage: /rename <name>"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "rename-too-long",
+      "action": "rcon",
+      "command": "rbh run Player rename ThisNameIsTooLong",
+      "output": "dispatch Player /rename ThisNameIsTooLong handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eNew name exceeded maximum length of §r§c12 characters§r§e.",
+            "plain": "New name exceeded maximum length of 12 characters."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "rename-blacklisted",
+      "action": "rcon",
+      "command": "rbh run Player rename ok bad",
+      "output": "dispatch Player /rename ok bad handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eNew item name contains §r§cforbidden §r§ewords!",
+            "plain": "New item name contains forbidden words!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "rename-first-word-not-checked",
+      "action": "rcon",
+      "command": "rbh run Player rename bad ok",
+      "output": "dispatch Player /rename bad ok handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have renamed item to §r§cbad ok§r§e.",
+            "plain": "You have renamed item to bad ok."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "inventory-player-renamed",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=DIAMOND_SWORD;data=0;amount=1;name=bad ok;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "rename-colored",
+      "action": "chat",
+      "player": "Player",
+      "command": "/rename My &aBlade",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have renamed item to §r§cMy §r§aBlade§r§e.",
+            "plain": "You have renamed item to My Blade."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "inventory-player-colored",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=DIAMOND_SWORD;data=0;amount=1;name=My §aBlade;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "clear-player-before-repair",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "give-player-damaged-sword",
+      "action": "rcon",
+      "command": "rbh give Player DIAMOND_SWORD 1 50",
+      "output": "gave Player DIAMOND_SWORD amount=1 data=50 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "hold-player-damaged-sword",
+      "action": "rcon",
+      "command": "rbh hold Player 0",
+      "output": "hold player=Player slot=0 type=DIAMOND_SWORD name=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "repair-hand",
+      "action": "chat",
+      "player": "Player",
+      "command": "/repair hand",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have repaired §r§cDiamondSword§r§e.",
+            "plain": "You have repaired DiamondSword."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "inventory-player-repaired-hand",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=1\nslot=0;type=DIAMOND_SWORD;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "repair-usage-unknown",
+      "action": "rcon",
+      "command": "rbh run Player repair bogus",
+      "output": "dispatch Player /repair bogus handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /repair <hand|all>",
+            "plain": "Usage: /repair <hand|all>"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "give-player-stone-repair",
+      "action": "rcon",
+      "command": "rbh give Player STONE 1 10",
+      "output": "gave Player STONE amount=1 data=10 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "hold-player-stone-repair",
+      "action": "rcon",
+      "command": "rbh hold Player 1",
+      "output": "hold player=Player slot=1 type=STONE name=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "repair-not-repairable",
+      "action": "rcon",
+      "command": "rbh run Player repair hand",
+      "output": "dispatch Player /repair hand handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eThis item is not §r§crepairable§r§e!",
+            "plain": "This item is not repairable!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "clear-player-before-repair-all",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "give-player-damaged-sword-all",
+      "action": "rcon",
+      "command": "rbh give Player DIAMOND_SWORD 1 40",
+      "output": "gave Player DIAMOND_SWORD amount=1 data=40 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "give-player-damaged-pickaxe-all",
+      "action": "rcon",
+      "command": "rbh give Player DIAMOND_PICKAXE 1 30",
+      "output": "gave Player DIAMOND_PICKAXE amount=1 data=30 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "repair-all",
+      "action": "rcon",
+      "command": "rbh run Player repair ALL",
+      "output": "dispatch Player /repair ALL handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have repaired §r§call items§r§e.",
+            "plain": "You have repaired all items."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "inventory-player-repaired-all",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=2\nslot=0;type=DIAMOND_SWORD;data=0;amount=1;name=-;enchants=-\nslot=1;type=DIAMOND_PICKAXE;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "clear-player-before-craft",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "craft-open",
+      "action": "rcon",
+      "command": "rbh run Player craft",
+      "output": "dispatch Player /craft handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "openinv-player-craft",
+      "action": "rcon",
+      "command": "rbh openinv Player",
+      "output": "openinv player=Player name=container.crafting size=10",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "closeinv-player-craft",
+      "action": "rcon",
+      "command": "rbh closeinv Player",
+      "output": "closeinv player=Player name=container.crafting",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "enderchest-self-open",
+      "action": "rcon",
+      "command": "rbh run Player ec",
+      "output": "dispatch Player /ec handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "openinv-player-ec",
+      "action": "rcon",
+      "command": "rbh openinv Player",
+      "output": "openinv player=Player name=container.enderchest size=27",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "closeinv-player-ec",
+      "action": "rcon",
+      "command": "rbh closeinv Player",
+      "output": "closeinv player=Player name=container.enderchest",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "enderchest-other-open",
+      "action": "rcon",
+      "command": "rbh run Player ec Target",
+      "output": "dispatch Player /ec Target handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "setopen-target-ec",
+      "action": "rcon",
+      "command": "rbh setopen Player 0 DIAMOND 5",
+      "output": "setopen player=Player slot=0 type=DIAMOND amount=5 data=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "closeinv-player-ec-target",
+      "action": "rcon",
+      "command": "rbh closeinv Player",
+      "output": "closeinv player=Player name=container.enderchest",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "grant-target-enderchest",
+      "action": "rcon",
+      "command": "rbh perm Target grant lazarus.enderchest",
+      "output": "grant lazarus.enderchest for Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "enderchest-target-sees-item",
+      "action": "rcon",
+      "command": "rbh run Target ec",
+      "output": "dispatch Target /ec handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "openinv-target-ec",
+      "action": "rcon",
+      "command": "rbh openinv Target",
+      "output": "openinv player=Target name=container.enderchest size=27\n  slot=0 type=DIAMOND data=0 amount=5 name=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "closeinv-target-ec",
+      "action": "rcon",
+      "command": "rbh closeinv Target",
+      "output": "closeinv player=Target name=container.enderchest",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "experience-usage",
+      "action": "rcon",
+      "command": "rbh run Player experience",
+      "output": "dispatch Player /experience handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lExperience management",
+            "plain": " Experience management"
+          },
+          {
+            "formatted": "  §e/experience add <player> <levels>",
+            "plain": "  /experience add <player> <levels>"
+          },
+          {
+            "formatted": "  §e/experience remove <player> <levels>",
+            "plain": "  /experience remove <player> <levels>"
+          },
+          {
+            "formatted": "  §e/experience set <player> <levels>",
+            "plain": "  /experience set <player> <levels>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "experience-missing-target",
+      "action": "rcon",
+      "command": "rbh run Player experience add Ghost 1",
+      "output": "dispatch Player /experience add Ghost 1 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "experience-invalid-number",
+      "action": "rcon",
+      "command": "rbh run Player experience add Target abc",
+      "output": "dispatch Player /experience add Target abc handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "experience-add-self",
+      "action": "rcon",
+      "command": "rbh run Player experience add Player 5",
+      "output": "dispatch Player /experience add Player 5 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou added §r§c5 §r§elevels to §r§cPlayer's §r§eexperience.",
+            "plain": "You added 5 levels to Player's experience."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "experience-add-target",
+      "action": "chat",
+      "player": "Player",
+      "command": "/experience add Target 3",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou added §r§c3 §r§elevels to §r§cTarget's §r§eexperience.",
+            "plain": "You added 3 levels to Target's experience."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "experience-remove-target",
+      "action": "rcon",
+      "command": "rbh run Player experience remove Target 5",
+      "output": "dispatch Player /experience remove Target 5 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou removed §r§c5 §r§elevels from §r§cTarget's §r§eexperience.",
+            "plain": "You removed 5 levels from Target's experience."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "experience-set-target",
+      "action": "rcon",
+      "command": "rbh run Player experience set Target -7",
+      "output": "dispatch Player /experience set Target -7 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou set §r§cTarget's §r§eexperience to §r§c7 §r§elevels.",
+            "plain": "You set Target's experience to 7 levels."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "experience-unknown-action",
+      "action": "rcon",
+      "command": "rbh run Player experience bogus Target 1",
+      "output": "dispatch Player /experience bogus Target 1 handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lExperience management",
+            "plain": " Experience management"
+          },
+          {
+            "formatted": "  §e/experience add <player> <levels>",
+            "plain": "  /experience add <player> <levels>"
+          },
+          {
+            "formatted": "  §e/experience remove <player> <levels>",
+            "plain": "  /experience remove <player> <levels>"
+          },
+          {
+            "formatted": "  §e/experience set <player> <levels>",
+            "plain": "  /experience set <player> <levels>"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-experience-set",
+      "action": "rcon",
+      "command": "experience set Target 4",
+      "output": "§eYou set §cTarget's §eexperience to §c4 §elevels.",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "tp-player-spawner",
+      "action": "rcon",
+      "command": "rbh tp Player 100 4 100",
+      "output": "teleport Player 100 4 100",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "spawner-block-setup",
+      "action": "rcon",
+      "command": "rbh spawner Player 100 5 101 PIG",
+      "output": "spawner 100 5 101 type=PIG",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "lookat-player-spawner",
+      "action": "rcon",
+      "command": "rbh lookat Player 100 5 101",
+      "output": "lookat Player 100 5 101",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "spawner-usage",
+      "action": "rcon",
+      "command": "rbh run Player spawner",
+      "output": "dispatch Player /spawner handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /spawner <type>",
+            "plain": "Usage: /spawner <type>"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "spawner-invalid",
+      "action": "rcon",
+      "command": "rbh run Player spawner NotAType",
+      "output": "dispatch Player /spawner NotAType handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eEntity type §r§cNotAType §r§edoes not exist.",
+            "plain": "Entity type NotAType does not exist."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "spawner-update",
+      "action": "chat",
+      "player": "Player",
+      "command": "/spawner zombie",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have updated spawner to §r§cZOMBIE§r§e.",
+            "plain": "You have updated spawner to ZOMBIE."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "setblock-player-stone-target",
+      "action": "rcon",
+      "command": "rbh setblock 100 5 101 STONE",
+      "output": "setblock 100 5 101 type=STONE",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "lookat-player-stone-target",
+      "action": "rcon",
+      "command": "rbh lookat Player 100 5 101",
+      "output": "lookat Player 100 5 101",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "spawner-not-spawner",
+      "action": "rcon",
+      "command": "rbh run Player spawner pig",
+      "output": "dispatch Player /spawner pig handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou must be looking at §r§cspawner§r§e.",
+            "plain": "You must be looking at spawner."
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player",
+        "Target"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

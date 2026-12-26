@@ -1,0 +1,1253 @@
+{
+  "scenario": "basecommands-kickall-killall-combat-enderchest-and-kitmap",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMBAT_TAG.DISABLE_ENDERCHESTS": true,
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITMAP_CLEAR_ITEMS.ENABLED": false,
+    "KITMAP_KILLSTREAK.ENABLED": true,
+    "KITMAP_KILL_REWARD.ENABLED": false,
+    "KITMAP_MODE.ENABLED": true,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-target",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-staff",
+      "action": "connect",
+      "player": "Staff",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Staff to §r§6HCF §r§emap 1",
+            "plain": " Welcome Staff to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-player-enderchest",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.enderchest",
+      "output": "grant lazarus.enderchest for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "grant-target-enderchest",
+      "action": "rcon",
+      "command": "rbh perm Target grant lazarus.enderchest",
+      "output": "grant lazarus.enderchest for Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "grant-player-killall",
+      "action": "rcon",
+      "command": "rbh perm Player grant lazarus.killall",
+      "output": "grant lazarus.killall for Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "grant-staff-permission",
+      "action": "rcon",
+      "command": "rbh perm Staff grant lazarus.staff",
+      "output": "grant lazarus.staff for Staff",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "enderchest-before-combat",
+      "action": "rcon",
+      "command": "rbh run Player ec",
+      "output": "dispatch Player /ec handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "openinv-player-before-combat",
+      "action": "rcon",
+      "command": "rbh openinv Player",
+      "output": "openinv player=Player name=container.enderchest size=27",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "closeinv-player-before-combat",
+      "action": "rcon",
+      "command": "rbh closeinv Player",
+      "output": "closeinv player=Player name=container.enderchest",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "attack-combat-tag",
+      "action": "rcon",
+      "command": "rbh attack Target Player",
+      "output": "attack attacker=Target target=Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cPlayer§r§8[§r§40§r§8] §r§7was slain by §r§cTarget§r§8[§r§41§r§8]§r§7.",
+            "plain": "Player[0] was slain by Target[1]."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cPlayer§r§8[§r§40§r§8] §r§7was slain by §r§cTarget§r§8[§r§41§r§8]§r§7.",
+            "plain": "Player[0] was slain by Target[1]."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§cPlayer§r§8[§r§40§r§8] §r§7was slain by §r§cTarget§r§8[§r§41§r§8]§r§7.",
+            "plain": "Player[0] was slain by Target[1]."
+          }
+        ],
+        "Staff": [
+          {
+            "formatted": "§cPlayer§r§8[§r§40§r§8] §r§7was slain by §r§cTarget§r§8[§r§41§r§8]§r§7.",
+            "plain": "Player[0] was slain by Target[1]."
+          }
+        ]
+      }
+    },
+    {
+      "id": "enderchest-combat-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/enderchest",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou cannot use §r§cenderchest §r§ewhile in combat!",
+            "plain": "You cannot use enderchest while in combat!"
+          }
+        ],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "respawn-player-clears-combat",
+      "action": "rcon",
+      "command": "rbh respawn Player",
+      "output": "respawned Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "enderchest-after-respawn",
+      "action": "rcon",
+      "command": "rbh run Player enderchest",
+      "output": "dispatch Player /enderchest handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "openinv-player-after-respawn",
+      "action": "rcon",
+      "command": "rbh openinv Player",
+      "output": "openinv player=Player name=container.enderchest size=27",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "closeinv-player-after-respawn",
+      "action": "rcon",
+      "command": "rbh closeinv Player",
+      "output": "closeinv player=Player name=container.enderchest",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "killall-usage",
+      "action": "rcon",
+      "command": "rbh run Player killall",
+      "output": "dispatch Player /killall handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§cUsage: /killall <all|mobs|animals|items>",
+            "plain": "Usage: /killall <all|mobs|animals|items>"
+          }
+        ],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "killall-invalid-type",
+      "action": "rcon",
+      "command": "rbh run Player killall notatype",
+      "output": "dispatch Player /killall notatype handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eEntity type §r§cnotatype §r§edoes not exist.",
+            "plain": "Entity type notatype does not exist."
+          }
+        ],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "spawn-zombie-bat-test",
+      "action": "rcon",
+      "command": "rbh spawn ZOMBIE 194 4 -387 keep",
+      "output": "spawn type=ZOMBIE entity=ZOMBIE alive=true kept=true",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "spawn-cow-bat-test",
+      "action": "rcon",
+      "command": "rbh spawn COW 195 4 -387 keep",
+      "output": "spawn type=COW entity=COW alive=true kept=true",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "spawn-bat-bat-test",
+      "action": "rcon",
+      "command": "rbh spawn BAT 196 4 -387 keep",
+      "output": "spawn type=BAT entity=BAT alive=true kept=true",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "killall-bat",
+      "action": "chat",
+      "player": "Player",
+      "command": "/killall bat",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have killed all §r§cBat§r§e.",
+            "plain": "You have killed all Bat."
+          },
+          {
+            "formatted": "§eTotal: §r§c1",
+            "plain": "Total: 1"
+          }
+        ],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "entitycount-bat-removed",
+      "action": "rcon",
+      "command": "rbh entitycount Player 10 BAT",
+      "output": "entitycount player=Player type=BAT count=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "spawn-zombie-mobs-test",
+      "action": "rcon",
+      "command": "rbh spawn ZOMBIE 194 4 -387 keep",
+      "output": "spawn type=ZOMBIE entity=ZOMBIE alive=true kept=true",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "spawn-cow-animals-test",
+      "action": "rcon",
+      "command": "rbh spawn COW 195 4 -387 keep",
+      "output": "spawn type=COW entity=COW alive=true kept=true",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "killall-mobs",
+      "action": "rcon",
+      "command": "rbh run Player killall mobs",
+      "output": "dispatch Player /killall mobs handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have killed all §r§cmobs§r§e.",
+            "plain": "You have killed all mobs."
+          },
+          {
+            "formatted": "§eTotal: §r§c2",
+            "plain": "Total: 2"
+          }
+        ],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "entitycount-zombie-removed",
+      "action": "rcon",
+      "command": "rbh entitycount Player 10 ZOMBIE",
+      "output": "entitycount player=Player type=ZOMBIE count=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "killall-animals",
+      "action": "rcon",
+      "command": "rbh run Player killall animals",
+      "output": "dispatch Player /killall animals handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have killed all §r§canimals§r§e.",
+            "plain": "You have killed all animals."
+          },
+          {
+            "formatted": "§eTotal: §r§c2",
+            "plain": "Total: 2"
+          }
+        ],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "entitycount-cow-removed",
+      "action": "rcon",
+      "command": "rbh entitycount Player 10 COW",
+      "output": "entitycount player=Player type=COW count=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "spawn-zombie-all-test",
+      "action": "rcon",
+      "command": "rbh spawn ZOMBIE 194 4 -387 keep",
+      "output": "spawn type=ZOMBIE entity=ZOMBIE alive=true kept=true",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "spawn-cow-all-test",
+      "action": "rcon",
+      "command": "rbh spawn COW 195 4 -387 keep",
+      "output": "spawn type=COW entity=COW alive=true kept=true",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "killall-all",
+      "action": "rcon",
+      "command": "rbh run Player killall all",
+      "output": "dispatch Player /killall all handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have killed all §r§centities§r§e.",
+            "plain": "You have killed all entities."
+          },
+          {
+            "formatted": "§eTotal: §r§c2",
+            "plain": "Total: 2"
+          }
+        ],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "entitycount-zombie-after-all",
+      "action": "rcon",
+      "command": "rbh entitycount Player 10 ZOMBIE",
+      "output": "entitycount player=Player type=ZOMBIE count=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "entitycount-cow-after-all",
+      "action": "rcon",
+      "command": "rbh entitycount Player 10 COW",
+      "output": "entitycount player=Player type=COW count=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "clear-player-kitmap",
+      "action": "rcon",
+      "command": "rbh clear Player",
+      "output": "cleared Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "give-player-splash-potion",
+      "action": "rcon",
+      "command": "rbh give Player POTION 1 16421",
+      "output": "gave Player POTION amount=1 data=16421 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-0",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-1",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-2",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-3",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-4",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-5",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-6",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-7",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-8",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-9",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-10",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-11",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-12",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-13",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-14",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-15",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-16",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-17",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-18",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-19",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-20",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-21",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-22",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-23",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-24",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-25",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-26",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-27",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-28",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-29",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-30",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-31",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-32",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-33",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "fill-player-slot-34",
+      "action": "rcon",
+      "command": "rbh give Player STONE 64",
+      "output": "gave Player STONE amount=64 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "kitmap-give-removes-splash",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/give Player DiamondSword",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou gave §r§b64x §r§cDiamondSword §r§eto §r§cPlayer§r§e.",
+            "plain": "You gave 64x DiamondSword to Player."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYou have been given §r§b64x §r§cDiamondSword §r§eby §r§cAdmin§r§e.",
+            "plain": "You have been given 64x DiamondSword by Admin."
+          }
+        ],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "entitycount-after-splash-give",
+      "action": "rcon",
+      "command": "rbh entitycount Player 5 DROPPED_ITEM",
+      "output": "entitycount player=Player type=DROPPED_ITEM count=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "inventory-player-after-splash-give",
+      "action": "rcon",
+      "command": "rbh inventory Player",
+      "output": "inventory Player count=36\nslot=0;type=DIAMOND_SWORD;data=0;amount=64;name=-;enchants=-\nslot=1;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=2;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=3;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=4;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=5;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=6;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=7;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=8;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=9;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=10;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=11;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=12;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=13;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=14;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=15;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=16;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=17;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=18;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=19;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=20;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=21;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=22;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=23;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=24;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=25;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=26;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=27;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=28;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=29;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=30;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=31;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=32;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=33;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=34;type=STONE;data=0;amount=64;name=-;enchants=-\nslot=35;type=STONE;data=0;amount=64;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "kitmap-give-drops-when-full",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/give Player DiamondSword",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou gave §r§b64x §r§cDiamondSword §r§eto §r§cPlayer§r§e.",
+            "plain": "You gave 64x DiamondSword to Player."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYou have been given §r§b64x §r§cDiamondSword §r§eby §r§cAdmin§r§e.",
+            "plain": "You have been given 64x DiamondSword by Admin."
+          }
+        ],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "entitycount-after-drop-give",
+      "action": "rcon",
+      "command": "rbh entitycount Player 5 DROPPED_ITEM",
+      "output": "entitycount player=Player type=DROPPED_ITEM count=1",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "killall-items",
+      "action": "rcon",
+      "command": "rbh run Player killall items",
+      "output": "dispatch Player /killall items handled=true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have killed all §r§citems§r§e.",
+            "plain": "You have killed all items."
+          },
+          {
+            "formatted": "§eTotal: §r§c1",
+            "plain": "Total: 1"
+          }
+        ],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "entitycount-after-killall-items",
+      "action": "rcon",
+      "command": "rbh entitycount Player 5 DROPPED_ITEM",
+      "output": "entitycount player=Player type=DROPPED_ITEM count=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "admin-kickall",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/kickall bye",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eAll players have been kicked by §r§cAdmin §r§efor: §r§cbye",
+            "plain": "All players have been kicked by Admin for: bye"
+          }
+        ],
+        "Player": [],
+        "Target": [],
+        "Staff": [
+          {
+            "formatted": "§eAll players have been kicked by §r§cAdmin §r§efor: §r§cbye",
+            "plain": "All players have been kicked by Admin for: bye"
+          }
+        ]
+      }
+    },
+    {
+      "id": "await-kick-player",
+      "action": "await-kick",
+      "player": "Player",
+      "reason": {
+        "formatted": "§cbye",
+        "plain": "bye"
+      },
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "await-kick-target",
+      "action": "await-kick",
+      "player": "Target",
+      "reason": {
+        "formatted": "§cbye",
+        "plain": "bye"
+      },
+      "messages": {
+        "Admin": [],
+        "Target": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "online-after-kickall",
+      "action": "rcon",
+      "command": "rbh online",
+      "output": "Online: Admin, Staff",
+      "messages": {
+        "Admin": [],
+        "Staff": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Staff"
+      ],
+      "exitCode": 0
+    }
+  ]
+}
