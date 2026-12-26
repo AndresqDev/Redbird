@@ -737,6 +737,16 @@ node verification/scenarios/runner.js --suite pvpprot \
 
 No requiere cambios de arnés adicionales; usa `rbh perm`, `rbh food`, `rbh health`, `rbh attack`, `rbh damage`, `rbh portal`, `rbh tp`, `rbh where` y `rbh console`. `lib/normalize.js` añade `PVP_PROT_TIME_LEFT` para `<time>`. Dorados del legado: 4/4 GOLDEN (Paper 30,1 s, Spigot 31,1 s, total 61,2 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 61,9 s (Paper 30,7 s, Spigot 31,2 s). Redbird con el JAR del corte (`sha256 4f8074e3a626e7e830511f19d628626a2a8bda1c881f715d8d210899fccf9eb4`): 4/4 PASS en 62,5 s (Paper 30,8 s, Spigot 31,7 s). `mvn test` en la VPS: 2070/2070 (34 nuevas de PvpProt).
 
+## Suite `dynamic`
+
+```bash
+node verification/scenarios/runner.js --suite dynamic \
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+El arnés `RedbirdHarness` debe recompilarse en la VPS antes de generar dorados: `rbh sign` añade el modo opcional `raw`. No hay normalizador nuevo. Dorados del legado: 4/4 GOLDEN (Paper 27,1 s, Spigot 27,9 s, total 55,0 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 54,6 s (Paper 27,0 s, Spigot 27,6 s). Redbird con el JAR del corte (`sha256 5af3cb1a8c758394a6072c7118e9998c42702f95934a2256c96a648abd30bd78`): 4/4 PASS en 55,2 s (Paper 26,8 s, Spigot 28,4 s). `mvn test` en la VPS: 2100/2100 (30 nuevas de DynamicEvent).
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).
