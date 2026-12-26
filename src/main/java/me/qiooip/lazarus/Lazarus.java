@@ -71,6 +71,10 @@ import me.qiooip.lazarus.compat.lazarus.LegacyLeaderboardJsonCodec;
 import me.qiooip.lazarus.compat.lazarus.LegacyLeaderboardLog;
 import me.qiooip.lazarus.compat.lazarus.LegacyLeaderboardMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyLeaderboardSettings;
+import me.qiooip.lazarus.compat.lazarus.LegacySubclaimEotw;
+import me.qiooip.lazarus.compat.lazarus.LegacySubclaimFactions;
+import me.qiooip.lazarus.compat.lazarus.LegacySubclaimMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacySubclaimSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsInventories;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsItems;
 import me.qiooip.lazarus.compat.lazarus.LegacyStatsMessages;
@@ -414,6 +418,7 @@ import me.qiooip.lazarus.modules.combatlogger.api.CombatLoggerApi;
 import me.qiooip.lazarus.modules.deathmessage.DeathMessageModule;
 import me.qiooip.lazarus.modules.deathmessage.api.DeathMessageApi;
 import me.qiooip.lazarus.modules.dtc.DtcModule;
+import me.qiooip.lazarus.modules.subclaim.SubclaimModule;
 import me.qiooip.lazarus.modules.enchantlimiter.EnchantLimiterModule;
 import me.qiooip.lazarus.modules.enderpearl.EnderPearlModule;
 import me.qiooip.lazarus.modules.eotw.EotwModule;
@@ -581,6 +586,7 @@ public class Lazarus extends JavaPlugin {
     private EnchantLimiterModule enchantLimiterModule;
     private HandlerManager handlerManager;
     private DeathMessageModule deathMessageModule;
+    private SubclaimModule subclaimModule;
     private KitmapModule kitmapModule;
     private MobStackModule mobStackModule;
     private RankAnnouncerModule rankAnnouncerModule;
@@ -741,6 +747,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("enchantlimiter");
         this.handlerManager.disable();
         this.core.stop("deathmessage");
+        this.core.stop("subclaim");
         this.core.stop("leaderboard");
         this.core.stop("stats");
         this.core.stop("warps");
@@ -1037,6 +1044,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == DeathMessageModule.class) {
                 this.startDeathMessageModule();
+                continue;
+            }
+            if(field.getType() == SubclaimModule.class) {
+                this.startSubclaimModule();
                 continue;
             }
             if(field.getType() == EotwModule.class) {
@@ -1486,6 +1497,21 @@ public class Lazarus extends JavaPlugin {
         this.core.start();
         this.deathMessageModule = module;
         this.deathMessageHandler = module;
+    }
+
+    private void startSubclaimModule() {
+        SubclaimModule module = new SubclaimModule(
+            new LegacySubclaimSettings(),
+            new LegacySubclaimFactions(),
+            new LegacySubclaimEotw(),
+            new LegacySubclaimMessages(),
+            new BukkitListenerRegistrar(this),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(),
+                () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.subclaimModule = module;
     }
 
     private void startMobStackModule() {

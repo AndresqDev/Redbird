@@ -3,7 +3,6 @@ package me.qiooip.lazarus.handlers.manager;
 import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.handlers.DynamicEventHandler;
-import me.qiooip.lazarus.handlers.block.SubclaimHandler;
 import me.qiooip.lazarus.handlers.chat.ChatHandler;
 import me.qiooip.lazarus.handlers.timer.PvpProtHandler;
 import me.qiooip.lazarus.handlers.timer.SotwHandler;
@@ -25,7 +24,6 @@ public class HandlerManager implements ManagerEnabler {
         this.handlers.add(new DynamicEventHandler());
         this.handlers.add(new PvpProtHandler());
         this.handlers.add(new SotwHandler());
-        this.handlers.add(new SubclaimHandler());
 
 
         this.handlers.stream().filter(handler -> handler instanceof Listener).forEach(handler ->

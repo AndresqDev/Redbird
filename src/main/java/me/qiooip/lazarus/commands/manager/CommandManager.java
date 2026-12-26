@@ -56,7 +56,6 @@ public class CommandManager implements ManagerEnabler {
         this.commands.add(new RequestCommand());
         this.commands.add(new SotwCommand());
         this.commands.add(new SpawnCreditsCommand());
-        this.commands.add(new SubclaimCommand());
         this.commands.add(new TellLocationCommand());
         this.commands.add(new UnfocusCommand());
 
