@@ -246,7 +246,6 @@ class DeathMessageServiceTest {
 
         Player custom = this.player("Victim");
         PlayerDeathEvent customEvent = this.death(custom, this.damage(DamageCause.ENTITY_ATTACK));
-        when(custom.getLastDamageCause()).thenReturn(this.damage(DamageCause.ENTITY_ATTACK));
         this.service.onPlayerDeath(customEvent);
         assertEquals("Victim[0]:CUSTOM", customEvent.getDeathMessage());
     }
