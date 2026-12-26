@@ -648,12 +648,13 @@ class DynamicServiceTest {
         PlayerRespawnEvent respawn = new PlayerRespawnEvent(player, oldLocation, false);
         this.settings.spawns.put(Environment.NORMAL, configured);
         this.service.onPlayerRespawn(respawn);
-        verify(player, times(2)).setFireTicks(0);
+        verify(player).setFireTicks(0);
         assertSame(configured, respawn.getRespawnLocation());
 
         this.settings.spawns.put(Environment.NORMAL, null);
         PlayerRespawnEvent fallback = new PlayerRespawnEvent(player, oldLocation, false);
         this.service.onPlayerRespawn(fallback);
+        verify(player, times(2)).setFireTicks(0);
         assertSame(worldSpawn, fallback.getRespawnLocation());
 
         this.settings.commandsCooldown = 0;
@@ -746,7 +747,7 @@ class DynamicServiceTest {
         AsyncPlayerPreLoginEvent duplicate = new AsyncPlayerPreLoginEvent("Player", address);
         this.service.onAsyncPlayerPreLogin(duplicate);
         assertEquals(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, duplicate.getLoginResult());
-        assertEquals("Palready-online", duplicate.getKickMessage());
+        assertEquals("already-online", duplicate.getKickMessage());
 
         AsyncPlayerPreLoginEvent free = new AsyncPlayerPreLoginEvent("Other", address);
         this.service.onAsyncPlayerPreLogin(free);
