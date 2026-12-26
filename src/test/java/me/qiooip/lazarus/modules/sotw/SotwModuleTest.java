@@ -4,6 +4,7 @@ import me.qiooip.lazarus.Lazarus;
 import me.qiooip.lazarus.core.Core;
 import me.qiooip.lazarus.core.Module;
 import me.qiooip.lazarus.modules.sotw.api.SotwApi;
+import me.qiooip.lazarus.modules.sotw.bukkit.SotwService;
 import me.qiooip.lazarus.modules.sotw.bukkit.command.SotwCommandHandler;
 import me.qiooip.lazarus.modules.sotw.support.FakeSotwAttackers;
 import me.qiooip.lazarus.modules.sotw.support.FakeSotwBroadcasts;
@@ -86,7 +87,8 @@ class SotwModuleTest {
 
         module.start();
 
-        assertEquals(Collections.singletonList(module), this.listeners.registered);
+        assertEquals(1, this.listeners.registered.size());
+        assertTrue(this.listeners.registered.get(0) instanceof SotwService);
         assertEquals(1, this.commands.registrations.size());
         FakeSotwCommandRegistrar.Registration registration = this.commands.registrations.get(0);
         assertEquals("sotw", registration.name);
@@ -95,7 +97,8 @@ class SotwModuleTest {
 
         module.stop();
         module.stop();
-        assertEquals(Collections.singletonList(module), this.listeners.unregistered);
+        assertEquals(1, this.listeners.unregistered.size());
+        assertTrue(this.listeners.unregistered.get(0) == this.listeners.registered.get(0));
     }
 
     @Test

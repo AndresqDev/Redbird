@@ -261,6 +261,7 @@ class SotwServiceTest {
         assertEquals(Collections.singletonList("Pnot-running"), sent);
         assertTrue(this.scoreboard.updated.isEmpty());
 
+        sent.clear();
         this.timers.active = true;
         this.service.enableSotwForPlayer(player);
         this.service.enableSotwForPlayer(player);
@@ -526,12 +527,12 @@ class SotwServiceTest {
         this.service.onPlayerDamage(voidEvent);
         assertTrue(voidEvent.isCancelled());
         verify(protectedPlayer).teleport(configuredSpawn);
-        verify(protectedPlayer, org.mockito.Mockito.times(2)).sendMessage("Pvoid-fix");
 
         this.settings.spawns.put(Environment.NORMAL, null);
         EntityDamageEvent fallbackVoid = new EntityDamageEvent(protectedPlayer, DamageCause.VOID, 1.0D);
         this.service.onPlayerDamage(fallbackVoid);
         verify(protectedPlayer).teleport(worldSpawn);
+        verify(protectedPlayer, org.mockito.Mockito.times(2)).sendMessage("Pvoid-fix");
 
         EntityDamageEvent nonPlayer = new EntityDamageEvent(mock(Entity.class), DamageCause.FIRE, 1.0D);
         this.service.onPlayerDamage(nonPlayer);
@@ -552,26 +553,26 @@ class SotwServiceTest {
 
         Player attacker = this.player();
         this.attackers.attacker = attacker;
-        EntityDamageByEntityEvent cancelled = new EntityDamageByEntityEvent(protectedPlayer,
-            attacker, DamageCause.ENTITY_ATTACK, 1.0D);
+        EntityDamageByEntityEvent cancelled = new EntityDamageByEntityEvent(attacker,
+            protectedPlayer, DamageCause.ENTITY_ATTACK, 1.0D);
         this.service.onEntityDamageByEntity(cancelled);
         assertTrue(cancelled.isCancelled());
 
         this.enable(attacker);
-        EntityDamageByEntityEvent bothEnabled = new EntityDamageByEntityEvent(protectedPlayer,
-            attacker, DamageCause.ENTITY_ATTACK, 1.0D);
+        EntityDamageByEntityEvent bothEnabled = new EntityDamageByEntityEvent(attacker,
+            protectedPlayer, DamageCause.ENTITY_ATTACK, 1.0D);
         this.service.onEntityDamageByEntity(bothEnabled);
         assertTrue(bothEnabled.isCancelled());
 
         this.enable(protectedPlayer);
-        EntityDamageByEntityEvent allowed = new EntityDamageByEntityEvent(protectedPlayer,
-            attacker, DamageCause.ENTITY_ATTACK, 1.0D);
+        EntityDamageByEntityEvent allowed = new EntityDamageByEntityEvent(attacker,
+            protectedPlayer, DamageCause.ENTITY_ATTACK, 1.0D);
         this.service.onEntityDamageByEntity(allowed);
         assertFalse(allowed.isCancelled());
 
         this.timers.active = false;
-        EntityDamageByEntityEvent inactiveAttack = new EntityDamageByEntityEvent(protectedPlayer,
-            attacker, DamageCause.ENTITY_ATTACK, 1.0D);
+        EntityDamageByEntityEvent inactiveAttack = new EntityDamageByEntityEvent(attacker,
+            protectedPlayer, DamageCause.ENTITY_ATTACK, 1.0D);
         int callsBefore = this.attackers.calls;
         this.service.onEntityDamageByEntity(inactiveAttack);
         assertFalse(inactiveAttack.isCancelled());
@@ -582,8 +583,8 @@ class SotwServiceTest {
     void entityDamageByEntityChecksAttackerOnlyForPlayerVictims() {
         this.timers.active = true;
         this.attackers.attacker = this.player();
-        EntityDamageByEntityEvent nonPlayer = new EntityDamageByEntityEvent(mock(Entity.class),
-            this.attackers.attacker, DamageCause.ENTITY_ATTACK, 1.0D);
+        EntityDamageByEntityEvent nonPlayer = new EntityDamageByEntityEvent(this.attackers.attacker,
+            mock(Entity.class), DamageCause.ENTITY_ATTACK, 1.0D);
         this.service.onEntityDamageByEntity(nonPlayer);
         assertEquals(0, this.attackers.calls);
         assertFalse(nonPlayer.isCancelled());
@@ -716,6 +717,7 @@ class SotwServiceTest {
         this.items.hasEnchantmentCalls = 0;
         when(inventory.firstEmpty()).thenReturn(-1);
         BlockBreakEvent fullEvent = new BlockBreakEvent(block, player);
+        fullEvent.setExpToDrop(7);
         this.service.onBlockBreak(fullEvent);
         verify(world).dropItemNaturally(blockLocation, first);
         verify(world).dropItemNaturally(blockLocation, second);
@@ -729,6 +731,7 @@ class SotwServiceTest {
         when(block.getType()).thenReturn(Material.DIAMOND_ORE);
         when(inventory.firstEmpty()).thenReturn(1);
         BlockBreakEvent oreEvent = new BlockBreakEvent(block, player);
+        oreEvent.setExpToDrop(7);
         this.service.onBlockBreak(oreEvent);
         assertEquals(2, this.items.hasEnchantmentCalls);
         assertEquals(Arrays.asList("damage", "drops", "hasEnchantment", "isOre", "hasEnchantment",
@@ -740,6 +743,7 @@ class SotwServiceTest {
         this.items.silkTouch = true;
         this.items.ore = true;
         BlockBreakEvent silkOreEvent = new BlockBreakEvent(block, player);
+        silkOreEvent.setExpToDrop(7);
         this.service.onBlockBreak(silkOreEvent);
         assertEquals(Arrays.asList("damage", "drops", "hasEnchantment", "isOre", "hasEnchantment"),
             this.items.calls);
@@ -751,6 +755,7 @@ class SotwServiceTest {
         this.items.ore = false;
         when(block.getType()).thenReturn(Material.STONE);
         BlockBreakEvent silkStoneEvent = new BlockBreakEvent(block, player);
+        silkStoneEvent.setExpToDrop(7);
         this.service.onBlockBreak(silkStoneEvent);
         assertEquals(Arrays.asList("damage", "drops", "hasEnchantment", "isOre", "statistic"),
             this.items.calls);
