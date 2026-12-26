@@ -285,6 +285,20 @@ import me.qiooip.lazarus.compat.lazarus.LegacyChatRanks;
 import me.qiooip.lazarus.compat.lazarus.LegacyChatServer;
 import me.qiooip.lazarus.compat.lazarus.LegacyChatSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyChatTimers;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsClock;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsCustomTimers;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsFormatting;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsMemory;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsPlayerTimers;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsReset;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsSaleTimers;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsScheduler;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsScoreboards;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsServer;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsUserdata;
+import me.qiooip.lazarus.compat.lazarus.LegacyStaffCommandsWorld;
 import me.qiooip.lazarus.compat.lazarus.LegacySpawnTeleportMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacySpawnTeleportProfiles;
 import me.qiooip.lazarus.compat.lazarus.LegacySpawnTeleportSettings;
@@ -524,6 +538,7 @@ import me.qiooip.lazarus.modules.restore.api.RestoreApi;
 import me.qiooip.lazarus.modules.restore.storage.JsonRestoreRepository;
 import me.qiooip.lazarus.modules.schedule.ScheduleModule;
 import me.qiooip.lazarus.modules.schedule.api.ScheduleApi;
+import me.qiooip.lazarus.modules.staffcommands.StaffCommandsModule;
 import me.qiooip.lazarus.modules.schedule.storage.JsonScheduleRepository;
 import me.qiooip.lazarus.modules.staff.StaffModule;
 import me.qiooip.lazarus.modules.staff.api.StaffModeApi;
@@ -667,6 +682,7 @@ public class Lazarus extends JavaPlugin {
     private LootApi lootManager;
     private LootModule lootModule;
     private ScheduleModule scheduleModule;
+    private StaffCommandsModule staffCommandsModule;
 
     private CommandManager commandManager;
     private FactionsCommandExecutor factionsCommandExecutor;
@@ -807,6 +823,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("pvpprot");
         this.core.stop("sotw");
         this.core.stop("subclaim");
+        this.core.stop("staffcommands");
         this.core.stop("leaderboard");
         this.core.stop("stats");
         this.core.stop("warps");
@@ -1235,6 +1252,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == MountainModule.class) {
                 this.startMountainModule();
+                continue;
+            }
+            if(field.getType() == StaffCommandsModule.class) {
+                this.startStaffCommandsModule();
                 continue;
             }
             if(!ManagerEnabler.class.isAssignableFrom(field.getType()) && field.getType().getSuperclass() != SubCommandExecutor.class) continue;
@@ -2366,6 +2387,30 @@ public class Lazarus extends JavaPlugin {
 
     public ScheduleApi getScheduleApi() {
         return this.scheduleModule;
+    }
+
+    private void startStaffCommandsModule() {
+        StaffCommandsModule module = new StaffCommandsModule(
+            new LegacyStaffCommandsMessages(),
+            new LegacyStaffCommandsFormatting(),
+            new LegacyStaffCommandsServer(),
+            new LegacyStaffCommandsClock(),
+            new LegacyStaffCommandsMemory(),
+            new LegacyStaffCommandsWorld(),
+            new LegacyStaffCommandsUserdata(),
+            new LegacyStaffCommandsReset(),
+            new LegacyStaffCommandsCustomTimers(),
+            new LegacyStaffCommandsSaleTimers(),
+            new LegacyStaffCommandsPlayerTimers(),
+            new LegacyStaffCommandsScoreboards(),
+            new LegacyStaffCommandsBroadcasts(),
+            new LegacyStaffCommandsScheduler(),
+            new BukkitCommandRegistrar(NmsUtils.getInstance().getCommandMap(),
+                () -> Config.DISABLED_LAZARUS_COMMANDS));
+
+        this.core.register(module);
+        this.core.start();
+        this.staffCommandsModule = module;
     }
 
     private void setupHandlers() throws Exception {

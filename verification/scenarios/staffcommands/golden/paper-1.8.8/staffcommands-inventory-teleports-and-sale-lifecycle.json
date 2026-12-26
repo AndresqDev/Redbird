@@ -1,0 +1,683 @@
+{
+  "scenario": "staffcommands-inventory-teleports-and-sale-lifecycle",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-target",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "give-target-diamond",
+      "action": "rcon",
+      "command": "rbh give Target DIAMOND 3",
+      "output": "gave Target DIAMOND amount=3 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "give-target-sword",
+      "action": "rcon",
+      "command": "rbh give Target IRON_SWORD 1",
+      "output": "gave Target IRON_SWORD amount=1 data=0 leftover=0",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "armor-target-helmet",
+      "action": "rcon",
+      "command": "rbh armor Target 0 DIAMOND_HELMET",
+      "output": "armor Target slot=0 type=DIAMOND_HELMET",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-copyinv-target",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/copyinv Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have copied §r§cTarget's §r§einventory.",
+            "plain": "You have copied Target's inventory."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "inventory-admin-after-copy",
+      "action": "rcon",
+      "command": "rbh inventory Admin",
+      "output": "inventory Admin count=3\nslot=0;type=DIAMOND;data=0;amount=3;name=-;enchants=-\nslot=1;type=IRON_SWORD;data=0;amount=1;name=-;enchants=-\nslot=36;type=DIAMOND_HELMET;data=0;amount=1;name=-;enchants=-",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-copyinv-alias",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/cpi Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have copied §r§cTarget's §r§einventory.",
+            "plain": "You have copied Target's inventory."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "teleport-admin-setexit",
+      "action": "rcon",
+      "command": "rbh tp Admin 10 20 30",
+      "output": "teleport Admin 10 20 30",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-setexit-nether",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setexit nether",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cNether §r§eexit set to: §r§cWorld§r§e, §r§c10§r§e, §r§c20§r§e, §r§c30§r§e.",
+            "plain": "Nether exit set to: World, 10, 20, 30."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-setexit-end",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setexit end",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cEnd §r§eexit set to: §r§cWorld§r§e, §r§c10§r§e, §r§c20§r§e, §r§c30§r§e.",
+            "plain": "End exit set to: World, 10, 20, 30."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-exit-nether",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/exit nether",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have been teleported to exit. §r§7(§r§cNether§r§7)",
+            "plain": "You have been teleported to exit. (Nether)"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "where-admin-after-exit-nether",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:10.500,20.000,30.500",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "teleport-admin-before-exit-end",
+      "action": "rcon",
+      "command": "rbh tp Admin 20 25 35",
+      "output": "teleport Admin 20 25 35",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-exit-default-end",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/exit",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have been teleported to exit. §r§7(§r§cEnd§r§7)",
+            "plain": "You have been teleported to exit. (End)"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "where-admin-after-exit-end",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:10.500,20.000,30.500",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "teleport-admin-setspawn",
+      "action": "rcon",
+      "command": "rbh tp Admin 15 20 25",
+      "output": "teleport Admin 15 20 25",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-setspawn-world",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setspawn world",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cWorld §r§espawn set to: §r§c15§r§e, §r§c20§r§e, §r§c25§r§e.",
+            "plain": "World spawn set to: 15, 20, 25."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-setspawn-nether-mismatch",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setspawn nether",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou must be in §r§cNether §r§eto execute this command.",
+            "plain": "You must be in Nether to execute this command."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-setspawn-end-mismatch",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setspawn end",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou must be in §r§cEnd §r§eto execute this command.",
+            "plain": "You must be in End to execute this command."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-sale-start-store-active",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale start STORE 60",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cStore §r§esale is already running!",
+            "plain": "Store sale is already running!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-sale-start-key-active",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale start KEY 60",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cKey §r§esale is already running!",
+            "plain": "Key sale is already running!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-sale-stop-store-active",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale stop STORE",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cStore §r§esale has been stopped by §r§cAdmin§r§e.",
+            "plain": "Store sale has been stopped by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cStore §r§esale has been stopped by §r§cAdmin§r§e.",
+            "plain": "Store sale has been stopped by Admin."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§cStore §r§esale has been stopped by §r§cAdmin§r§e.",
+            "plain": "Store sale has been stopped by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-sale-stop-store-inactive",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale stop STORE",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cStore §r§esale is currently not running!",
+            "plain": "Store sale is currently not running!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-sale-stop-key-active",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale stop KEY",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cKey §r§esale has been stopped by §r§cAdmin§r§e.",
+            "plain": "Key sale has been stopped by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cKey §r§esale has been stopped by §r§cAdmin§r§e.",
+            "plain": "Key sale has been stopped by Admin."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§cKey §r§esale has been stopped by §r§cAdmin§r§e.",
+            "plain": "Key sale has been stopped by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-sale-start-store-zero",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale start STORE 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§a!§r§8] §r§bStore §r§asale has started. It ends in §r§c00:00 §r§8[§r§a!§r§8]",
+            "plain": "[!] Store sale has started. It ends in 00:00 [!]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§a!§r§8] §r§bStore §r§asale has started. It ends in §r§c00:00 §r§8[§r§a!§r§8]",
+            "plain": "[!] Store sale has started. It ends in 00:00 [!]"
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§8[§r§a!§r§8] §r§bStore §r§asale has started. It ends in §r§c00:00 §r§8[§r§a!§r§8]",
+            "plain": "[!] Store sale has started. It ends in 00:00 [!]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-sale-stop-store-zero-inactive",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale stop STORE",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cStore §r§esale is currently not running!",
+            "plain": "Store sale is currently not running!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player",
+        "Target"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "rejoin-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "teleport-admin-after-restart",
+      "action": "rcon",
+      "command": "rbh tp Admin 30 20 30",
+      "output": "teleport Admin 30 20 30",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "admin-spawn-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/spawn",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have been teleported to spawn. §r§7(§r§cWorld§r§7)",
+            "plain": "You have been teleported to spawn. (World)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "where-admin-after-spawn",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:15.500,20.000,25.500",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "teleport-admin-before-exit-after-restart",
+      "action": "rcon",
+      "command": "rbh tp Admin 25 20 25",
+      "output": "teleport Admin 25 20 25",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "admin-exit-nether-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/exit nether",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have been teleported to exit. §r§7(§r§cNether§r§7)",
+            "plain": "You have been teleported to exit. (Nether)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "where-admin-after-exit-nether-restart",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:10.500,20.000,30.500",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "teleport-admin-before-end-after-restart",
+      "action": "rcon",
+      "command": "rbh tp Admin 26 20 26",
+      "output": "teleport Admin 26 20 26",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "admin-exit-default-after-restart",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/exit",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have been teleported to exit. §r§7(§r§cEnd§r§7)",
+            "plain": "You have been teleported to exit. (End)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "where-admin-after-exit-end-restart",
+      "action": "rcon",
+      "command": "rbh where Admin",
+      "output": "where Admin world:10.500,20.000,30.500",
+      "messages": {
+        "Admin": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

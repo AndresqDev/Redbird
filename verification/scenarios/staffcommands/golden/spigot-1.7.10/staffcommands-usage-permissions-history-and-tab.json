@@ -1,0 +1,1952 @@
+{
+  "scenario": "staffcommands-usage-permissions-history-and-tab",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-target",
+      "action": "connect",
+      "player": "Target",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Target to §r§6HCF §r§emap 1",
+            "plain": " Welcome Target to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "player-copyinv-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/copyinv Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-customtimer-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/customtimer",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-exit-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/exit",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-hardreset-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/hardreset",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lag-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lag",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lastdeaths-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lastdeaths Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-lastkills-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/lastkills Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-playtime-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/playtime Target",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-sale-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/sale",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-setexit-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/setexit nether",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-setreclaim-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/setreclaim Target true",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-setslots-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/setslots 20",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-setspawn-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/setspawn world",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-staffscoreboard-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/staffscoreboard",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-timer-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/timer Target APPLE 30",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "player-viewdistance-denied",
+      "action": "chat",
+      "player": "Player",
+      "command": "/viewdistance",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§eYou have no §r§cpermission §r§efor this command!",
+            "plain": "You have no permission for this command!"
+          }
+        ],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-copyinv",
+      "action": "rcon",
+      "command": "rbh console copyinv Target",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-exit",
+      "action": "rcon",
+      "command": "rbh console exit",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-setexit",
+      "action": "rcon",
+      "command": "rbh console setexit nether",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-setspawn",
+      "action": "rcon",
+      "command": "rbh console setspawn world",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-staffscoreboard",
+      "action": "rcon",
+      "command": "rbh console staffscoreboard",
+      "output": "§eThis command is for §cplayer §euse only!",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-copyinv-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/copyinv",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /copyinv <player>",
+            "plain": "Usage: /copyinv <player>"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-copyinv-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/copyinv Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-cpi-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/cpi Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-customtimer-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                ",
+            "plain": "                                                                "
+          },
+          {
+            "formatted": " §6§lCustom timer management",
+            "plain": " Custom timer management"
+          },
+          {
+            "formatted": "  §e/customtimer start <name> <placeholder> <time>",
+            "plain": "  /customtimer start <name> <placeholder> <time>"
+          },
+          {
+            "formatted": "  §e/customtimer cancel <name>",
+            "plain": "  /customtimer cancel <name>"
+          },
+          {
+            "formatted": "  §e/customtimer list",
+            "plain": "  /customtimer list"
+          },
+          {
+            "formatted": "§7§m                                                                ",
+            "plain": "                                                                "
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-customtimer-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer foo",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                ",
+            "plain": "                                                                "
+          },
+          {
+            "formatted": " §6§lCustom timer management",
+            "plain": " Custom timer management"
+          },
+          {
+            "formatted": "  §e/customtimer start <name> <placeholder> <time>",
+            "plain": "  /customtimer start <name> <placeholder> <time>"
+          },
+          {
+            "formatted": "  §e/customtimer cancel <name>",
+            "plain": "  /customtimer cancel <name>"
+          },
+          {
+            "formatted": "  §e/customtimer list",
+            "plain": "  /customtimer list"
+          },
+          {
+            "formatted": "§7§m                                                                ",
+            "plain": "                                                                "
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-customtimer-cancel-missing",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer cancel missing",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eTimer with name §r§cmissing §r§eis not running!",
+            "plain": "Timer with name missing is not running!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-customtimer-start-invalid",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer start test test: bad",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlease use a valid §r§ctime duration§r§e.",
+            "plain": "Please use a valid time duration."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-customtimer-start",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer start test test: 300",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "test §etimer has been started by §r§aAdmin§r§e.",
+            "plain": "test timer has been started by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "test §etimer has been started by §r§aAdmin§r§e.",
+            "plain": "test timer has been started by Admin."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "test §etimer has been started by §r§aAdmin§r§e.",
+            "plain": "test timer has been started by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-customtimer-list",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          },
+          {
+            "formatted": " §6§lActive custom timers",
+            "plain": " Active custom timers"
+          },
+          {
+            "formatted": " §f1. §r§7test §r§e- test: ",
+            "plain": " 1. test - test: "
+          },
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-customtimer-stop-alias",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer stop test",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "test §etimer has been stopped by §r§cAdmin§r§e.",
+            "plain": "test timer has been stopped by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "test §etimer has been stopped by §r§cAdmin§r§e.",
+            "plain": "test timer has been stopped by Admin."
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "test §etimer has been stopped by §r§cAdmin§r§e.",
+            "plain": "test timer has been stopped by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-customtimer-cancel-again",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer cancel test",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eTimer with name §r§ctest §r§eis not running!",
+            "plain": "Timer with name test is not running!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-exit-default",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/exit",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eExit for world §r§cEnd §r§edoes not exist.",
+            "plain": "Exit for world End does not exist."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-exit-nether",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/exit nether",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eExit for world §r§cNether §r§edoes not exist.",
+            "plain": "Exit for world Nether does not exist."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-exit-end",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/exit end",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eExit for world §r§cEnd §r§edoes not exist.",
+            "plain": "Exit for world End does not exist."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-exit-other",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/exit overworld",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eExit for world §r§cEnd §r§edoes not exist.",
+            "plain": "Exit for world End does not exist."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-hardreset-console-only",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/hardreset userdata",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eThis command is for §r§cconsole §r§euse only!",
+            "plain": "This command is for console use only!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-hardreset-usage",
+      "action": "rcon",
+      "command": "rbh console hardreset",
+      "output": "§c§m                                                                                \n §4§lHard reset command usage. Use with caution!\n  §e/hardreset playerfactions §7- Delete all player factions\n  §e/hardreset factionpoints §7- Reset player faction points\n  §e/hardreset userdata §7- Delete all userdata\n  §e/hardreset timers §7- Delete all timers\n  §e/hardreset deathbans §7- Delete all deathbans\n  §e/hardreset all §7- Delete all of the above\n§c§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "console-hardreset-unknown",
+      "action": "rcon",
+      "command": "rbh console hardreset bogus",
+      "output": "§c§m                                                                                \n §4§lHard reset command usage. Use with caution!\n  §e/hardreset playerfactions §7- Delete all player factions\n  §e/hardreset factionpoints §7- Reset player faction points\n  §e/hardreset userdata §7- Delete all userdata\n  §e/hardreset timers §7- Delete all timers\n  §e/hardreset deathbans §7- Delete all deathbans\n  §e/hardreset all §7- Delete all of the above\n§c§m                                                                                ",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-lastdeaths-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lastdeaths",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /lastdeaths <player>",
+            "plain": "Usage: /lastdeaths <player>"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-lastdeaths-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lastdeaths Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-lastdeaths-history",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lastdeaths Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§eLast §r§c5 §r§edeaths for player §r§cPlayer§r§e:",
+            "plain": "Last 5 deaths for player Player:"
+          },
+          {
+            "formatted": " §f* §r§7fixed - §r§cPlayer §r§7was slain by §r§cTarget",
+            "plain": " * fixed - Player was slain by Target"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-lastdeaths-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lastdeaths Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cTarget §r§ehas not died yet!",
+            "plain": "Player Target has not died yet!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-lastkills-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lastkills",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /lastkills <player>",
+            "plain": "Usage: /lastkills <player>"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-lastkills-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lastkills Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-lastkills-history",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lastkills Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§eLast §r§c5 §r§ekills for player §r§cPlayer§r§e:",
+            "plain": "Last 5 kills for player Player:"
+          },
+          {
+            "formatted": " §f* §r§7fixed - §r§cTarget §r§7was slain by §r§cPlayer",
+            "plain": " * fixed - Target was slain by Player"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-lastkills-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lastkills Target",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cTarget §r§ehas no kills yet!",
+            "plain": "Player Target has no kills yet!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-playtime-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/playtime",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /playtime <player>",
+            "plain": "Usage: /playtime <player>"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-playtime-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/playtime Ghost",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-sale-usage-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lSale management",
+            "plain": " Sale management"
+          },
+          {
+            "formatted": "  §e/sale start <type> <time>",
+            "plain": "  /sale start <type> <time>"
+          },
+          {
+            "formatted": "  §e/sale stop <type>",
+            "plain": "  /sale stop <type>"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7* Type can be §r§cSTORE §r§7or §r§cKEY",
+            "plain": " * Type can be STORE or KEY"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-sale-usage-one",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale start",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lSale management",
+            "plain": " Sale management"
+          },
+          {
+            "formatted": "  §e/sale start <type> <time>",
+            "plain": "  /sale start <type> <time>"
+          },
+          {
+            "formatted": "  §e/sale stop <type>",
+            "plain": "  /sale stop <type>"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7* Type can be §r§cSTORE §r§7or §r§cKEY",
+            "plain": " * Type can be STORE or KEY"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-sale-stop-unknown-type",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale stop bogus",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lSale management",
+            "plain": " Sale management"
+          },
+          {
+            "formatted": "  §e/sale start <type> <time>",
+            "plain": "  /sale start <type> <time>"
+          },
+          {
+            "formatted": "  §e/sale stop <type>",
+            "plain": "  /sale stop <type>"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7* Type can be §r§cSTORE §r§7or §r§cKEY",
+            "plain": " * Type can be STORE or KEY"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-sale-start-unknown-type",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale start bogus 10",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lSale management",
+            "plain": " Sale management"
+          },
+          {
+            "formatted": "  §e/sale start <type> <time>",
+            "plain": "  /sale start <type> <time>"
+          },
+          {
+            "formatted": "  §e/sale stop <type>",
+            "plain": "  /sale stop <type>"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §7* Type can be §r§cSTORE §r§7or §r§cKEY",
+            "plain": " * Type can be STORE or KEY"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-sale-silent-start-two-args",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale start STORE",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-sale-silent-stop-extra",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale stop STORE extra",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-sale-stop-inactive",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale stop STORE",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cStore §r§esale is currently not running!",
+            "plain": "Store sale is currently not running!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-sale-start-invalid",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale start STORE bad",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlease use a valid §r§ctime duration§r§e.",
+            "plain": "Please use a valid time duration."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-sale-start-zero",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale start KEY 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§a!§r§8] §r§bKey §r§asale has started. It ends in §r§c00:00 §r§8[§r§a!§r§8]",
+            "plain": "[!] Key sale has started. It ends in 00:00 [!]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§a!§r§8] §r§bKey §r§asale has started. It ends in §r§c00:00 §r§8[§r§a!§r§8]",
+            "plain": "[!] Key sale has started. It ends in 00:00 [!]"
+          }
+        ],
+        "Target": [
+          {
+            "formatted": "§8[§r§a!§r§8] §r§bKey §r§asale has started. It ends in §r§c00:00 §r§8[§r§a!§r§8]",
+            "plain": "[!] Key sale has started. It ends in 00:00 [!]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-sale-stop-zero-not-active",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale stop KEY",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cKey §r§esale is currently not running!",
+            "plain": "Key sale is currently not running!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-setexit-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setexit",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lExit management",
+            "plain": " Exit management"
+          },
+          {
+            "formatted": "  §e/setexit nether",
+            "plain": "  /setexit nether"
+          },
+          {
+            "formatted": "  §e/setexit end",
+            "plain": "  /setexit end"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-setexit-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setexit overworld",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lExit management",
+            "plain": " Exit management"
+          },
+          {
+            "formatted": "  §e/setexit nether",
+            "plain": "  /setexit nether"
+          },
+          {
+            "formatted": "  §e/setexit end",
+            "plain": "  /setexit end"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-setreclaim-usage-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setreclaim",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /setreclaim <player> <true|false>",
+            "plain": "Usage: /setreclaim <player> <true|false>"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-setreclaim-usage-one",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setreclaim Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /setreclaim <player> <true|false>",
+            "plain": "Usage: /setreclaim <player> <true|false>"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-setreclaim-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setreclaim Ghost maybe",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-setreclaim-invalid",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setreclaim Player maybe",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlease use either §r§ctrue §r§eor §r§cfalse§r§e!",
+            "plain": "Please use either true or false!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-setreclaim-used",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setreclaim Player true",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eChanged §r§cPlayer's §r§ereclaim to §r§cused§r§e!",
+            "plain": "Changed Player's reclaim to used!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-setreclaim-not-used",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setreclaim Player false",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eChanged §r§cPlayer's §r§ereclaim to §r§anot used§r§e!",
+            "plain": "Changed Player's reclaim to not used!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-setreclaim-used-case",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setreclaim Player TRUE",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eChanged §r§cPlayer's §r§ereclaim to §r§cused§r§e!",
+            "plain": "Changed Player's reclaim to used!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-setslots-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setslots",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /setslots <amount>",
+            "plain": "Usage: /setslots <amount>"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-setslots-invalid",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setslots abc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-setspawn-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setspawn",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lSpawn management",
+            "plain": " Spawn management"
+          },
+          {
+            "formatted": "  §e/setspawn world",
+            "plain": "  /setspawn world"
+          },
+          {
+            "formatted": "  §e/setspawn nether",
+            "plain": "  /setspawn nether"
+          },
+          {
+            "formatted": "  §e/setspawn end",
+            "plain": "  /setspawn end"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-setspawn-unknown",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setspawn overworld",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          },
+          {
+            "formatted": " §6§lSpawn management",
+            "plain": " Spawn management"
+          },
+          {
+            "formatted": "  §e/setspawn world",
+            "plain": "  /setspawn world"
+          },
+          {
+            "formatted": "  §e/setspawn nether",
+            "plain": "  /setspawn nether"
+          },
+          {
+            "formatted": "  §e/setspawn end",
+            "plain": "  /setspawn end"
+          },
+          {
+            "formatted": "§7§m                                                      ",
+            "plain": "                                                      "
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-setspawn-mismatch-nether",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setspawn nether",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou must be in §r§cNether §r§eto execute this command.",
+            "plain": "You must be in Nether to execute this command."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-setspawn-mismatch-end",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/setspawn end",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou must be in §r§cEnd §r§eto execute this command.",
+            "plain": "You must be in End to execute this command."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-staffscoreboard-off",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/staffscoreboard",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§cdisabled §r§estaff scoreboard.",
+            "plain": "You have disabled staff scoreboard."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-staffscoreboard-alias-on",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/staffsb",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have §r§aenabled §r§estaff scoreboard.",
+            "plain": "You have enabled staff scoreboard."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-timer-usage-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/timer",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /timer <player> <timer> <time>",
+            "plain": "Usage: /timer <player> <timer> <time>"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-timer-usage-two",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/timer Target APPLE",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cUsage: /timer <player> <timer> <time>",
+            "plain": "Usage: /timer <player> <timer> <time>"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-timer-unknown-player",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/timer Ghost APPLE 30",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cGhost §r§eis not online!",
+            "plain": "Player Ghost is not online!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-timer-unknown-timer",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/timer Target BOGUS 30",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eThis §r§ctimer type §r§eis not changeable!",
+            "plain": "This timer type is not changeable!"
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-timer-invalid-duration",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/timer Target APPLE bad",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlease use a valid §r§ctime duration§r§e.",
+            "plain": "Please use a valid time duration."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-timer-set",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/timer Target APPLE 30",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cTarget's §r§eapple timer to §r§c30§r§e.",
+            "plain": "You set Target's apple timer to 30."
+          }
+        ],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§eYour §r§capple §r§etimer has been set to §r§c30 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your apple timer has been set to 30 by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-timer-clear",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/timer Target APPLE 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cTarget's §r§eapple timer to §r§c0§r§e.",
+            "plain": "You set Target's apple timer to 0."
+          }
+        ],
+        "Player": [],
+        "Target": [
+          {
+            "formatted": "§eYour §r§capple §r§etimer has been set to §r§c0 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your apple timer has been set to 0 by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-viewdistance-usage",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/viewdistance",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          },
+          {
+            "formatted": " §7* §r§eThis command can cause lag!",
+            "plain": " * This command can cause lag!"
+          },
+          {
+            "formatted": " §7* §r§eCurrent view distance (Chunks) §r§7- §r§c4",
+            "plain": " * Current view distance (Chunks) - 4"
+          },
+          {
+            "formatted": " §7* §r§eUsage: §r§7/viewdistance <distance>",
+            "plain": " * Usage: /viewdistance <distance>"
+          },
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-viewdistance-invalid",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/viewdistance abc",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlease use a valid §r§cinteger §r§evalue.",
+            "plain": "Please use a valid integer value."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "admin-viewdistance-start",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/viewdistance 4",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have successfully started change §r§cview distance §r§etask.",
+            "plain": "You have successfully started change view distance task."
+          },
+          {
+            "formatted": "§eEstimated finish time §r§c0 seconds§r§e.",
+            "plain": "Estimated finish time 0 seconds."
+          },
+          {
+            "formatted": "§eChange §r§cview distance §r§etask has been finished.",
+            "plain": "Change view distance task has been finished."
+          }
+        ],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "tab-timer-root",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/timer ",
+      "matches": [
+        "Admin",
+        "Player",
+        "Target"
+      ]
+    },
+    {
+      "id": "tab-timer-player-prefix",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/timer T",
+      "matches": [
+        "Target"
+      ]
+    },
+    {
+      "id": "tab-timer-names-empty-prefix",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/timer Target ",
+      "matches": [
+        "APPLE",
+        "COMBAT",
+        "ENDERPEARL",
+        "GAPPLE",
+        "PVPPROT"
+      ]
+    },
+    {
+      "id": "tab-timer-names-a",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/timer Target a",
+      "matches": [
+        "APPLE"
+      ]
+    },
+    {
+      "id": "tab-timer-names-p",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/timer Target P",
+      "matches": [
+        "PVPPROT"
+      ]
+    },
+    {
+      "id": "tab-timer-names-z",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/timer Target z",
+      "matches": []
+    },
+    {
+      "id": "tab-timer-extra-args",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/timer Target APPLE ",
+      "matches": [
+        "Admin",
+        "Player",
+        "Target"
+      ]
+    },
+    {
+      "id": "tab-timer-denied-prefix",
+      "action": "tab",
+      "player": "Player",
+      "text": "/timer Target A",
+      "matches": []
+    },
+    {
+      "id": "tab-hardreset-player-root",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/hardreset ",
+      "matches": []
+    },
+    {
+      "id": "tab-hardreset-player-prefix",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/hardreset u",
+      "matches": []
+    },
+    {
+      "id": "tab-lastkills-player-prefix",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/lastkills T",
+      "matches": [
+        "Target"
+      ]
+    },
+    {
+      "id": "tab-customtimer-player-prefix",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/customtimer P",
+      "matches": [
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-setreclaim-player-prefix",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/setreclaim P",
+      "matches": [
+        "Player"
+      ]
+    },
+    {
+      "id": "tab-setslots-player-prefix",
+      "action": "tab",
+      "player": "Admin",
+      "text": "/setslots T",
+      "matches": [
+        "Target"
+      ]
+    },
+    {
+      "id": "quit-player",
+      "action": "disconnect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [],
+        "Target": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Target"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "profile-player-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/a01e3843-e521-3998-958a-f459800e4d11.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "a01e3843-e521-3998-958a-f459800e4d11",
+        "name": "Player",
+        "kills": 3,
+        "deaths": 2,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": true,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [
+          "&7fixed - &cTarget &7was slain by &cPlayer"
+        ],
+        "lastDeaths": [
+          "&7fixed - &cPlayer &7was slain by &cTarget"
+        ],
+        "kitDelays": {}
+      },
+      "messages": {}
+    }
+  ]
+}

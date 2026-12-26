@@ -1,0 +1,450 @@
+{
+  "scenario": "staffcommands-hardreset-branches-and-state",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "eotw-before-hardreset",
+      "action": "rcon",
+      "command": "rbh eotw",
+      "output": "eotw active=false timer=false koth=false\neotw spawn safezone=true deathban=false\nfactions Team(dtr=1.00,raidable=false)\npvp Admin=false, Player=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-lastkills-before-hardreset",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lastkills Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": "§eLast §r§c5 §r§ekills for player §r§cPlayer§r§e:",
+            "plain": "Last 5 kills for player Player:"
+          },
+          {
+            "formatted": " §f* §r§7fixed - §r§cTarget §r§7was slain by §r§cPlayer",
+            "plain": " * fixed - Target was slain by Player"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-customtimer-start-before-hardreset",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer start test test: 300",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "test §etimer has been started by §r§aAdmin§r§e.",
+            "plain": "test timer has been started by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "test §etimer has been started by §r§aAdmin§r§e.",
+            "plain": "test timer has been started by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-customtimer-list-before-hardreset",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          },
+          {
+            "formatted": " §6§lActive custom timers",
+            "plain": " Active custom timers"
+          },
+          {
+            "formatted": " §f1. §r§7test §r§e- test: ",
+            "plain": " 1. test - test: "
+          },
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "deathbans-before-hardreset",
+      "action": "state",
+      "path": "plugins/Lazarus/deathbans/deathbans.json",
+      "kind": "deathban",
+      "exists": true,
+      "empty": false,
+      "entries": [
+        {
+          "uuid": "375aeb75-17e7-3800-bc1e-0e47a704624b",
+          "reason": "Test ban",
+          "location": "world|0|0|0",
+          "hasBannedUntil": true,
+          "active": true
+        }
+      ],
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "leaderboard-before-hardreset",
+      "action": "state",
+      "path": "plugins/Lazarus/leaderboards/players.json",
+      "kind": "leaderboard",
+      "exists": true,
+      "empty": false,
+      "leaderboard": {
+        "topKills": [
+          {
+            "key": "a01e3843-e521-3998-958a-f459800e4d11",
+            "name": "Player",
+            "value": 17
+          }
+        ],
+        "topDeaths": [],
+        "topBalance": [],
+        "topHighestKillstreak": []
+      },
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-hardreset-playerfactions",
+      "action": "rcon",
+      "command": "rbh console hardreset playerfactions",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "eotw-after-playerfactions-hardreset",
+      "action": "rcon",
+      "command": "rbh eotw",
+      "output": "eotw active=false timer=false koth=false\neotw spawn safezone=true deathban=false\nfactions none\npvp Admin=false, Player=false",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-hardreset-timers",
+      "action": "rcon",
+      "command": "rbh console hardreset timers",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-customtimer-cancel-after-timers",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer cancel test",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eTimer with name §r§ctest §r§eis not running!",
+            "plain": "Timer with name test is not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-customtimer-list-after-timers",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          },
+          {
+            "formatted": " §6§lActive custom timers",
+            "plain": " Active custom timers"
+          },
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-hardreset-userdata",
+      "action": "rcon",
+      "command": "rbh console hardreset userdata",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-lastkills-after-userdata-reset",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/lastkills Player",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§ePlayer §r§cPlayer §r§ehas no kills yet!",
+            "plain": "Player Player has no kills yet!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-hardreset-deathbans",
+      "action": "rcon",
+      "command": "rbh console hardreset deathbans",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "wait-deathban-save",
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "id": "deathbans-after-hardreset",
+      "action": "state",
+      "path": "plugins/Lazarus/deathbans/deathbans.json",
+      "kind": "deathban",
+      "exists": true,
+      "empty": false,
+      "entries": [],
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-hardreset-leaderboards",
+      "action": "rcon",
+      "command": "rbh console hardreset leaderboards",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-leaderboard-after-hardreset",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/leaderboard kills",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eThere are no leaderboards for this type.",
+            "plain": "There are no leaderboards for this type."
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "profile-player-after-hardreset-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/a01e3843-e521-3998-958a-f459800e4d11.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "a01e3843-e521-3998-958a-f459800e4d11",
+        "name": "Player",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {}
+    },
+    {
+      "id": "profile-admin-after-hardreset-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/userdata/40c73079-eb42-3445-9f3c-c31a5964a44a.json",
+      "kind": "profile",
+      "exists": true,
+      "profile": {
+        "uuid": "40c73079-eb42-3445-9f3c-c31a5964a44a",
+        "name": "Admin",
+        "kills": 0,
+        "deaths": 0,
+        "killstreak": 0,
+        "highestKillstreak": 0,
+        "balance": 200,
+        "lives": 0,
+        "spawnCredits": 0,
+        "reclaimUsed": false,
+        "settings": "11111111",
+        "ignoring": [],
+        "notes": [],
+        "lastKills": [],
+        "lastDeaths": [],
+        "kitDelays": {}
+      },
+      "messages": {}
+    },
+    {
+      "id": "leaderboard-after-hardreset-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/leaderboards/players.json",
+      "kind": "leaderboard",
+      "exists": true,
+      "empty": false,
+      "leaderboard": {
+        "topKills": [],
+        "topDeaths": [],
+        "topBalance": [],
+        "topHighestKillstreak": []
+      },
+      "messages": {}
+    }
+  ]
+}

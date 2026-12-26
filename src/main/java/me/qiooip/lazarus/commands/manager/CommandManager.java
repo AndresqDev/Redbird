@@ -5,7 +5,6 @@ import me.qiooip.lazarus.abilities.commands.AbilityCommand;
 import me.qiooip.lazarus.abilities.commands.AbilityTimerCommand;
 import me.qiooip.lazarus.commands.*;
 import me.qiooip.lazarus.commands.base.*;
-import me.qiooip.lazarus.commands.staff.*;
 import me.qiooip.lazarus.config.Config;
 import me.qiooip.lazarus.utils.ManagerEnabler;
 import me.qiooip.lazarus.utils.nms.NmsUtils;
@@ -26,23 +25,6 @@ public class CommandManager implements ManagerEnabler {
 
         this.commands.add(new AbilityCommand());
         this.commands.add(new AbilityTimerCommand());
-
-        this.commands.add(new CopyInventoryCommand());
-        this.commands.add(new CustomTimerCommand());
-        this.commands.add(new ExitCommand());
-        this.commands.add(new HardResetCommand());
-        this.commands.add(new LagCommand());
-        this.commands.add(new LastDeathsCommand());
-        this.commands.add(new LastKillsCommand());
-        this.commands.add(new PlaytimeCommand());
-        this.commands.add(new SaleCommand());
-        this.commands.add(new SetExitCommand());
-        this.commands.add(new SetReclaimCommand());
-        this.commands.add(new SetSlotsCommand());
-        this.commands.add(new SetSpawnCommand());
-        this.commands.add(new StaffScoreboardCommand());
-        this.commands.add(new TimerCommand());
-        this.commands.add(new ViewDistanceCommand());
 
         this.commands.add(new CoordsCommand());
         this.commands.add(new FocusCommand());
