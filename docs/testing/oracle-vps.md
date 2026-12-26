@@ -697,6 +697,16 @@ node verification/scenarios/runner.js --suite enchantlimiter \\
 
 El arnés `RedbirdHarness` debe recompilarse en la VPS (`mvn -q -B -f verification/harness-plugin/pom.xml package`) antes de correr la suite; incorpora `rbh anvil`. Dorados del legado: 4/4 GOLDEN (Paper 14,6 s, Spigot 15,4 s, total 30,0 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 30,0 s (Paper 14,5 s, Spigot 15,6 s). Redbird con el JAR del corte (`sha256 855800813a11a5447d9cd92f513a6698faf86986958e9130e23f397ce97f1e5e`): 4/4 PASS en 31,1 s (Paper 15,4 s, Spigot 15,8 s). `mvn test` en la VPS: 1962/1962 (17 nuevas de EnchantLimiter).
 
+## Suite `deathmessage`
+
+```bash
+node verification/scenarios/runner.js --suite deathmessage \\
+  --plugin-jar /home/andresq/IdeaProjects/Redbird/target/Lazarus.jar \\
+  --server all --scenario all --startup-timeout-ms 20000
+```
+
+No requiere cambios de arnés adicionales. Dorados del legado: 4/4 GOLDEN (Paper 18,4 s, Spigot 19,9 s, total 38,3 s; `cross-server-diffs: []`). Control legado: 4/4 PASS en 63,6 s (Paper 18,8 s, Spigot 44,8 s por arranque lento). Redbird con el JAR del corte (`sha256 fe09821aba252cc365841a7c6b2e58632266e15300cbd2c9e3851e6dac8d4320`): 4/4 PASS en 38,8 s (Paper 19,2 s, Spigot 19,6 s). `mvn test` en la VPS: 1979/1979 (17 nuevas de DeathMessage).
+
 ## Limpieza
 
 Al terminar no deben quedar procesos `node verification/scenarios/runner.js` ni servidores Java de los fixtures. Los directorios temporales viven bajo `verification/out/` (ignorado por Git).
