@@ -119,7 +119,8 @@ class SubclaimServiceTest {
 
     private Block signBlockAttachedTo(Block chest, String[] stateLines) {
         Block signBlock = chest.getRelative(BlockFace.UP);
-        when(signBlock.getState()).thenReturn(this.signState(stateLines, this.attachableData()));
+        Sign state = this.signState(stateLines, this.attachableData());
+        when(signBlock.getState()).thenReturn(state);
         return signBlock;
     }
 
@@ -159,7 +160,14 @@ class SubclaimServiceTest {
 
     @Test
     void signChangeIgnoresOtherBlocksAndLines() {
-        SignChangeEvent event = new SignChangeEvent(mock(Block.class), this.leader,
+        Block plainBlock = mock(Block.class);
+        org.bukkit.block.BlockState plainState = mock(org.bukkit.block.BlockState.class);
+        when(plainState.getData()).thenReturn(mock(MaterialData.class));
+        when(plainBlock.getState()).thenReturn(plainState);
+        Block below = mock(Block.class);
+        when(below.getType()).thenReturn(Material.STONE);
+        when(plainBlock.getRelative(BlockFace.DOWN)).thenReturn(below);
+        SignChangeEvent event = new SignChangeEvent(plainBlock, this.leader,
             new String[] { "other", "", "", "" });
         this.service.onSignChange(event);
         assertFalse(event.isCancelled());
@@ -419,10 +427,9 @@ class SubclaimServiceTest {
         when(chestState.getInventory()).thenReturn(source);
         when(source.getHolder()).thenReturn(chestState);
         when(chestState.getBlock()).thenReturn(chest);
-        World world = mock(World.class);
-        Location location = new Location(world, 110, 4, 110);
+        Location location = mock(Location.class);
+        when(location.getBlock()).thenReturn(chest);
         when(chestState.getLocation()).thenReturn(location);
-        when(world.getBlockAt(110, 4, 110)).thenReturn(chest);
         when(chest.getState()).thenReturn(chestState);
         Inventory destination = mock(Inventory.class);
         when(destination.getType()).thenReturn(InventoryType.HOPPER);
