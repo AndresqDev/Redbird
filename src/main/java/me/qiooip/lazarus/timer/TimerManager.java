@@ -1,9 +1,16 @@
 package me.qiooip.lazarus.timer;
 
-import lombok.Getter;
-import me.qiooip.lazarus.Lazarus;
-import me.qiooip.lazarus.config.Config;
+import me.qiooip.lazarus.compat.lazarus.LegacyTimersExecutor;
+import me.qiooip.lazarus.compat.lazarus.LegacyTimersFile;
+import me.qiooip.lazarus.compat.lazarus.LegacyTimersPersistence;
+import me.qiooip.lazarus.compat.lazarus.LegacyTimersWiring;
 import me.qiooip.lazarus.config.ConfigFile;
+import me.qiooip.lazarus.modules.timers.TimersModule;
+import me.qiooip.lazarus.modules.timers.TimersService;
+import me.qiooip.lazarus.modules.timers.api.TimersExecutor;
+import me.qiooip.lazarus.modules.timers.api.TimersFile;
+import me.qiooip.lazarus.modules.timers.api.TimersPersistence;
+import me.qiooip.lazarus.modules.timers.engine.TimerCore;
 import me.qiooip.lazarus.timer.abilities.AbilitiesTimer;
 import me.qiooip.lazarus.timer.abilities.GlobalAbilitiesTimer;
 import me.qiooip.lazarus.timer.cooldown.CooldownTimer;
@@ -29,25 +36,26 @@ import me.qiooip.lazarus.timer.scoreboard.SotwTimer;
 import me.qiooip.lazarus.timer.scoreboard.StuckTimer;
 import me.qiooip.lazarus.timer.scoreboard.TeleportTimer;
 import me.qiooip.lazarus.timer.type.ScoreboardTimer;
-import me.qiooip.lazarus.utils.Tasks;
 
-import java.util.ArrayList;
+import java.util.AbstractList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 
-@Getter
 public class TimerManager {
 
-    @Getter private static TimerManager instance;
+    private static TimerManager instance;
 
-    private ConfigFile timersFile;
+    private final TimersModule module;
+    private final TimersService service;
+    private final List<ScoreboardTimer> scoreboardTimers;
+    private final Map<String, Timer> timersByName;
 
-    private ScheduledThreadPoolExecutor executor;
     private PvpClassWarmupTimer pvpClassWarmupTimer;
     private GlobalAbilitiesTimer globalAbilitiesTimer;
     private AbilitiesTimer abilitiesTimer;
-
-    private List<ScoreboardTimer> scoreboardTimers;
 
     private ArcherTagTimer archerTagTimer;
     private CombatTagTimer combatTagTimer;
@@ -73,97 +81,206 @@ public class TimerManager {
     private CustomTimer customTimer;
 
     public TimerManager() {
+        this(LegacyTimersWiring.createModule());
+        this.module.start();
+    }
+
+    public TimerManager(TimersModule module) {
+        this.module = Objects.requireNonNull(module, "module");
+        this.service = module.service();
         instance = this;
-        this.timersFile = new ConfigFile("timers.yml");
 
-        this.executor = new ScheduledThreadPoolExecutor(1, Tasks.newThreadFactory("Timer Thread - %d"));
-        this.executor.setRemoveOnCancelPolicy(true);
+        this.timersByName = new HashMap<>();
 
-        this.globalAbilitiesTimer = new GlobalAbilitiesTimer(this.executor);
-        this.abilitiesTimer = new AbilitiesTimer(this.executor);
-        this.pvpClassWarmupTimer = new PvpClassWarmupTimer(this.executor);
+        this.globalAbilitiesTimer = new GlobalAbilitiesTimer(this.service.globalAbilitiesTimer());
+        this.abilitiesTimer = new AbilitiesTimer(this.service.abilitiesTimer());
+        this.pvpClassWarmupTimer = new PvpClassWarmupTimer(this.service.pvpClassWarmupTimer());
 
-        this.initializeScoreboardTimers();
-        this.initializeCustomAndFactionTimers();
+        this.saleTimer = new SaleTimer(this.service.saleTimer());
+        this.keySaleTimer = new KeySaleTimer(this.service.keySaleTimer());
+        this.sotwTimer = new SotwTimer(this.service.sotwTimer());
+        this.eotwTimer = new EotwTimer(this.service.eotwTimer());
+        this.purgeTimer = new PurgeTimer(this.service.purgeTimer());
+        this.pvpProtTimer = new PvpProtTimer(this.service.pvpProtTimer());
+        this.combatTagTimer = new CombatTagTimer(this.service.combatTagTimer());
+        this.enderPearlTimer = new EnderPearlTimer(this.service.enderPearlTimer());
+        this.archerTagTimer = new ArcherTagTimer(this.service.archerTagTimer());
+        this.homeTimer = new HomeTimer(this.service.homeTimer());
+        this.stuckTimer = new StuckTimer(this.service.stuckTimer());
+        this.teleportTimer = new TeleportTimer(this.service.teleportTimer());
+        this.logoutTimer = new LogoutTimer(this.service.logoutTimer());
+        this.gAppleTimer = new GAppleTimer(this.service.gAppleTimer());
+        this.appleTimer = new AppleTimer(this.service.appleTimer());
+
+        this.factionRallyTimer = new FactionRallyTimer(this.service.factionRallyTimer());
+        this.cooldownTimer = new CooldownTimer(this.service.cooldownTimer());
+        this.rankReviveTimer = new RankReviveTimer(this.service.rankReviveTimer());
+        this.customTimer = new CustomTimer(this.service.customTimer());
+        this.dtrRegenTimer = new DtrRegenTimer(this.service.dtrRegenTimer());
+        this.factionFreezeTimer = new FactionFreezeTimer(this.service.factionFreezeTimer());
+
+        for(Timer timer : new Timer[] {
+            this.pvpClassWarmupTimer, this.globalAbilitiesTimer, this.abilitiesTimer,
+            this.archerTagTimer, this.combatTagTimer, this.enderPearlTimer, this.eotwTimer,
+            this.logoutTimer, this.purgeTimer, this.pvpProtTimer, this.sotwTimer, this.homeTimer,
+            this.saleTimer, this.keySaleTimer, this.stuckTimer, this.teleportTimer,
+            this.appleTimer, this.gAppleTimer, this.dtrRegenTimer, this.factionFreezeTimer,
+            this.factionRallyTimer, this.cooldownTimer, this.rankReviveTimer, this.customTimer
+        }) {
+            this.timersByName.put(timer.getName(), timer);
+        }
+
+        this.scoreboardTimers = new AbstractList<ScoreboardTimer>() {
+            @Override
+            public ScoreboardTimer get(int index) {
+                TimerCore core = TimerManager.this.service.scoreboardTimers().get(index);
+                return (ScoreboardTimer) TimerManager.this.timersByName.get(core.name());
+            }
+
+            @Override
+            public int size() {
+                return TimerManager.this.service.scoreboardTimers().size();
+            }
+        };
+    }
+
+    public static TimerManager attach(TimersModule module) {
+        return new TimerManager(module);
+    }
+
+    public static TimerManager getInstance() {
+        return instance;
+    }
+
+    public ConfigFile getTimersFile() {
+        TimersPersistence persistence = this.service.persistence();
+        if(persistence instanceof LegacyTimersPersistence) {
+            return ((LegacyTimersPersistence) persistence).configFile();
+        }
+        TimersFile file = persistence.file();
+        if(file instanceof LegacyTimersFile) {
+            return ((LegacyTimersFile) file).configFile();
+        }
+        return null;
+    }
+
+    public ScheduledThreadPoolExecutor getExecutor() {
+        TimersExecutor executor = this.service.executor();
+        if(executor instanceof LegacyTimersExecutor) {
+            return ((LegacyTimersExecutor) executor).executor();
+        }
+        return null;
+    }
+
+    public Timer getTimerByName(String name) {
+        return this.timersByName.get(name);
     }
 
     public void disable() {
-        this.archerTagTimer.disable();
-        this.combatTagTimer.disable();
-        this.enderPearlTimer.disable();
-        this.homeTimer.disable();
-        this.logoutTimer.disable();
-        this.purgeTimer.disable();
-        this.pvpProtTimer.disable();
-        this.saleTimer.disable();
-        this.keySaleTimer.disable();
-        this.sotwTimer.disable();
-        this.eotwTimer.disable();
-        this.stuckTimer.disable();
-        this.appleTimer.disable();
-        this.gAppleTimer.disable();
-        this.pvpClassWarmupTimer.disable();
-
-        this.dtrRegenTimer.disable();
-        this.factionFreezeTimer.disable();
-        this.factionRallyTimer.disable();
-        this.cooldownTimer.disable();
-        this.rankReviveTimer.disable();
-        this.customTimer.disable();
-
-        this.scoreboardTimers.clear();
-        this.timersFile.save();
-
-        this.executor.shutdownNow();
+        this.module.stop();
     }
 
     public void deleteAllTimers() {
-        this.scoreboardTimers.forEach(timer -> ((Timer) timer).disable());
-
-        this.cooldownTimer.disable();
-        this.rankReviveTimer.disable();
-        this.customTimer.disable();
-
-        this.timersFile.getFile().delete();
-        this.timersFile = new ConfigFile("timers.yml");
-
-        int deleted = this.scoreboardTimers.size() + 3;
-        Lazarus.getInstance().log("- &cCleared &e" + deleted + " &ccooldown timers.");
+        this.service.deleteAllTimers();
     }
 
-    private void initializeScoreboardTimers() {
-        this.scoreboardTimers = new ArrayList<>();
-
-        this.scoreboardTimers.add(this.saleTimer = new SaleTimer(this.executor));
-        this.scoreboardTimers.add(this.keySaleTimer = new KeySaleTimer(this.executor));
-        this.scoreboardTimers.add(this.sotwTimer = new SotwTimer(this.executor));
-        this.scoreboardTimers.add(this.eotwTimer = new EotwTimer(this.executor));
-        this.scoreboardTimers.add(this.purgeTimer = new PurgeTimer(this.executor));
-        this.scoreboardTimers.add(this.pvpProtTimer = new PvpProtTimer(this.executor));
-        this.scoreboardTimers.add(this.combatTagTimer = new CombatTagTimer(this.executor));
-        this.scoreboardTimers.add(this.enderPearlTimer = new EnderPearlTimer(this.executor));
-        this.scoreboardTimers.add(this.archerTagTimer = new ArcherTagTimer(this.executor));
-        this.scoreboardTimers.add(this.homeTimer = new HomeTimer(this.executor));
-        this.scoreboardTimers.add(this.stuckTimer = new StuckTimer(this.executor));
-        this.scoreboardTimers.add(this.teleportTimer = new TeleportTimer(this.executor));
-        this.scoreboardTimers.add(this.logoutTimer = new LogoutTimer(this.executor));
-
-        this.gAppleTimer = new GAppleTimer(this.executor);
-        this.appleTimer = new AppleTimer(this.executor);
-
-        if(Config.ENCHANTED_GOLDEN_APPLE_ON_SCOREBOARD) this.scoreboardTimers.add(this.gAppleTimer);
-        if(Config.NORMAL_GOLDEN_APPLE_ON_SCOREBOARD) this.scoreboardTimers.add(this.appleTimer);
+    public List<ScoreboardTimer> getScoreboardTimers() {
+        return this.scoreboardTimers;
     }
 
-    private void initializeCustomAndFactionTimers() {
-        this.factionRallyTimer = new FactionRallyTimer(this.executor);
-        this.cooldownTimer = new CooldownTimer(this.executor);
-        this.rankReviveTimer = new RankReviveTimer(this.executor);
-        this.customTimer = new CustomTimer(this.executor);
+    public PvpClassWarmupTimer getPvpClassWarmupTimer() {
+        return this.pvpClassWarmupTimer;
+    }
 
-        this.dtrRegenTimer = new DtrRegenTimer(this.executor);
-        this.factionFreezeTimer = new FactionFreezeTimer(this.executor);
+    public GlobalAbilitiesTimer getGlobalAbilitiesTimer() {
+        return this.globalAbilitiesTimer;
+    }
 
-        this.dtrRegenTimer.startRegenTask();
+    public AbilitiesTimer getAbilitiesTimer() {
+        return this.abilitiesTimer;
+    }
+
+    public ArcherTagTimer getArcherTagTimer() {
+        return this.archerTagTimer;
+    }
+
+    public CombatTagTimer getCombatTagTimer() {
+        return this.combatTagTimer;
+    }
+
+    public EnderPearlTimer getEnderPearlTimer() {
+        return this.enderPearlTimer;
+    }
+
+    public EotwTimer getEotwTimer() {
+        return this.eotwTimer;
+    }
+
+    public LogoutTimer getLogoutTimer() {
+        return this.logoutTimer;
+    }
+
+    public PurgeTimer getPurgeTimer() {
+        return this.purgeTimer;
+    }
+
+    public PvpProtTimer getPvpProtTimer() {
+        return this.pvpProtTimer;
+    }
+
+    public SotwTimer getSotwTimer() {
+        return this.sotwTimer;
+    }
+
+    public HomeTimer getHomeTimer() {
+        return this.homeTimer;
+    }
+
+    public SaleTimer getSaleTimer() {
+        return this.saleTimer;
+    }
+
+    public KeySaleTimer getKeySaleTimer() {
+        return this.keySaleTimer;
+    }
+
+    public StuckTimer getStuckTimer() {
+        return this.stuckTimer;
+    }
+
+    public TeleportTimer getTeleportTimer() {
+        return this.teleportTimer;
+    }
+
+    public AppleTimer getAppleTimer() {
+        return this.appleTimer;
+    }
+
+    public GAppleTimer getGAppleTimer() {
+        return this.gAppleTimer;
+    }
+
+    public DtrRegenTimer getDtrRegenTimer() {
+        return this.dtrRegenTimer;
+    }
+
+    public FactionFreezeTimer getFactionFreezeTimer() {
+        return this.factionFreezeTimer;
+    }
+
+    public FactionRallyTimer getFactionRallyTimer() {
+        return this.factionRallyTimer;
+    }
+
+    public CooldownTimer getCooldownTimer() {
+        return this.cooldownTimer;
+    }
+
+    public RankReviveTimer getRankReviveTimer() {
+        return this.rankReviveTimer;
+    }
+
+    public CustomTimer getCustomTimer() {
+        return this.customTimer;
     }
 }

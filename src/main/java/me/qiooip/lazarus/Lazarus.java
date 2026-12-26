@@ -433,7 +433,9 @@ import me.qiooip.lazarus.compat.lazarus.LegacyFactionsWiring;
 import me.qiooip.lazarus.factions.FactionsManager;
 import me.qiooip.lazarus.factions.claim.ClaimManager;
 import me.qiooip.lazarus.factions.commands.FactionsCommandExecutor;
+import me.qiooip.lazarus.compat.lazarus.LegacyTimersWiring;
 import me.qiooip.lazarus.modules.factions.FactionsModule;
+import me.qiooip.lazarus.modules.timers.TimersModule;
 import me.qiooip.lazarus.modules.conquest.ConquestModule;
 import me.qiooip.lazarus.modules.conquest.api.ConquestApi;
 import me.qiooip.lazarus.modules.conquest.storage.JsonConquestRepository;
@@ -634,6 +636,7 @@ public class Lazarus extends JavaPlugin {
     private RestoreModule restoreModule;
     private KitsModule kitsModule;
     private FactionsModule factionsModule;
+    private TimersModule timersModule;
     private Core core;
     private KitsApi kitsApi;
     private LunarClientManager lunarClientManager;
@@ -991,7 +994,11 @@ public class Lazarus extends JavaPlugin {
             this.startProfilesModule(new MongoProfileStore(this.mongoManager.getUserdataRepo(), new SettingsCodec()));
         }
 
-        new TimerManager();
+        TimersModule timersModule = LegacyTimersWiring.createModule();
+        TimerManager.attach(timersModule);
+        this.timersModule = timersModule;
+        this.core.register(timersModule);
+        this.core.start();
     }
 
     private void startProfilesModule(ProfileStore store) {

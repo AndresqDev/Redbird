@@ -1,0 +1,366 @@
+{
+  "scenario": "timers-factions-freeze-thaw-and-rally-expiry",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "FACTION_RALLY.EXPIRE_AFTER": 2,
+    "FACTION_RALLY.INCLUDE_Y_COORDINATE": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "SHOW_FACTION_INFO_ON_JOIN": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-leader",
+      "action": "connect",
+      "player": "Leader",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Leader to §r§6HCF §r§emap 1",
+            "plain": " Welcome Leader to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§aMember §r§eLeader §r§acame online.",
+            "plain": "Member Leader came online."
+          }
+        ]
+      }
+    },
+    {
+      "id": "grant-admin-setfreeze",
+      "action": "rcon",
+      "command": "rbh perm Admin grant lazarus.factions.setfreeze",
+      "output": "grant lazarus.factions.setfreeze for Admin",
+      "messages": {
+        "Admin": [],
+        "Leader": []
+      }
+    },
+    {
+      "id": "grant-admin-thaw",
+      "action": "rcon",
+      "command": "rbh perm Admin grant lazarus.factions.thaw",
+      "output": "grant lazarus.factions.thaw for Admin",
+      "messages": {
+        "Admin": [],
+        "Leader": []
+      }
+    },
+    {
+      "id": "teleport-leader",
+      "action": "rcon",
+      "command": "rbh tp Leader 20 4 20",
+      "output": "teleport Leader 20 4 20",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§eLeaving §r§4Warzone §r§e(§r§cDeathban§r§e)",
+            "plain": "Leaving Warzone (Deathban)"
+          },
+          {
+            "formatted": "§eEntering §r§aSpawn §r§e(§r§aNon-Deathban§r§e)",
+            "plain": "Entering Spawn (Non-Deathban)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-setfreeze-60s",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/f setfreeze Team 60s",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou changed §r§cTeam's §r§efreeze time to §r§b1 minute§r§e.",
+            "plain": "You changed Team's freeze time to 1 minute."
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§eYour faction's freeze time has been set to §r§b1 minute §r§eby §r§cAdmin§r§e.",
+            "plain": "Your faction's freeze time has been set to 1 minute by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-thaw",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/f thaw Team",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou have unfrozen faction §r§cTeam§r§e.",
+            "plain": "You have unfrozen faction Team."
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§eYour faction has been unfrozen by §r§cAdmin§r§e.",
+            "plain": "Your faction has been unfrozen by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-setfreeze-zero",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/f setfreeze Team 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou changed §r§cTeam's §r§efreeze time to §r§b0 seconds§r§e.",
+            "plain": "You changed Team's freeze time to 0 seconds."
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§eYour faction's freeze time has been set to §r§b0 seconds §r§eby §r§cAdmin§r§e.",
+            "plain": "Your faction's freeze time has been set to 0 seconds by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-setfreeze-1s",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/f setfreeze Team 1s",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou changed §r§cTeam's §r§efreeze time to §r§b1 second§r§e.",
+            "plain": "You changed Team's freeze time to 1 second."
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§eYour faction's freeze time has been set to §r§b1 second §r§eby §r§cAdmin§r§e.",
+            "plain": "Your faction's freeze time has been set to 1 second by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-freeze-expiry",
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "id": "leader-rally-set",
+      "action": "chat",
+      "player": "Leader",
+      "command": "/f rally",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cLeader §r§ehas set rally location at §r§b20, 20 (World)§r§e.",
+            "plain": "Leader has set rally location at 20, 20 (World)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wait-rally-expiry",
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "id": "leader-removerally-after-expiry",
+      "action": "chat",
+      "player": "Leader",
+      "command": "/f removerally",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cRally §r§elocation is not set!",
+            "plain": "Rally location is not set!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "leader-rally-set-again",
+      "action": "chat",
+      "player": "Leader",
+      "command": "/f rally",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cLeader §r§ehas set rally location at §r§b20, 20 (World)§r§e.",
+            "plain": "Leader has set rally location at 20, 20 (World)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "leader-remove-rally",
+      "action": "chat",
+      "player": "Leader",
+      "command": "/f removerally",
+      "messages": {
+        "Admin": [],
+        "Leader": [
+          {
+            "formatted": "§cLeader §r§ehas removed rally location.",
+            "plain": "Leader has removed rally location."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-setfreeze-persist",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/f setfreeze Team 60s",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou changed §r§cTeam's §r§efreeze time to §r§b1 minute§r§e.",
+            "plain": "You changed Team's freeze time to 1 minute."
+          }
+        ],
+        "Leader": [
+          {
+            "formatted": "§eYour faction's freeze time has been set to §r§b1 minute §r§eby §r§cAdmin§r§e.",
+            "plain": "Your faction's freeze time has been set to 1 minute by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Leader"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "timers-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/timers.yml",
+      "kind": "timers-yaml",
+      "exists": true,
+      "empty": false,
+      "sections": [
+        {
+          "name": "AppleTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "FactionFreezeTimer",
+          "type": "map",
+          "keys": [
+            {
+              "key": "00000000-0000-0000-0000-0000000000a1",
+              "type": "number",
+              "positive": true
+            }
+          ]
+        },
+        {
+          "name": "GAppleTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "PvpProtTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "RankReviveTimer",
+          "type": "map",
+          "keys": []
+        }
+      ],
+      "messages": {}
+    }
+  ]
+}

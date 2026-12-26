@@ -1,188 +1,103 @@
 package me.qiooip.lazarus.timer.type;
 
+import me.qiooip.lazarus.modules.timers.engine.PlayerTimerCore;
 import me.qiooip.lazarus.timer.Timer;
-import me.qiooip.lazarus.timer.TimerManager;
-import me.qiooip.lazarus.timer.event.TimerActivateEvent;
-import me.qiooip.lazarus.timer.event.TimerCancelEvent;
-import me.qiooip.lazarus.timer.event.TimerExpireEvent;
-import me.qiooip.lazarus.utils.StringUtils;
-import me.qiooip.lazarus.utils.StringUtils.FormatType;
 import me.qiooip.lazarus.utils.Tasks.Callable;
-import org.bukkit.Bukkit;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
 
 public class PlayerTimer extends Timer {
 
-    protected final Map<UUID, ScheduledFuture<?>> players;
+    protected final PlayerTimerCore playerCore;
 
-    public PlayerTimer(ScheduledExecutorService executor, String name, int delay) {
-        this(executor, name, delay, false);
-    }
-
-    public PlayerTimer(ScheduledExecutorService executor, String name, int delay, boolean persistable) {
-        super(executor, name, delay, persistable);
-
-        this.players = new HashMap<>();
-        this.loadTimer();
+    public PlayerTimer(PlayerTimerCore core) {
+        super(core);
+        this.playerCore = core;
     }
 
     @Override
     public void disable() {
-        this.saveTimer();
-
-        this.players.values().forEach(future -> future.cancel(true));
-        this.players.clear();
+        this.playerCore.disable();
     }
 
     protected void loadTimer() {
-        if(!this.persistable) return;
-
-        ConfigurationSection section = TimerManager.getInstance().getTimersFile().getSection(this.name);
-        if(section == null) return;
-
-        section.getKeys(false).forEach(key -> this.activate(UUID.fromString(key), (int) section.getLong(key) / 1000));
+        this.playerCore.loadTimer();
     }
 
     public void saveTimer() {
-        if(!this.persistable) return;
-
-        ConfigurationSection section = TimerManager.getInstance().getTimersFile().createSection(this.name);
-        this.players.forEach((uuid, future) -> section.set(uuid.toString(), future.getDelay(TimeUnit.MILLISECONDS)));
+        this.playerCore.saveTimer();
     }
 
     public void reactivate(Player player) {
-        this.reactivate(player.getUniqueId());
+        this.playerCore.reactivate(player);
     }
 
     public void reactivate(UUID uuid) {
-        this.cancel(uuid);
-        this.activate(uuid);
+        this.playerCore.reactivate(uuid);
     }
 
     public void activate(Player player) {
-        this.activate(player.getUniqueId());
+        this.playerCore.activate(player);
     }
 
     public void activate(UUID uuid) {
-        this.activate(uuid, this.delay);
+        this.playerCore.activate(uuid);
     }
 
     public void activate(Player player, int delay) {
-        this.activate(player.getUniqueId(), delay);
+        this.playerCore.activate(player, delay);
     }
 
     public void activate(UUID uuid, int delay) {
-        if(delay <= 0 || this.isActive(uuid)) return;
-
-        TimerActivateEvent event = new TimerActivateEvent(uuid, this, delay);
-        if(event.isCancelled()) return;
-
-        this.players.put(uuid, this.scheduleExpiry(uuid, delay));
+        this.playerCore.activate(uuid, delay);
     }
 
     public void activate(Player player, Callable callable) {
-        this.activate(player.getUniqueId(), callable);
+        this.playerCore.activate(player, wrap(callable));
     }
 
     public void activate(UUID uuid, Callable callable) {
-        this.activate(uuid, this.delay, callable);
+        this.playerCore.activate(uuid, wrap(callable));
     }
 
     public void activate(Player player, int delay, Callable callable) {
-        this.activate(player.getUniqueId(), delay, callable);
+        this.playerCore.activate(player, delay, wrap(callable));
     }
 
     public void activate(UUID uuid, int delay, Callable callable) {
-        if(delay <= 0 || this.isActive(uuid)) return;
-
-        TimerActivateEvent event = new TimerActivateEvent(uuid, this, delay);
-        if(event.isCancelled()) return;
-
-        this.players.put(uuid, this.scheduleExpiry(uuid, delay, callable));
+        this.playerCore.activate(uuid, delay, wrap(callable));
     }
 
     public void cancel(Player player) {
-        this.cancel(player.getUniqueId());
+        this.playerCore.cancel(player);
     }
 
     public void cancel(UUID uuid) {
-        if(!this.isActive(uuid)) return;
-
-        new TimerCancelEvent(uuid, this);
-
-        this.players.remove(uuid).cancel(true);
+        this.playerCore.cancel(uuid);
     }
 
     public boolean isActive(Player player) {
-        return this.isActive(player.getUniqueId());
+        return this.playerCore.isActive(player);
     }
 
     public boolean isActive(UUID uuid) {
-        return this.players.containsKey(uuid);
+        return this.playerCore.isActive(uuid);
     }
 
     protected long getCooldown(Player player) {
-        return this.getCooldown(player.getUniqueId());
-    }
-
-    private long getCooldown(UUID uuid) {
-        ScheduledFuture<?> future = this.players.get(uuid);
-        return future != null ? future.getDelay(TimeUnit.MILLISECONDS) : 0L;
+        return this.playerCore.getCooldown(player);
     }
 
     public String getTimeLeft(Player player) {
-        return StringUtils.formatTime(this.getCooldown(player), this.format);
+        return this.playerCore.getTimeLeft(player);
     }
 
     public String getDynamicTimeLeft(Player player) {
-        long remaining = this.getCooldown(player);
-
-        if(remaining < 3_600_000L) {
-            return StringUtils.formatTime(remaining, FormatType.MILLIS_TO_MINUTES);
-        } else {
-            return StringUtils.formatTime(remaining, FormatType.MILLIS_TO_HOURS);
-        }
+        return this.playerCore.getDynamicTimeLeft(player);
     }
 
-    private void sendMessage(UUID uuid) {
-        if(this.expiryMessage == null) return;
-
-        Player player = Bukkit.getPlayer(uuid);
-        if(player != null) player.sendMessage(this.expiryMessage);
-    }
-
-    private ScheduledFuture<?> scheduleExpiry(UUID uuid, int delay) {
-        return this.executor.schedule(() -> {
-            try {
-                new TimerExpireEvent(uuid, this);
-
-                this.players.remove(uuid);
-                this.sendMessage(uuid);
-            } catch(Throwable t) {
-                t.printStackTrace();
-            }
-        }, delay, TimeUnit.SECONDS);
-    }
-
-    private ScheduledFuture<?> scheduleExpiry(UUID uuid, int delay, Callable callable) {
-        return this.executor.schedule(() -> {
-            try {
-                new TimerExpireEvent(uuid, this);
-
-                this.players.remove(uuid);
-                callable.call();
-                this.sendMessage(uuid);
-            } catch(Throwable t) {
-                t.printStackTrace();
-            }
-        }, delay, TimeUnit.SECONDS);
+    private static Runnable wrap(Callable callable) {
+        return () -> callable.call();
     }
 }

@@ -1,115 +1,46 @@
 package me.qiooip.lazarus.timer.cooldown;
 
-import me.qiooip.lazarus.config.Config;
-import me.qiooip.lazarus.config.Language;
-import me.qiooip.lazarus.factions.FactionsManager;
+import me.qiooip.lazarus.compat.lazarus.LegacyTimersFaction;
 import me.qiooip.lazarus.factions.type.PlayerFaction;
-import me.qiooip.lazarus.timer.TimerManager;
+import me.qiooip.lazarus.modules.timers.engine.FactionFreezeTimerCore;
 import me.qiooip.lazarus.timer.type.SystemTimer;
-import org.bukkit.configuration.ConfigurationSection;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
 
 public class FactionFreezeTimer extends SystemTimer {
 
-    private Map<UUID, ScheduledFuture<?>> factions;
+    private final FactionFreezeTimerCore freezeCore;
 
-    public FactionFreezeTimer(ScheduledExecutorService executor) {
-        super(executor, "FactionFreezeTimer", Config.FACTION_DTR_FREEZE_DURATION * 60, false);
-
-        this.setExpiryMessage(Language.FACTIONS_NO_LONGER_FROZEN);
-    }
-
-    @Override
-    public void disable() {
-        this.saveTimer();
-
-        this.factions.values().forEach(future -> future.cancel(true));
-        this.factions.clear();
-    }
-
-    @Override
-    protected void loadTimer() {
-        this.factions = new HashMap<>();
-
-        ConfigurationSection section = TimerManager.getInstance().getTimersFile().getSection("FactionFreezeTimer");
-        if(section == null) return;
-
-        section.getKeys(false).forEach(key -> {
-            UUID uuid = UUID.fromString(key);
-            PlayerFaction faction = FactionsManager.getInstance().getPlayerFactionByUuid(uuid);
-
-            if(faction != null) {
-                this.activate(faction, (int) section.getLong(key) / 1000);
-            }
-        });
-    }
-
-    @Override
-    public void saveTimer() {
-        ConfigurationSection section = TimerManager.getInstance().getTimersFile().createSection("FactionFreezeTimer");
-        this.factions.forEach((uuid, future) -> section.set(uuid.toString(), future.getDelay(TimeUnit.MILLISECONDS)));
+    public FactionFreezeTimer(FactionFreezeTimerCore core) {
+        super(core);
+        this.freezeCore = core;
     }
 
     public void activate(PlayerFaction playerFaction) {
-        this.cancel(playerFaction.getId());
-        this.activate(playerFaction, this.delay);
+        this.freezeCore.activate(new LegacyTimersFaction(playerFaction));
     }
 
     public void activate(PlayerFaction playerFaction, int delay) {
-        UUID factionId = playerFaction.getId();
-        if(delay <= 0 || this.isActive(factionId)) return;
-
-        this.factions.put(factionId, this.scheduleExpiry(factionId, delay));
-        TimerManager.getInstance().getDtrRegenTimer().removeFaction(playerFaction);
+        this.freezeCore.activate(new LegacyTimersFaction(playerFaction), delay);
     }
 
     public void cancel(PlayerFaction playerFaction) {
-        this.cancel(playerFaction.getId());
+        this.freezeCore.cancel(new LegacyTimersFaction(playerFaction));
     }
 
     public void cancel(UUID uuid) {
-        if(!this.isActive(uuid)) return;
-        this.factions.remove(uuid).cancel(true);
+        this.freezeCore.cancel(uuid);
     }
 
     public boolean isActive(PlayerFaction playerFaction) {
-        return this.isActive(playerFaction.getId());
+        return this.freezeCore.isActive(new LegacyTimersFaction(playerFaction));
     }
 
     public boolean isActive(UUID uuid) {
-        return this.factions.containsKey(uuid);
+        return this.freezeCore.isActive(uuid);
     }
 
     public long getCooldown(PlayerFaction playerFaction) {
-        ScheduledFuture<?> future = this.factions.get(playerFaction.getId());
-        return future != null ? future.getDelay(TimeUnit.MILLISECONDS) : 0L;
-    }
-
-    private void handleUnfreeze(UUID uuid) {
-        PlayerFaction playerFaction = FactionsManager.getInstance().getPlayerFactionByUuid(uuid);
-        if(playerFaction == null) return;
-
-        TimerManager.getInstance().getDtrRegenTimer().addFaction(playerFaction, playerFaction.getDtr());
-
-        if(this.expiryMessage != null) {
-            playerFaction.sendMessage(this.expiryMessage);
-        }
-    }
-
-    private ScheduledFuture<?> scheduleExpiry(UUID uuid, int delay) {
-        return this.executor.schedule(() -> {
-            try {
-                this.factions.remove(uuid);
-                this.handleUnfreeze(uuid);
-            } catch(Throwable t) {
-                t.printStackTrace();
-            }
-        }, delay, TimeUnit.SECONDS);
+        return this.freezeCore.getCooldown(new LegacyTimersFaction(playerFaction));
     }
 }

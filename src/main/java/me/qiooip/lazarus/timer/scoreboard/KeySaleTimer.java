@@ -1,27 +1,25 @@
 package me.qiooip.lazarus.timer.scoreboard;
 
-import me.qiooip.lazarus.config.Config;
-import me.qiooip.lazarus.config.Language;
+import me.qiooip.lazarus.modules.timers.engine.KeySaleTimerCore;
 import me.qiooip.lazarus.timer.type.ScoreboardTimer;
 import me.qiooip.lazarus.timer.type.SystemTimer;
 
-import java.util.concurrent.ScheduledExecutorService;
-
 public class KeySaleTimer extends SystemTimer implements ScoreboardTimer {
 
-    public KeySaleTimer(ScheduledExecutorService executor) {
-        super(executor, "KeySaleTimer", 0, true);
+    private final KeySaleTimerCore keySaleCore;
 
-        this.setExpiryMessage(Language.SALE_FINISHED.replace("<type>", "Key"));
+    public KeySaleTimer(KeySaleTimerCore core) {
+        super(core);
+        this.keySaleCore = core;
     }
 
     @Override
     public String getPlaceholder() {
-        return Config.KEYSALE_PLACEHOLDER;
+        return this.keySaleCore.placeholder();
     }
 
     @Override
     public String getScoreboardEntry() {
-        return this.getDynamicTimeLeft();
+        return this.keySaleCore.scoreboardEntry();
     }
 }

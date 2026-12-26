@@ -1,0 +1,629 @@
+{
+  "scenario": "timers-persistence-restart-and-hardreset",
+  "server": "paper-1.8.8",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "SHOW_FACTION_INFO_ON_JOIN": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-pvp-time-initial",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/pvp time",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYour §r§cpvp protection §r§eis not active!",
+            "plain": "Your pvp protection is not active!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-timer-apple-clear-loaded",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/timer Player APPLE 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cPlayer's §r§eapple timer to §r§c0§r§e.",
+            "plain": "You set Player's apple timer to 0."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour §r§capple §r§etimer has been set to §r§c0 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your apple timer has been set to 0 by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-sale-stop-store-loaded",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale stop STORE",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cStore §r§esale has been stopped by §r§cAdmin§r§e.",
+            "plain": "Store sale has been stopped by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cStore §r§esale has been stopped by §r§cAdmin§r§e.",
+            "plain": "Store sale has been stopped by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-sale-stop-store-inactive",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale stop STORE",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cStore §r§esale is currently not running!",
+            "plain": "Store sale is currently not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-sale-stop-key-loaded",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale stop KEY",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cKey §r§esale has been stopped by §r§cAdmin§r§e.",
+            "plain": "Key sale has been stopped by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cKey §r§esale has been stopped by §r§cAdmin§r§e.",
+            "plain": "Key sale has been stopped by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-custom-start-not-persisted",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer start Persist placeholder 10",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "placeholder §etimer has been started by §r§aAdmin§r§e.",
+            "plain": "placeholder timer has been started by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "placeholder §etimer has been started by §r§aAdmin§r§e.",
+            "plain": "placeholder timer has been started by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-custom-list-before-stop",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          },
+          {
+            "formatted": " §6§lActive custom timers",
+            "plain": " Active custom timers"
+          },
+          {
+            "formatted": " §f1. §r§7Persist §r§e- placeholder ",
+            "plain": " 1. Persist - placeholder "
+          },
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "timers-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/timers.yml",
+      "kind": "timers-yaml",
+      "exists": true,
+      "empty": false,
+      "sections": [
+        {
+          "name": "AppleTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "EotwTimer",
+          "type": "number",
+          "positive": true
+        },
+        {
+          "name": "FactionFreezeTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "GAppleTimer",
+          "type": "map",
+          "keys": [
+            {
+              "key": "a01e3843-e521-3998-958a-f459800e4d11",
+              "type": "number",
+              "positive": true
+            }
+          ]
+        },
+        {
+          "name": "PurgeTimer",
+          "type": "number",
+          "positive": true
+        },
+        {
+          "name": "PvpProtTimer",
+          "type": "map",
+          "keys": [
+            {
+              "key": "a01e3843-e521-3998-958a-f459800e4d11",
+              "type": "number",
+              "positive": true
+            }
+          ]
+        },
+        {
+          "name": "RankReviveTimer",
+          "type": "map",
+          "keys": [
+            {
+              "key": "a01e3843-e521-3998-958a-f459800e4d11",
+              "type": "number",
+              "positive": true
+            }
+          ]
+        },
+        {
+          "name": "SotwTimer",
+          "type": "number",
+          "positive": true
+        }
+      ],
+      "messages": {}
+    },
+    {
+      "id": "restart",
+      "action": "restart",
+      "rcon": "Online: "
+    },
+    {
+      "id": "rejoin-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rejoin-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-pvp-time-restarted",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/pvp time",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYour §r§cpvp protection §r§eis not active!",
+            "plain": "Your pvp protection is not active!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-sale-stop-store-restarted",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale stop STORE",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cStore §r§esale is currently not running!",
+            "plain": "Store sale is currently not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-sale-stop-key-restarted",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale stop KEY",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cKey §r§esale is currently not running!",
+            "plain": "Key sale is currently not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-custom-list-restarted",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          },
+          {
+            "formatted": " §6§lActive custom timers",
+            "plain": " Active custom timers"
+          },
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "console-hardreset-timers",
+      "action": "rcon",
+      "command": "rbh console hardreset timers",
+      "output": "",
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-custom-list-after-hardreset",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          },
+          {
+            "formatted": " §6§lActive custom timers",
+            "plain": " Active custom timers"
+          },
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-timer-apple-clear-after-hardreset",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/timer Player APPLE 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cPlayer's §r§eapple timer to §r§c0§r§e.",
+            "plain": "You set Player's apple timer to 0."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour §r§capple §r§etimer has been set to §r§c0 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your apple timer has been set to 0 by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "timers-after-hardreset",
+      "action": "state",
+      "path": "plugins/Lazarus/timers.yml",
+      "kind": "timers-yaml",
+      "exists": true,
+      "empty": false,
+      "sections": [
+        {
+          "name": "AppleTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "EotwTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "FactionFreezeTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "GAppleTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "KeySaleTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "PurgeTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "PvpProtTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "RankReviveTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "SaleTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "SotwTimer",
+          "type": "map",
+          "keys": []
+        }
+      ],
+      "messages": {
+        "Admin": [],
+        "Player": []
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "timers-final",
+      "action": "state",
+      "path": "plugins/Lazarus/timers.yml",
+      "kind": "timers-yaml",
+      "exists": true,
+      "empty": false,
+      "sections": [
+        {
+          "name": "AppleTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "FactionFreezeTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "GAppleTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "PvpProtTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "RankReviveTimer",
+          "type": "map",
+          "keys": []
+        }
+      ],
+      "messages": {}
+    }
+  ]
+}

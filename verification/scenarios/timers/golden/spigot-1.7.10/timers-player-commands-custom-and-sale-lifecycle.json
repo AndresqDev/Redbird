@@ -1,0 +1,716 @@
+{
+  "scenario": "timers-player-commands-custom-and-sale-lifecycle",
+  "server": "spigot-1.7.10",
+  "config": {
+    "COMMANDS_COOLDOWN": 0,
+    "DEATHBAN.ENABLED": false,
+    "DEATH_SIGN.ENABLED": false,
+    "HEAD_DROP.ENABLED": false,
+    "KITS.FIRST_JOIN_KIT_ENABLED": false,
+    "PVP_PROTECTION.DURATION": 0,
+    "SHOW_FACTION_INFO_ON_JOIN": false,
+    "VANISH.VANISH_ON_JOIN_ENABLED": false
+  },
+  "steps": [
+    {
+      "id": "server-start",
+      "action": "server-start",
+      "rcon": "Online: "
+    },
+    {
+      "id": "join-admin",
+      "action": "connect",
+      "player": "Admin",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Admin to §r§6HCF §r§emap 1",
+            "plain": " Welcome Admin to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": "§8[§r§aJoin§r§8] §r§aAdmin",
+            "plain": "[Join] Admin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "join-player",
+      "action": "connect",
+      "player": "Player",
+      "messages": {
+        "Admin": [],
+        "Player": [
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          },
+          {
+            "formatted": " §eWelcome Player to §r§6HCF §r§emap 1",
+            "plain": " Welcome Player to HCF map 1"
+          },
+          {
+            "formatted": "",
+            "plain": ""
+          },
+          {
+            "formatted": " §6* §r§eTeamspeak: §r§fwww.example.com",
+            "plain": " * Teamspeak: www.example.com"
+          },
+          {
+            "formatted": " §6* §r§eDiscord: §r§fdiscord.example.com",
+            "plain": " * Discord: discord.example.com"
+          },
+          {
+            "formatted": " §6* §r§eStore: §r§fstore.example.com",
+            "plain": " * Store: store.example.com"
+          },
+          {
+            "formatted": "§7§m                                                                                ",
+            "plain": "                                                                                "
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-timer-apple-set",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/timer Player APPLE 60",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cPlayer's §r§eapple timer to §r§c60§r§e.",
+            "plain": "You set Player's apple timer to 60."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour §r§capple §r§etimer has been set to §r§c60 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your apple timer has been set to 60 by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-timer-apple-clear",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/timer Player APPLE 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cPlayer's §r§eapple timer to §r§c0§r§e.",
+            "plain": "You set Player's apple timer to 0."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour §r§capple §r§etimer has been set to §r§c0 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your apple timer has been set to 0 by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-timer-combat-set",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/timer Player COMBAT 30",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cPlayer's §r§ecombat timer to §r§c30§r§e.",
+            "plain": "You set Player's combat timer to 30."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour §r§ccombat §r§etimer has been set to §r§c30 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your combat timer has been set to 30 by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-timer-combat-clear",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/timer Player COMBAT 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cPlayer's §r§ecombat timer to §r§c0§r§e.",
+            "plain": "You set Player's combat timer to 0."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour §r§ccombat §r§etimer has been set to §r§c0 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your combat timer has been set to 0 by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-timer-pearl-set",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/timer Player ENDERPEARL 20",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cPlayer's §r§eenderpearl timer to §r§c20§r§e.",
+            "plain": "You set Player's enderpearl timer to 20."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour §r§cenderpearl §r§etimer has been set to §r§c20 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your enderpearl timer has been set to 20 by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-timer-pearl-clear",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/timer Player ENDERPEARL 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cPlayer's §r§eenderpearl timer to §r§c0§r§e.",
+            "plain": "You set Player's enderpearl timer to 0."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour §r§cenderpearl §r§etimer has been set to §r§c0 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your enderpearl timer has been set to 0 by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-timer-gapple-set",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/timer Player GAPPLE 40",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cPlayer's §r§egapple timer to §r§c40§r§e.",
+            "plain": "You set Player's gapple timer to 40."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour §r§cgapple §r§etimer has been set to §r§c40 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your gapple timer has been set to 40 by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-timer-gapple-clear",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/timer Player GAPPLE 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cPlayer's §r§egapple timer to §r§c0§r§e.",
+            "plain": "You set Player's gapple timer to 0."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour §r§cgapple §r§etimer has been set to §r§c0 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your gapple timer has been set to 0 by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-timer-pvpprot-set",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/timer Player PVPPROT 60",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cPlayer's §r§epvpprot timer to §r§c60§r§e.",
+            "plain": "You set Player's pvpprot timer to 60."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour §r§cpvpprot §r§etimer has been set to §r§c60 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your pvpprot timer has been set to 60 by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-pvp-time-active",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/pvp time",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYour §r§cpvp protection §r§eis not active!",
+            "plain": "Your pvp protection is not active!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-timer-pvpprot-clear",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/timer Player PVPPROT 0",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYou set §r§cPlayer's §r§epvpprot timer to §r§c0§r§e.",
+            "plain": "You set Player's pvpprot timer to 0."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§eYour §r§cpvpprot §r§etimer has been set to §r§c0 §r§eby §r§cAdmin§r§e.",
+            "plain": "Your pvpprot timer has been set to 0 by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-pvp-time-cleared",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/pvp time",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eYour §r§cpvp protection §r§eis not active!",
+            "plain": "Your pvp protection is not active!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-custom-start-first",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer start Alpha multi word 300",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "multi word §etimer has been started by §r§aAdmin§r§e.",
+            "plain": "multi word timer has been started by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "multi word §etimer has been started by §r§aAdmin§r§e.",
+            "plain": "multi word timer has been started by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-custom-start-duplicate",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer start ALPHA second 120",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "second §etimer has been started by §r§aAdmin§r§e.",
+            "plain": "second timer has been started by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "second §etimer has been started by §r§aAdmin§r§e.",
+            "plain": "second timer has been started by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-custom-list-duplicates",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          },
+          {
+            "formatted": " §6§lActive custom timers",
+            "plain": " Active custom timers"
+          },
+          {
+            "formatted": " §f1. §r§7Alpha §r§e- multi word ",
+            "plain": " 1. Alpha - multi word "
+          },
+          {
+            "formatted": " §f2. §r§7ALPHA §r§e- second ",
+            "plain": " 2. ALPHA - second "
+          },
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-custom-cancel-case-insensitive",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer cancel alpha",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "multi word  §etimer has been stopped by §r§cAdmin§r§e.",
+            "plain": "multi word  timer has been stopped by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "multi word  §etimer has been stopped by §r§cAdmin§r§e.",
+            "plain": "multi word  timer has been stopped by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-custom-list-remaining",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          },
+          {
+            "formatted": " §6§lActive custom timers",
+            "plain": " Active custom timers"
+          },
+          {
+            "formatted": " §f1. §r§7ALPHA §r§e- second ",
+            "plain": " 1. ALPHA - second "
+          },
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-custom-cancel-missing",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer cancel missing",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§eTimer with name §r§cmissing §r§eis not running!",
+            "plain": "Timer with name missing is not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-custom-stop-remaining",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer stop ALPHA",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "second  §etimer has been stopped by §r§cAdmin§r§e.",
+            "plain": "second  timer has been stopped by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "second  §etimer has been stopped by §r§cAdmin§r§e.",
+            "plain": "second  timer has been stopped by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-custom-list-empty",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/customtimer list",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          },
+          {
+            "formatted": " §6§lActive custom timers",
+            "plain": " Active custom timers"
+          },
+          {
+            "formatted": "§7§m                                                           ",
+            "plain": "                                                           "
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-sale-start-store",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale start STORE 120",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§a!§r§8] §r§bStore §r§asale has started. It ends in §r§c01:59 §r§8[§r§a!§r§8]",
+            "plain": "[!] Store sale has started. It ends in 01:59 [!]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§a!§r§8] §r§bStore §r§asale has started. It ends in §r§c01:59 §r§8[§r§a!§r§8]",
+            "plain": "[!] Store sale has started. It ends in 01:59 [!]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-sale-start-store-already",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale start STORE 10",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cStore §r§esale is already running!",
+            "plain": "Store sale is already running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-sale-start-key",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale start KEY 180",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§a!§r§8] §r§bKey §r§asale has started. It ends in §r§c02:59 §r§8[§r§a!§r§8]",
+            "plain": "[!] Key sale has started. It ends in 02:59 [!]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§a!§r§8] §r§bKey §r§asale has started. It ends in §r§c02:59 §r§8[§r§a!§r§8]",
+            "plain": "[!] Key sale has started. It ends in 02:59 [!]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-sale-stop-store",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale stop STORE",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cStore §r§esale has been stopped by §r§cAdmin§r§e.",
+            "plain": "Store sale has been stopped by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cStore §r§esale has been stopped by §r§cAdmin§r§e.",
+            "plain": "Store sale has been stopped by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-sale-stop-store-inactive",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale stop STORE",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cStore §r§esale is currently not running!",
+            "plain": "Store sale is currently not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-sale-start-store-again",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale start STORE 90",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§8[§r§a!§r§8] §r§bStore §r§asale has started. It ends in §r§c01:29 §r§8[§r§a!§r§8]",
+            "plain": "[!] Store sale has started. It ends in 01:29 [!]"
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§8[§r§a!§r§8] §r§bStore §r§asale has started. It ends in §r§c01:29 §r§8[§r§a!§r§8]",
+            "plain": "[!] Store sale has started. It ends in 01:29 [!]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-sale-stop-key",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale stop KEY",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cKey §r§esale has been stopped by §r§cAdmin§r§e.",
+            "plain": "Key sale has been stopped by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cKey §r§esale has been stopped by §r§cAdmin§r§e.",
+            "plain": "Key sale has been stopped by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "admin-sale-stop-key-inactive",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale stop KEY",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cKey §r§esale is currently not running!",
+            "plain": "Key sale is currently not running!"
+          }
+        ],
+        "Player": []
+      }
+    },
+    {
+      "id": "admin-sale-stop-store-again",
+      "action": "chat",
+      "player": "Admin",
+      "command": "/sale stop STORE",
+      "messages": {
+        "Admin": [
+          {
+            "formatted": "§cStore §r§esale has been stopped by §r§cAdmin§r§e.",
+            "plain": "Store sale has been stopped by Admin."
+          }
+        ],
+        "Player": [
+          {
+            "formatted": "§cStore §r§esale has been stopped by §r§cAdmin§r§e.",
+            "plain": "Store sale has been stopped by Admin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "action": "stop",
+      "disconnected": [
+        "Admin",
+        "Player"
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "timers-after-stop",
+      "action": "state",
+      "path": "plugins/Lazarus/timers.yml",
+      "kind": "timers-yaml",
+      "exists": true,
+      "empty": false,
+      "sections": [
+        {
+          "name": "AppleTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "FactionFreezeTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "GAppleTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "PvpProtTimer",
+          "type": "map",
+          "keys": []
+        },
+        {
+          "name": "RankReviveTimer",
+          "type": "map",
+          "keys": []
+        }
+      ],
+      "messages": {}
+    }
+  ]
+}
