@@ -73,7 +73,7 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("Usage: /rbh <perm|run|console|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit|portal|spawn|entitycount|vehicle|stack|living|killliving|rankannounce|eotw|eotwstart|health|pearl>");
+            sender.sendMessage("Usage: /rbh <perm|run|console|online|inventory|tp|where|clear|has|give|armor|sign|interact|break|breakexp|place|hold|openinv|setopen|closeinv|click|staffstate|cansee|bantime|kill|respawn|lookat|drop|food|consume|attack|damage|block|setblock|recipes|signlines|skull|nearby|lore|spawner|holo|world|dragonhit|portal|spawn|entitycount|vehicle|stack|living|killliving|rankannounce|eotw|eotwstart|health|pearl|anvil>");
             return true;
         }
         if (args[0].equalsIgnoreCase("online")) {
@@ -162,6 +162,10 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         }
         if (args[0].equalsIgnoreCase("pearl")) {
             handlePearl(sender, args);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("anvil")) {
+            handleAnvil(sender, args);
             return true;
         }
         if (args[0].equalsIgnoreCase("staffstate")) {
@@ -1288,6 +1292,102 @@ public final class HarnessPlugin extends JavaPlugin implements Listener {
         Object nmsPearl = constructor.newInstance(nmsWorld, nmsPlayer);
         Object bukkitEntity = nmsPearl.getClass().getMethod("getBukkitEntity").invoke(nmsPearl);
         return (org.bukkit.entity.Projectile) bukkitEntity;
+    }
+
+    private void handleAnvil(CommandSender sender, String[] args) {
+        if (args.length < 5) {
+            sender.sendMessage("Usage: /rbh anvil <player> <material> <enchantment> <level> [lore]");
+            return;
+        }
+        Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) {
+            sender.sendMessage("Player not online: " + args[1]);
+            return;
+        }
+        Material material = parseMaterial(args[2]);
+        if (material == null || material == Material.AIR) {
+            sender.sendMessage("Unknown material: " + args[2]);
+            return;
+        }
+        org.bukkit.enchantments.Enchantment enchantment =
+            org.bukkit.enchantments.Enchantment.getByName(args[3].toUpperCase(Locale.ROOT));
+        if (enchantment == null) {
+            sender.sendMessage("Unknown enchantment: " + args[3]);
+            return;
+        }
+        int level;
+        try {
+            level = Integer.parseInt(args[4]);
+        } catch (NumberFormatException error) {
+            sender.sendMessage("Invalid level: " + args[4]);
+            return;
+        }
+        ItemStack item = new ItemStack(material);
+        if (material == Material.ENCHANTED_BOOK) {
+            ItemMeta meta = item.getItemMeta();
+            ((org.bukkit.inventory.meta.EnchantmentStorageMeta) meta)
+                .addStoredEnchant(enchantment, level, true);
+            item.setItemMeta(meta);
+        } else {
+            item.addUnsafeEnchantment(enchantment, level);
+        }
+        if (args.length >= 6) {
+            ItemMeta meta = item.getItemMeta();
+            meta.setLore(Collections.singletonList(args[5]));
+            item.setItemMeta(meta);
+        }
+        Inventory anvil = Bukkit.createInventory(null,
+            org.bukkit.event.inventory.InventoryType.ANVIL);
+        anvil.setItem(2, item);
+        player.openInventory(anvil);
+        org.bukkit.inventory.InventoryView view = player.getOpenInventory();
+        org.bukkit.event.inventory.InventoryClickEvent event =
+            new org.bukkit.event.inventory.InventoryClickEvent(view,
+                org.bukkit.event.inventory.InventoryType.SlotType.RESULT, 2,
+                org.bukkit.event.inventory.ClickType.LEFT,
+                org.bukkit.event.inventory.InventoryAction.PICKUP_ALL);
+        Bukkit.getPluginManager().callEvent(event);
+        ItemStack result = view.getTopInventory().getItem(2);
+        String enchants = "-";
+        String stored = "-";
+        String lore = "-";
+        if (result != null) {
+            Map<String, Integer> values = new TreeMap<>();
+            for (Map.Entry<org.bukkit.enchantments.Enchantment, Integer> entry
+                : result.getEnchantments().entrySet()) {
+                values.put(entry.getKey().getName(), entry.getValue());
+            }
+            if (!values.isEmpty()) {
+                List<String> parts = new ArrayList<>();
+                for (Map.Entry<String, Integer> entry : values.entrySet()) {
+                    parts.add(entry.getKey() + ":" + entry.getValue());
+                }
+                enchants = String.join(",", parts);
+            }
+            ItemMeta meta = result.getItemMeta();
+            if (meta instanceof org.bukkit.inventory.meta.EnchantmentStorageMeta) {
+                Map<String, Integer> storedValues = new TreeMap<>();
+                for (Map.Entry<org.bukkit.enchantments.Enchantment, Integer> entry
+                    : ((org.bukkit.inventory.meta.EnchantmentStorageMeta) meta)
+                    .getStoredEnchants().entrySet()) {
+                    storedValues.put(entry.getKey().getName(), entry.getValue());
+                }
+                if (!storedValues.isEmpty()) {
+                    List<String> parts = new ArrayList<>();
+                    for (Map.Entry<String, Integer> entry : storedValues.entrySet()) {
+                        parts.add(entry.getKey() + ":" + entry.getValue());
+                    }
+                    stored = String.join(",", parts);
+                }
+            }
+            if (meta != null && meta.hasLore() && meta.getLore() != null) {
+                lore = escapeText(String.join(";", meta.getLore()));
+            }
+        }
+        player.closeInventory();
+        sender.sendMessage("anvil material=" + (result == null ? "-" : result.getType().name())
+            + " enchants=" + enchants + " stored=" + stored + " lore=" + lore
+            + " cancelled=" + event.isCancelled());
     }
 
     private void handleHealth(CommandSender sender, String[] args) {

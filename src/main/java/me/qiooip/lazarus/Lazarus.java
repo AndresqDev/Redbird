@@ -27,6 +27,10 @@ import me.qiooip.lazarus.compat.lazarus.LegacyCombatLoggerMetadata;
 import me.qiooip.lazarus.compat.lazarus.LegacyCombatLoggerProtections;
 import me.qiooip.lazarus.compat.lazarus.LegacyCombatLoggers;
 import me.qiooip.lazarus.compat.lazarus.LegacyConquestBroadcasts;
+import me.qiooip.lazarus.compat.lazarus.LegacyEnchantLimiterItems;
+import me.qiooip.lazarus.compat.lazarus.LegacyEnchantLimiterMessages;
+import me.qiooip.lazarus.compat.lazarus.LegacyEnchantLimiterRules;
+import me.qiooip.lazarus.compat.lazarus.LegacyEnchantLimiterSettings;
 import me.qiooip.lazarus.compat.lazarus.LegacyEnderPearlAbilities;
 import me.qiooip.lazarus.compat.lazarus.LegacyEnderPearlMessages;
 import me.qiooip.lazarus.compat.lazarus.LegacyEnderPearlSettings;
@@ -405,6 +409,7 @@ import me.qiooip.lazarus.modules.warps.api.WarpsApi;
 import me.qiooip.lazarus.modules.combatlogger.CombatLoggerModule;
 import me.qiooip.lazarus.modules.combatlogger.api.CombatLoggerApi;
 import me.qiooip.lazarus.modules.dtc.DtcModule;
+import me.qiooip.lazarus.modules.enchantlimiter.EnchantLimiterModule;
 import me.qiooip.lazarus.modules.enderpearl.EnderPearlModule;
 import me.qiooip.lazarus.modules.eotw.EotwModule;
 import me.qiooip.lazarus.modules.eotw.api.EotwApi;
@@ -569,6 +574,7 @@ public class Lazarus extends JavaPlugin {
     private MinecartElevatorModule minecartElevatorModule;
     private CombatLoggerModule combatLoggerModule;
     private EnderPearlModule enderPearlModule;
+    private EnchantLimiterModule enchantLimiterModule;
     private HandlerManager handlerManager;
     private KitmapModule kitmapModule;
     private MobStackModule mobStackModule;
@@ -727,6 +733,7 @@ public class Lazarus extends JavaPlugin {
         this.core.stop("deathban");
         this.core.stop("combatlogger");
         this.core.stop("enderpearl");
+        this.core.stop("enchantlimiter");
         this.handlerManager.disable();
         this.core.stop("leaderboard");
         this.core.stop("stats");
@@ -1016,6 +1023,10 @@ public class Lazarus extends JavaPlugin {
             }
             if(field.getType() == EnderPearlModule.class) {
                 this.startEnderPearlModule();
+                continue;
+            }
+            if(field.getType() == EnchantLimiterModule.class) {
+                this.startEnchantLimiterModule();
                 continue;
             }
             if(field.getType() == EotwModule.class) {
@@ -1439,6 +1450,19 @@ public class Lazarus extends JavaPlugin {
         this.core.register(module);
         this.core.start();
         this.enderPearlModule = module;
+    }
+
+    private void startEnchantLimiterModule() {
+        EnchantLimiterModule module = new EnchantLimiterModule(
+            new LegacyEnchantLimiterRules(),
+            new LegacyEnchantLimiterSettings(),
+            new LegacyEnchantLimiterMessages(),
+            new LegacyEnchantLimiterItems(),
+            new BukkitListenerRegistrar(this));
+
+        this.core.register(module);
+        this.core.start();
+        this.enchantLimiterModule = module;
     }
 
     private void startMobStackModule() {
