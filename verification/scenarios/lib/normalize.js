@@ -12,6 +12,7 @@ const APPLE_DENY_DURATION = /^(.*(?:golden apple|super golden apple)(?:\s|\u00a7
 const APPLE_COMMAND_DURATION = /^(.*(?:Normal golden apple|Enchanted golden apple)(?:\s|\u00a7[0-9a-fk-or])*cooldown(?:\s|\u00a7[0-9a-fk-or])*: (?:\u00a7[0-9a-fk-or])*)([0-9]{1,2}(?::[0-9]{2}){1,2})(.*)$/i;
 const RANK_REVIVE_DURATION = /^(.*You cannot use (?:\u00a7[0-9a-fk-or])*rank revive (?:\u00a7[0-9a-fk-or])*for (?:\u00a7[0-9a-fk-or])*)([0-9]{1,2}(?::[0-9]{2}){1,2})(.*)$/i;
 const ENDERPEARL_DENY_DURATION = /^(.*You cannot use (?:\u00a7[0-9a-fk-or])*enderpearl (?:\u00a7[0-9a-fk-or])*for (?:\u00a7[0-9a-fk-or])*)([0-9]+(?:\.[0-9]+)?)(.*more seconds!.*)$/i;
+const SOTW_TIME_LEFT = /^(.*Remaining (?:\u00a7[0-9a-fk-or])*SOTW (?:\u00a7[0-9a-fk-or])*timer time is: (?:\u00a7[0-9a-fk-or])*)([0-9]{2}:[0-9]{2}(?::[0-9]{2})?)$/;
 
 function normalizeEventDurations(text) {
   return text
@@ -32,7 +33,8 @@ function normalizeMessageText(text) {
     .replace(APPLE_DENY_DURATION, '$1<duration>$3')
     .replace(APPLE_COMMAND_DURATION, '$1<duration>$3')
     .replace(RANK_REVIVE_DURATION, '$1<duration>$3')
-    .replace(ENDERPEARL_DENY_DURATION, '$1<seconds>$3');
+    .replace(ENDERPEARL_DENY_DURATION, '$1<seconds>$3')
+    .replace(SOTW_TIME_LEFT, '$1<time>');
 }
 
 module.exports = { normalizeMessageText };
