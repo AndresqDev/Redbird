@@ -148,6 +148,7 @@ const list = [
       health('health-player-before-protected-attack', 'Player'),
       attack('attack-protected-pair', 'Admin', 'Player'),
       health('health-player-after-protected-attack', 'Player'),
+      grant('grant-player-enable', 'Player', 'lazarus.sotw.enable'),
       chat('player-disable-protection', 'Player', '/sotw enable'),
       health('health-player-before-one-enabled-attack', 'Player'),
       attack('attack-one-enabled', 'Admin', 'Player'),
