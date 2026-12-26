@@ -9,6 +9,7 @@ import me.qiooip.lazarus.modules.enderpearl.support.FakeEnderPearlSettings;
 import me.qiooip.lazarus.modules.enderpearl.support.FakeEnderPearlTags;
 import me.qiooip.lazarus.modules.enderpearl.support.FakeEnderPearlTimers;
 import me.qiooip.lazarus.modules.enderpearl.support.FakeListenerRegistrar;
+import me.qiooip.lazarus.testsupport.TestProjectile;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -76,11 +77,8 @@ class EnderPearlServiceTest {
         when(this.player.getUniqueId()).thenReturn(this.uuid);
     }
 
-    private Projectile pearl(org.bukkit.entity.LivingEntity shooter) {
-        Projectile projectile = mock(Projectile.class);
-        when(projectile.getType()).thenReturn(EntityType.ENDER_PEARL);
-        when(projectile.getShooter()).thenReturn(shooter);
-        return projectile;
+    private TestProjectile pearl(org.bukkit.entity.LivingEntity shooter) {
+        return TestProjectile.create(EntityType.ENDER_PEARL, shooter);
     }
 
     private PlayerInteractEvent interactEvent(Player target, Material material, Action action) {
@@ -94,48 +92,46 @@ class EnderPearlServiceTest {
         assertEquals(1, this.listeners.registered.size());
         assertTrue(this.listeners.registered.get(0) instanceof EnderPearlService);
 
-        Projectile projectile = this.pearl(this.player);
-        this.service.onProjectileLaunch(new ProjectileLaunchEvent(projectile));
+        TestProjectile projectile = this.pearl(this.player);
+        this.service.onProjectileLaunch(new ProjectileLaunchEvent(projectile.projectile()));
         this.service.stop();
         assertEquals(1, this.listeners.unregistered.size());
         assertSame(this.service, this.listeners.unregistered.get(0));
 
         this.service.onPlayerDeath(new PlayerDeathEvent(this.player,
             Collections.emptyList(), 0, "death"));
-        verify(projectile, never()).remove();
+        assertEquals(0, projectile.removeCalls());
         assertEquals(1, this.timers.cancellations.size());
     }
 
     @Test
     void launchSkipsWhenDisabledWrongTypeOrNonPlayerShooter() {
-        Projectile pearl = this.pearl(this.player);
+        TestProjectile pearl = this.pearl(this.player);
         this.settings.cooldownEnabled = false;
-        this.service.onProjectileLaunch(new ProjectileLaunchEvent(pearl));
+        this.service.onProjectileLaunch(new ProjectileLaunchEvent(pearl.projectile()));
         assertEquals(0, this.abilities.prepareCalls);
         assertTrue(this.timers.activations.isEmpty());
 
         this.settings.cooldownEnabled = true;
-        Projectile arrow = mock(Projectile.class);
-        when(arrow.getType()).thenReturn(EntityType.ARROW);
-        doReturn(this.player).when(arrow).getShooter();
+        Projectile arrow = TestProjectile.create(EntityType.ARROW, this.player).projectile();
         this.service.onProjectileLaunch(new ProjectileLaunchEvent(arrow));
         assertEquals(0, this.abilities.prepareCalls);
 
-        Projectile dispensed = this.pearl(mock(org.bukkit.entity.LivingEntity.class));
-        this.service.onProjectileLaunch(new ProjectileLaunchEvent(dispensed));
+        TestProjectile dispensed = this.pearl(mock(org.bukkit.entity.LivingEntity.class));
+        this.service.onProjectileLaunch(new ProjectileLaunchEvent(dispensed.projectile()));
         assertEquals(0, this.abilities.prepareCalls);
         assertTrue(this.timers.activations.isEmpty());
     }
 
     @Test
     void launchPreparesAbilityPassesConfigDelayAndActivatesTimerWhenRequested() {
-        Projectile projectile = this.pearl(this.player);
+        TestProjectile projectile = this.pearl(this.player);
         ItemStack item = new ItemStack(Material.ENDER_PEARL);
         when(this.player.getItemInHand()).thenReturn(item);
         this.settings.cooldownTime = 17;
         this.abilities.launch = new EnderPearlLaunch(9, true);
 
-        this.service.onProjectileLaunch(new ProjectileLaunchEvent(projectile));
+        this.service.onProjectileLaunch(new ProjectileLaunchEvent(projectile.projectile()));
 
         assertEquals(1, this.abilities.prepareCalls);
         assertEquals(17, this.abilities.defaultCooldown);
@@ -145,21 +141,21 @@ class EnderPearlServiceTest {
 
         this.service.onPlayerDeath(new PlayerDeathEvent(this.player,
             Collections.emptyList(), 0, "death"));
-        verify(projectile).remove();
+        assertEquals(1, projectile.removeCalls());
         assertEquals(1, this.timers.cancellations.size());
         this.service.onPlayerDeath(new PlayerDeathEvent(this.player,
             Collections.emptyList(), 0, "death"));
-        verify(projectile).remove();
+        assertEquals(1, projectile.removeCalls());
         assertEquals(2, this.timers.cancellations.size());
     }
 
     @Test
     void launchDoesNotActivateTimerWhenAbilitySuppressesIt() {
-        Projectile projectile = this.pearl(this.player);
+        TestProjectile projectile = this.pearl(this.player);
         when(this.player.getItemInHand()).thenReturn(new ItemStack(Material.ENDER_PEARL));
         this.abilities.launch = new EnderPearlLaunch(5, false);
 
-        this.service.onProjectileLaunch(new ProjectileLaunchEvent(projectile));
+        this.service.onProjectileLaunch(new ProjectileLaunchEvent(projectile.projectile()));
 
         assertEquals(1, this.abilities.prepareCalls);
         assertTrue(this.timers.activations.isEmpty());
@@ -249,7 +245,7 @@ class EnderPearlServiceTest {
         this.abilities.refundItems.put(EnderPearlRefund.FAKE_PEARL, fake);
         this.abilities.refundItems.put(EnderPearlRefund.FAST_PEARL, fast);
 
-        this.service.onProjectileHit(new ProjectileHitEvent(this.pearl(this.player)));
+        this.service.onProjectileHit(new ProjectileHitEvent(this.pearl(this.player).projectile()));
         verify(inventory).addItem(normal);
         assertEquals(1, this.tags.removeCalls);
         assertEquals(Collections.singletonList(EnderPearlRefund.NORMAL),
@@ -257,14 +253,14 @@ class EnderPearlServiceTest {
 
         this.tags.refundTag = true;
         this.tags.projectileTags.add(EnderPearlProjectileTag.FAKE_PEARL);
-        this.service.onProjectileHit(new ProjectileHitEvent(this.pearl(this.player)));
+        this.service.onProjectileHit(new ProjectileHitEvent(this.pearl(this.player).projectile()));
         verify(inventory).addItem(fake);
         assertEquals(2, this.tags.removeCalls);
 
         this.tags.refundTag = true;
         this.tags.projectileTags.clear();
         this.tags.projectileTags.add(EnderPearlProjectileTag.FAST_PEARL);
-        this.service.onProjectileHit(new ProjectileHitEvent(this.pearl(this.player)));
+        this.service.onProjectileHit(new ProjectileHitEvent(this.pearl(this.player).projectile()));
         verify(inventory).addItem(fast);
         assertEquals(3, this.tags.removeCalls);
         assertEquals(3, this.abilities.refundRequests.size());
@@ -274,35 +270,34 @@ class EnderPearlServiceTest {
     void hitSkipsRefundWhenConfigDisabledOrTagAbsentAndStillRemovesKillCheck() {
         PlayerInventory inventory = mock(PlayerInventory.class);
         when(this.player.getInventory()).thenReturn(inventory);
-        Projectile projectile = this.pearl(this.player);
+        TestProjectile projectile = this.pearl(this.player);
         when(this.player.getItemInHand()).thenReturn(new ItemStack(Material.ENDER_PEARL));
-        this.service.onProjectileLaunch(new ProjectileLaunchEvent(projectile));
+        this.service.onProjectileLaunch(new ProjectileLaunchEvent(projectile.projectile()));
 
         this.tags.refundTag = true;
         this.settings.refundOnCancel = false;
-        this.service.onProjectileHit(new ProjectileHitEvent(this.pearl(this.player)));
+        this.service.onProjectileHit(new ProjectileHitEvent(this.pearl(this.player).projectile()));
         assertTrue(this.abilities.refundRequests.isEmpty());
         assertEquals(0, this.tags.removeCalls);
 
         this.settings.refundOnCancel = true;
         this.tags.refundTag = false;
-        this.service.onProjectileHit(new ProjectileHitEvent(this.pearl(this.player)));
+        this.service.onProjectileHit(new ProjectileHitEvent(this.pearl(this.player).projectile()));
         assertTrue(this.abilities.refundRequests.isEmpty());
         assertEquals(0, this.tags.removeCalls);
 
         this.service.onPlayerDeath(new PlayerDeathEvent(this.player,
             Collections.emptyList(), 0, "death"));
-        verify(projectile, never()).remove();
+        assertEquals(0, projectile.removeCalls());
     }
 
     @Test
     void hitSkipsWrongProjectileTypeAndNonPlayerShooter() {
-        Projectile arrow = mock(Projectile.class);
-        when(arrow.getType()).thenReturn(EntityType.ARROW);
-        doReturn(this.player).when(arrow).getShooter();
+        Projectile arrow = TestProjectile.create(EntityType.ARROW, this.player).projectile();
         this.service.onProjectileHit(new ProjectileHitEvent(arrow));
 
-        this.service.onProjectileHit(new ProjectileHitEvent(this.pearl(mock(org.bukkit.entity.LivingEntity.class))));
+        this.service.onProjectileHit(new ProjectileHitEvent(
+            this.pearl(mock(org.bukkit.entity.LivingEntity.class)).projectile()));
 
         assertTrue(this.abilities.refundRequests.isEmpty());
         assertEquals(0, this.tags.removeCalls);
@@ -336,16 +331,16 @@ class EnderPearlServiceTest {
 
     @Test
     void deathCancelsTimerAndRemovesStoredProjectileOnlyOnce() {
-        Projectile projectile = this.pearl(this.player);
+        TestProjectile projectile = this.pearl(this.player);
         when(this.player.getItemInHand()).thenReturn(new ItemStack(Material.ENDER_PEARL));
-        this.service.onProjectileLaunch(new ProjectileLaunchEvent(projectile));
+        this.service.onProjectileLaunch(new ProjectileLaunchEvent(projectile.projectile()));
 
         this.service.onPlayerDeath(new PlayerDeathEvent(this.player,
             Collections.emptyList(), 0, "death"));
         this.service.onPlayerDeath(new PlayerDeathEvent(this.player,
             Collections.emptyList(), 0, "death"));
 
-        verify(projectile).remove();
+        assertEquals(1, projectile.removeCalls());
         assertEquals(2, this.timers.cancellations.size());
     }
 

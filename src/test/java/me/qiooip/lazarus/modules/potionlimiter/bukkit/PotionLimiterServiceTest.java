@@ -6,6 +6,7 @@ import me.qiooip.lazarus.modules.potionlimiter.support.FakePotionLimiterMessages
 import me.qiooip.lazarus.modules.potionlimiter.support.FakePotionLimiterPotions;
 import me.qiooip.lazarus.modules.potionlimiter.support.FakePotionLimiterScheduler;
 import me.qiooip.lazarus.modules.potionlimiter.support.FakePotionLimits;
+import me.qiooip.lazarus.testsupport.TestProjectile;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.ThrownPotion;
@@ -314,10 +315,8 @@ class PotionLimiterServiceTest {
 
     private static PotionSplashEvent splashEvent(ItemStack item, Player shooter) {
         PotionSplashEvent event = mock(PotionSplashEvent.class);
-        ThrownPotion potion = mock(ThrownPotion.class);
+        ThrownPotion potion = TestProjectile.thrownPotion(item, shooter).thrownPotion();
         when(event.getPotion()).thenReturn(potion);
-        when(potion.getItem()).thenReturn(item);
-        when(potion.getShooter()).thenReturn(shooter);
         return event;
     }
 }

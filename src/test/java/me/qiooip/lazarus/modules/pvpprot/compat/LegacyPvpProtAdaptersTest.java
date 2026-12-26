@@ -27,6 +27,7 @@ import me.qiooip.lazarus.modules.pvpprot.api.PvpProtClaimChangeReason;
 import me.qiooip.lazarus.modules.pvpprot.api.PvpProtOwner;
 import me.qiooip.lazarus.modules.pvpprot.support.FakePvpProtListenerRegistrar;
 import me.qiooip.lazarus.modules.pvpprot.support.TestPvpProtBukkitServer;
+import me.qiooip.lazarus.testsupport.TestProjectile;
 import me.qiooip.lazarus.timer.TimerManager;
 import me.qiooip.lazarus.timer.scoreboard.EnderPearlTimer;
 import me.qiooip.lazarus.timer.scoreboard.PvpProtTimer;
@@ -369,8 +370,7 @@ class LegacyPvpProtAdaptersTest {
             DamageCause.ENTITY_ATTACK, 1.0D);
         assertSame(attacker, attackers.getAttacker(direct));
 
-        Projectile projectile = mock(Projectile.class);
-        when(projectile.getShooter()).thenReturn(attacker);
+        Projectile projectile = TestProjectile.create(org.bukkit.entity.EntityType.ARROW, attacker).projectile();
         EntityDamageByEntityEvent ranged = new EntityDamageByEntityEvent(projectile, victim,
             DamageCause.PROJECTILE, 1.0D);
         assertSame(attacker, attackers.getAttacker(ranged));

@@ -5,6 +5,7 @@ import me.qiooip.lazarus.modules.deathmessage.support.FakeDeathMessageItems;
 import me.qiooip.lazarus.modules.deathmessage.support.FakeDeathMessageMessages;
 import me.qiooip.lazarus.modules.deathmessage.support.FakeDeathMessageProfiles;
 import me.qiooip.lazarus.modules.deathmessage.support.FakeListenerRegistrar;
+import me.qiooip.lazarus.testsupport.TestProjectile;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
@@ -149,8 +150,7 @@ class DeathMessageServiceTest {
     @Test
     void projectileDeathPlayerItemNoItemAndEntityShooter() {
         Player shooter = this.player("Shooter");
-        Projectile projectile = mock(Projectile.class);
-        when(projectile.getShooter()).thenReturn(shooter);
+        Projectile projectile = TestProjectile.create(EntityType.ARROW, shooter).projectile();
         when(shooter.getItemInHand()).thenReturn(new ItemStack(Material.BOW));
         PlayerDeathEvent event = this.death(this.victim,
             this.byEntity(DamageCause.PROJECTILE, projectile));
@@ -166,8 +166,7 @@ class DeathMessageServiceTest {
         org.bukkit.entity.LivingEntity skeleton =
             mock(org.bukkit.entity.LivingEntity.class);
         when(skeleton.getType()).thenReturn(EntityType.SKELETON);
-        Projectile other = mock(Projectile.class);
-        when(other.getShooter()).thenReturn(skeleton);
+        Projectile other = TestProjectile.create(EntityType.ARROW, skeleton).projectile();
         PlayerDeathEvent entityShot = this.death(this.victim,
             this.byEntity(DamageCause.PROJECTILE, other));
         this.service.onPlayerDeath(entityShot);

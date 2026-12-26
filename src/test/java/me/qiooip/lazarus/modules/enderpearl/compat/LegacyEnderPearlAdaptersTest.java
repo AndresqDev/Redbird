@@ -16,6 +16,7 @@ import me.qiooip.lazarus.config.Language;
 import me.qiooip.lazarus.modules.enderpearl.api.EnderPearlLaunch;
 import me.qiooip.lazarus.modules.enderpearl.api.EnderPearlProjectileTag;
 import me.qiooip.lazarus.modules.enderpearl.api.EnderPearlRefund;
+import me.qiooip.lazarus.testsupport.TestProjectile;
 import me.qiooip.lazarus.timer.TimerManager;
 import me.qiooip.lazarus.timer.abilities.AbilitiesTimer;
 import me.qiooip.lazarus.timer.abilities.GlobalAbilitiesTimer;
@@ -188,10 +189,9 @@ class LegacyEnderPearlAdaptersTest {
         try {
             Lazarus plugin = mock(Lazarus.class);
             Player player = mock(Player.class);
-            Projectile projectile = mock(Projectile.class);
+            Projectile projectile = TestProjectile.create(org.bukkit.entity.EntityType.ARROW, player)
+                .metadata("fakePearl").projectile();
             when(player.hasMetadata("enderpearlRefund")).thenReturn(true, false);
-            when(projectile.hasMetadata("fakePearl")).thenReturn(true);
-            when(projectile.hasMetadata("fastPearl")).thenReturn(false);
             field.set(null, plugin);
             LegacyEnderPearlTags tags = new LegacyEnderPearlTags();
 
