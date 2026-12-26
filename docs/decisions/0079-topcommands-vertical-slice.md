@@ -1,6 +1,6 @@
 # ADR 0079: corte de comandos superiores (TopCommands)
 
-- Estado: aceptada, verificada con parche de integración en copia temporal
+- Estado: aceptada, verificada en servidor real
 - Fecha: 2026-12-26
 
 ## Contexto
@@ -43,6 +43,8 @@
 - **Registro**: `BukkitCommandRegistrar` usa el prefijo de fallback `lazarus` y respeta `Config.DISABLED_LAZARUS_COMMANDS` en el alta (un comando deshabilitado no se registra ni con alias), igual que `CommandManager.registerCommand`; los handlers devuelven `null` en `tabComplete` para heredar el completado por defecto de `Command` (jugadores online visibles, prefijo `startsWithIgnoreCase`, orden `CASE_INSENSITIVE_ORDER`).
 
 ## Integración requerida
+
+Aplicada en `948388c`; se conserva como referencia exacta.
 
 Los archivos compartidos no se modificaron en la rama del corte; el lead debe aplicar este parche exacto al integrar:
 
@@ -95,7 +97,11 @@ Orden relativo: los once comandos se registran en el orden legado dentro del mó
 - Dorados del legado (`Lazarus-1.4.6-baseline.jar`, `--write-golden`, ambos servidores): **8/8 GOLDEN** en 4 escenarios (`topcommands-coords-help-miner-lazarus-permissions`, `topcommands-focus-unfocus-telllocation-faction`, `topcommands-report-request-spawncredits-permissions`, `topcommands-list-vanish-show-and-disabled-command`) en Paper 1.8.8 y Spigot 1.7.10.
 - Control del legado sin `--write-golden` (`Lazarus-1.4.6-baseline.jar`, `sha256 bd6e48c9722989191051fb248b6278748e9f72658a04e474da7fce782a090039`): **8/8 PASS** en 157,4 s (Paper 78,0 s, Spigot 79,4 s).
 - Verificación del módulo integrado en copia temporal de la VPS con el parche de Integración aplicado: `mvn -B package` **2203/2203** verdes, JAR `sha256 5b065031eaf734f93513142f09f246fbbfde9b7e3fa3be5207dd3452e8dac5bf`, suite **8/8 PASS** en 147,2 s (Paper 74,8 s, Spigot 72,4 s), sin diferencias frente a los dorados.
-- Control del JAR de la rama (sin integrar, los once comandos legados siguen activos en `CommandManager`): `sha256 ba4182e2869708c3cf08e5af746ca1d17d1390ee3435870283109575949e6414`, **8/8 PASS** en 199,6 s (Paper 71,6 s, Spigot 128,0 s).
+- Control del JAR de la rama (sin integrar, los once comandos legados siguen activos en `CommandManager`): `sha256 ba4182e2869708c3cf08e5af746ca1d17d1390ee3435870283109575949e4914`, **8/8 PASS** en 199,6 s (Paper 71,6 s, Spigot 128,0 s).
+- Integración aplicada en `948388c`: `TopCommandsModule` arranca tras `StaffCommandsModule` y antes de `CommandManager`, se detiene antes de `abilitiesManager.disable()`, se retiran las 11 altas de `CommandManager`, se borran las 11 clases legadas y se actualiza `StaffModuleTest`.
+- `mvn -B package` en la VPS con el cableado final: **2401/2401** pruebas verdes (2298 previas + 103 nuevas).
+- JAR integrado: `sha256 3ae62bb39cce208bc0651773f2052d4208304d9922dd12e5c541b6822aa0d492`.
+- Suite `topcommands` contra el JAR integrado: **8/8 PASS** en 145,2 s (Paper 4/4 en 72,0 s; Spigot 4/4 en 73,2 s), sin diferencias frente a los dorados.
 
 ## Límites conocidos
 
